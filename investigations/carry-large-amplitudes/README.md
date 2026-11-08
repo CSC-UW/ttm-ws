@@ -310,7 +310,9 @@ tetrode after the same window by the cosine of their templates
 (`R/guard_run_pairs.csv`). Each run adds 16 units; 13 pairs form, each at
 a cosine of 1.0, and three units of each run have no partner (best cosines
 of 0.80 to 0.94 to the other run's bank). Unit ids below are main's unless
-the guarded run is named. Tetrodes are numbered from 1.
+the guarded run is named. Tetrodes are numbered from 1. On 2026-11-08 the
+guarded run became `sortings_carry/main`, and run main was renamed
+`main_noguard`; `guard_run.py` and this section keep the earlier names.
 
 | | main | amp_guard |
 |---|---|---|

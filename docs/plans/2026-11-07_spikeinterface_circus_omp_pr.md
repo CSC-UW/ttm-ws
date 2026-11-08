@@ -1,6 +1,6 @@
 ---
 title: A spikeinterface issue and PR for circus-omp selecting atoms it already holds
-updated: 2026-11-07
+updated: 2026-11-08
 ---
 
 # spikeinterface: circus-omp selects atoms it already holds
@@ -270,33 +270,37 @@ the median of the unit's accepted fits in that window of the current run.
    per ground-truth unit. The hybrid predates the int16 production binary.
 3. A full run. Run the carry on TTM-003-48H-2 into a new run directory,
    with `M` standing for
-   `/nvme/neuropixels/tetrode_data/2026-11-03_09-01-38/sortings_carry/main`:
+   `/nvme/neuropixels/tetrode_data/2026-11-03_09-01-38/sortings_carry/main`,
+   the run with the guard, and `U` for `main_noguard` beside it, the same
+   carry without the guard:
 
    ```
    ttm-sort carry --manifest subjects/ttm-003/experiments/TTM-003-48H-2.toml \
-       --run <name> --method <the fixed matcher> \
+       --run <name> --method <the fixed matcher> --no-amp-guard \
        --binary M/binary --whitening M/whitening.npz --bank M/bank0.npz \
        --reseed-sorts M/reseed_sorts \
        --pulses subjects/ttm-003/results/laser_pulses_2026-11-03_09-01-38.csv --no-pulse-relax
    ```
 
-   The other parameters match `M/carry_params.json`, so only the matcher
+   The other parameters match `U/carry_params.json`, so only the matcher
    differs (its `pulses` path is relative to the repo root). Never write
-   into `sortings_carry/main`. Re-seeded units get ids from 2000 up in the
+   into `M` or `U`. Re-seeded units get ids from 2000 up in the
    order they are added, and which clusters are added depends on the bank,
    so match units between the runs by template: for example, pair each
    unit with the unit of the same tetrode whose template in the same
-   window's bank has the largest cosine, and report the cosines. Compare
-   template changes between windows, whether unit 2001's counterpart keeps
-   accepted fits after window 37, accepted fits per unit and window
-   (`accepted_per_window.py` needs its run directory made an argument), and
-   run time. For run time compare the per-window "match N min" lines of
-   the two logs, with the same `--n-jobs` and `--workers` (defaults 16 and
-   8): the main run took 12.7 h from the seed bank to window 95 in
-   `M/ttm-sort.log`, but that includes seven MountainSort re-seeds
-   (window 12 took 16.5 min in all and 5.4 min to match), and the new run
-   reads them from `M/reseed_sorts`. Check `df -h /nvme` first. The binary
-   and re-seed sorts are read from `M`; the main run's `carry/` takes
+   window's bank has the largest cosine, and report the cosines
+   (`investigations/carry-large-amplitudes/guard_run.py` pairs `M` and `U`
+   this way, under their names before 2026-11-08, `amp_guard` and `main`).
+   Compare template changes between windows, whether unit 2001's
+   counterpart keeps accepted fits after window 37, accepted fits per unit
+   and window (`accepted_per_window.py` needs its run directory made an
+   argument), and run time. For run time compare the per-window
+   "match N min" lines of the two logs, with the same `--n-jobs` and `--workers`
+   (defaults 16 and 8): the run in `U` took 12.7 h from the seed bank to
+   window 95 in `U/ttm-sort.log`, but that includes seven MountainSort
+   re-seeds (window 12 took 16.5 min in all and 5.4 min to match), and the
+   new run reads them from `M/reseed_sorts`. Check `df -h /nvme` first. The
+   binary and re-seed sorts are read from `M`; the `carry/` of `U` takes
    41 GB, and the export, multi-unit and analyzer stages after it took
    another 7.4 GB.
 
@@ -309,11 +313,16 @@ the median of the unit's accepted fits in that window of the current run.
 
 On 2026-11-07 I adopted a guard in the carry as the interim measure, with
 a re-run of TTM-003-48H-2; it is described in `docs/sorting_pipeline.md`
-step 5.
+step 5. On 2026-11-08 the re-run became TTM-003-48H-2's
+`sortings_carry/main`, and the run without the guard was renamed
+`main_noguard`.
 
 ## Until it is fixed
 
-Unit 2001 of TTM-003-48H-2 has no accepted fits after window 37, about
-19 h into the recording, after its template became 53 times too large.
-Where its spikes went was not tested; do not read its absence as the unit
-falling silent.
+In `main_noguard`, unit 2001 of TTM-003-48H-2 has no accepted fits after
+window 37, about 19 h into the recording, after its template became 53
+times too large. In `main` it has accepted fits in every window from 13
+to 95; `main_noguard` accepts 47 % of them as unit 2000, 22 % as its own
+2001 (all before window 38) and 4 % as 2009, and fits another 18 % as
+2000 without accepting them (`investigations/carry-large-amplitudes/`,
+"The guarded run").

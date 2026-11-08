@@ -1,6 +1,6 @@
 ---
 title: Spike sorting pipeline for 48 h tetrode recordings
-updated: 2026-11-07
+updated: 2026-11-08
 status: needs_verification
 ---
 
@@ -498,17 +498,22 @@ keeps each unit's identity, and updating them slowly follows drift.
   the norm before); a replay of each of those windows with such fits set
   to their unit's median kept the template's norm within 1 % of its value
   before. One of the five, unit 2001 of TTM-003-48H-2, got a template 53
-  times too large in window 37 and has no accepted fits in the last 29 h;
-  where its spikes went was not tested. Per unit and window, the median
-  amplitude of the accepted fits is 0.61 to 1.30 (1st to 99th percentile,
-  both recordings), so a fixed bound of 10 is 7.7 to 16.5 times it and
-  does not depend on the window's admission. Of the fits over 10 times
-  that median, 96 % and 97 % are over 10; of the fits over 10, 87 % and
-  96 % are over 10 times it. Replayed with fits over 10 set to 1, the
-  five windows give the five templates within 8e-5 (relative norm of the
-  difference) of the replay with large fits set to the median, the other
-  templates of those tetrodes within 1.2 %, and the same accepted count
-  per tetrode (`investigations/carry-large-amplitudes/`, "The guard").
+  times too large in window 37 and has no accepted fits in the last 29 h
+  of that run, now `sortings_carry/main_noguard`. TTM-003-48H-2 sorted
+  again with the guard, its `sortings_carry/main` since 2026-11-08, has no
+  template change over 0.3 between windows, and unit 2001 has accepted
+  fits in every window from 13 to 95 in it
+  (`investigations/carry-large-amplitudes/`, "The guarded run"). Per unit
+  and window, the median amplitude of the accepted fits is 0.61 to 1.30
+  (1st to 99th percentile, both recordings), so a fixed bound of 10 is 7.7
+  to 16.5 times it and does not depend on the window's admission. Of the
+  fits over 10 times that median, 96 % and 97 % are over 10; of the fits
+  over 10, 87 % and 96 % are over 10 times it. Replayed with fits over 10
+  set to 1, the five windows give the five templates within 8e-5 (relative
+  norm of the difference) of the replay with large fits set to the median,
+  the other templates of those tetrodes within 1.2 %, and the same
+  accepted count per tetrode (`investigations/carry-large-amplitudes/`,
+  "The guard").
 - Pulse rule: a sustained responder firing at 100 to 200 Hz through
   a pulse fires smaller spikes than outside it. On the hybrid (window 0,
   plain median, unwhitened, fixed templates), the injected sustained
