@@ -11,7 +11,10 @@ decision. Why do SpikeInterface's spike amplitudes of the sorted units
 include values of 0 or less? And since most of those spikes sit next to
 another unit's spike: are the carry's accepted fits that lie within 1.5 ms
 of another unit's accepted fit spikes of their unit, or the matcher fitting
-the unit's template to what the other unit's subtraction left behind?
+the unit's template to what the other unit's subtraction left behind? It
+then asks whether noise_cutoff, which the analyzer stage still computes
+from the same amplitudes, sees a known cut of a unit's spikes by the
+carry's fitted amplitude.
 
 The sortings are the final ones of TTM-003's two 48 h recordings:
 TTM-003-48H (session `2026-10-20_09-02-12`, 61 sorted units) and
@@ -27,6 +30,9 @@ script with an output folder as its last argument:
   whose `amp_le0_snippets.csv` it reads);
 - `overlap_fits.py` and `overlap_timing.py` (folder B);
 - `amp_cutoff_check.py` and `positive_peak_units.py` (`results/`);
+- `noise_cutoff_check.py`, once per recording with the recording's name
+  (`TTM-003-48H` or `TTM-003-48H-2`) before the folder (`results/`), and
+  then `noise_cutoff_summary.py results/`;
 - `summarize.py A B results/`, which writes the other tables in `results/`.
 
 The bulk outputs are not kept: `amp_le0_snippets.csv` (9.7 MB),
@@ -311,6 +317,104 @@ given over the unit's median amplitude.
 | TTM-003-48H | 91 % | 79 % | 64 % | 40 % | 22 % |
 | TTM-003-48H-2 | 85 % | 70 % | 53 % | 33 % | 18 % |
 
+## noise_cutoff
+
+SpikeInterface 0.105.4 computes noise_cutoff (`compute_noise_cutoffs` and
+`_noise_cutoff` in `spikeinterface/metrics/quality/misc_metrics.py`) from
+`spike_amplitudes` when the analyzer has it, so from the same one-sample
+amplitudes. With the analyzer stage's parameters (100 bins, low quantile
+0.1, high quantile 0.25) the metric:
+
+- puts a unit's amplitudes, negated when their median is negative, in 100
+  bins between their minimum and maximum;
+- takes as the low region the bins whose upper edge is at or below the 10th
+  percentile, and as the reference the bins whose lower edge is at or above
+  the 75th percentile;
+- returns the cutoff, the low bins' mean count minus the reference bins'
+  mean count, over the standard deviation of the reference bins' counts, and
+  the ratio, the low bins' mean count over the count of the largest bin.
+  Both are NaN when no bin's upper edge is at or below the 10th percentile;
+  the cutoff alone is NaN with fewer than two reference bins or with equal
+  counts in all of them.
+
+The metric's page in SpikeInterface's documentation (in the SpikeInterface
+repository, `doc/modules/metrics/qualitymetrics/noise_cutoff.rst`) says that
+larger values of both suggest a distribution cut off at the low end. It
+gives IBL's threshold of 5 for the cutoff, with IBL choosing its low bins
+differently, calls that threshold quite conservative, and says a lower one
+might work better.
+
+`noise_cutoff_check.py` recomputes both per sorted unit inside the stored
+metric's periods, outside bad intervals as for amplitude_cutoff
+(`results/noise_cutoff_check_TTM-003-48H.csv` and
+`results/noise_cutoff_check_TTM-003-48H-2.csv`, one row per unit and set,
+TT3's and TT13's units included). `noise_cutoff_summary.py` leaves those two
+units out (`results/noise_cutoff_summary.csv`, the source of the table and
+the numbers below). On every amplitude the recomputed metric differs from
+the stored value by at most 0.0032 (cutoff) and 0.0018 (ratio). Besides
+every amplitude and those above 0, the sets are:
+
+- the spikes with no spike of another unit of the tetrode, sorted or
+  multi-unit, within 1 ms, or within 2 ms;
+- a known cut: every spike but those below the unit's 10th, 20th or 30th
+  percentile of the carry's fitted amplitude, and as controls every spike
+  but a random 10, 20 or 30 %;
+- the carry's fitted amplitudes of the same spikes, with and without those
+  cuts. These sets leave out the fits over 5 times their unit's median
+  fitted amplitude, 6,889 on TTM-003-48H and 5,700 on TTM-003-48H-2, which
+  would otherwise set the histogram's range.
+
+Medians and maxima are over the units that give a value; the bullets below
+count the units that give NaN.
+
+| cutoff of 59 and 56 sorted units, median (max) | TTM-003-48H | TTM-003-48H-2 |
+|---|---|---|
+| every amplitude | 0.18 (2.4) | -0.06 (0.46) |
+| above 0 | 0.98 (11.9) | 0.61 (3.2) |
+| no spike of another unit within 1 ms | 0.25 (2.5) | 0.01 (0.89) |
+| no spike of another unit within 2 ms | 0.28 (1.1) | 0.01 (0.82) |
+| random 10 % left out | 0.18 (2.4) | -0.07 (0.46) |
+| lowest 10 % by fitted amplitude left out | 0.16 (8.6) | -0.06 (0.59) |
+| random 20 % left out | 0.11 (2.4) | -0.05 (0.34) |
+| lowest 20 % by fitted amplitude left out | 0.13 (6.4) | -0.08 (0.68) |
+| random 30 % left out | 0.13 (2.1) | -0.07 (0.36) |
+| lowest 30 % by fitted amplitude left out | 0.13 (4.8) | -0.07 (0.55) |
+| fitted amplitude | 0.94 (1.6) | 0.87 (1.6) |
+| fitted amplitude, lowest 10 % left out | 7.9 (13.9) | 7.8 (16.2) |
+| fitted amplitude, lowest 20 % left out | 11.8 (19.6) | 12.1 (18.2) |
+| fitted amplitude, lowest 30 % left out | 12.1 (20.6) | 12.4 (23.7) |
+
+- On every amplitude the low region runs from the smallest amplitude, a
+  median -0.76 (TTM-003-48H) and -0.96 (TTM-003-48H-2) of the unit's median,
+  to the 10th percentile, a median 0.61 of it. It holds a median of 14 and
+  25 bins, whose mean count is a median 0.038 and 0.040 of the largest
+  bin's.
+- When the lowest 10 to 30 % by fitted amplitude are left out, a unit's
+  cutoff changes by a median of -0.04 to 0.01; with the random controls the
+  median change is under 0.001 either way. The smallest amplitude stays at a
+  median of -0.67 to -0.73 (TTM-003-48H) and -0.82 to -0.89 (TTM-003-48H-2)
+  of the unit's median. The one unit that reaches 5 is 2006 of TTM-003-48H
+  (TT9, 3,679 spikes), from 1.05 on every amplitude to 8.6 and 6.4 with the
+  10 and 20 % cuts, and to 2.06 with random 30 %. Apart from it, no cut
+  changes a unit's cutoff by more than 1.4, and random removal alone changes
+  one by up to 2.3 (2007, TT2, 30 %).
+- When the spikes with a spike of another unit within 1 or 2 ms are left
+  out, a unit's cutoff rises by a median of 0.03 to 0.07; the largest change
+  of a unit, either way, is 2.2.
+- Above 0, four units of TTM-003-48H reach 5 or more, 1 and 2002 (TT2), 43
+  (TT15) and 44 (TT16), at 6.2 to 11.9, and two (2 and 2007, TT2) give NaN.
+- On the carry's fitted amplitudes, leaving out the lowest 10 % lifts the
+  cutoff of 55 of 59 and 48 of 56 units to 5 or more. With the 20 and 30 %
+  cuts more units give NaN, because the 10th percentile then falls inside
+  the lowest bin: 18 and 16 units at 20 %, 39 and 43 at 30 %. Over the units
+  that give a value, the ratio's median goes from 0.11 and 0.10 without a
+  cut to 0.67 and 0.66 (10 % cut), 0.93 (20 %) and 1.0 (30 %).
+- Without a cut, the smallest fitted amplitude is a median 0.38 of the
+  unit's median and the cutoff on the fitted amplitudes is at most 1.6. The
+  carry's relative floor is 0.5 times the median fitted amplitude of the
+  unit's lead spikes in each window (step 5), so over the 48 h it is not one
+  fitted amplitude.
+
 ## Reading
 
 Conjecture, not confirmed.
@@ -341,3 +445,13 @@ Conjecture, not confirmed.
   template, not on one sample.
 - The trace test covers clean overlaps only, one other fit and nothing else
   strong nearby. Overlaps of three or more spikes were not tested.
+- noise_cutoff on SpikeInterface's spike amplitudes does not see a cut of
+  up to 30 % of a unit's spikes by fitted amplitude, for all units but one.
+  Its low region reaches down to the smallest one-sample amplitude, which
+  one spike sets, and the cut leaves in spikes whose amplitude lies far
+  below the rest. Leaving out the spikes with a spike of another unit within
+  1 or 2 ms changes it little.
+- On the carry's fitted amplitudes it sees a 10 % cut, but returns no value
+  for most units at a 30 % cut. It does not flag the carry's own relative
+  floor; that floor is set per window, so over the 96 windows its edge is
+  not at one amplitude.
