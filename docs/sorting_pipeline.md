@@ -431,8 +431,11 @@ separately, with the bank as it stands (window 0 uses the seed bank):
 5. Template update, per unit with 100 or more accepted spikes in the
    window: from its accepted lead spikes outside laser pulses (plus
    100 ms), if there are 50 or more, up to 500 chosen at random (seeded by the window number); their
-   neighbour-subtracted snippets (whitened, not re-aligned) are
+   snippets of the whitened window minus all of the tetrode's accepted
+   fits, each with the unit's own fit added back (not re-aligned), are
    averaged, and the new template is 0.8 x the old + 0.2 x that mean.
+   Rejected fits are not subtracted here, unlike in the
+   neighbour-subtracted snippet.
    It is used from the next window.
 
 Windows do not overlap, and matching does not read across a window's
