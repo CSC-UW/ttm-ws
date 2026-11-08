@@ -1,0 +1,3 @@
+exp,fits,flag_10x_same_window_median,flag_10x_previous_window_median,flag_fixed_10,fixed_not_same,same_not_fixed,median_of_medians,medians_p1,medians_p99,medians_min,medians_max,medians_100plus_p1,medians_100plus_p99,medians_100plus_min,medians_100plus_max
+TTM-003-48H,845907794,706907,754946,785215,103826,25518,1.009,0.6071,1.287,0.2659,1.541,0.655,1.288,0.2829,1.541
+TTM-003-48H-2,660752788,22384,22390,22798,1020,606,0.9948,0.6721,1.303,0.4218,1.74,0.6721,1.302,0.4218,1.74
