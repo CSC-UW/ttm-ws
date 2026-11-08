@@ -27,7 +27,9 @@ read from ``--pulses`` (CSV with ``onset_s`` and ``offset_s`` in session seconds
 spikes from each onset to ``--pulse-exclude-post-ms`` after the offset stay out of the relative
 floor's reference and the template updates, and sustained responders' fits from onset to
 ``--pulse-relax-post-ms`` after the offset are admitted under the pulse rule, unless
-``--no-pulse-relax``. Without a pulse table, neither applies.
+``--no-pulse-relax``. Without a pulse table, neither applies. Fits with a matched amplitude over 10
+times the template are scored, admitted and subtracted at 1 (``CarryParams.amp_guard``), unless
+``--no-amp-guard``.
 
 Example: ttm-sort all --subject TTM-003 --experiment TTM-003-48H --pulses PULSES.csv
          ttm-sort all --subject TTM-003 --experiment TTM-003-48H-2 --pulses PULSES.csv --no-pulse-relax
@@ -63,6 +65,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--pulses", default=None, help="CSV of laser pulses (onset_s, offset_s)")
     ap.add_argument("--no-pulse-relax", action="store_true",
                     help="keep pulse times out of the floor and template updates, without the pulse rule")
+    ap.add_argument("--no-amp-guard", action="store_true",
+                    help="score, admit and rebuild at the matched amplitudes, however large (no amplitude guard)")
     ap.add_argument("--pulse-relax-post-ms", type=float, default=None,
                     help="end of the pulse rule's span after each offset (default: CarryParams)")
     ap.add_argument("--pulse-exclude-post-ms", type=float, default=None,
@@ -100,6 +104,8 @@ def main(argv: list[str] | None = None) -> None:
     run_dir = exp.sorting_dir(a.run, subdir="sortings_carry")
     run_dir.mkdir(parents=True, exist_ok=True)
     over = {"pulse_relax": False} if a.no_pulse_relax else {}
+    if a.no_amp_guard:
+        over["amp_guard"] = None
     for key in ("pulse_relax_post_ms", "pulse_exclude_post_ms", "sustained_start_ms"):
         if getattr(a, key) is not None:
             over[key] = getattr(a, key)

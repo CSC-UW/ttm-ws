@@ -344,3 +344,54 @@ def test_bad_channel_ids_resolve_channels_and_tetrodes() -> None:
     with pytest.raises(ValueError, match="CH99"):
         bad_channel_ids(rec, ["CH99"])
     assert bad_channel_ids(rec, ["CH99"], missing="ignore") == []
+
+
+def test_guard_amplitudes_resets_only_values_over_the_bound() -> None:
+    a = np.array([0.3, 1.0, 9.9, 10.0, 10.1, 4.4e6])
+    np.testing.assert_array_equal(cr.guard_amplitudes(a, P), [0.3, 1.0, 9.9, 10.0, 1.0, 1.0])
+    np.testing.assert_array_equal(cr.guard_amplitudes(a, dataclasses.replace(P, amp_guard=None)), a)
+
+
+def test_guard_scores_and_rebuilds_a_huge_fit_at_the_reset_amplitude(tmp_path, monkeypatch) -> None:
+    path, rec, bank = _binary(tmp_path)
+    params = dataclasses.replace(P, window_s=2.0, whiten_s=2.0, reseed_every=0, rebuild_min_accepted=20,
+                                 rebuild_min_selected=10, rel_min_lead=10)
+    W = cr.whitening_matrix(rec, params)
+    bank_w = bank.whitened(W, np.asarray(rec.get_property("group")).astype(int))
+    real = cr.match_window
+
+    def matched_with(value):
+        def match(*args, **kwargs):
+            sp = real(*args, **kwargs).copy()
+            k = np.flatnonzero(sp["cluster_index"] == 0)
+            sp["amplitude"][k[k.size // 2]] = value
+            return sp
+        return match
+
+    runs = {}
+    for name, value, p in (("guarded", 1e6, params), ("unguarded", 1e6, dataclasses.replace(params, amp_guard=None)),
+                           ("set_to_1", 1.0, params)):
+        monkeypatch.setattr(cr, "match_window", matched_with(value))
+        cr.run_carry(path, W, bank_w, tmp_path / name, params=p, windows=range(1), n_jobs=1, workers=1)
+        runs[name] = (np.load(tmp_path / name / "spikes_w00.npz"), cr.Bank.load(tmp_path / name / "bank_w00.npz"))
+    (g, gb), (u, _), (s, sb) = runs["guarded"], runs["unguarded"], runs["set_to_1"]
+    k = np.argmax(g["a_matched"])
+    assert g["a_matched"][k] == 1e6 and g["a"][k] == 1.0
+    assert u["a"].max() == 1e6 and np.array_equal(u["a"], u["a_matched"])
+    np.testing.assert_array_equal(g["a"], s["a"])
+    np.testing.assert_array_equal(g["reason"], s["reason"])
+    np.testing.assert_array_equal(gb.T, sb.T)
+
+
+def test_runs_before_the_guard_read_as_unguarded_and_a_replay_keeps_their_guard(tmp_path) -> None:
+    import json
+
+    path = tmp_path / "carry_params.json"
+    old = {k: v for k, v in P.to_dict().items() if k not in ("amp_guard", "amp_guard_to")}
+    path.write_text(json.dumps({"params": old, "inputs": {}}))
+    assert cr._params_dict(old)["amp_guard"] is None
+    with pytest.raises(ValueError, match="different parameters"):
+        cr.write_run_info(path, P)
+    cr.write_run_info(path, dataclasses.replace(P, amp_guard=None))
+    assert cr.record_readmit(path, dataclasses.replace(P, pulse_relax=False)) == {"pulse_relax": (True, False)}
+    assert json.loads(path.read_text())["params"]["amp_guard"] is None

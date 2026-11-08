@@ -56,6 +56,11 @@ class CarryParams:
     the mean MAD / 0.6745 of every ``seed_noise_chunk_s`` chunk of the window clear of the tetrode's
     bad periods (``channel_noise``). None is SpikeInterface's default draw of 20 random chunks, unseeded,
     which runs before 2026-11-06 used.
+
+    A fit whose matched amplitude is over ``amp_guard`` (in template units) is scored, admitted and
+    subtracted in the template update at ``amp_guard_to`` instead; circus-omp gives such amplitudes when
+    it selects an atom it already holds (``docs/plans/2026-11-07_spikeinterface_circus_omp_pr.md``).
+    None turns the guard off, as in runs before 2026-11-07.
     """
 
     window_s: float = 1800.0
@@ -69,6 +74,8 @@ class CarryParams:
     method: str = "circus-omp"
     match_amp_floor: float = 0.2
     match_snr_floor: float = 2.5
+    amp_guard: float | None = 10.0
+    amp_guard_to: float = 1.0
     snr_floor: float = 4.5
     cos_floor: float = 0.5
     rel_floor: float = 0.5
@@ -437,6 +444,14 @@ def amplitude_bounds(bank: Bank, sigma: np.ndarray, params: CarryParams) -> np.n
     return np.stack([lo, np.full_like(lo, np.inf)], axis=1)
 
 
+def guard_amplitudes(amps: np.ndarray, params: CarryParams) -> np.ndarray:
+    """``amps`` with every value over ``params.amp_guard`` set to ``params.amp_guard_to`` (unchanged
+    when ``amp_guard`` is None)."""
+    if params.amp_guard is None:
+        return amps
+    return np.where(amps > params.amp_guard, params.amp_guard_to, amps)
+
+
 def match_window(recording, bank: Bank, amplitudes: np.ndarray, params: CarryParams, *, n_jobs: int) -> np.ndarray:
     """Spikes of every tetrode in ``recording`` (one window), each tetrode matched on its own."""
     from spikeinterface.core.node_pipeline import run_node_pipeline
@@ -685,8 +700,9 @@ def run_carry(binary, W: np.ndarray, bank0: Bank, out_dir: pathlib.Path, *, para
     ``drop_channel_ids`` are left out of the binary before whitening (``W`` is over the channels that
     remain); units of ``bank0`` on a tetrode with no channel left are not carried.
 
-    Per window ``w`` writes ``spikes_wNN.npz`` (frame, unit, a, snr, cos_raw, cos_pl, resid, trough,
-    reason), ``bankin_wNN.npz`` (the bank matched, with each template's noise ``sigma``) and
+    Per window ``w`` writes ``spikes_wNN.npz`` (frame, unit, a, a_matched, snr, cos_raw, cos_pl, resid,
+    trough, reason; ``a`` is the matched amplitude ``a_matched`` after ``guard_amplitudes``),
+    ``bankin_wNN.npz`` (the bank matched, with each template's noise ``sigma``) and
     ``bank_wNN.npz`` (the bank after the rebuild and any re-seed). A window whose spikes and bank exist
     is skipped and its bank read, so a run resumes. Re-seed sorts go to ``reseed_dir/reseed_w<w>``
     (default ``out_dir/reseed_sorts``) and are read from there when present.
@@ -726,7 +742,9 @@ def run_carry(binary, W: np.ndarray, bank0: Bank, out_dir: pathlib.Path, *, para
         t_match = time.time() - t0
         fr = sp["sample_index"].astype(np.int64) + a
         ci = sp["cluster_index"].astype(np.int64)
-        amp = sp["amplitude"].astype(np.float64)
+        amp_matched = sp["amplitude"].astype(np.float64)
+        amp = guard_amplitudes(amp_matched, params)
+        n_guarded = int((amp != amp_matched).sum())
         jobs = []
         for g in groups:
             gi = np.flatnonzero(bank.group == g)
@@ -735,7 +753,8 @@ def run_carry(binary, W: np.ndarray, bank0: Bank, out_dir: pathlib.Path, *, para
                                               bank.T[gi][:, :, :nch[g]], sigma[gi], params, pulses,
                                               bad_periods.get(int(g), []), w))
         res = Parallel(n_jobs=workers)(jobs)
-        cols = {k: [] for k in ("frame", "unit", "a", "snr", "cos_raw", "cos_pl", "resid", "trough", "reason")}
+        cols = {k: [] for k in ("frame", "unit", "a", "a_matched", "snr", "cos_raw", "cos_pl", "resid", "trough",
+                                "reason")}
         newbank = bank.copy()
         n_used = np.zeros(len(bank.ids), np.int64)
         noise, sustained = {}, []
@@ -745,6 +764,7 @@ def run_carry(binary, W: np.ndarray, bank0: Bank, out_dir: pathlib.Path, *, para
             cols["frame"].append(fr[m])
             cols["unit"].append(bank.ids[ci[m]])
             cols["a"].append(amp[m])
+            cols["a_matched"].append(amp_matched[m])
             for k in ("snr", "cos_raw", "cos_pl", "resid", "trough"):
                 cols[k].append(r["scores"][k])
             cols["reason"].append(r["reason"])
@@ -769,7 +789,8 @@ def run_carry(binary, W: np.ndarray, bank0: Bank, out_dir: pathlib.Path, *, para
                              bad_periods=bad_periods)
             n_used = np.r_[n_used, np.zeros(len(newbank.ids) - len(n_used), np.int64)]
         newbank.save(f_bk, n_used=n_used, **extra)
-        log(f"w{w:02d}: {acc.sum():,} accepted of {acc.size:,} fits; sustained {sustained.tolist()}; "
+        log(f"w{w:02d}: {acc.sum():,} accepted of {acc.size:,} fits ({n_guarded:,} guarded); "
+            f"sustained {sustained.tolist()}; "
             f"{(n_used > 0).sum()}/{len(bank.ids)} templates re-estimated; match {t_match / 60:.1f} min, "
             f"total {(time.time() - t0) / 60:.1f} min")
         bank = newbank
@@ -797,6 +818,7 @@ def export_sorting(out_dir: pathlib.Path, folder: pathlib.Path, fs: float):
 
 
 READMIT_KEYS = ("pulse_relax", "pulse_relax_post_ms")
+GUARD_KEYS = ("amp_guard", "amp_guard_to")
 
 
 def readmit_window(z, bankin: Bank, params: CarryParams, *, fs: float, a: int, n_frames: int, pulses=None,
@@ -854,9 +876,12 @@ def readmit_carry(out_dir: pathlib.Path, params: CarryParams, *, fs: float, n_fr
 def _params_dict(d: dict) -> dict:
     """A recorded parameter dict in the current form. Before 2026-11-06, ``pulse_post_ms`` set both
     the exclusion and the relaxed span, with the pulse rule on, the sustained-response test's
-    parameters were named ``driven_*``, and the seed snr used SpikeInterface's own noise draw."""
+    parameters were named ``driven_*``, and the seed snr used SpikeInterface's own noise draw. Before
+    2026-11-07 the carry had no amplitude guard."""
     d = {(f"sustained_{k[7:]}" if k.startswith("driven_") else k): v for k, v in d.items()}
     d.setdefault("seed_noise_chunk_s", None)
+    d.setdefault("amp_guard", None)
+    d.setdefault("amp_guard_to", CarryParams.amp_guard_to)
     if "pulse_post_ms" in d:
         v = d.pop("pulse_post_ms")
         d.update(pulse_exclude_post_ms=v, pulse_relax=True, pulse_relax_post_ms=v)
@@ -865,11 +890,12 @@ def _params_dict(d: dict) -> dict:
 
 def record_readmit(path: pathlib.Path, params: CarryParams) -> dict:
     """Update ``carry_params.json`` for a replay under ``params``; refuses a change outside
-    ``READMIT_KEYS``. The carry's parameters are kept under ``carried_with``. Returns the changes."""
+    ``READMIT_KEYS``. The carry's parameters are kept under ``carried_with``, and its amplitude guard
+    is kept, since a replay reads the amplitudes the carry stored. Returns the changes."""
     path = pathlib.Path(path)
     info = json.loads(path.read_text())
     old = _params_dict(info["params"])
-    new = params.to_dict()
+    new = {**params.to_dict(), **{k: old[k] for k in GUARD_KEYS}}
     diff = {k: (old.get(k), v) for k, v in new.items() if old.get(k) != v}
     if set(diff) - set(READMIT_KEYS) or set(old) != set(new):
         raise ValueError(f"a replay cannot change {sorted(set(diff) - set(READMIT_KEYS))}; rerun the carry")
