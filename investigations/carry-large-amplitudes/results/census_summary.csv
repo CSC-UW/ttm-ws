@@ -1,0 +1,3 @@
+exp,fits,accepted,fits_outside_bad,accepted_share_outside_bad,large,large_outside_bad,large_accepted,large_outside_bad_over_100,large_outside_bad_max_rel,windows_with_large_outside_bad,large_outside_bad_per_window_median,large_outside_bad_with_large_neighbour,neighbours,neighbours_accepted_share,neighbours_shape_rejected_share,neighbours_snr_below_0_share,neighbours_abs_snr_over_100_share,template_change_median,template_change_p99,template_changes_over_0.3
+TTM-003-48H,845907794,138680700,841548495,0.1648,706907,30541,3219,7065,1.057e+10,96,311.5,0.6134,111386,0.02007,0.6356,0.131,0.1301,0.02147,0.09051,1
+TTM-003-48H-2,660752788,131573939,660271144,0.1993,22384,22279,3284,4965,5.914e+06,96,241.5,0.6388,58403,0.02858,0.6444,0.1318,0.1457,0.02362,0.09126,4
