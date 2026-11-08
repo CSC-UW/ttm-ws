@@ -402,9 +402,11 @@ separately, with the bank as it stands (window 0 uses the seed bank):
    max(0.2, 2.5 x noise / the template's L2 norm), with no upper bound,
    so matching is permissive and the rules below decide. A fit with an
    amplitude over 10 is set to 1 for the rules below and the template
-   update (decided 2026-11-07; `--no-amp-guard` turns this off, and runs
-   before then had no such guard). The carry keeps the matcher's amplitude
-   as `a_matched` beside `a` in `spikes_wNN.npz`.
+   update, and is then scored and admitted like any other fit (decided
+   2026-11-07; `--no-amp-guard` turns this off; runs made before commit
+   30934b7 have no guard). In runs with the guard, `a` in the run's
+   `carry/spikes_wNN.npz` holds the amplitude after the guard and
+   `a_matched` the matcher's.
 3. Admission, in this order:
    1. matched-filter snr 4.5 or more;
    2. the spike time not inside a bad interval of the tetrode (step 1);
@@ -481,24 +483,32 @@ keeps each unit's identity, and updating them slowly follows drift.
   17.5 % were accepted, 77.5 % failed the snr bar or the relative floor
   (recorded together), 3.5 % the cosine, 0.9 % the refractory period, and
   0.5 % fell in bad intervals.
-- Amplitude guard: circus-omp can select an atom (a template at one
-  sample) it has already selected, and a later solve gives the copies
-  huge amplitudes of both signs, of which the output keeps one
-  (`docs/plans/2026-11-07_spikeinterface_circus_omp_pr.md`). Without
-  the guard, 706,907 fits of TTM-003-48H and 22,384 of TTM-003-48H-2 had
-  amplitudes over 10 times the median of their unit's accepted fits in
-  the window, in every window. Subtracted at those amplitudes in the
-  template update, they made the five template changes over 0.3 between
-  windows; one template became 53 times too large and its unit has no
-  accepted fits in the last 29 h of TTM-003-48H-2. Per unit and window
-  the median amplitude of the accepted fits is 0.61 to 1.30 (1st to 99th
-  percentile, both recordings), so a bound of 10 flags nearly the same
-  fits as 10 times that median, and does not depend on the window's
-  admission. Replayed with fits over 10 set to 1, the five windows give
-  the five templates within 8e-5 of the replay with large fits set to
-  their unit's median, every template of those tetrodes within 1.2 %,
-  and the same accepted counts
-  (`investigations/carry-large-amplitudes/`, "The guard").
+- Amplitude guard: in the two 1 s chunks of TTM-003-48H replayed in
+  `investigations/carry-large-amplitudes/`, circus-omp selected an atom
+  (one template at one sample) it had already selected, and a later solve
+  gave the copies amplitudes of both signs up to millions of times the
+  template, of which the output kept one. Whether every large amplitude
+  arises this way was not checked; the fix in SpikeInterface is planned
+  in `docs/plans/2026-11-07_spikeinterface_circus_omp_pr.md`. Without the
+  guard, 3,219 fits of TTM-003-48H and 3,284 of TTM-003-48H-2 were
+  accepted with an amplitude over 10 times the median of their unit's
+  accepted fits in the window, and the template update subtracted them
+  at those amplitudes. Five times in the two recordings a unit's template
+  changed by over 0.3 between windows (the norm of the difference over
+  the norm before); a replay of each of those windows with such fits set
+  to their unit's median kept the template's norm within 1 % of its value
+  before. One of the five, unit 2001 of TTM-003-48H-2, got a template 53
+  times too large in window 37 and has no accepted fits in the last 29 h;
+  where its spikes went was not tested. Per unit and window, the median
+  amplitude of the accepted fits is 0.61 to 1.30 (1st to 99th percentile,
+  both recordings), so a fixed bound of 10 is 7.7 to 16.5 times it and
+  does not depend on the window's admission. Of the fits over 10 times
+  that median, 96 % and 97 % are over 10; of the fits over 10, 87 % and
+  96 % are over 10 times it. Replayed with fits over 10 set to 1, the
+  five windows give the five templates within 8e-5 (relative norm of the
+  difference) of the replay with large fits set to the median, the other
+  templates of those tetrodes within 1.2 %, and the same accepted count
+  per tetrode (`investigations/carry-large-amplitudes/`, "The guard").
 - Pulse rule: a sustained responder firing at 100 to 200 Hz through
   a pulse fires smaller spikes than outside it. On the hybrid (window 0,
   plain median, unwhitened, fixed templates), the injected sustained

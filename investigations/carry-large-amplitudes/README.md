@@ -43,8 +43,9 @@ of TTM-003-48H alone take 953 MB).
 ## Terms
 
 - The carry, its fits, accepted fits, the fitted amplitude (1 is the
-  template's size), the neighbour-subtracted snippet and the template update
-  are those of `docs/sorting_pipeline.md` step 5; windows (1800 s) and lead
+  template's size; the stored `a`, which in these sortings, made before the
+  carry's amplitude guard, is the matcher's amplitude), the
+  neighbour-subtracted snippet and the template update are those of `docs/sorting_pipeline.md` step 5; windows (1800 s) and lead
   spikes are defined in its "Setup and terms", bad intervals in step 1 and
   re-seeding in step 6. The bank of a window is the set of templates the
   carry matched with in it (`carry/bankin_wNN.npz`); the bank after the
@@ -139,11 +140,13 @@ put the large fit's atom over 100.
 On TTM-003-48H, 532,965 of the large fits lie in window 54, 680 of them
 outside bad intervals.
 
-"Outside bad intervals" in this table means not marked as inside one
-(reason 5). The carry marks a fit so only when it passes the snr floor
-(step 5.3), so fits under the floor that lie inside a bad interval are
-counted as outside, and the counts outside bad intervals are too high by an
-amount not measured.
+"Outside bad intervals" here and in the next section means not marked as
+inside one (reason code 5, `REASON_BAD_PERIOD` in `ttm.carry`). The carry
+marks a fit so only when it passes the snr floor (step 5.3.1), so fits
+under the floor that lie inside a bad interval are counted as outside. The
+counts and shares outside bad intervals in this section and the next
+(including the 680 of window 54 and the neighbours table) are therefore
+off by an amount not measured.
 
 ## Neighbours and templates
 
@@ -223,15 +226,27 @@ scalar product is set to minus infinity (`R/replay_omp_skip.csv`).
 
 ## The guard
 
-A guard in the carry would reset large amplitudes before scoring, admission
-and the template update. The replay above set them to the median of the
-unit's accepted fits in the same window, which the carry knows only after
-admission. A guard needs a reference that does not depend on it.
+A guard in the carry would reset the amplitudes of large fits before
+scoring, admission and the template update. The replay above set them to
+the median of the unit's accepted fits in the same window, which the carry
+knows only after admission. A guard needs a reference that does not depend
+on admission. The rules compared, each named by what it flags and what it
+sets the flagged fits to:
+
+- the replay's rule: over 10 times the median of the unit's accepted fits
+  in the window, set to that median;
+- the previous window's rule: over 10 times that median in the previous
+  window, set to it;
+- over 10, set to 1;
+- over 10, set to 10.
 
 `guard_medians.py` takes, per unit and window, the median amplitude of the
-unit's accepted fits (`R/guard_medians_<recording>.csv`), and counts the
-fits each rule flags over all fits, bad intervals included
-(`R/guard_rules.csv`):
+unit's accepted fits, as the carry decided them (`reason_carry`, before
+the readmit of TTM-003-48H; `census.py` reads the decisions after it, so
+its accepted total is 186 lower), in `R/guard_medians_<recording>.csv`.
+It counts the fits each rule flags over all fits, bad intervals included
+(`R/guard_rules.csv`); here the previous window's rule flags nothing in
+window 0 or for a unit without a previous window:
 
 | | TTM-003-48H | TTM-003-48H-2 |
 |---|---|---|
@@ -243,15 +258,15 @@ fits each rule flags over all fits, bad intervals included
 | fits over 10 | 785,215 | 22,798 |
 | over 10 times the window's median and over 10 | 681,389 | 21,778 |
 
-A fixed bound of 10 is thus 7.7 to 16.4 times the median for 98 % of the
-units and windows, and 96 % and 97 % of the fits over 10 times the
-window's median are over 10.
+A fixed bound of 10 is thus 7.7 to 16.5 times the median for 98 % of the
+units and windows. Of the fits over 10 times the window's median, 96 % and
+97 % are over 10; of the fits over 10, 87 % and 96 % are over 10 times the
+window's median.
 
 `guard_replay.py` replays the five windows of the template table, as
-`replay_rebuild.py` does, under five rules: the replay's (over 10 times the
-window's median, set to it), the previous window's median in its place
-(the fixed rule for a unit without one), over 10 set to 1, over 10 set to
-10, and the stored amplitudes. Against the replay's rule, over 10 set to 1:
+`replay_rebuild.py` does, under the four rules and with the stored
+amplitudes. Its previous window's rule uses over 10, set to 1, for a unit
+without a previous window. Against the replay's rule, over 10 set to 1:
 
 - flags 37, 61, 86, 10 and 50 fits in the five tetrode-windows (in the
   order of the template table), against 32, 60, 83, 10 and 51;
@@ -259,15 +274,22 @@ window's median, set to it), the previous window's median in its place
   the difference) of the replay's, and unit 2001's the same template, with
   its norm at 0.99 of its value before the window (53.3 times with the
   stored amplitudes);
-- gives every template of the five tetrodes within 1.2 % of the replay's
-  (the largest, unit 2 of TTM-003-48H at window 68, with 4,489 accepted
-  fits against 4,488);
+- gives the other templates of the five tetrodes within 1.2 % of the
+  replay's. The largest is unit 2 of TTM-003-48H at window 68, which has
+  4,489 accepted fits against 4,488; with over 500 lead spikes the update
+  averages a seeded random draw of 500 (step 5.5), and a different set of
+  accepted fits gives a different draw. With the stored amplitudes the
+  same template is 1.6 % from the replay's;
 - gives the same reason code to 99.998 % to 100 % of each tetrode's fits,
-  and the same number of accepted fits.
+  and the same number of accepted fits per tetrode (unit 2 gains one and
+  another unit of its tetrode loses one).
 
-Setting them to 10 changes the templates by up to 1.7 % and accepts up to
-15 more fits. The carry adopted over 10 set to 1 on 2026-11-07
-(`CarryParams.amp_guard`, `docs/sorting_pipeline.md` step 5.2).
+Over 10 set to 10 changes the templates by up to 1.7 % and the tetrodes'
+accepted counts by -10 to +15. With the stored amplitudes, two templates
+besides the five come out 0.28 (unit 2015 of TTM-003-48H-2 at window 88)
+and 0.12 (unit 3 of TTM-003-48H at window 68) from the replay's. The carry
+adopted over 10 set to 1 on 2026-11-07 (`CarryParams.amp_guard` and
+`amp_guard_to`, `docs/sorting_pipeline.md` step 5.2).
 
 ## Reading
 
@@ -292,7 +314,9 @@ Conjecture, not confirmed.
   TTM-003-48H-2 has no accepted fits in the last 29 h of the recording;
   whether its spikes there went to unit 2003 or to no unit was not tested.
 - Every window holds large fits, so other templates may have changed by less
-  than 0.3 the same way.
+  than 0.3 the same way. In the five replayed windows, two other templates
+  came out 0.28 and 0.12 from the replay with large fits set to the median
+  ("The guard").
 - Skipping atoms already selected removes the large amplitudes in both
   chunks but changes other fits of the chunk too; which output is closer to
   the traces was not measured.
