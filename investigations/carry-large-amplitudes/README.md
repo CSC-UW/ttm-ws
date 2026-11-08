@@ -1,6 +1,6 @@
 ---
 title: Carry fits with very large amplitudes
-updated: 2026-11-07
+updated: 2026-11-08
 ---
 
 # Carry fits with very large amplitudes
@@ -35,7 +35,11 @@ standing for `investigations/carry-large-amplitudes/results`:
   `R/guard_rules.csv`;
 - `guard_replay.py` with a recording, a window, a tetrode and an output
   file, for the same five windows (`R/guard_replay.csv` joins the five
-  outputs).
+  outputs);
+- `guard_run.py R`, which writes `R/guard_run_windows.csv`,
+  `R/guard_run_pairs.csv`, `R/guard_run_units.csv`,
+  `R/guard_run_crosstab.csv`, `R/guard_run_clock.csv` and
+  `R/guard_run_ccg.csv`.
 
 `census.py`'s per-fit outputs are not kept (the neighbours of the large fits
 of TTM-003-48H alone take 953 MB).
@@ -44,7 +48,9 @@ of TTM-003-48H alone take 953 MB).
 
 - The carry, its fits, accepted fits, the fitted amplitude (1 is the
   template's size; the stored `a`, which in these sortings, made before the
-  carry's amplitude guard, is the matcher's amplitude), the
+  carry's amplitude guard, is the matcher's amplitude; in the guarded run of
+  "The guarded run" it is the guarded amplitude and `a_matched` the
+  matcher's), the
   neighbour-subtracted snippet and the template update are those of `docs/sorting_pipeline.md` step 5; windows (1800 s) and lead
   spikes are defined in its "Setup and terms", bad intervals in step 1 and
   re-seeding in step 6. The bank of a window is the set of templates the
@@ -291,6 +297,108 @@ and 0.12 (unit 3 of TTM-003-48H at window 68) from the replay's. The carry
 adopted over 10 set to 1 on 2026-11-07 (`CarryParams.amp_guard` and
 `amp_guard_to`, `docs/sorting_pipeline.md` step 5.2).
 
+## The guarded run
+
+TTM-003-48H-2 was sorted again with the guard, starting on 2026-11-07
+(`ttm-sort --run amp_guard`, in `sortings_carry/amp_guard`), from run
+main's binary, seed bank, whitening and re-seed sorts. The two runs' carry
+parameters differ only in `amp_guard` and `amp_guard_to`. `guard_run.py`
+compares them. Units 0 to 39 come from the seed bank and have the same ids
+in both runs. The runs number their re-seeded units in the order they add
+them, so `guard_run.py` pairs the units the two runs add on the same
+tetrode after the same window by the cosine of their templates
+(`R/guard_run_pairs.csv`). Each run adds 16 units; 13 pairs form, each at
+a cosine of 1.0, and three units of each run have no partner (best cosines
+of 0.80 to 0.94 to the other run's bank). Unit ids below are main's unless
+the guarded run is named. Tetrodes are numbered from 1.
+
+| | main | amp_guard |
+|---|---|---|
+| fits | 660.8 M | 688.1 M |
+| accepted fits | 131.6 M | 132.5 M |
+| fits with a matched amplitude over 10 | 22,798 | 24,438 |
+| of those, accepted | 3,321 | 2,977 |
+| template changes over 0.3 between windows | 4 | 0 |
+| largest template change | 52.7 | 0.195 |
+| carry, wall time (main's includes the re-seed sorts) | 12.7 h | 11.5 h |
+
+- Window 0 has the same fits in both runs. The guard reset 53 to 409 fits
+  per window (82 in window 0). Per window, the guarded run accepts 1.0 %
+  fewer to 2.0 % more fits (`R/guard_run_windows.csv`). In the guarded run
+  the fits over 10 were scored, admitted and subtracted at amplitude 1, in
+  main at their matched amplitude.
+- Of the guarded run's 27.3 M more fits, 25.4 M are on TT2 and 2.0 M on
+  TT10; the other tetrodes differ by 0.4 M or less
+  (`R/guard_run_tetrodes.csv`).
+- Main's four template changes over 0.3 are the TTM-003-48H-2 rows of the
+  template table above. Main also has changes of 0.1 to 0.3 where the
+  guarded run's are under 0.1: unit 2001 in window 15, 38 in window 23,
+  2006 in window 75 and 2015 in windows 88, 90, 91, 93 and 94. The guarded
+  run's largest change, unit 1 in window 16, is 0.199 in main
+  (`R/guard_run_units.csv`).
+- Unit 33 (TT12): after its template change in window 29, main accepts
+  35 % and 40 % fewer of its fits than the guarded run in windows 30 and
+  31, and 11 % fewer over windows 30 to 40 (310,780 against 350,167). In
+  window 40 the two runs' templates of unit 33 still differ by 0.12 (the
+  norm of the difference over main's norm). Main's unit 2006 (TT9, 2007 in
+  the guarded run) has 13 % fewer accepted fits in windows 76 to 80, after
+  its change in window 75.
+- TT4 to TT12 are the tetrodes with obvious spikes in the experimenter's
+  notes on TTM-003-48H (`subjects/ttm-003/experiments/TTM-003-48H.toml`).
+  TTM-003-48H-2's manifest says TT6, TT7 and TT9 probably moved since, and
+  that other tetrodes may have moved but were not checked. Leaving TT10 to
+  the next bullet, the 31 units of TT4 to TT9, TT11 and TT12 have accepted
+  totals in the guarded run 2.0 % below to 1.7 % above main's, 23 of them
+  within 1 %. Of main's accepted fits on these tetrodes, 93.7 % have an
+  accepted fit of the paired unit in the guarded run within 0.3 ms (and 93.7
+  % of the guarded run's have one of the paired unit in main). Of all of
+  main's, 1.5 % have instead an accepted fit of another unit, 4.7 % only a
+  fit that is not accepted and 0.1 % no fit. Per unit, 85.4 % to 99.3 % have
+  an accepted fit of the paired unit. The pooled share falls from 100.0 % in
+  window 0 to 95.5 % in window 5 and is 92.3 % to 94.7 % in each window from
+  10 on, and in windows 1 to 95 the two runs' templates on these tetrodes
+  differ by a median of 0.033.
+- TT10: after window 12 the guarded run adds its unit 2002 from a re-seed
+  cluster whose best cosine to the guarded run's bank after window 12's
+  update is 0.799 (the run's `ttm-sort.log`), under the 0.8 that adds a unit
+  (step 6). Against main's bank, whose TT10 templates differ from the
+  guarded run's by 0.027 to 0.034 in window 13, the same cluster's best
+  cosine is 0.801 (unit 19, `cos_first` in `R/guard_run_pairs.csv`), so main
+  does not add it. Main adds unit 2010 after window 60, at a cosine of 0.94
+  to the guarded run's 2002 in window 61's bank. Of the guarded run's 2002's
+  accepted fits, main accepts 36 % as 2010 and 25 % as 19, and fits another
+  23 % as 19 without accepting them (`R/guard_run_crosstab.csv`). Of 2002's
+  accepted fits in windows 61 to 95, main accepts 78 % (606,148 of 776,614)
+  as 2010, and 85.6 % of 2010's accepted fits (606,333 of 708,701) have an
+  accepted fit of the guarded run's 2002 within 0.3 ms. The guarded run's
+  cross-correlogram of its units 19 and 2002 is 1.45 times higher at lags up
+  to 1 ms than at 10 to 20 ms (1.46 for main's 19 and 2010,
+  `R/guard_run_ccg.csv`).
+- Unit 2001 (TT2) has accepted fits in every window from 13 to 95 in the
+  guarded run, 1,489,506 in all and 7,444 to 35,816 per window after
+  window 37. Main accepts 47 % of them as unit 2000, 22 % as main's 2001
+  (all before window 38) and 4 % as 2009, and fits another 18 % as 2000
+  without accepting them. Main's 2005 has 63 % of its accepted fits among
+  the guarded run's accepted fits of unit 2, and main's 2009 51 % among
+  those of the guarded run's 2001.
+- Units 2, 2000 and 2001 in both runs, and main's 2005 and 2009, have
+  90 % to 97 % of their spikes in one tenth of the 300-sample cycle that
+  TT15's units follow in TTM-003-48H
+  (`docs/reports/2026-10-26_ttm003_bad_periods.md`, section 7), against a
+  median of 10.4 % to 10.5 % over all units (10 % for spikes spread
+  evenly). Every unit over 20 % is on TT1 (unit 0, 99.7 %), TT2 or TT15
+  (`R/guard_run_clock.csv`).
+- Summed over windows, the guarded run's matching took 546 min against
+  main's 523 (4.5 % longer, with 4.1 % more fits; `R/guard_run_windows.csv`).
+  Main ran the MountainSort5 re-seed sorts and the guarded run read them
+  from main's folder: in the seven re-seed windows the work outside
+  matching took 90 min in main and 12 min in the guarded run, and in the
+  other 89 windows 152 and 134 min. Times outside matching differ by
+  minutes between the runs even for the same fits (2.9 against 1.1 min in
+  window 0); the other load on the machine was not recorded for either
+  run. The table's wall times run from the carry's first line to its last
+  window's line in each run's `ttm-sort.log`.
+
 ## Reading
 
 Conjecture, not confirmed.
@@ -311,12 +419,37 @@ Conjecture, not confirmed.
   themselves.
 - The harm is in the templates. All five template changes over 0.3 in the
   two recordings come from large fits in the update's snippets. Unit 2001 of
-  TTM-003-48H-2 has no accepted fits in the last 29 h of the recording;
-  whether its spikes there went to unit 2003 or to no unit was not tested.
+  TTM-003-48H-2 has no accepted fits in the last 29 h of the recording, and
+  main fits as unit 2000 most of the fits the guarded run accepts for it
+  ("The guarded run").
 - Every window holds large fits, so other templates may have changed by less
   than 0.3 the same way. In the five replayed windows, two other templates
   came out 0.28 and 0.12 from the replay with large fits set to the median
-  ("The guard").
+  ("The guard"). The guarded run's changes are under 0.1 where main's are
+  0.1 to 0.3 for units 2001, 38, 2006 and 2015.
+- With the guard, no template changes over 0.3. On TT4 to TT9, TT11 and
+  TT12 each unit's accepted total over the recording differs between the
+  runs by 2 % or less. After main's one change over 0.3 on these tetrodes
+  (unit 33, window 29), main has 11 % fewer of unit 33's accepted fits over
+  the next 5.5 h.
+- On TT10 the guard's changes to the bank, about 3 % of each template, put
+  a re-seed cluster on the other side of the 0.8 threshold, and the
+  guarded run tracks from window 13 (6.5 h) a unit that main adds only
+  from window 61 (30.5 h), judging by the fits the two units share from
+  window 61 on. Its excess of coincidences with unit 19 at lags up to 1 ms
+  would come from synchronous firing or from the same events fit with both
+  templates, so it does not show whether the unit is part of unit 19.
+  Which TT10 sorting is right was not tested.
+- The TT2 units that hold most of the fits the two runs share out
+  differently (2, 2000 and 2001, and main's 2005 and 2009) follow the
+  acquisition clock, on a tetrode where no spikes were seen live in
+  TTM-003-48H. If TT2 has not moved since, main's loss of unit 2001
+  probably costs no neuron.
+- A guard that resets 53 to 409 fits per window leaves the runs disagreeing
+  on 0.7 % to 14.6 % of main's accepted fits per unit on TT4 to TT9, TT11
+  and TT12 (6.3 % pooled), mostly fits that one run accepts and the other
+  does not. In window 0, with the same bank, the share is under 0.001 %, so
+  the carry's admission depends on template differences of a few percent.
 - Skipping atoms already selected removes the large amplitudes in both
   chunks but changes other fits of the chunk too; which output is closer to
   the traces was not measured.
