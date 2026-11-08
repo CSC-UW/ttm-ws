@@ -772,6 +772,19 @@ Fixed:
   the unit's median amplitude, and on TT4 to TT12 79 and 70 % of the spikes
   from 0 to 0.1 of it have another unit's spike within 1 ms. The analyzers
   built on 2026-11-07 still hold the metric.
+- noise_cutoff is not computed either (decided 2026-11-07, same
+  investigation). SpikeInterface 0.105.4 computes it from
+  `spike_amplitudes` when the analyzer has them, so from the same
+  one-sample amplitudes. It puts a unit's amplitudes in 100 bins between
+  their minimum and maximum and compares the mean count of the bins below
+  the 10th percentile with that of the bins above the 75th. When each
+  sorted unit's lowest 10 to 30 % of spikes by the carry's fitted
+  amplitude are left out, a unit's cutoff changes by a median of -0.04 to
+  0.01, as it does when a random 10 to 30 % are left out, and only one
+  unit, of 3,679 spikes on TTM-003-48H, reaches IBL's threshold of 5. On
+  the fitted amplitudes, leaving out the lowest 10 % lifts 55 of 59 and
+  48 of 56 units to 5 or more. The analyzers built on 2026-11-07 still
+  hold the metric.
 
 Chosen when the stage was written (2026-11-05), not yet reviewed:
 
@@ -799,8 +812,8 @@ Chosen when the stage was written (2026-11-05), not yet reviewed:
   random spikes, for viewing) and quality metrics.
 - The quality metrics are SpikeInterface's num_spikes, firing_rate,
   presence_ratio, snr, isi_violation, rp_violation, sliding_rp_violation,
-  synchrony, firing_range, amplitude_cv, noise_cutoff,
-  amplitude_median and sd_ratio, all but snr over the periods above,
+  synchrony, firing_range, amplitude_cv, amplitude_median and
+  sd_ratio, all but snr over the periods above,
   plus the four all-spike PC metrics. sd_ratio takes its noise as above
   (`docs/plans/2026-11-04_spikeinterface_pc_metrics_pr.md`, item 5).
 - On TTM-003-48H the analyzer holds 76 units: the 61 sorted units
