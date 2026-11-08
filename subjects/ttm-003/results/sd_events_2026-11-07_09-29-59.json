@@ -1,0 +1,56 @@
+{
+  "session": "2026-11-07_09-29-59",
+  "laser_line": 1,
+  "sham_line": 3,
+  "windows": {
+    "1": {
+      "first_onset_local": "2026-11-07 09:30:32.513",
+      "last_onset_local": "2026-11-07 10:30:16.256",
+      "span_s": 3583.743,
+      "counts": {
+        "sham": 480,
+        "pulse": 480
+      },
+      "shortest_interval_s": 1.9997,
+      "width_ms": {
+        "pulse": {
+          "median": 20.0,
+          "min": 20.0,
+          "max": 20.033
+        },
+        "sham": {
+          "median": 10.0,
+          "min": 10.0,
+          "max": 10.033
+        }
+      }
+    },
+    "2": {
+      "first_onset_local": "2026-11-07 13:31:18.080",
+      "last_onset_local": "2026-11-07 14:31:01.823",
+      "span_s": 3583.743,
+      "counts": {
+        "sham": 480,
+        "pulse": 480
+      },
+      "shortest_interval_s": 1.9997,
+      "width_ms": {
+        "pulse": {
+          "median": 20.0,
+          "min": 20.0,
+          "max": 20.033
+        },
+        "sham": {
+          "median": 10.0,
+          "min": 10.0,
+          "max": 10.033
+        }
+      }
+    }
+  },
+  "second_window_vs_first": {
+    "same_types_in_order": true,
+    "largest_onset_difference_ms": 1.833,
+    "start_difference_s": 14445.567
+  }
+}
