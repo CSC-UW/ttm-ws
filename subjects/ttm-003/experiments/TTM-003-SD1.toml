@@ -3,20 +3,26 @@
 # its first and last hour, as in
 # docs/plans/2026-11-06_sd_first_last_hour_stimulation.md (experimenter,
 # 2026-11-07). The acquisition folder holds only recording2 of experiment1,
-# and its Record Node 102/settings.xml was not uploaded. The TTL
+# and its Record Node 102/settings.xml was not uploaded at first. The TTL
 # (scripts/sd_events.py, results/sd_events_2026-11-07_09-29-59.*) has 480
 # events on line 1 (20 ms) and 480 on line 3 (10 ms) from 09:30:32 to
 # 10:30:16 and again, in the same order and spacing, from 13:31:18 to
-# 14:31:02, at least 2 s apart. Line 1 is taken as the laser and line 3 as
-# the sham: multi-unit threshold crossings dip to 0.88 of their rate before
-# onset from 10 to 50 ms after line 1 onsets and do not change after line 3
-# onsets (not yet confirmed by the experimenter). Lights and the sleep
-# deprivation's start and end are not entered: the stimulation ran about
+# 14:31:02, at least 2 s apart. Line 1 is the laser and line 3 the sham,
+# and the 20 ms pulses were intended (Graham Findlay, 2026-11-07): shorter
+# than the protocol's, which repeated TTM-003-48H-2's pulse. The power was
+# lower than TTM-003-48H-2's 0.3 mW, about 0.2 mW (to be confirmed with the
+# experimenter). Multi-unit threshold crossings dip to 0.88 of their rate
+# before onset from 10 to 50 ms after line 1 onsets and do not change after
+# line 3 onsets. Lights on at 08:53 and off at 20:53 as for TTM-003-48H-2
+# (Graham Findlay, 2026-11-07). The sleep deprivation's start and end are not
+# entered until the experimenter confirms them; the stimulation ran about
 # 30 min later than the protocol's 09:00 to 14:00. A1_CH22 (TT15) is carried
 # over from TTM-003-48H-2 and was not re-checked with scripts/channel_qc.py
 # on this recording.
 session = "2026-11-07_09-29-59"
 acquisition = "TTM3/2026-11-07_09-29-59"
 
+lightsOn = ["2026-11-07T08:53:00"]
+lightsOff = ["2026-11-07T20:53:00"]
 badChannels = ["A1_CH22"]
 badTetrodes = []
