@@ -1,6 +1,6 @@
 ---
 title: TTM-001 48 h, wobble in place of circus-omp for the full-size stages over a 12-window span
-updated: 2026-10-23
+updated: 2026-11-09
 ---
 
 # Wobble for the full-size stages, TTM-001 span test
@@ -11,6 +11,13 @@ products: `/nvme/neuropixels/tetrode_data/2026-05-27_09-07-52/sortings_seed42_pc
 Figures: `/nvme/neuropixels/tetrode_data/TTM-001/TTM-NOD/figures/wobble_span/`.
 Numbers are measurements. Sentences marked "Conjecture" are the
 analyst's reading and have not been confirmed by the user.
+
+Both matchers here ran with bugs fixed since. circus-omp could select a
+template it already held at the same time, which cut a matching pass
+short; wobble took each spike out of its detection objective at unit
+amplitude, so what was left of a scaled spike was often detected again as
+another unit's spike. `investigations/carry-matchers/README.md` estimates
+what each changed here and compares the fixed matchers in the carry.
 
 ## Verdict
 
