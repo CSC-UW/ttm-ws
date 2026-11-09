@@ -1,11 +1,11 @@
 ---
 title: spikeinterface issues and PRs for the PC metrics, run_for_all_spikes, noise levels, sd_ratio, zarr gathering and periods
-updated: 2026-11-07
+updated: 2026-11-09
 ---
 
 # spikeinterface: PC metrics on capped draws, run_for_all_spikes in µV, noise levels, sd_ratio, zarr gathering, and periods
 
-Items 1, 3 and 5 are open as PRs #4925, #4926 and #4929; the others are not started. Open these once the analyzer stage of `ttm-sort` is in use,
+Items 1 and 3 are open as PRs #4925 and #4926, item 5's PR #4929 was merged on 2026-11-09, and the others are not started. Open these once the analyzer stage of `ttm-sort` is in use,
 since it carries the workarounds, and check spikeinterface's current
 `main` for each first. The measurements are in
 `investigations/analyzer-random-spikes/`.
@@ -148,7 +148,10 @@ opened on 2026-11-07 as
 [#4927](https://github.com/SpikeInterface/spikeinterface/issues/4927) on
 the quality metrics' seeds and
 [#4928](https://github.com/SpikeInterface/spikeinterface/issues/4928) on
-the noise level cache. The periods and the choice of noise remain open.
+the noise level cache. #4929 was merged into `main` on 2026-11-09 as
+described below (merge commit 153f9e389), after 0.105.4, the latest
+release; #4927 and #4928 are still open. The periods and the choice of
+noise remain open.
 
 `compute_sd_ratio` (`metrics/quality/misc_metrics.py`) divides each unit's
 amplitude spread by a noise level it gets from
