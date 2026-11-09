@@ -1,0 +1,13 @@
+arm,status,fits,true
+C_omp_fixed,none,73,0.5205
+C_omp_fixed,other_unit_accepted,9360,0.0777
+C_omp_fixed,other_unit_not_accepted,2687,0.1306
+C_omp_fixed,same_unit_refractory,636,0.1116
+C_omp_fixed,same_unit_shape,30186,0.3830
+C_omp_fixed,same_unit_snr_or_floor,33668,0.1927
+C_omp_stock,none,2,0.0000
+C_omp_stock,other_unit_accepted,4696,0.0586
+C_omp_stock,other_unit_not_accepted,926,0.0292
+C_omp_stock,same_unit_refractory,851,0.0940
+C_omp_stock,same_unit_shape,15284,0.3757
+C_omp_stock,same_unit_snr_or_floor,20403,0.2214

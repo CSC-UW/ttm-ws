@@ -1,0 +1,13 @@
+w,class,run,fits,neighbours,neighbours_per_fit
+0,B_only,locomp,17936,92176,5.139
+0,B_only,main,17936,74355,4.146
+0,shared,locomp,892873,2400980,2.689
+0,shared,main,892873,2344577,2.626
+48,B_only,locomp,73475,306886,4.177
+48,B_only,main,73475,218874,2.979
+48,shared,locomp,721103,1699934,2.357
+48,shared,main,721103,1425633,1.977
+90,B_only,locomp,140420,839459,5.978
+90,B_only,main,140420,613527,4.369
+90,shared,locomp,1086036,4131927,3.805
+90,shared,main,1086036,3609586,3.324

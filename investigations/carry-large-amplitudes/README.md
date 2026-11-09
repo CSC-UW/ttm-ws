@@ -46,7 +46,20 @@ standing for `investigations/carry-large-amplitudes/results`:
   `locomp_48h2`;
 - `compare_spikes.py 2026-11-03_09-01-38 main locomp R locomp_48h2`,
   which writes `R/locomp_48h2_chunk.csv`, `R/locomp_48h2_reasons.csv` and
-  `R/locomp_48h2_isi.csv`.
+  `R/locomp_48h2_isi.csv`;
+- `extra_fits.py 2026-11-03_09-01-38 main locomp R locomp_48h2 <scratch>
+  0 48 90`, which reads `R/locomp_48h2_pairs.csv` and writes
+  `R/locomp_48h2_extra_fits.csv` and `R/locomp_48h2_extra_fits_status.csv`,
+  with per-fit tables and example snippets in a scratch folder (not
+  kept);
+- `extra_fits_neighbours.py 2026-11-03_09-01-38 main locomp <scratch>
+  R/locomp_48h2_extra_fits_neighbours.csv 0 48 90`;
+- `extra_fits_plot.py` with the session, the runs, the scratch folder,
+  window 90, a tetrode, a unit, the output PNG and the numbers of
+  locomp-only and shared examples, which drew `w90_TT11_u29.png` (12
+  locomp-only, 4 shared) and `w90_TT4_u6.png` (8 and 4) in
+  `/nvme/neuropixels/tetrode_data/2026-11-03_09-01-38/figures/locomp_extra_fits/`
+  (figures are not kept in git).
 
 `census.py`'s per-fit outputs are not kept (the neighbours of the large fits
 of TTM-003-48H alone take 953 MB).
@@ -533,6 +546,106 @@ per admission reason, and the intervals between consecutive spikes of the
   more fits. Of its 95.3 M more fits, 38.4 M are on TT2
   (`R/locomp_48h2_tetrodes.csv`).
 
+## The fixed run's extra fits
+
+As in "The fixed matcher", main is the guarded run and locomp the run with
+the fix. `extra_fits.py` looks at the accepted fits that one of the two
+runs has and the other lacks, on the whitened traces both ran on, in
+windows 0, 48 and 90 on TT4 to TT12. Window 0, with the same bank in both
+runs, isolates the matcher. A locomp-only fit is an accepted fit of locomp
+with no accepted fit of the paired unit in main within 9 samples (0.3 ms),
+and a main-only fit the reverse; a shared fit has one. The peeled cosine
+is the cosine between the template and the neighbour-subtracted snippet,
+which admission rule 3 of `docs/sorting_pipeline.md` step 5.3 tests. For
+each fit the script records:
+- what the other run had within 9 samples;
+- its stored amplitude over the unit's median accepted amplitude in the
+  window, snr and peeled cosine;
+- the same snr and cosine in the other run's model. That model is the
+  other run's residual (the traces less all its fits, as the carry's
+  scoring computes it), with its fits of the paired unit within 9 samples
+  added back, projected on the fit's own template at the fit's frame; the
+  snr is over the fit's own run's matched-filter noise for the unit;
+- the interval to the nearest shared fit of the unit;
+- whether the same run accepted a fit of another unit of the tetrode
+  within 0.5 ms.
+
+Medians, and shares of fits (`R/locomp_48h2_extra_fits.csv`):
+
+| window | class | fits | amplitude / median | snr | peeled cosine | snr in the other run | cosine in the other run | passes snr and cosine in the other run | another unit accepted within 0.5 ms (same run) |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | locomp-only | 17,936 | 0.86 | 4.90 | 0.57 | 4.34 | 0.49 | 9.8 % | 20.8 % |
+| 0 | main-only | 8,608 | 0.83 | 4.85 | 0.57 | 4.38 | 0.52 | 16.6 % | 19.4 % |
+| 0 | shared | 892,873 | 1.00 | 6.00 | 0.66 | 5.99 | 0.66 | 99.8 % | 9.3 % |
+| 48 | locomp-only | 73,475 | 0.88 | 4.87 | 0.64 | 4.09 | 0.51 | 14.4 % | 16.1 % |
+| 48 | main-only | 50,690 | 0.88 | 4.93 | 0.64 | 3.93 | 0.53 | 12.3 % | 11.6 % |
+| 48 | shared | 721,103 | 1.01 | 5.92 | 0.70 | 5.90 | 0.70 | 99.6 % | 6.4 % |
+| 90 | locomp-only | 140,420 | 0.87 | 5.00 | 0.58 | 4.13 | 0.47 | 12.4 % | 23.5 % |
+| 90 | main-only | 83,565 | 0.86 | 5.02 | 0.58 | 4.03 | 0.49 | 13.8 % | 18.0 % |
+| 90 | shared | 1,086,036 | 1.02 | 6.28 | 0.66 | 6.26 | 0.66 | 99.5 % | 11.9 % |
+
+Shared fits are locomp's, scored in main's model. "Passes" counts an snr
+of 4.5 or more and a cosine of 0.5 or more; the relative floor and the
+refractory rule are not applied.
+
+- In every window, locomp-only and main-only fits look alike: about 0.86
+  of their unit's median amplitude, an snr of about 4.9 and a peeled
+  cosine of 0.57 to 0.64, against 1.0, 5.9 to 6.3 and 0.66 to 0.70 for
+  shared fits. Locomp has 2.1, 1.4 and 1.7 times as many as main in the
+  three windows.
+- Main has a fit within 9 samples at 96 to 98 % of locomp-only fits, and
+  a fit of the paired unit at 76 to 94 % of them
+  (`R/locomp_48h2_extra_fits_status.csv`). Of locomp-only fits, main's fit
+  of the paired unit was rejected at 61 to 72 % by the snr or relative
+  floor, at 5 to 17 % by the cosine rule and at 2 to 4 % by the
+  refractory rule. At 2 to 14 % main accepted another unit instead, and at
+  0.6 to 7 % it had only another unit's fit, not accepted.
+- Scored in the other run's model, 10 to 14 % of locomp-only fits and 12
+  to 17 % of main-only fits pass the snr and cosine rules. Fits of either
+  class score lower there than in their own run, by 0.5 to 1.0 in snr.
+- 13.6, 5.6 and 11.9 % of locomp-only fits lie within 3 ms of a shared fit
+  of their unit, against 7.3, 3.6 and 8.0 % of shared fits (to the nearest
+  other shared fit).
+- Locomp has more fits within 89 samples of locomp-only fits than main
+  has: 5.1 against 4.1, 4.2 against 3.0 and 6.0 against 4.4 per fit, each
+  run's fits of the same unit id within 9 samples left out. Around shared
+  fits the excess is 0.06 to 0.48 per fit
+  (`R/locomp_48h2_extra_fits_neighbours.csv`). Where the paired units'
+  ids differ (TT5 in window 90, TT6 in windows 48 and 90), main's fit of
+  the paired unit counts as a neighbour, which makes the excess slightly
+  smaller than it is. The same count was not made around main-only fits.
+- `w90_TT11_u29.png` and `w90_TT4_u6.png` (the figures folder above) show
+  random examples in window 90. Unit 29 (TT11) has the largest net gain
+  (locomp-only minus main-only fits) over its shared fits among the seed
+  units there (0.18); unit 6 (TT4), third (0.10), is on another tetrode.
+  In 19 of the 20 locomp-only panels main has a fit of the unit at the
+  same time, drawn with nearly the same amplitude, and did not accept it.
+- `investigations/carry-matchers/fixed_only.py` makes the same split on
+  the aligned version of the hybrid, where the truth is known, comparing
+  stock and fixed circus-omp per tetrode over 12 windows
+  (`results/fixed_only_aligned_seed.csv` there):
+  - 25.1 % of the fixed-only fits of the ground-truth units are true and
+    25.2 % of the stock-only fits, against 91.9 % of shared fits;
+  - fixed-only fits have a median amplitude of 0.82 of the unit's median,
+    snr 5.2 and peeled cosine 0.53, and 25 % have another unit's accepted
+    fit within 0.5 ms;
+  - the share of fixed-only fits that is true is 19 % where stock rejected
+    its fit of the unit by the snr or relative floor, 38 % by the cosine
+    rule, 11 % by the refractory rule, 8 % where stock accepted another
+    unit, 13 % where it had another unit's fit and did not accept it, and
+    52 % (of 73 fits) where it had no fit
+    (`results/fixed_only_status_aligned_seed.csv` there, which also holds
+    the stock-only shares).
+
+  Weighting those shares by the mix of main's decisions behind 48H-2's
+  locomp-only fits gives an expected true share of 23, 19 and 21 % in the
+  three windows. The stock arm's shares, weighted the same way, give 21,
+  19 and 18 % for main-only fits. The hybrid's mix differs from 48H-2's
+  (the cosine rule is behind 39 % of the hybrid's fixed-only fits, against
+  5 to 17 % here). The stock arm's share for "no fit" rests on 2 fits, and
+  the fixed arm's (52 %, 73 fits) adds 1.1 to 1.9 points to locomp's
+  estimate.
+
 ## Reading
 
 Conjecture, not confirmed.
@@ -602,5 +715,17 @@ Conjecture, not confirmed.
   hybrid's excess of false fits at short intervals more than its excess of
   true ones, though the two measure intervals differently (consecutive
   spikes in a sorting, against each fit's nearest other accepted fit) and
-  the comparison is only qualitative. Whether locomp's extra fits are
-  spikes of their units was not checked on the traces of TTM-003-48H-2.
+  the comparison is only qualitative.
+- Locomp's extra fits are mostly events that main fitted too: main has a
+  fit within 0.3 ms at 96 to 98 % of them, of the same unit at 76 to 94 %.
+  They score just above the snr and cosine thresholds. In the example
+  panels they look like dips of the template's shape about the size of the
+  noise's other fluctuations, and the low-snr shared panels look much the
+  same. The fits main accepts and locomp does not are of the same kind. So
+  the fix shifts the balance of these borderline fits toward acceptance
+  rather than finding a new kind of spike. Why locomp accepts more of them
+  is not established: fits of both classes score lower in the other run's
+  model, as selecting fits that pass in their own run would make them. If
+  the hybrid's true share for such fits carries over, about one in five of
+  locomp's extra fits is a spike of its unit, about the same share as of
+  main's extra fits.

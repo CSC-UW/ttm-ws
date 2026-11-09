@@ -210,6 +210,15 @@ Code:
   that are within 10 samples of one of their unit's ground-truth spikes
   (true) and those that are not (false), per unit, and both kinds by the
   interval to the nearest other accepted fit of the same unit.
+- `fixed_only.py`: for two arms, the ground-truth units' accepted fits
+  that one arm has and the other lacks, with the share that is true, the
+  other arm's decision there, the fits' stored scores, the interval to
+  the nearest shared fit of the unit, and whether the arm accepted another
+  unit's fit within 0.5 ms, as
+  `investigations/carry-large-amplitudes/extra_fits.py` measures them on
+  TTM-003-48H-2. The committed CSVs come from `BAKE_REFERENCE=aligned_seed`
+  with the default arms; `results/fixed_only_bins_aligned_seed.csv` splits
+  the fixed-only fits by snr and peeled cosine.
 - `wobble_slow/`, where fixed wobble's time goes in the event ("Matching
   time"). `harness.py` times wobble per tetrode and per internal function
   on 1 s chunks of `v2` with the starting bank, and saves the spikes.
@@ -400,6 +409,15 @@ others (`results/fixed_extra_units*.csv`,
   -0.6 %. In absolute numbers most added false fits are still far from
   another fit of their unit: 68 % at 10 ms or more, 9 % under 3 ms. On
   `v2` the false fits rise by 23, 21, 19, 16, 9, 4 and 1.4 %.
+- The fits only one arm accepts are mostly false in both directions
+  (`fixed_only.py`, `results/fixed_only_aligned_seed.csv`). On
+  `v2_aligned_seed`, 25.1 % of the 76,610 fixed-only fits of the
+  ground-truth units are true and 25.2 % of the 42,162 stock-only fits,
+  against 91.9 % of shared fits. The fixed-only fits have a median
+  amplitude of 0.82 of their unit's median, snr 5.2 and peeled cosine
+  0.53. At 44 % of them stock rejected a fit of the same unit on the snr
+  or relative floor, and at 39 % on the peeled cosine (the shape rule)
+  (`results/fixed_only_status_aligned_seed.csv`).
 
 ## Matching time
 
