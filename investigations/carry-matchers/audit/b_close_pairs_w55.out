@@ -1,0 +1,11 @@
+w55 circus ungated  spikes 1,007,016: other-unit neighbour |lag|<=3: 0.6/1000 (flat level 4.7); <=7: 1.5/1000 (flat 9.4)
+   joint refit of 283 pairs |lag|<=3: weaker member's joint amplitude median 0.87; <0.2 in 2.5 % (<0.1: 1.4 %); that member's amplitude alone median 0.60; its cosine r>=0.6 (passes the gate) in 14.3 %; its template energy / partner's, median 1.15 (all pairs 0.84)
+   close pairs |lag|<=3: 283; estimated phantom spikes 7 = 0.0/1000 spikes; of them passing the gate ~1
+w55 w35    ungated  spikes 1,645,546: other-unit neighbour |lag|<=3: 9.7/1000 (flat level 7.7); <=7: 15.3/1000 (flat 15.4)
+   joint refit of 3000 pairs |lag|<=3: weaker member's joint amplitude median 0.68; <0.2 in 9.7 % (<0.1: 6.7 %); that member's amplitude alone median 1.60; its cosine r>=0.6 (passes the gate) in 86.3 %; its template energy / partner's, median 0.98 (all pairs 0.93)
+   close pairs |lag|<=3: 8,002; estimated phantom spikes 779 = 0.5/1000 spikes; of them passing the gate ~672
+w55 w35    gated    spikes 1,525,906: other-unit neighbour |lag|<=3: 9.7/1000 (flat level 4.1); <=7: 14.3/1000 (flat 8.3)
+w55 w25    ungated  spikes 1,960,680: other-unit neighbour |lag|<=3: 11.2/1000 (flat level 9.4); <=7: 17.8/1000 (flat 18.9)
+   joint refit of 3000 pairs |lag|<=3: weaker member's joint amplitude median 0.66; <0.2 in 10.4 % (<0.1: 7.3 %); that member's amplitude alone median 1.55; its cosine r>=0.6 (passes the gate) in 82.1 %; its template energy / partner's, median 0.99 (all pairs 0.93)
+   close pairs |lag|<=3: 11,013; estimated phantom spikes 1,145 = 0.6/1000 spikes; of them passing the gate ~940
+w55 w25    gated    spikes 1,768,470: other-unit neighbour |lag|<=3: 11.1/1000 (flat level 4.7); <=7: 16.2/1000 (flat 9.4)

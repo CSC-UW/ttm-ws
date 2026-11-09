@@ -1,0 +1,9 @@
+circus ungated  pairs 241: centre/flank median 0.612 (<0.3: 55); 0.25-1.5 ms only 0.708 (<0.3: 49); within 0.25 ms 0.137
+w35    ungated  pairs 241: centre/flank median 0.928 (<0.3: 13); 0.25-1.5 ms only 0.898 (<0.3: 19); within 0.25 ms 0.931
+w35    gated    pairs 241: centre/flank median 0.353 (<0.3: 99); 0.25-1.5 ms only 0.188 (<0.3: 169); within 0.25 ms 0.821
+w25    ungated  pairs 241: centre/flank median 0.924 (<0.3: 9); 0.25-1.5 ms only 0.908 (<0.3: 13); within 0.25 ms 1.007
+w25    gated    pairs 241: centre/flank median 0.348 (<0.3: 92); 0.25-1.5 ms only 0.177 (<0.3: 173); within 0.25 ms 0.931
+w35a   ungated  pairs 241: centre/flank median 0.892 (<0.3: 20); 0.25-1.5 ms only 0.940 (<0.3: 22); within 0.25 ms 0.833
+w35a   gated    pairs 239: centre/flank median 0.320 (<0.3: 114); 0.25-1.5 ms only 0.190 (<0.3: 170); within 0.25 ms 0.678
+
+[exited with code 0]

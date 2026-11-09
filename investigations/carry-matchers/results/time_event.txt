@@ -1,0 +1,10 @@
+438284050 dirty=False wobble_fixed=True
+outside (1900-1920 s)  wobble-scaled     25,507 spikes     4.7 s
+outside (1900-1920 s)  circus-omp       124,671 spikes     8.2 s
+inside (2400-2420 s)   wobble-scaled    405,850 spikes   258.1 s
+inside (2400-2420 s)   circus-omp     1,129,138 spikes   113.7 s
+a062c74e9 dirty=False wobble_fixed=False
+outside (1900-1920 s)  wobble-scaled     27,067 spikes     3.6 s
+outside (1900-1920 s)  circus-omp       123,619 spikes     9.7 s
+inside (2400-2420 s)   wobble-scaled    399,569 spikes    13.2 s
+inside (2400-2420 s)   circus-omp       311,260 spikes    34.6 s

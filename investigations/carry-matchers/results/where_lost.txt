@@ -1,0 +1,10 @@
+window 0: 275,761 ground-truth spikes
+  A_omp_stock     fitted 0.988, accepted 0.896, other unit only 0.011; fitted: snr 7.87, cos_pl 0.704, a/median 0.991; not accepted: {'snr<4.5': 19561, 'floor': 166, 'shape': 5606, 'refractory': 30, 'bad': 119}
+  A_omp_fixed     fitted 0.989, accepted 0.898, other unit only 0.010; fitted: snr 7.88, cos_pl 0.705, a/median 0.992; not accepted: {'snr<4.5': 19517, 'floor': 166, 'shape': 5360, 'refractory': 28, 'bad': 119}
+  A_wob_stock_t0  fitted 0.982, accepted 0.800, other unit only 0.014; fitted: snr 7.70, cos_pl 0.678, a/median 0.956; not accepted: {'snr<4.5': 20548, 'floor': 16623, 'shape': 12988, 'refractory': 12, 'bad': 118}
+  A_wob_fixed_t0  fitted 0.984, accepted 0.876, other unit only 0.012; fitted: snr 7.75, cos_pl 0.685, a/median 0.985; not accepted: {'snr<4.5': 19483, 'floor': 70, 'shape': 9981, 'refractory': 33, 'bad': 118}
+window 1: 258,869 ground-truth spikes
+  A_omp_stock     fitted 0.938, accepted 0.752, other unit only 0.062; fitted: snr 7.91, cos_pl 0.706, a/median 0.995; not accepted: {'snr<4.5': 26653, 'floor': 209, 'shape': 4741, 'refractory': 26, 'bad': 16484}
+  A_omp_fixed     fitted 0.972, accepted 0.754, other unit only 0.027; fitted: snr 7.96, cos_pl 0.701, a/median 1.001; not accepted: {'snr<4.5': 27429, 'floor': 204, 'shape': 4510, 'refractory': 25, 'bad': 24280}
+  A_wob_stock_t0  fitted 0.968, accepted 0.678, other unit only 0.030; fitted: snr 7.73, cos_pl 0.671, a/median 0.960; not accepted: {'snr<4.5': 30911, 'floor': 11055, 'shape': 10973, 'refractory': 14, 'bad': 22205}
+  A_wob_fixed_t0  fitted 0.970, accepted 0.735, other unit only 0.028; fitted: snr 7.84, cos_pl 0.679, a/median 0.988; not accepted: {'snr<4.5': 28831, 'floor': 50, 'shape': 8449, 'refractory': 19, 'bad': 23501}

@@ -1,0 +1,7 @@
+w25 w55 lag<=7 ungated: 17,655 close pairs, 3000 refit; threshold 1.01e+06
+  first spike's objective / threshold, median 12.05
+  second spike: stock objective > threshold in 88.0 % (median ratio 1.89)
+  second spike: fixed (unit amplitude, first refitted) > threshold in 40.2 % (median ratio 0.73)
+  second spike: free-amplitude gain > threshold in 50.6 %
+  of pairs whose second spike fails the fixed criterion: second's cosine r>=0.6 in 82.9 %
+  estimated pairs the fix would not form: 10,558 of 17,655 (5.4 per 1000 spikes of 1,960,680)

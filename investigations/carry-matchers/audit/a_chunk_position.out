@@ -1,0 +1,13 @@
+circus raw, span                   n=  8,610,896 tenths/mean: 1.019 1.018 1.011 1.010 1.004 0.995 0.992 0.992 0.983 0.975 | last/first 0.957, 2nd half/1st half 0.975
+circus raw, w55 only               n=  1,007,016 tenths/mean: 1.022 1.010 1.008 1.003 1.005 1.006 0.993 0.992 0.986 0.974 | last/first 0.953, 2nd half/1st half 0.981
+w35 raw, span                      n= 22,866,538 tenths/mean: 0.997 1.003 1.000 1.002 1.001 0.999 1.002 1.003 0.999 0.995 | last/first 0.997, 2nd half/1st half 0.999
+w35 gated r>=0.6, span             n= 19,407,226 tenths/mean: 0.999 1.002 1.000 1.002 1.001 0.999 1.001 1.003 1.000 0.995 | last/first 0.996, 2nd half/1st half 0.999
+w35 raw, w55 only                  n=  1,645,546 tenths/mean: 1.003 0.996 1.000 0.999 1.007 1.005 0.999 1.001 0.998 0.991 | last/first 0.988, 2nd half/1st half 0.998
+w25 raw, span                      n= 31,064,201 tenths/mean: 0.997 1.002 1.000 1.002 1.002 1.000 1.001 1.003 1.000 0.994 | last/first 0.997, 2nd half/1st half 0.999
+w25 gated r>=0.6, span             n= 24,434,937 tenths/mean: 0.998 1.002 1.000 1.002 1.001 1.000 1.001 1.002 1.000 0.994 | last/first 0.996, 2nd half/1st half 0.999
+w25 raw, w55 only                  n=  1,960,680 tenths/mean: 1.003 0.997 1.000 1.000 1.007 1.006 0.999 1.002 0.997 0.990 | last/first 0.987, 2nd half/1st half 0.997
+w35a raw, span                     n= 12,909,481 tenths/mean: 0.999 1.004 1.000 1.001 1.002 0.998 1.001 1.002 0.998 0.995 | last/first 0.997, 2nd half/1st half 0.998
+w35a gated r>=0.6, span            n= 11,958,696 tenths/mean: 0.999 1.003 1.000 1.002 1.001 0.998 1.001 1.002 0.999 0.995 | last/first 0.995, 2nd half/1st half 0.998
+w35a raw, w55 only                 n=  1,645,546 tenths/mean: 1.003 0.996 1.000 0.999 1.007 1.005 0.999 1.001 0.998 0.991 | last/first 0.988, 2nd half/1st half 0.998
+June assembled_reseed_c12 (48 h)   n= 70,612,524 tenths/mean: 1.025 1.017 1.013 1.007 1.002 0.998 0.993 0.987 0.982 0.977 | last/first 0.953, 2nd half/1st half 0.975
+June B_w wobble f0.6 (48 h)        n= 83,140,279 tenths/mean: 0.999 0.999 1.001 1.000 1.000 1.001 1.001 1.000 1.000 0.999 | last/first 1.000, 2nd half/1st half 1.001
