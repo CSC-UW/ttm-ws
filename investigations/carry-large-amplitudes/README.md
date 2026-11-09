@@ -10,11 +10,12 @@ usual one, up to about 10^10 times its median. This asks where those
 amplitudes come from, how many fits have them, and what they change in the
 carry's other fits and in its templates.
 
-The sortings are the final ones of TTM-003's two 48 h recordings, the same
-as in `investigations/amplitudes-in-overlaps/`: TTM-003-48H (session
+The sortings are the ones of TTM-003's two 48 h recordings that were final
+when this began, the same as in `investigations/amplitudes-in-overlaps/`: TTM-003-48H (session
 `2026-10-20_09-02-12`) and TTM-003-48H-2 (session `2026-11-03_09-01-38`),
-each in `sortings_carry/main` of its session directory. The recordings are
-sampled at 30 kHz.
+each in what was `sortings_carry/main` of its session directory and is
+now `main_noguard` (since 2026-11-08 for TTM-003-48H-2 and 2026-11-09
+for TTM-003-48H). The recordings are sampled at 30 kHz.
 
 Code, run from the repository root in this workspace's environment, with `R`
 standing for `investigations/carry-large-amplitudes/results`:
@@ -59,7 +60,20 @@ standing for `investigations/carry-large-amplitudes/results`:
   locomp-only and shared examples, which drew `w90_TT11_u29.png` (12
   locomp-only, 4 shared) and `w90_TT4_u6.png` (8 and 4) in
   `/nvme/neuropixels/tetrode_data/2026-11-03_09-01-38/figures/locomp_extra_fits/`
-  (figures are not kept in git).
+  (figures are not kept in git);
+- `compare_runs.py 2026-10-20_09-02-12 main locomp R locomp_48h` and
+  `compare_spikes.py 2026-10-20_09-02-12 main locomp R locomp_48h`, with
+  the run names before 2026-11-09 (section "TTM-003-48H with the fixed
+  matcher"), which write the same files as for TTM-003-48H-2 above with
+  the prefix `locomp_48h`; no cross-correlogram pairs were given, so
+  `R/locomp_48h_ccg.csv` holds only its header;
+- `unit_drift.py 2026-10-20_09-02-12 main_noguard main 2006
+  23,24,2006,31,34 R/locomp_48h_unit2006 37 60 80 95`, with the run names
+  since 2026-11-09 (in its two files `main` is that section's locomp and
+  `main_noguard` its main), which writes `R/locomp_48h_unit2006_cos.csv`
+  (the template cosines of unit 2006) and
+  `R/locomp_48h_unit2006_metrics.csv` (quality metrics from each run's
+  analyzer).
 
 `census.py`'s per-fit outputs are not kept (the neighbours of the large fits
 of TTM-003-48H alone take 953 MB).
@@ -647,6 +661,133 @@ refractory rule are not applied.
   the fixed arm's (52 %, 73 fits) adds 1.1 to 1.9 points to locomp's
   estimate.
 
+## TTM-003-48H with the fixed matcher
+
+TTM-003-48H was sorted again with the guard and the circus-omp fix,
+starting on 2026-11-08, into `sortings_carry/locomp`, which became its
+`main` on 2026-11-09. In this section main is the run that was
+`sortings_carry/main` before then, now `main_noguard`, and locomp is the
+new run. Locomp read main's binary, seed bank, whitening and re-seed sorts.
+Unlike on TTM-003-48H-2, the runs differ in more than the matcher:
+
+- main has no guard;
+- at each re-seed, main's snr divided by noise from SpikeInterface's
+  unseeded draw of 20 random chunks, and locomp's by the mean MAD noise
+  over the window's 0.5 s chunks clear of the tetrode's bad periods
+  (`seed_noise_chunk_s` 0.5); both runs start from main's seed bank;
+- main's carry admitted fits under the pulse rule of
+  `docs/sorting_pipeline.md` step 5.4 up to 100 ms after each pulse's
+  offset, and locomp's up to 5 ms. Main's saved decisions were replayed
+  with the 5 ms span on 2026-11-06 (`readmitted` in its
+  `carry_params.json`), which dropped 112 fits admitted more than 5 ms
+  after an offset and 61 the rule had admitted inside bad periods, but its
+  template updates had used the 100 ms span.
+
+Window 0, which starts from the same bank in both runs, is the only window
+where the matcher is nearly the only difference. Per-window figures are
+from `R/locomp_48h_windows.csv`; the carry's wall time is the sum of the
+log's per-window totals.
+
+| | main | locomp |
+|---|---|---|
+| fits | 845.9 M | 1,006.5 M |
+| accepted fits | 138.68 M | 147.31 M |
+| fits with a matched amplitude over 10 | 785,215 | 11,009,080 |
+| of those, accepted | 3,281 | 404 |
+| template changes over 0.3 between windows | 1 | 0 |
+| largest template change | 0.350 | 0.142 |
+| matching, summed over windows | 794 min | 884 min |
+| carry, wall time (main's includes the re-seed sorts) | 17.4 h | 18.0 h |
+
+- Locomp accepts 8.6 M (6.2 %) more fits than main, and in every window
+  more, from 1.5 % (window 0) to 8.8 % more.
+- In window 0 locomp makes 1.9 % more fits and accepts 1.5 % more
+  (1,142,610 against 1,125,693). On TT4 to TT12, 98.8 % of main's accepted
+  fits have an accepted fit of the same unit in locomp within 0.3 ms, and
+  97.1 % of locomp's have one in main; most of the others have only a fit
+  that is not accepted in the other run (1.1 % and 2.5 %).
+- Over all windows on TT4 to TT12, 91.4 % of main's accepted fits have an
+  accepted fit of the paired unit in locomp within 0.3 ms, 2.4 % instead
+  an accepted fit of another unit, 6.2 % only a fit that is not accepted
+  and 0.01 % no fit; 85.3 % of locomp's have an accepted fit of the paired
+  unit in main. Main's share is 96.9 % in window 1 and 93.6 % in window
+  10, and from window 10 on 88.7 % to 93.6 % per window (median 90.8 %,
+  against 93.2 % on TTM-003-48H-2). In windows 1 to 95 the two runs'
+  templates on these tetrodes differ by a median of 0.044 (0.015 in
+  window 1; `R/locomp_48h_units.csv`).
+- Main's one change over 0.3 is unit 2012 of TT2 in window 68, one of the
+  five in the template table above.
+- Windows 1, 53 and 54 hold the events in which the tetrodes on
+  even-numbered channels (TT1 to TT4 and TT13 to TT16) become louder
+  together, seven of the eight from 2,287 to about 2,700 s and six from
+  96,900 to 97,560 s (`docs/reports/2026-10-26_ttm003_bad_periods.md`).
+  Locomp's fits over 10 are all reset by the guard, and 10.9 M of them are
+  in these three windows (178,446, 1,351,262 and 9,365,809); main has
+  730,348 of its 785,215 fits over 10 there. Locomp makes 2.2, 1.8 and 2.5
+  times main's fits in these windows, and its matching there took 19.9,
+  18.5 and 56.0 min against main's 6.5, 8.3 and 8.1. The bad-period rule
+  (reason 5) rejects 24.0 M of locomp's fits and 4.4 M of main's over the
+  recording, 22.8 M and 3.95 M of them in these windows
+  (`R/locomp_48h_reasons.csv`).
+- Locomp makes 160.5 M more fits than main, 29.8 M of them in those three
+  windows. Over the whole recording, 28.1 M of the excess are on TT10 and
+  28.0 M on TT2 (`R/locomp_48h_tetrodes.csv`).
+- Of the 42 unit pairs of TT4 to TT12 that both runs hold, locomp accepts
+  more fits for all 42. For 41 the excess is 0.4 % to 27.8 % (median
+  6.7 %, `R/locomp_48h_units.csv`). The other is unit 2006 of TT9, below.
+- Main accepts fewer fits late in the 1 s chunks than early: the ratio of
+  its accepted fits in the last tenth of the chunks to those in the first
+  has a median over windows of 0.970 (range 0.933 to 0.995), and for all
+  its fits 0.875. Locomp's medians are 1.001 and 1.000. Locomp's extra
+  accepted fits are 4.2 % of main's in the first tenth of the chunks and
+  rise steadily to 7.7 % in the last (`R/locomp_48h_chunk.csv`).
+- For the 36 seed units of TT4 to TT12, locomp's sorting has 6.9 % more
+  spikes than main's, and 28 % more intervals of 1.5 to 1.73 ms between
+  consecutive spikes of a unit, 22 % more of 2 to 4 ms, 14 % more of 5 to
+  7 ms, 8 % more of 10 to 15 ms, 4 % more of 30 to 50 ms and 2 % more of
+  50 to 100 ms (`R/locomp_48h_isi.csv`). The refractory rule rejects
+  10.17 M of locomp's fits and 6.86 M of main's, 6.9 % and 4.9 % of each
+  run's accepted fits (`R/locomp_48h_reasons.csv`).
+- Unit 2006 of TT9 is added by both runs after window 36, with the same
+  template, and is in the bank for 59 windows. In main it stays small:
+  3,679 spikes, at most 560 accepted fits in a window, and a template that
+  changes in 7 of the 59 windows. Locomp's template changes in 43, in
+  every window from 55 to 94. Locomp accepts 1,660 of the unit's fits in
+  windows 37 to 56 (main 1,015) and 79,379 in windows 57 to 95 (main
+  2,664). The two runs' templates of the unit differ by 0.10 (as in the
+  units table) from window 41 to 55, and from then on the gap grows. The
+  largest cosine between them over shifts of up to 10 samples, in each
+  run's bank after the window's update (`carry/bank_wNN.npz`), is 1.00 in
+  window 37, 0.97 in window 60, 0.82 in window 80 and 0.62 in window 95.
+  Over the same windows locomp's unit has a cosine to TT9's unit 23 that
+  goes from 0.22 to 0.72, and to unit 24 from 0.58 to 0.74, while main's
+  stays at 0.23 to 0.29 and 0.53 to 0.57 (`R/locomp_48h_unit2006_cos.csv`).
+  In main, 42,845 of locomp's 81,039 accepted fits of the unit are fits of
+  2006 that are not accepted, 24,231 are fits of unit 24 or 23 that are not
+  accepted, 10,901 are accepted fits of 24 or 23, 2,504 are accepted fits
+  of 2006 and 558 have no fit (`R/locomp_48h_crosstab.csv`). In the two
+  analyzers the unit has a template snr of 3.4 in locomp and 5.3 in main,
+  an ISI violation ratio of 0.14 and 0.00, an isolation distance of 12.6
+  and 7.8, and a presence ratio of 0.57 and 0.41 (at most about 0.61 for
+  a unit added after window 36). Units 23 and 24 have isolation distances
+  of 39.3 and 37.0 in locomp, against 57.4 and 46.8 in main
+  (`R/locomp_48h_unit2006_metrics.csv`).
+- On TT11 the runs' templates of units 31 and 34 drift apart steadily,
+  from a difference of 0.04 in window 12 to 0.44 and 0.43 in window 95.
+  Over windows 84 to 95 locomp accepts 0.91 times main's fits of unit 31
+  and 1.46 times of unit 34 (`R/locomp_48h_units.csv`). Their quality
+  metrics are close in the two analyzers: isolation distance 15.7 and 25.0
+  in locomp, 17.2 and 23.9 in main (`R/locomp_48h_unit2006_metrics.csv`).
+- Main adds 16 units and locomp 15. Fourteen pairs form between units
+  added after the same window, each at a cosine of 1.0. One pair forms
+  across windows: on TT15 main's 2014 (added after window 72) with
+  locomp's 2010 (after window 48), at a cosine of 0.972 in window 73's
+  bank. Main's 2015 (TT2, after window 84) stays unpaired, with a best
+  cosine of 0.85 to locomp's bank (`R/locomp_48h_pairs.csv`). In both runs
+  every unit with over 20 % of its spikes in one tenth of the 300-sample
+  cycle is on TT1, TT2, TT3 or TT15; the one on TT3 is unit 2008, with 34
+  spikes (`R/locomp_48h_clock.csv`).
+
 ## Reading
 
 Conjecture, not confirmed.
@@ -730,3 +871,18 @@ Conjecture, not confirmed.
   the hybrid's true share for such fits carries over, about one in five of
   locomp's extra fits is a spike of its unit, about the same share as of
   main's extra fits.
+- On TTM-003-48H the fix with the guard behaves as on TTM-003-48H-2 in
+  window 0 and in the chunk shortfall, with a larger excess of accepted
+  fits (6.2 %) and of short intervals. Where the tetrodes on even-numbered
+  channels become louder together, the fixed matcher seems to keep fitting
+  the event: it makes twice main's fits there, most of them over 10 and
+  reset by the guard, and takes up to seven times as long. Both runs' fits
+  over 10 and bad-period rejections concentrate in those windows. Since
+  TTM-003-48H's two runs differ in more than the matcher, which of their
+  differences after window 0 the fix causes was not separated.
+- TTM-003-48H's locomp unit 2006 (TT9) probably no longer follows one
+  neuron after about window 57: its template moves toward a mix of units
+  23 and 24, and most of its fits are fits main did not accept. A weak
+  re-seeded unit whose template is updated in every window can drift this
+  way. Locomp updates it from window 55 on and main in 7 windows, so the
+  extra borderline fits may have pushed this one into updating.
