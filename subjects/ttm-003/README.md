@@ -1,6 +1,6 @@
 ---
 title: Subject TTM-003
-updated: 2026-11-05
+updated: 2026-11-09
 ---
 
 # TTM-003
@@ -74,6 +74,27 @@ the store on 2026-10-23; `delta.idelta.zarr`, `stft_bandpowers.zarr`,
 `synthetic_emg_methods.zarr` and the `swa_*` and `emg_*` figures). The
 SWA figures predate the schedule in the manifest and do not draw the
 light/dark cycle or the deprivation.
+
+`synthetic_emg_methods.zarr`, its copy in `viz_bundle/` and the `emg_*`
+figures were remade on 2026-11-09 from the first channels of TT5, TT8 and
+TT12 (CH63, CH39, CH1, the manifest's `emgTetrodes`) in place of TT1, TT8
+and TT16 (CH40, CH39, CH26). Of the two estimates `ttm-emg` writes
+(`docs/pipeline.md`), the new per-window estimate correlates with the
+October one at r = 0.993 over the session and the global estimate at
+0.997 (r over the 20 Hz samples, unsmoothed), and the per-window
+estimate's 5th and 95th percentiles move from 0.43 and 0.98 to 0.11 and
+0.95. In the two spans where the even-channel tetrodes fail together
+(2287 to 2700 s and 96900 to 97560 s,
+`docs/developer_notes/bad_periods.md`) the October per-window estimate
+has a median of 0.97 in each span and interquartile ranges of 0.009 and
+0.015, against medians of 0.93 and 0.94 and interquartile ranges of
+0.021 and 0.025 from the new store (`scripts/emg_store_compare.py`,
+`results/emg_store_compare_TTM-003-48H_*.csv`). Against the same
+estimate recomputed on 14 sampled windows of 10 to 15 min
+(`scripts/emg_tetrode_sets.py`, the comparison that led to the choice),
+the new store's per-window values correlate at r = 0.9998 or more in
+each window; the largest absolute difference is 0.31, where the October
+store's is 0.19 against its own recomputation.
 
 The June TTM-001 production pipeline ran unchanged on it as the baseline
 (`mp_baseline.py`, 2026-10-22 to 23, 12.4 h in all: materialise 0.77 h
