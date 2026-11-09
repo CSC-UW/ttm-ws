@@ -5,12 +5,16 @@ updated: 2026-11-08
 
 # spikeinterface: circus-omp selects atoms it already holds
 
-Not started. A bug. Open an issue, since the choice between fixes needs
-the maintainers, together with a PR for the smallest fix, and push or open
-nothing without my go-ahead. Check spikeinterface's current `main` first
-and search its issues again. On 2026-11-07 upstream `main` (commit
-7be675c89) had the same `CircusOMPPeeler` as 0.105.4, which ttm-ws pins,
-and a search of the issues found none about this. The measurements are in
+Not filed. A bug. On 2026-11-08 a fix (LocOMP) was committed on my fork as
+3378ab1 (branch `circus-omp-duplicate-atoms`, on upstream `main`), and
+ttm-ws pins its backport onto 0.105.4 (branch
+`circus-omp-duplicate-atoms-0.105.4`, commit 0a15bb81). Open an issue,
+since the choice between fixes needs the maintainers, together with a PR
+for the smallest fix, and push or open nothing without my go-ahead. Check
+spikeinterface's current `main` first and search its issues again. On
+2026-11-07 upstream `main` (commit 7be675c89) had the same
+`CircusOMPPeeler` as 0.105.4, which ttm-ws pinned then, and a search of the
+issues found none about this. The measurements are in
 `investigations/carry-large-amplitudes/`; read its README first. Pass
 numbers below count from 0, as in the investigation.
 
@@ -268,48 +272,52 @@ the median of the unit's accepted fits in that window of the current run.
    code, with circus-omp and with the fixed matcher (an arm's `method`),
    rather than reusing its old output, and compare recall and precision
    per ground-truth unit. The hybrid predates the int16 production binary.
-3. A full run. Run the carry on TTM-003-48H-2 into a new run directory,
-   with `M` standing for
+3. A full run. On 2026-11-08 TTM-003-48H-2 was sorted again with the
+   pinned fix and the guard into `sortings_carry/locomp`, with `M`
+   standing for
    `/nvme/neuropixels/tetrode_data/2026-11-03_09-01-38/sortings_carry/main`,
-   the run with the guard, and `U` for `main_noguard` beside it, the same
-   carry without the guard:
+   the same carry with the guard and circus-omp as released:
 
    ```
-   ttm-sort carry --manifest subjects/ttm-003/experiments/TTM-003-48H-2.toml \
-       --run <name> --method <the fixed matcher> --no-amp-guard \
+   ttm-sort all --manifest subjects/ttm-003/experiments/TTM-003-48H-2.toml \
+       --run locomp \
        --binary M/binary --whitening M/whitening.npz --bank M/bank0.npz \
        --reseed-sorts M/reseed_sorts \
        --pulses subjects/ttm-003/results/laser_pulses_2026-11-03_09-01-38.csv --no-pulse-relax
    ```
 
-   The other parameters match `U/carry_params.json`, so only the matcher
-   differs (its `pulses` path is relative to the repo root). Never write
-   into `M` or `U`. Re-seeded units get ids from 2000 up in the
-   order they are added, and which clusters are added depends on the bank,
-   so match units between the runs by template: for example, pair each
-   unit with the unit of the same tetrode whose template in the same
-   window's bank has the largest cosine, and report the cosines
-   (`investigations/carry-large-amplitudes/guard_run.py` pairs `M` and `U`
-   this way, under their names before 2026-11-08, `amp_guard` and `main`).
-   Compare template changes between windows, whether unit 2001's
-   counterpart keeps accepted fits after window 37, accepted fits per unit
-   and window (`accepted_per_window.py` needs its run directory made an
-   argument), and run time. For run time compare the per-window
-   "match N min" lines of the two logs, with the same `--n-jobs` and `--workers`
-   (defaults 16 and 8): the run in `U` took 12.7 h from the seed bank to
-   window 95 in `U/ttm-sort.log`, but that includes seven MountainSort
-   re-seeds (window 12 took 16.5 min in all and 5.4 min to match), and the
-   new run reads them from `M/reseed_sorts`. Check `df -h /nvme` first. The
-   binary and re-seed sorts are read from `M`; the `carry/` of `U` takes
-   41 GB, and the export, multi-unit and analyzer stages after it took
-   another 7.4 GB.
+   Its parameters match `M/carry_params.json`, so only the matcher differs
+   (the `pulses` path is relative to the repo root). The fits the guard
+   reset, counted per window in the log, are large amplitudes the fix
+   leaves. Never write into `M` or `main_noguard`. Re-seeded units get ids
+   from 2000 up in the order they are added, and which clusters are added
+   depends on the bank, so match units between the runs by template: for
+   example, pair each unit with the unit of the same tetrode whose template
+   in the same window's bank has the largest cosine, and report the cosines
+   (`investigations/carry-large-amplitudes/guard_run.py` pairs `M` and
+   `main_noguard` this way, under their names before 2026-11-08,
+   `amp_guard` and `main`). Compare template changes between windows,
+   whether unit 2001's counterpart keeps accepted fits after window 37,
+   accepted fits per unit and window, and run time. For run time compare
+   the per-window "match N min" lines of the two logs: `M`'s carry took
+   11.5 h, reading its re-seed sorts from `M/reseed_sorts` as the new run
+   does, but the new run shared the server with TTM-003-48H's. `M`'s
+   `carry/` takes 47 GB, and the export, multi-unit and analyzer stages
+   after it about 7.4 GB more. TTM-003-48H was sorted the same way at the
+   same time, from its own `main`'s binary, whitening, seed bank and
+   re-seed sorts, into its `sortings_carry/locomp`, as the candidate for
+   its production sorting.
 
 ## Decisions I keep
 
 - Whether to share a chunk of TTM-003 with the issue, and when to file.
-- Whether the carry adopts a fixed matcher. It is a pipeline default.
+- Whether the carry adopts a fixed matcher. It is a pipeline default. On
+  2026-11-08 I pinned the LocOMP fix, so new sorts use it; whether its
+  sortings of the two recordings replace their `main` waits for step 3's
+  comparison.
 - Whether to re-run the carry and the stages after it on TTM-003-48H. Its
-  sorting is in use.
+  sorting is in use. It was sorted again with the fix on 2026-11-08
+  (step 3).
 
 On 2026-11-07 I adopted a guard in the carry as the interim measure, with
 a re-run of TTM-003-48H-2; it is described in `docs/sorting_pipeline.md`

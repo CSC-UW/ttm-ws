@@ -1,6 +1,6 @@
 ---
 title: Setting up the workspace
-updated: 2026-10-22
+updated: 2026-11-08
 ---
 
 # Setting up the workspace
@@ -144,6 +144,7 @@ then `investigations/README.md`. Tool limits that shaped the pipeline:
 | `loupe` | `CSC-UW/loupe` `main` | The local viewer used by the visualization bundle. Not on PyPI. |
 | `mountainsort5` | PyPI `>=0.5.9` | The lab's deterministic-PCA fork was merged upstream (flatironinstitute/mountainsort5 PR 65) and released in 0.5.9, so repeat sorts are bit-identical with the stock package. The `whitening_seed` half of that fix is spikeinterface PR 4600, in 0.105.0. |
 | `kilosort` | `grahamfindlay/Kilosort` `perf/clustering_chunk_size` | Adds `clustering_chunk_size` (default 2**18 rows since fork commit 5612db15, as fast on the V100 as the 2_000_000 the workspace used to pass, with less GPU memory; the chunk size does not change the sort), which lets 48 h tetrode clustering fit in 32 GB of GPU memory. Stock 4.1.7 rejects the key. Rebased onto upstream main (4.1.7 plus the swarmsplitter CCG fix from PR #1043) on 2026-10-19; upstream PR MouseLand/Kilosort#1037 (opened 2026-06-20) is still open. |
+| `spikeinterface` | `grahamfindlay/spikeinterface` `circus-omp-duplicate-atoms-0.105.4` | 0.105.4 with one commit, 0a15bb81, cherry-picked from 3378ab1 on the fork's `circus-omp-duplicate-atoms`, which is based on upstream `main` (73 commits past 0.105.4). circus-omp could select a template it already held at the same time, which cut a matching pass short or gave the spike a very large amplitude; with a `vicinity`, each selection now re-fits the nearby selected templates (LocOMP) and no template is selected twice at one time. Upstream `main` was still without a fix on 2026-11-08 (7be675c89); the issue and PR are planned in `docs/plans/2026-11-07_spikeinterface_circus_omp_pr.md`. `carry_params.json` and `analyzer_params.json` record the version as `0.105.4+git.0a15bb81e`. |
 | `spikeinterface-gui` | PyPI `>=0.14.0` | The lab's fork is retired: its eleven commits (the `--recording` CLI fixes and the desktop performance work) were merged upstream in PRs 274 and 275, and 0.14.0 also carries the int32 scrollbar fix for recordings longer than 2^31 samples. |
 | `torch` | `==2.9.1` (constraint) | The CUDA 12 build; CUDA 13 wheels are compiled for sm_75 and newer and fail on the V100. |
 | `faiss-cpu` | `==1.12.0` (constraint) | The only release with a Python 3.14 wheel. |

@@ -36,6 +36,8 @@ ttm = { workspace = true }
 ecephys            = { git = "https://github.com/CSC-UW/ecephys.git",                 rev = "88e410e16d7762425c0f73870a0e4db0a6d8549c" }
 loupe              = { git = "https://github.com/CSC-UW/loupe.git",                   rev = "bc33e3b150bcc508786ba7141861d257416abd62" }
 kilosort           = { git = "https://github.com/grahamfindlay/Kilosort.git",         rev = "5612db15bded66699d476b52ba482e85c2d39547" }
+# 0.105.4 with the circus-omp fix (fork branch circus-omp-duplicate-atoms-0.105.4)
+spikeinterface     = { git = "https://github.com/grahamfindlay/spikeinterface.git",   rev = "0a15bb81eb6fd2a3994863bf422a3c1403dbc5e8" }
 
 [dependency-groups]
 dev = [
