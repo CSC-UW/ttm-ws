@@ -1,6 +1,6 @@
 ---
 title: Carry fits with very large amplitudes
-updated: 2026-11-08
+updated: 2026-11-09
 ---
 
 # Carry fits with very large amplitudes
@@ -38,8 +38,15 @@ standing for `investigations/carry-large-amplitudes/results`:
   outputs);
 - `guard_run.py R`, which writes `R/guard_run_windows.csv`,
   `R/guard_run_pairs.csv`, `R/guard_run_units.csv`,
-  `R/guard_run_crosstab.csv`, `R/guard_run_clock.csv` and
-  `R/guard_run_ccg.csv`.
+  `R/guard_run_crosstab.csv`, `R/guard_run_tetrodes.csv`,
+  `R/guard_run_clock.csv` and `R/guard_run_ccg.csv`;
+- `compare_runs.py 2026-11-03_09-01-38 main locomp R locomp_48h2
+  main:19:2002 locomp:19:2002` (main being the guarded run, "The fixed
+  matcher"), which writes the files `guard_run.py` writes, with the prefix
+  `locomp_48h2`;
+- `compare_spikes.py 2026-11-03_09-01-38 main locomp R locomp_48h2`,
+  which writes `R/locomp_48h2_chunk.csv`, `R/locomp_48h2_reasons.csv` and
+  `R/locomp_48h2_isi.csv`.
 
 `census.py`'s per-fit outputs are not kept (the neighbours of the large fits
 of TTM-003-48H alone take 953 MB).
@@ -401,6 +408,131 @@ guarded run became `sortings_carry/main`, and run main was renamed
   run. The table's wall times run from the carry's first line to its last
   window's line in each run's `ttm-sort.log`.
 
+## The fixed matcher
+
+TTM-003-48H-2 was sorted a third time, starting on 2026-11-08, into
+`sortings_carry/locomp`. In this section main is the guarded run
+(`amp_guard` in "The guarded run"), now `sortings_carry/main`, and locomp
+is the new run. Locomp ran SpikeInterface 0.105.4 with the circus-omp fix
+(`docs/SETUP.md`, "Pinned packages"). Where "Terms" describes the stock
+matcher solving with a triangular factor whose rows were stored when each
+atom was selected, the fixed matcher, after each selection, re-fits the
+selected atoms within the vicinity (`vicinity` 2, two template lengths)
+that share a wire with the new one, from a fresh factor of their overlaps
+and the current residual, with a least-squares solve when the atoms are
+linearly dependent. It never selects an atom it already holds, and a
+dependent atom does not end the pass. Locomp read main's binary, seed
+bank, whitening and re-seed sorts (its `carry_params.json`, `inputs`), and
+its carry parameters are main's, the guard included; only the
+SpikeInterface version differs. `compare_runs.py` is `guard_run.py` with
+the session, the runs and the cross-correlogram pairs as arguments, and
+with a second pairing pass: units still unpaired after the first are
+paired with the other run's unpaired units of the same tetrode added after
+another window, by the cosine in the first bank that holds both, down to
+0.95 as in the first pass. `compare_spikes.py` counts accepted fits and all
+fits by their position in the 1 s chunks the carry matches in, the fits
+per admission reason, and the intervals between consecutive spikes of the
+32 seed units of TT4 to TT12 in the exported sortings.
+
+| | main | locomp |
+|---|---|---|
+| fits | 688.1 M | 783.3 M |
+| accepted fits | 132.46 M | 137.17 M |
+| fits with a matched amplitude over 10 | 24,438 | 875 |
+| of those, accepted | 2,977 | 9 |
+| largest matched amplitude | 1.7e7 | 150 |
+| template changes over 0.3 between windows | 0 | 0 |
+| largest template change | 0.195 | 0.198 |
+| matching, summed over windows | 546 min | 560 min |
+| carry, wall time | 11.5 h | 11.7 h |
+
+- Locomp accepts 4.7 M (3.6 %) more fits than main.
+- Window 0 has the same bank in both runs, so its fits differ only by the
+  matcher. Locomp makes 1.9 % more fits there and accepts 1.0 % more
+  (1,154,286 against 1,143,258). On TT4 to TT12, 99.0 % of main's accepted
+  fits have an accepted fit of the same unit in locomp within 0.3 ms, and
+  98.0 % of locomp's have one in main; most of the others have only a fit
+  that is not accepted in the other run (0.8 % and 1.6 %).
+- Over all windows on TT4 to TT12, 93.6 % of main's accepted fits have an
+  accepted fit of the paired unit in locomp within 0.3 ms, 1.7 % instead an
+  accepted fit of another unit, 4.7 % only a fit that is not accepted and
+  0.01 % no fit; 90.1 % of locomp's have an accepted fit of the paired unit
+  in main. Main's share falls steadily from 99.0 % in window 0 to 95.0 % in
+  window 10 and is 92.0 % to 95.0 % in each window from 10 on. In windows
+  1 to 95 the two runs' templates on these tetrodes differ by a median of
+  0.036 (the norm of the difference over main's norm; 0.014 in window 1).
+  Between the run without the guard and the guarded run, computed the same
+  way on the same tetrodes, the share is 92.2 % and the median difference
+  0.032 (93.7 % and 0.033 without TT10, against 93.5 % and 0.038 here).
+- Of the 36 units of TT4 to TT12 that both runs hold from the same window,
+  locomp accepts more fits than main for 35, from 1.4 % fewer to 12.8 %
+  more (median 3.7 % more; `R/locomp_48h2_units.csv`). On TT5 main adds
+  its unit 2008 after window 48 and locomp its unit 2010 after window 60,
+  with a cosine of 0.977 between them in window 61's bank. Over windows 61
+  to 95 locomp's 2010 has 4.4 % more accepted fits than main's 2008, and
+  85 % of main's 2008's accepted fits in those windows have an accepted
+  fit of locomp's 2010 within 0.3 ms. In windows 49 to 60, where locomp has
+  no such unit, main's 2008 has 83,294 accepted fits.
+- Main accepts fewer fits late in the 1 s chunks than early. Per window,
+  the ratio of its accepted fits in the last tenth of the chunks to those
+  in the first tenth has a median over windows of 0.981 (range 0.953 to
+  1.011), and the same ratio for all its fits a median of 0.881. Locomp's
+  medians are 1.000 and 1.000. Locomp's extra accepted fits are 2.4 % of
+  main's in the first tenth of the chunks and rise steadily to 4.5 % in
+  the last (`R/locomp_48h2_chunk.csv`).
+- For the 32 seed units of TT4 to TT12, locomp's sorting has 3.9 % more
+  spikes than main's, and 17 % more intervals of 1.5 to 1.73 ms between
+  consecutive spikes of a unit, 14 % more of 2 to 4 ms, 9 % more of 5 to
+  7 ms, 5 % more of 10 to 15 ms, 2 % more of 30 to 50 ms and 1 % more of
+  50 to 100 ms (`R/locomp_48h2_isi.csv`). Neither sorting has intervals
+  under 1.5 ms. Over all tetrodes, the refractory rule
+  (`docs/sorting_pipeline.md` step 5.3.5) rejects 7.14 M of locomp's fits
+  and 5.57 M of main's, equal to 5.2 % and 4.2 % of each run's accepted
+  fits (`R/locomp_48h2_reasons.csv`).
+- The hybrid ground truth of `investigations/carry-matchers/` adds 21
+  known units to the first 12 windows of TTM-003-48H (not 48H-2). It comes
+  in two versions:
+  - one referenced to the global median;
+  - one referenced to the aligned median that production uses, with its
+    seed bank sorted again on that reference.
+  The carry there runs per tetrode, as in production, and the hybrid's
+  fixed arms ran the same circus-omp fix as locomp (`fixed_extra.py`,
+  "What the circus-omp fix adds per tetrode" there). The fix adds, net,
+  accepted fits of the known units within 10 samples of one of their
+  unit's known spikes (true fits) and accepted fits that are not (false
+  fits):
+  - 11,421 true and 27,151 false on the global-median version;
+  - 8,595 true and 25,853 false on the aligned version, where per-tetrode
+    small- and large-unit F1 go from 0.812 and 0.918 to 0.810 and 0.916.
+- On the global-median version, eight units gain over 1,000 false fits
+  each (1,195 to 9,540, 27,636 in all) and one loses 2,124. Before the
+  fix, 59 % to 92 % of those eight units' accepted fits were true.
+- On the same version, with each accepted fit's interval to the nearest
+  other accepted fit of its unit, the false fits rise by 23, 21, 19, 16,
+  9, 4 and 1.4 % in the bins starting at 1.5, 2, 3, 5, 10, 30 and 100 ms,
+  and the true fits by 6.2 % in the first bin and 2.0 % or less in the
+  others (`results/fixed_extra_interval.csv` there).
+- Locomp's 875 fits over 10 include 738 in window 78, on 10 tetrodes, 386
+  of them marked as inside bad intervals (reason code 5, which is set
+  only for fits that pass the snr floor).
+- Main adds 16 units and locomp 15. Twelve pairs form between units added
+  after the same window, each at a cosine of 1.0, among them unit 2002 of
+  TT10, which both runs add after window 12; the re-seed cluster's best
+  cosine to the run's bank after window 12's update is 0.799 in main and
+  0.786 in locomp (each run's `ttm-sort.log`). Two pairs form across
+  windows: TT5's above, and on TT2 main's 2010 (added after window 72)
+  with locomp's 2008 (after window 60), at a cosine of 0.9675 in window
+  73's bank. Main's 2004 (TT2) and 2014 (TT15) and locomp's 2006 (TT2)
+  stay unpaired, with best cosines of 0.80 to 0.93 to the other run's bank
+  (`R/locomp_48h2_pairs.csv`). The cross-correlogram of units 19 and 2002
+  (TT10) is 1.45 times higher at lags up to 1 ms than at 10 to 20 ms in
+  main and 1.50 in locomp. In both runs every unit with over 20 % of its
+  spikes in one tenth of the 300-sample cycle is on TT1, TT2 or TT15
+  (`R/locomp_48h2_clock.csv`).
+- Locomp's matching took 2.5 % longer summed over windows, with 13.8 %
+  more fits. Of its 95.3 M more fits, 38.4 M are on TT2
+  (`R/locomp_48h2_tetrodes.csv`).
+
 ## Reading
 
 Conjecture, not confirmed.
@@ -455,3 +587,20 @@ Conjecture, not confirmed.
 - Skipping atoms already selected removes the large amplitudes in both
   chunks but changes other fits of the chunk too; which output is closer to
   the traces was not measured.
+- With the fix, the matcher gives no amplitude over 150 on TTM-003-48H-2,
+  and the guard resets 875 fits over the recording. With the guard, the
+  stock and fixed matchers give equally stable banks.
+- The stock matcher's shortfall of fits late in the 1 s chunks is gone with
+  the fix. The fix also stops passes ending early (a pivot at or below the
+  float32 epsilon ends a stock pass, "Terms"); whether that causes the
+  shortfall, and why the shortfall grows through the chunk, was not tested.
+- Most of locomp's 4.7 M more accepted fits may not be spikes of the unit
+  they are assigned to. On the two hybrids, 70 and 75 % of the fits the fix
+  adds to the known units are false, mostly on units whose accepted fits
+  were already 56 % to 92 % true. Locomp's excess of short intervals between spikes,
+  falling from 17 % at 1.5 ms to 1 % at 50 to 100 ms, looks like the
+  hybrid's excess of false fits at short intervals more than its excess of
+  true ones, though the two measure intervals differently (consecutive
+  spikes in a sorting, against each fit's nearest other accepted fit) and
+  the comparison is only qualitative. Whether locomp's extra fits are
+  spikes of their units was not checked on the traces of TTM-003-48H-2.
