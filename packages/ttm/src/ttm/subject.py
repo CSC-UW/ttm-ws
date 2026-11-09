@@ -83,6 +83,9 @@ class Experiment:
     ``start``/``end`` (the interval it concerns, in the same encoding as the
     other datetimes). ``ttm-experiment-params`` copies them to
     ``experiment_params.json`` beside the session's derived data.
+
+    ``emgTetrodes`` names the tetrodes ``ttm-emg`` takes one channel from each
+    of; it has no default, since which tetrodes suit it depends on the subject.
     """
 
     subject: str
@@ -97,6 +100,7 @@ class Experiment:
     novel_objects_end: str | None = None
     badChannels: list[str] = dataclasses.field(default_factory=list)
     badTetrodes: list[str] = dataclasses.field(default_factory=list)
+    emgTetrodes: list[str] = dataclasses.field(default_factory=list)
     observations: list[dict] = dataclasses.field(default_factory=list)
     manifest_path: pathlib.Path | None = dataclasses.field(default=None, compare=False)
 

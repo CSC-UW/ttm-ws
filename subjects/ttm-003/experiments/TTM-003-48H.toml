@@ -22,6 +22,8 @@ novel_objects_start = "2026-10-21T09:00:00"
 novel_objects_end = "2026-10-21T14:00:00"
 badChannels = ["CH22"]
 badTetrodes = []
+# No emgTetrodes yet. synthetic_emg_methods.zarr (2026-10) was made from the
+# first channels of TT1, TT8 and TT16 (CH40, CH39, CH26), TTM-001's choice.
 
 # Observations on the recording's quality and conditions (ttm.subject.Experiment).
 [[observations]]

@@ -4,7 +4,9 @@ Default: a 30 min validation window 10 h into the first segment, plotted only.
 ``--full`` processes every segment, writes ``synthetic_emg_methods.zarr`` and
 adds data-driven 10 min zooms (lowest-EMG, highest-EMG, deprivation midpoint).
 ``--plot-only`` re-plots from the saved store. SWA comes from
-``delta.idelta.zarr`` (``ttm-swa inst``).
+``delta.idelta.zarr`` (``ttm-swa inst``). The tetrodes are the manifest's
+``emgTetrodes`` unless ``--tetrodes`` names others; none may be in its
+``badTetrodes``, and each contributes its first channel not in ``badChannels``.
 """
 
 from __future__ import annotations
@@ -108,9 +110,16 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--full", action="store_true", help="process every segment and save the store")
     p.add_argument("--plot-only", action="store_true", help="skip generation; re-plot the saved store")
     p.add_argument("--source-compressor", default="blosc-zstd")
-    p.add_argument("--tetrodes", nargs="+", default=list(emg_lib.DEFAULT_TETRODES))
+    p.add_argument("--tetrodes", nargs="+", default=None,
+                   help="tetrodes to use instead of the manifest's emgTetrodes")
     a = p.parse_args(argv)
     exp = experiment_from_args(a)
+    tetrodes = tuple(a.tetrodes or exp.emgTetrodes)
+    if not a.plot_only:
+        if not tetrodes:
+            p.error(f"no EMG tetrodes: set emgTetrodes in {exp.manifest_path} or pass --tetrodes")
+        if set(tetrodes) & set(exp.badTetrodes):
+            p.error(f"EMG tetrodes {sorted(set(tetrodes) & set(exp.badTetrodes))} are in badTetrodes")
     params = ep.load_experiment_params(exp.experiment_params_path)
     full = a.full or a.plot_only
 
@@ -120,8 +129,8 @@ def main(argv: list[str] | None = None) -> None:
     else:
         slice_table = pd.read_csv(exp.slice_table_path)
         ds = emg_lib.synthetic_emg_from_store(
-            exp.store_path(a.source_compressor), slice_table, tetrodes=tuple(a.tetrodes),
-            window=None if a.full else (10 * 3600, 1800),
+            exp.store_path(a.source_compressor), slice_table, tetrodes=tetrodes,
+            bad_channels=tuple(exp.badChannels), window=None if a.full else (10 * 3600, 1800),
         )
         if a.full:
             ds.to_zarr(exp.emg_path, mode="w")

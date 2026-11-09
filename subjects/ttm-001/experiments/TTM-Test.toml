@@ -6,3 +6,5 @@ lightsOff = ["2026-05-19T21:05:00"]
 
 badChannels = []
 badTetrodes = []
+# ttm-emg's tetrodes, chosen for TTM-001 (the library's default until 2026-11-09).
+emgTetrodes = ["TT1", "TT8", "TT16"]

@@ -1,6 +1,6 @@
 ---
 title: Per-subject pipeline and command-line tools
-updated: 2026-11-05
+updated: 2026-11-09
 ---
 
 # Per-subject pipeline
@@ -69,9 +69,13 @@ draws both delta estimates with the light/dark cycle and deprivation window
 from `experiment_params.json`; outliers are replaced at plot time only.
 
 `ttm-emg` computes `ecephys.xrsig.synthetic_emg` on one channel each of
-TT1/TT8/TT16, decimated to 1500 Hz, both estimators, each Open Ephys
-experiment separately so the inter-experiment gap survives on the session
-timeline. Run it without `--full` first (a 30 min window 10 h in) to check
+the manifest's `emgTetrodes` (the first channel of each that is not in
+`badChannels`; none may be in `badTetrodes`), decimated to 1500 Hz, both
+estimators, each Open Ephys experiment separately so the inter-experiment
+gap survives on the session timeline. The store's `tetrodes` and
+`channels` attributes name what it used. There is no default: TTM-001's
+manifests name TT1, TT8 and TT16, and an experiment without
+`emgTetrodes` needs `--tetrodes`. Run it without `--full` first (a 30 min window 10 h in) to check
 the channels, then `--full` to write the store.
 
 ## Curation (step 7)
