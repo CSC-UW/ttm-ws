@@ -907,23 +907,33 @@ def record_readmit(path: pathlib.Path, params: CarryParams) -> dict:
     return diff
 
 
+def package_versions(names) -> dict:
+    """Each package's version, None when it is not installed, and ``+git.<commit>`` (9 characters)
+    appended when it was installed from a git commit (the ``vcs_info`` of its ``direct_url.json``)."""
+    import importlib.metadata as md
+
+    versions = {}
+    for name in names:
+        try:
+            dist = md.distribution(name)
+        except md.PackageNotFoundError:
+            versions[name] = None
+            continue
+        commit = json.loads(dist.read_text("direct_url.json") or "{}").get("vcs_info", {}).get("commit_id")
+        versions[name] = f"{dist.version}+git.{commit[:9]}" if commit else dist.version
+    return versions
+
+
 def write_run_info(path: pathlib.Path, params: CarryParams, **inputs) -> None:
     """``carry_params.json``: the parameters, the inputs and the package versions; refuses to
     overwrite one with different parameters, so a resumed run cannot mix them."""
-    import importlib.metadata as md
-
     path = pathlib.Path(path)
     if path.exists():
         old = json.loads(path.read_text())
         if _params_dict(old.get("params", {})) != params.to_dict():
             raise ValueError(f"{path} holds different parameters; use another run directory")
         return
-    versions = {}
-    for name in ("ttm", "spikeinterface", "mountainsort5", "numpy"):
-        try:
-            versions[name] = md.version(name)
-        except md.PackageNotFoundError:
-            versions[name] = None
+    versions = package_versions(("ttm", "spikeinterface", "mountainsort5", "numpy"))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"params": params.to_dict(), "inputs": {k: str(v) for k, v in inputs.items()},
                                 "versions": versions, "written": time.strftime("%Y-%m-%dT%H:%M:%S")}, indent=2) + "\n")

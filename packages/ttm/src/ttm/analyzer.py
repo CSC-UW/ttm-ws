@@ -32,7 +32,7 @@ import time
 import numpy as np
 import pandas as pd
 
-from ttm.carry import in_intervals, log, open_sorting_recording
+from ttm.carry import in_intervals, log, open_sorting_recording, package_versions
 
 MAD_TO_SD = 0.6744897501960817
 
@@ -673,14 +673,7 @@ def build_analyzer(sorting, recording, folder, noise_uv: np.ndarray, periods: np
 
 def write_params(path, params: AnalyzerParams, **inputs) -> None:
     """``analyzer_params.json``: the parameters, inputs and package versions."""
-    import importlib.metadata as md
-
-    versions = {}
-    for name in ("ttm", "spikeinterface", "numpy", "scikit-learn"):
-        try:
-            versions[name] = md.version(name)
-        except md.PackageNotFoundError:
-            versions[name] = None
+    versions = package_versions(("ttm", "spikeinterface", "numpy", "scikit-learn"))
     pathlib.Path(path).write_text(json.dumps({"params": params.to_dict(), "inputs": {k: str(v) for k, v in inputs.items()},
                                               "versions": versions, "written": time.strftime("%Y-%m-%dT%H:%M:%S")},
                                              indent=2) + "\n")

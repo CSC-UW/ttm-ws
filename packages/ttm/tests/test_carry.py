@@ -395,3 +395,17 @@ def test_runs_before_the_guard_read_as_unguarded_and_a_replay_keeps_their_guard(
     cr.write_run_info(path, dataclasses.replace(P, amp_guard=None))
     assert cr.record_readmit(path, dataclasses.replace(P, pulse_relax=False)) == {"pulse_relax": (True, False)}
     assert json.loads(path.read_text())["params"]["amp_guard"] is None
+
+
+def test_package_versions_append_the_commit_of_a_git_install(tmp_path, monkeypatch) -> None:
+    import json
+
+    info = tmp_path / "fakepkg-1.2.3.dist-info"
+    info.mkdir()
+    (info / "METADATA").write_text("Metadata-Version: 2.1\nName: fakepkg\nVersion: 1.2.3\n")
+    (info / "direct_url.json").write_text(json.dumps(
+        {"url": "https://example.org/fakepkg.git",
+         "vcs_info": {"vcs": "git", "commit_id": "0a15bb81eb6fd2a3994863bf422a3c1403dbc5e8"}}))
+    monkeypatch.syspath_prepend(str(tmp_path))
+    assert cr.package_versions(("fakepkg", "numpy", "no-such-package-ttm")) == {
+        "fakepkg": "1.2.3+git.0a15bb81e", "numpy": np.__version__, "no-such-package-ttm": None}
