@@ -1,0 +1,15 @@
+--- fixed/src/spikeinterface/sortingcomponents/matching/wobble.py	2026-11-09 01:12:28.074334521 -0600
++++ patched/src/spikeinterface/sortingcomponents/matching/wobble.py	2026-11-09 10:57:07.926259965 -0600
+@@ -994,6 +994,12 @@
+         # largest projection of each template, at each time, onto a spike found so far
+         self.projection = np.zeros_like(objective)
+         self.templates = matcher._joint_fit_templates()
++        if "_product_table_cache" not in matcher.__dict__:
++            from ._wobble_numba import product_table
++
++            params_ = (np.int64(matcher.params.jitter_factor),)
++            matcher._product_table_cache = product_table(self.templates, params_)
++        self.templates = self.templates + (matcher._product_table_cache,)
+         self.convolutions = matcher._convolution_tables()
+         params = matcher.params
+         self.params = (

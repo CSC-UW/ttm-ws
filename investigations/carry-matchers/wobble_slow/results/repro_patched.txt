@@ -1,0 +1,7 @@
+tree: patched
+/tmp/claude-295375638/-Users-gfindlay-ad-wisc-edu-projects-ttm-ws/e980bd61-79fb-4043-a37f-61959b628a69/scratchpad/wobble_slow/patched/src/spikeinterface/sortingcomponents/matching/wobble.py
+fixed wobble: True
+quiet               0 spikes     0.02 s
+burst rms 3       565 spikes     0.14 s
+burst rms 6      2311 spikes     3.19 s
+burst rms 12     4339 spikes    20.22 s

@@ -1,0 +1,32 @@
+--- fixed/src/spikeinterface/sortingcomponents/matching/_wobble_numba.py	2026-11-09 01:12:28.070334534 -0600
++++ patched/src/spikeinterface/sortingcomponents/matching/_wobble_numba.py	2026-11-09 10:57:20.439475342 -0600
+@@ -101,6 +101,29 @@
+ 
+ @njit(cache=True, fastmath={"reassoc", "contract"})
+ def _template_product(start, jittered_index, other_start, other_jittered_index, templates, params):
++    """Inner product of two jittered templates at their starts, from the table of products by lag."""
++    products = templates[7]
++    num_samples = templates[0].shape[2]
++    lag = other_start - start
++    if lag <= -num_samples or lag >= num_samples:
++        return 0.0
++    return products[jittered_index, other_jittered_index, lag + num_samples - 1]
++
++
++@njit(cache=True, fastmath={"reassoc", "contract"})
++def product_table(templates, params):
++    """Inner products of every pair of jittered templates at every lag (other start minus start)."""
++    num_jittered, num_samples = templates[0].shape[0], templates[0].shape[2]
++    products = np.zeros((num_jittered, num_jittered, 2 * num_samples - 1))
++    for a in range(num_jittered):
++        for b in range(num_jittered):
++            for lag in range(-num_samples + 1, num_samples):
++                products[a, b, lag + num_samples - 1] = _template_product_direct(0, a, lag, b, templates, params)
++    return products
++
++
++@njit(cache=True, fastmath={"reassoc", "contract"})
++def _template_product_direct(start, jittered_index, other_start, other_jittered_index, templates, params):
+     """Inner product of two jittered templates at their starts."""
+     waveforms, channels, num_visible, channel_position = templates[0], templates[1], templates[2], templates[3]
+     num_samples = waveforms.shape[2]

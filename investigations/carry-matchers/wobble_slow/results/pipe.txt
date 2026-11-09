@@ -1,0 +1,6 @@
+stock    outside     27,067 spikes     3.9 s
+stock    inside     399,569 spikes     5.5 s
+patched  outside     25,507 spikes     4.2 s
+patched  inside     405,850 spikes    92.2 s
+fixed    outside     25,507 spikes     4.0 s
+fixed    inside     405,850 spikes   232.1 s

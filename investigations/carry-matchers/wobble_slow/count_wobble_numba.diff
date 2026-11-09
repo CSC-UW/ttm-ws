@@ -1,0 +1,107 @@
+--- fixed/src/spikeinterface/sortingcomponents/matching/_wobble_numba.py	2026-11-09 01:12:28.070334534 -0600
++++ count/src/spikeinterface/sortingcomponents/matching/_wobble_numba.py	2026-11-09 11:01:13.624123259 -0600
+@@ -14,31 +14,52 @@
+ import numpy as np
+ from numba import njit
+ 
++COUNTERS = np.zeros(16, dtype=np.int64)
++RECORDS = np.zeros((400000, 6), dtype=np.int64)
++
+ # cache=True keeps the compiled code on disk, so it compiles on first use rather than in every session.
+ 
+ 
+ @njit(cache=True, fastmath={"reassoc", "contract"})
+ def add_spikes(spike_train, state, templates, params):
+-    """Place and fit new spikes (one batch, too far apart to overlap), taking out and placing again the spikes each
+-    overlaps while any of them moves; their rows of spike_train are updated."""
++    """Instrumented copy."""
+     starts, jittered = state[1], state[2]
+     max_replacements = params[5]
++    cnt, rec = params[6], params[7]
+     for row in range(spike_train.shape[0]):
+         slot, near = _place(spike_train[row, 0], spike_train[row, 1], -1, state, templates, params)
++        k0 = len(near)
++        zero0 = 0
++        for i in near:
++            if state[3][i] == 0.0:
++                zero0 += 1
+         involved = [np.int64(i) for i in near]
+         involved.append(slot)
+         queue = [np.int64(i) for i in near]
+         budget = max_replacements * len(involved)
++        pops = 0
++        moves = 0
+         while len(queue) > 0 and budget > 0:
+             i = queue.pop(0)
+             budget -= 1
++            pops += 1
+             start, jittered_index = starts[i], jittered[i]
+             _change(i, 0.0, state, templates, params)
+             _place(start, jittered_index, i, state, templates, params)
+             if starts[i] != start or jittered[i] != jittered_index:
++                moves += 1
+                 for j in involved:
+                     if j != i and j not in queue:
+                         queue.append(j)
++        r = cnt[0]
++        if r < rec.shape[0]:
++            rec[r, 0] = k0
++            rec[r, 1] = pops
++            rec[r, 2] = moves
++            rec[r, 3] = 1 if len(queue) > 0 else 0
++            rec[r, 4] = zero0
++            rec[r, 5] = budget
++        cnt[0] += 1
+         spike_train[row, 0] = starts[slot]
+         spike_train[row, 1] = jittered[slot]
+ 
+@@ -48,6 +69,17 @@
+     """Refine a spike's start and jitter, then fit it with the spikes it overlaps; returns its index and those."""
+     num_samples = templates[0].shape[2]
+     near = _overlapping(start, jittered_index, num_samples + 1, slot, state, templates, params)
++    cnt = params[6]
++    k = len(near)
++    cnt[1] += 1
++    cnt[2] += k
++    cnt[3] += k * k
++    cnt[4] += k * k * k
++    if k > cnt[9]:
++        cnt[9] = k
++    for i in near:
++        if state[3][i] == 0.0:
++            cnt[10] += 1
+     gram, rhs, amplitudes = _near_system(near, state, templates, params)
+     start, jittered_index = _refine(start, jittered_index, near, gram, rhs, amplitudes, state, templates, params)
+     slot = _fit(start, jittered_index, near, gram, rhs, amplitudes, slot, state, templates, params)
+@@ -235,7 +267,7 @@
+             new_rhs += cross * near_amplitudes[q]
+         full_gram[k, k] = norms[jittered_index] + inv_lambda
+         full_rhs[k] = new_rhs
+-        fitted = _bounded_solve(full_gram, full_rhs, scale_min, scale_max)
++        fitted = _bounded_solve(full_gram, full_rhs, scale_min, scale_max, params[6])
+     else:
+         fitted = np.array([min(max(new_rhs / (norms[jittered_index] + inv_lambda), scale_min), scale_max)])
+     for q in range(k):
+@@ -311,11 +343,12 @@
+ 
+ 
+ @njit(cache=True, fastmath={"reassoc", "contract"})
+-def _bounded_solve(gram, rhs, lower, upper):
++def _bounded_solve(gram, rhs, lower, upper, cnt):
+     """Solve gram @ x = rhs for lower <= x <= upper: entries out of bounds are fixed at them and the rest solved again."""
+     x = np.linalg.solve(gram, rhs)
+     m = len(x)
+     fixed = np.zeros(m, dtype=np.bool_)
++    cnt[11] += 1
+     while True:
+         out = False
+         for i in range(m):
+@@ -328,6 +361,8 @@
+         free = np.flatnonzero(~fixed)
+         if len(free) == 0:
+             return x
++        cnt[12] += 1
++        cnt[13] += len(free)
+         sub_gram = np.empty((len(free), len(free)))
+         sub_rhs = np.empty(len(free))
+         for a in range(len(free)):

@@ -1,0 +1,7 @@
+tree: fixed
+~/projects/spikeinterface-matching-fixes-0.105.4/src/spikeinterface/sortingcomponents/matching/wobble.py
+fixed wobble: True
+quiet               0 spikes     0.02 s
+burst rms 3       565 spikes     0.46 s
+burst rms 6      2311 spikes     7.58 s
+burst rms 12     4339 spikes    50.88 s

@@ -1,0 +1,21 @@
+--- fixed/src/spikeinterface/sortingcomponents/matching/wobble.py	2026-11-09 01:12:28.074334521 -0600
++++ count/src/spikeinterface/sortingcomponents/matching/wobble.py	2026-11-09 10:53:24.393545331 -0600
+@@ -970,6 +970,9 @@
+         return objective, objective_normalized
+ 
+ 
++from . import _wobble_numba as _wn_count
++
++
+ class _JointFit:
+     """The spikes found so far in a chunk, fitted together against an explicit residual (scaled amplitudes only).
+ 
+@@ -1003,6 +1006,8 @@
+             float(params.scale_max),
+             np.int64(params.refractory_period_frames),
+             np.int64(self.max_replacements),
++            _wn_count.COUNTERS,
++            _wn_count.RECORDS,
+         )
+         num_bins = traces.shape[0] // matcher.template_meta.num_samples + 1
+         # laid out as _wobble_numba describes; the arrays for each spike grow in add

@@ -1,0 +1,2 @@
+max_replacements 0
+{"label": "rep0_3", "chunk_s": 2400.0, "tetrode": 3, "n_templates": 5, "spikes": 5684, "spikes_inner": 5616, "wall": 0.7425290257669985, "iterations": 60, "t_compute_objective": 0.017251439858227968, "t_jointfit_init": 0.0003715120255947113, "t_find_peaks": 0.09329220652580261, "t_add_spikes": 0.4870753949508071, "t_sync_objectives": 0.04129430139437318, "t_enforce_refractory": 0.008085038512945175, "t_credit_projections": 0.004253691993653774}

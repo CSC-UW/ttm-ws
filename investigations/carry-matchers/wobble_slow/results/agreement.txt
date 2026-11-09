@@ -1,0 +1,6 @@
+run2/spikes_patched_*.npz: fixed 21702 spikes, other 21702; same sample and unit 1.000, same unit within 3 samples 1.000; tetrodes identical in every field: 16 of 16
+run3/spikes_rep1_*.npz: fixed 21702 spikes, other 21637; same sample and unit 0.806, same unit within 3 samples 0.953; tetrodes identical in every field: 0 of 16
+run3/spikes_rep0_*.npz: fixed 21702 spikes, other 21543; same sample and unit 0.508, same unit within 3 samples 0.866; tetrodes identical in every field: 0 of 16
+run1/spikes_stock_2400.npz: fixed 21702 spikes, other 21373; same sample and unit 0.300, same unit within 3 samples 0.680; tetrodes identical in every field: 0 of 16
+pipeline_time.py, 20 s outside, fixed against patched: spikes 25507 25507, identical in every field: True
+pipeline_time.py, 20 s inside, fixed against patched: spikes 405850 405850, identical in every field: True

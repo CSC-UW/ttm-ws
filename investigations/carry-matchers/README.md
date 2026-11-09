@@ -36,7 +36,9 @@ of the hybrid, TTn tetrode n. R, P and F1 are recall, precision and their
 harmonic mean against the ground truth. snr is a fit's matched-filter
 signal-to-noise ratio, and the peeled cosine is the cosine between the
 template and the residual with the fit's own spike added back. "Stock" is
-SpikeInterface 0.105.4 and "fixed" the same with both fixes.
+SpikeInterface 0.105.4 and "fixed" the same with both fixes. The real
+units are the recording's own units, carried alongside the 21
+ground-truth units.
 
 ## The earlier comparisons
 
@@ -204,6 +206,18 @@ Code:
   lost at matching or at admission, and to which rule.
 - `time_event.py`: matching time inside and outside the multi-tetrode
   event of window 1.
+- `fixed_extra.py`: for two arms, the ground-truth units' accepted fits
+  that are within 10 samples of one of their unit's ground-truth spikes
+  (true) and those that are not (false), per unit, and both kinds by the
+  interval to the nearest other accepted fit of the same unit.
+- `wobble_slow/`, where fixed wobble's time goes in the event ("Matching
+  time"). `harness.py` times wobble per tetrode and per internal function
+  on 1 s chunks of `v2` with the starting bank, and saves the spikes.
+  `pipeline_time.py` reruns `time_event.py`'s wobble timing.
+  `agreement.py` compares harness outputs with fixed wobble's
+  (`compare_out.py` is an earlier version). `repro_dense.py` reproduces
+  the slowdown on synthetic data. `count_*.diff` and `patched_*.diff` are
+  the counting and cached-product changes to the fixed tree.
 
 Bulk output is under
 `/nvme/neuropixels/tetrode_data/2026-10-20_09-02-12/sortings_seed42_pcafix/carry_bakeoff/{v2,v2_aligned_seed}/matchers/`.
@@ -319,15 +333,18 @@ by 2.3 points, half-size in-pulse recall by 3.8 and burst-tail recall by
 
 ## Carries on the aligned, re-seeded hybrid
 
-The two fixed matchers on `v2_aligned_seed`, means over the 12 windows
-(`results/aligned_summary.csv`), with the bake-off's own per-tetrode and
-joint arms there, which ran stock circus-omp before the bad periods were
-detected again (`results/aligned_reference_summary.csv`):
+Means over the 12 windows of `v2_aligned_seed`. The table holds the two
+fixed matchers (`results/aligned_summary.csv`) and stock circus-omp per
+tetrode with the bad periods the fixed arms used
+(`results/aligned_omp_summary.csv`). It also holds the bake-off's own
+per-tetrode and joint arms there, which ran stock circus-omp before the
+bad periods were detected again (`results/aligned_reference_summary.csv`):
 
 | arm | small R / P | small F1 | large R / P | large F1 | half-size laser | burst tail | event | chunk tail | refractory p90 | match min |
 |---|---|---|---|---|---|---|---|---|---|---|
 | circus-omp per tetrode, fixed | 0.738 / 0.900 | 0.810 | 0.935 / 0.897 | 0.916 | 0.634 | 0.937 | 0.906 | 1.000 | 0.149 | 7.5 |
 | wobble t0 per tetrode, fixed | 0.697 / 0.882 | 0.778 | 0.914 / 0.931 | 0.922 | 0.526 | 0.887 | 0.890 | 1.001 | 0.070 | 5.5 |
+| circus-omp per tetrode, stock | 0.735 / 0.909 | 0.812 | 0.933 / 0.905 | 0.918 | 0.634 | 0.935 | 0.905 | 0.985 | 0.112 | 6.5 |
 | circus-omp per tetrode, stock (bake-off) | 0.732 / 0.909 | 0.809 | 0.929 / 0.905 | 0.917 | 0.634 | 0.927 | 0.905 | 0.985 | 0.114 | |
 | circus-omp joint masked, stock (bake-off) | 0.681 / 0.953 | 0.792 | 0.903 / 0.941 | 0.921 | 0.570 | 0.880 | 0.892 | 0.904 | 0.075 | |
 
@@ -351,6 +368,39 @@ higher (GT4 on TT9 0.962 against 0.846).
 Window 1 took fixed wobble 53.1 min of matching here and fixed circus-omp
 25.9 min, about as long as on `v2`.
 
+## What the circus-omp fix adds per tetrode
+
+Per tetrode, the fix changes F1 by 0.4 points or less on both hybrids.
+On `v2_aligned_seed` it gains 0.3 and 0.2 points of small- and
+large-unit recall and loses 0.9 and 0.8 points of precision, and the real
+units' accepted fits rise 3.1 %. `fixed_extra.py` splits the ground-truth
+units' accepted fits over the 12 windows into true fits, within 10
+samples of one of their unit's ground-truth spikes, and false fits, the
+others (`results/fixed_extra_units*.csv`,
+`results/fixed_extra_interval*.csv`):
+
+| hybrid | true, stock | false, stock | true added by the fix, net | false added, net |
+|---|---|---|---|---|
+| `v2` | 2,458,401 | 327,332 | 11,421 | 27,151 |
+| `v2_aligned_seed` | 2,482,674 | 249,016 | 8,595 | 25,853 |
+
+- On `v2` and `v2_aligned_seed`, 70 and 75 % of the ground-truth units'
+  net added fits are false.
+- On `v2_aligned_seed`, six units gain over 1,000 false fits each
+  (1,109 to 7,150; 23,760 in all, 92 % of the net). Before the fix, 56 to
+  91 % of those units' accepted fits were true. They include GT20 on TT8
+  and GT12, the two units the previous section names for low precision.
+  On `v2`, eight units gain over 1,000 each and one loses 2,124.
+- The interval used below runs from each accepted fit to the nearest
+  other accepted fit of the same unit. The refractory rule leaves none
+  under 1.5 ms. Measured that way, the fix adds proportionally more false
+  fits at short intervals. On `v2_aligned_seed`, in the bins starting at
+  1.5, 2, 3, 5, 10, 30 and 100 ms, the false fits rise by 19, 19, 17, 17,
+  12, 9 and 4.5 % and the true fits by 8.9, 1.6, 0.7, 0.7, 0.6, 0.4 and
+  -0.6 %. In absolute numbers most added false fits are still far from
+  another fit of their unit: 68 % at 10 ms or more, 9 % under 3 ms. On
+  `v2` the false fits rise by 23, 21, 19, 16, 9, 4 and 1.4 %.
+
 ## Matching time
 
 Window 1 holds the multi-tetrode event (2287 to 2696 s), a bad period the
@@ -371,6 +421,60 @@ Inside the event fixed wobble takes 19 times stock wobble's time per fit
 (636 against 33 us), outside 1.4 times. Fixed circus-omp makes 3.6 times
 stock circus-omp's fits there at about the same time per fit. The joint
 arms match with the bad periods masked and do not pay this.
+
+`wobble_slow/` measures where fixed wobble's time goes, with logs in
+`wobble_slow/results/`. The runs used `v2` with the starting bank, under
+nice 10 on the shared server, one run each.
+- `harness.py`, `run1_*.txt`: on the 1 s chunk at 2400 s, all 16
+  tetrodes in one process, stock takes 1.74 s and fixed 138 s, with about
+  the same number of main-loop iterations (312 and 304). Of fixed's time,
+  136.8 s is in `_wobble_numba.add_spikes`.
+- Nearly all of it is on the seven tetrodes the event covers, TT1 to TT4
+  and TT14 to TT16. The worst, TT4, gives 5,748 spikes in 87.7 s against
+  0.46 s.
+- After placing a new spike, `add_spikes` takes out and places again every
+  spike its template overlaps (within 90 samples), and queues all of them
+  again whenever one moves. Re-placements are capped at 10 per spike
+  involved (`_JointFit.max_replacements`).
+- `count_*.diff`, `run_count_*.txt`: instrumented counts on TT4.
+  - A new spike overlaps 17 spikes on average when placed, and costs 44
+    placements, its own included.
+  - Each placement solves for 25 overlapping spikes on average (at most
+    48).
+  - The cap is reached for 2 of the 5,750 spikes placed.
+- A log-log fit of time against spike count over the seven tetrodes gives
+  an exponent of about 2.7 for fixed and 1.0 for stock.
+- `run3_*.txt`, `agreement.txt`: `harness.py` set the cap to 0 and to 1 at
+  run time.
+  - At 0 the chunk takes 2.0 s, so re-placement is 98.5 % of fixed's time
+    there.
+  - The total count stays within 1 % of fixed's (21,543 and 21,637
+    against 21,702).
+  - But only 86.6 % of fixed's spikes have a spike of the same unit within
+    3 samples at a cap of 0, and 95.3 % at a cap of 1, which takes 20.2 s.
+    Stock's figure is 68.0 %.
+- `patched_*.diff`, `run2_*.txt`, `pipe.txt`, `agreement.txt`: the fix
+  computes each inner product of two templates from their waveforms every
+  time it needs one. In a scratch copy of the fixed tree, these products
+  were read instead from a table built once per matcher.
+  - The output is the same in every field: all 16 tetrodes of the chunk,
+    and both 20 s stretches.
+  - The chunk takes 52 s instead of 134 s.
+  - `pipeline_time.py` reran `time_event.py`'s wobble timing under these
+    conditions. Over the 20 s inside the event, stock takes 5.5 s, fixed
+    232 s and the patched tree 92 s; outside it the three take 3.9 to
+    4.2 s.
+  - Those times differ from `time_event.txt`'s. On this rerun, fixed
+    wobble's time per fit inside the event is about 41 times stock's,
+    not 19.
+- `repro_dense.py`, `repro_*.txt`: the same on synthetic data, no
+  recording needed. It uses 5 templates on 4 channels, 1 s of white noise
+  with a band-limited burst added, one thread per library. At a burst RMS
+  of 12 times the noise, stock gives 3,788 spikes in 0.24 s, fixed 4,339
+  in 50.9 s and the patched tree 4,339 in 20.2 s. Without the burst, none
+  finds a spike.
+- These results were sent to the session that wrote e5c4348c2, on
+  2026-11-09.
 
 ## What this suggests
 
@@ -395,12 +499,19 @@ The analyst's reading, not yet confirmed by the user.
   These results give no reason to replace circus-omp in the carry.
 - The circus-omp fix matters more for joint matching than per tetrode:
   on `v2` it raises joint small-unit recall by 2.3 points and half-size
-  in-pulse recall by 3.8; per tetrode it moves F1 by under 0.5 points and
-  removes the loss of fits toward each chunk's end.
-- Fixed wobble is slow in dense artifact stretches, 19 times stock
-  wobble's time per fit inside the event; its commit reports about the
-  same speed on simulated data. Conjecture: the joint refit of each new
-  spike with the spikes it overlaps grows with how many overlap.
+  in-pulse recall by 3.8. Per tetrode it removes the loss of fits toward
+  the chunks' ends. But most of the ground-truth units' added fits are
+  false, 92 % of them on six units whose fits were already 56 to 91 %
+  true, so F1 is unchanged or slightly lower. What it adds per tetrode is
+  mostly more of what the matcher already gets wrong, rather than spikes
+  it missed.
+- Fixed wobble is slow in dense artifact stretches because each new
+  spike re-places the spikes it overlaps. The cost grows much faster than
+  linearly with the number of spikes on the tetrode ("Matching time").
+  Caching template products saves about 60 % of the time with the same
+  output, leaving it about 17 times stock's. The fix's commit
+  (e5c4348c2) reports about the same speed as stock; outside the event
+  that holds here (4.0 s per 20 s against stock's 3.9 s).
 
 Not run: Track G's first stage again under the fixed matchers, which the
 agent suggested only for the record, and June's comparisons 1 to 3, whose
