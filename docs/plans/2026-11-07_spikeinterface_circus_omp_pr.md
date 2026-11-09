@@ -1,6 +1,6 @@
 ---
 title: A spikeinterface issue and PR for circus-omp selecting atoms it already holds
-updated: 2026-11-08
+updated: 2026-11-09
 ---
 
 # spikeinterface: circus-omp selects atoms it already holds
@@ -312,9 +312,10 @@ the median of the unit's accepted fits in that window of the current run.
 
 - Whether to share a chunk of TTM-003 with the issue, and when to file.
 - Whether the carry adopts a fixed matcher. It is a pipeline default. On
-  2026-11-08 I pinned the LocOMP fix, so new sorts use it; whether its
-  sortings of the two recordings replace their `main` waits for step 3's
-  comparison.
+  2026-11-08 I pinned the LocOMP fix, so new sorts use it. On 2026-11-09
+  I chose to keep circus-omp with the fix and make its sortings of the
+  two recordings their `main`; TTM-003-48H's follows once its run
+  finishes and is compared with its current `main`.
 - Whether to re-run the carry and the stages after it on TTM-003-48H. Its
   sorting is in use. It was sorted again with the fix on 2026-11-08
   (step 3).
@@ -323,7 +324,10 @@ On 2026-11-07 I adopted a guard in the carry as the interim measure, with
 a re-run of TTM-003-48H-2; it is described in `docs/sorting_pipeline.md`
 step 5. On 2026-11-08 the re-run became TTM-003-48H-2's
 `sortings_carry/main`, and the run without the guard was renamed
-`main_noguard`.
+`main_noguard`. On 2026-11-09 the guarded run was renamed
+`main_stockguard` and step 3's `locomp` became `main`. In step 3 and in
+"Until it is fixed", `main` and the run in `M` mean the guarded run, now
+in `main_stockguard`; the shared files are still in `M`.
 
 ## Until it is fixed
 

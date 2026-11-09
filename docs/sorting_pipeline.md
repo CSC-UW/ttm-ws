@@ -1,6 +1,6 @@
 ---
 title: Spike sorting pipeline for 48 h tetrode recordings
-updated: 2026-11-08
+updated: 2026-11-09
 status: needs_verification
 ---
 
@@ -503,11 +503,13 @@ keeps each unit's identity, and updating them slowly follows drift.
   before. One of the five, unit 2001 of TTM-003-48H-2, got a template 53
   times too large in window 37 and has no accepted fits in the last 29 h
   of that run, now `sortings_carry/main_noguard`. TTM-003-48H-2 sorted
-  again with the guard, its `sortings_carry/main` since 2026-11-08, has no
-  template change over 0.3 between windows, and unit 2001 has accepted
-  fits in every window from 13 to 95 in it
-  (`investigations/carry-large-amplitudes/`, "The guarded run"). Per unit
-  and window, the median amplitude of the accepted fits is 0.61 to 1.30
+  again with the guard, its `sortings_carry/main` from 2026-11-08 to
+  2026-11-09 and `main_stockguard` since, has no template change over
+  0.3 between windows, and unit 2001 has accepted fits in every window
+  from 13 to 95 in it (`investigations/carry-large-amplitudes/`, "The
+  guarded run"). TTM-003-48H-2 sorted with the guard and the fix in
+  step 2 has been its `sortings_carry/main` since 2026-11-09 ("The fixed
+  matcher" there). Per unit and window, the median amplitude of the accepted fits is 0.61 to 1.30
   (1st to 99th percentile, both recordings), so a fixed bound of 10 is 7.7
   to 16.5 times it and does not depend on the window's admission. Of the
   fits over 10 times that median, 96 % and 97 % are over 10; of the fits

@@ -42,8 +42,8 @@ standing for `investigations/carry-large-amplitudes/results`:
   `R/guard_run_clock.csv` and `R/guard_run_ccg.csv`;
 - `compare_runs.py 2026-11-03_09-01-38 main locomp R locomp_48h2
   main:19:2002 locomp:19:2002` (main being the guarded run, "The fixed
-  matcher"), which writes the files `guard_run.py` writes, with the prefix
-  `locomp_48h2`;
+  matcher"; the run names are those before 2026-11-09), which writes the
+  files `guard_run.py` writes, with the prefix `locomp_48h2`;
 - `compare_spikes.py 2026-11-03_09-01-38 main locomp R locomp_48h2`,
   which writes `R/locomp_48h2_chunk.csv`, `R/locomp_48h2_reasons.csv` and
   `R/locomp_48h2_isi.csv`;
@@ -425,11 +425,12 @@ guarded run became `sortings_carry/main`, and run main was renamed
 
 TTM-003-48H-2 was sorted a third time, starting on 2026-11-08, into
 `sortings_carry/locomp`. In this section main is the guarded run
-(`amp_guard` in "The guarded run"), now `sortings_carry/main`, and locomp
-is the new run. Locomp ran SpikeInterface 0.105.4 with the circus-omp fix
-(`docs/SETUP.md`, "Pinned packages"). Where "Terms" describes the stock
-matcher solving with a triangular factor whose rows were stored when each
-atom was selected, the fixed matcher, after each selection, re-fits the
+(`amp_guard` in "The guarded run"), `sortings_carry/main` until
+2026-11-09 and `main_stockguard` since, and locomp is the new run, which
+became `main` on 2026-11-09. Locomp ran SpikeInterface 0.105.4 with the
+circus-omp fix (`docs/SETUP.md`, "Pinned packages"). Where "Terms"
+describes the stock matcher solving with a triangular factor whose rows
+were stored when each atom was selected, the fixed matcher, after each selection, re-fits the
 selected atoms within the vicinity (`vicinity` 2, two template lengths)
 that share a wire with the new one, from a fresh factor of their overlaps
 and the current residual, with a least-squares solve when the atoms are
