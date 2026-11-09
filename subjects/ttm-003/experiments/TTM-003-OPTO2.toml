@@ -6,3 +6,7 @@ acquisition = "TTM3/2026-10-16_14-44-22"
 
 badChannels = ["CH2", "CH10", "CH12", "CH14", "CH16"]
 badTetrodes = ["TT14"]
+# ttm-emg's tetrodes (Graham Findlay, 2026-11-09): TT5, TT8 and TT12, on the
+# odd-channel half; TT1 and TT16 are on the even-channel half, whose tetrodes
+# failed together in TTM-003-48H (docs/developer_notes/bad_periods.md).
+emgTetrodes = ["TT5", "TT8", "TT12"]

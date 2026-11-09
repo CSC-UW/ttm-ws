@@ -19,6 +19,10 @@ novel_objects_start = "2026-11-04T09:00:00"
 novel_objects_end = "2026-11-04T14:00:00"
 badChannels = ["A1_CH22"]
 badTetrodes = []
+# ttm-emg's tetrodes (Graham Findlay, 2026-11-09): TT5, TT8 and TT12, on the
+# odd-channel half; TT1 and TT16 are on the even-channel half, whose tetrodes
+# failed together in TTM-003-48H (docs/developer_notes/bad_periods.md).
+emgTetrodes = ["TT5", "TT8", "TT12"]
 
 [[observations]]
 date = "2026-11-05"
