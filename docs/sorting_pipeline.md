@@ -23,6 +23,11 @@ sustained responder keeps firing through the pulse.
 - Tetrodes are TT1 to TT16. Channels keep their acquisition names (CH1
   to CH64; TT1 is CH34, CH36, CH38, CH40). A sorting's `group` property
   is the tetrode index from 0 (group 0 is TT1).
+- Sortings: since 2026-11-09 each recording's `sortings_carry/main` is
+  its run with the guard (step 5) and the circus-omp fix (step 5.2).
+  Counts below from TTM-003-48H's and TTM-003-48H-2's sortings were made
+  on earlier runs, mostly the first (now `main_noguard` in both), unless
+  the passage says otherwise; the linked studies name the run.
 - Manifest: the per-recording TOML file in `subjects/<id>/experiments/`
   that names the session and lists its bad channels and tetrodes, the
   light schedule, and the experimenter's observations.
@@ -507,9 +512,10 @@ keeps each unit's identity, and updating them slowly follows drift.
   2026-11-09 and `main_stockguard` since, has no template change over
   0.3 between windows, and unit 2001 has accepted fits in every window
   from 13 to 95 in it (`investigations/carry-large-amplitudes/`, "The
-  guarded run"). TTM-003-48H-2 sorted with the guard and the fix in
-  step 2 has been its `sortings_carry/main` since 2026-11-09 ("The fixed
-  matcher" there). Per unit and window, the median amplitude of the accepted fits is 0.61 to 1.30
+  guarded run"). Both recordings sorted with the guard and the fix in
+  step 2 have been their `sortings_carry/main` since 2026-11-09 ("The
+  fixed matcher" and "TTM-003-48H with the fixed matcher" there). Per
+  unit and window, the median amplitude of the accepted fits is 0.61 to 1.30
   (1st to 99th percentile, both recordings), so a fixed bound of 10 is 7.7
   to 16.5 times it and does not depend on the window's admission. Of the
   fits over 10 times that median, 96 % and 97 % are over 10; of the fits
@@ -861,12 +867,14 @@ Chosen when the stage was written (2026-11-05), not yet reviewed:
   sd_ratio, all but snr over the periods above,
   plus the four all-spike PC metrics. sd_ratio takes its noise as above
   (`docs/plans/2026-11-04_spikeinterface_pc_metrics_pr.md`, item 5).
-- On TTM-003-48H the analyzer holds 76 units: the 61 sorted units
-  (138.7 M spikes) and 15 multi-unit units (on TT1 to TT13, TT15 and
-  TT16; 7.85 M events), 146.5 M spikes in all. On TTM-003-48H-2 it holds
-  69: the 56 sorted units (131.6 M spikes) and 13 multi-unit units (on
-  TT1, TT2, TT4 to TT12, TT15 and TT16; 6.16 M events), 137.7 M in all.
-  The analyzers are 1.2 and 1.1 GB.
+- On TTM-003-48H the analyzer holds 75 units: the 60 sorted units
+  (147.3 M spikes) and 15 multi-unit units (on TT1 to TT13, TT15 and
+  TT16; 10.99 M events), 158.3 M spikes in all. On TTM-003-48H-2 it
+  holds 68: the 55 sorted units (137.2 M spikes) and 13 multi-unit units
+  (on TT1, TT2, TT4 to TT12, TT15 and TT16; 7.67 M events), 144.8 M in
+  all. The analyzers are 1.3 and 1.2 GB. Those of the recordings' first
+  runs, now `main_noguard`, hold 76 and 69 units, 146.5 M and 137.7 M
+  spikes.
 - Built before the rejected fits joined the multi-unit units, with 48
   jobs on a shared machine, the TTM-003-48H noise levels took 10 min,
   the multi-unit events 12 min, the all-spike PC metrics 28 min and the

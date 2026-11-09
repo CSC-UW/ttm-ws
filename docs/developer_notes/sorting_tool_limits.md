@@ -1,6 +1,6 @@
 ---
 title: Limits of the sorting tools on tetrode data
-updated: 2026-10-22
+updated: 2026-11-09
 ---
 
 Facts about the sorters and SpikeInterface that shaped the pipeline, each
@@ -30,6 +30,13 @@ with the record that established it. They hold on any machine.
   `.zattrs` (4.9 GB). `ttm.spikeinterface.convert_recording` strips it
   (`packages/ttm/tests/test_convert_provenance.py`); upstream #4885 strips
   the top level only.
+- A SortingAnalyzer saved as Zarr stores its recording as a path relative
+  to the analyzer folder (the `recording` array, `relative_paths` true).
+  Moving the analyzer without its recording breaks the link:
+  `has_recording()` is then False. On 2026-11-09 the `main_noguard`
+  analyzers of TTM-003-48H and TTM-003-48H-2, built in `main/` with
+  `../binary`, had that one path rewritten to `../../main/binary`, the
+  form the analyzers built in other run folders already store.
 - Kilosort4's final clustering allocates a dense (spikes by clusters)
   tensor, about 42 GiB for one tetrode's 48 h, which does not fit a 32 GB
   GPU. The `kilosort` fork pin chunks it (`clustering_chunk_size`, default

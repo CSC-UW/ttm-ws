@@ -314,11 +314,11 @@ the median of the unit's accepted fits in that window of the current run.
 - Whether the carry adopts a fixed matcher. It is a pipeline default. On
   2026-11-08 I pinned the LocOMP fix, so new sorts use it. On 2026-11-09
   I chose to keep circus-omp with the fix and make its sortings of the
-  two recordings their `main`; TTM-003-48H's follows once its run
-  finishes and is compared with its current `main`.
+  two recordings their `main`, which they became the same day.
 - Whether to re-run the carry and the stages after it on TTM-003-48H. Its
   sorting is in use. It was sorted again with the fix on 2026-11-08
-  (step 3).
+  (step 3), and that run became its `main` on 2026-11-09; the run before
+  is `main_noguard`.
 
 On 2026-11-07 I adopted a guard in the carry as the interim measure, with
 a re-run of TTM-003-48H-2; it is described in `docs/sorting_pipeline.md`
