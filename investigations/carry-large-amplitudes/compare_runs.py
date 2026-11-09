@@ -78,12 +78,12 @@ def banks(run):
 
 
 def log_rows(run):
-    pat = re.compile(r"w(\d+): .* fits(?: \((\d+) guarded\))?; .* match ([\d.]+) min, total ([\d.]+) min")
+    pat = re.compile(r"w(\d+): .* fits(?: \(([\d,]+) guarded\))?; .* match ([\d.]+) min, total ([\d.]+) min")
     rows = {}
     for line in pathlib.Path(f"{B}/{run}/ttm-sort.log").read_text().splitlines():
         m = pat.search(line)
         if m:
-            rows[int(m[1])] = (int(m[2]) if m[2] else 0, float(m[3]), float(m[4]))
+            rows[int(m[1])] = (int(m[2].replace(",", "")) if m[2] else 0, float(m[3]), float(m[4]))
     return rows
 
 
