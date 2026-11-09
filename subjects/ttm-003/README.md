@@ -96,6 +96,13 @@ the new store's per-window values correlate at r = 0.9998 or more in
 each window; the largest absolute difference is 0.31, where the October
 store's is 0.19 against its own recomputation.
 
+`viz_bundle/` was rebuilt on 2026-11-09 with `ttm-viz-bundle
+--sortings-subdir sortings_carry --sorting main --sorting-folder sorting
+--overwrite`: its `spikes.parquet` now holds the 147.31 M spikes of the
+60 units in `main/sorting` (multi-unit units are in `main/sorting_mua`
+and not in the bundle). The 2026-11-04 bundle's came from the run that
+is now `main_noguard` (138.68 M spikes, 61 units).
+
 The June TTM-001 production pipeline ran unchanged on it as the baseline
 (`mp_baseline.py`, 2026-10-22 to 23, 12.4 h in all: materialise 0.77 h
 for the 1.33 TB binary, seed and carry-forward 6.8 h, peaks 0.07 h,
