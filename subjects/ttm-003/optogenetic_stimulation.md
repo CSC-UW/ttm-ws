@@ -1,6 +1,6 @@
 ---
-title: TTM-003 optogenetic stimulation (2026-10-16 and the two 48 h recordings)
-updated: 2026-11-05
+title: TTM-003 optogenetic stimulation (2026-10-16, the two 48 h recordings and the SD recording)
+updated: 2026-11-10
 ---
 
 # TTM-003 optogenetic stimulation
@@ -121,3 +121,14 @@ November 3, except one interval of 1061 s between trains 87 and 88
 November 5. No `not_delivered` window is entered, so all 145 trains count
 as delivered; whether the light reached the animal has not been checked,
 as it was for TTM-003-48H's train 24 with `opto_blocks.py`.
+
+## The sleep deprivation recording (2026-11-07_09-29-59)
+
+No hand log. It has no entry in `stimulation_log.toml`, which lists
+trains: its pulses come singly, at least 2 s apart. Laser pulses on TTL
+line 1 (20 ms) and shams on line 3 (10 ms) ran in the recording's first
+and last hour (`scripts/sd_events.py`,
+`results/sd_events_2026-11-07_09-29-59.*` and the `TTM-003-SD1`
+manifest). The laser power was 0.14 mW (experimenter, 2026-11-10), less
+than half the second 48 h recording's 0.3 mW; the laser level is not
+recorded here.

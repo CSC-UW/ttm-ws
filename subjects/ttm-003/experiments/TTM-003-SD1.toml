@@ -9,9 +9,9 @@
 # 10:30:16 and again, in the same order and spacing, from 13:31:18 to
 # 14:31:02, at least 2 s apart. Line 1 is the laser and line 3 the sham,
 # and the 20 ms pulses were intended (Graham Findlay, 2026-11-07): shorter
-# than the protocol's, which repeated TTM-003-48H-2's pulse. The power was
-# lower than TTM-003-48H-2's 0.3 mW, about 0.2 mW (to be confirmed with the
-# experimenter). Multi-unit threshold crossings dip to 0.88 of their rate
+# than the protocol's, which repeated TTM-003-48H-2's pulse. The laser power
+# was 0.14 mW (experimenter, 2026-11-10), lower than TTM-003-48H-2's 0.3 mW.
+# Multi-unit threshold crossings dip to 0.88 of their rate
 # before onset from 10 to 50 ms after line 1 onsets and do not change after
 # line 3 onsets. Lights on at 08:53 and off at 20:53 as for TTM-003-48H-2
 # (Graham Findlay, 2026-11-07). The sleep deprivation's start and end are not
