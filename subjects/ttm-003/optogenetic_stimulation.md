@@ -131,4 +131,6 @@ and last hour (`scripts/sd_events.py`,
 `results/sd_events_2026-11-07_09-29-59.*` and the `TTM-003-SD1`
 manifest). The laser power was 0.14 mW (experimenter, 2026-11-10), less
 than half the second 48 h recording's 0.3 mW; the laser level is not
-recorded here.
+recorded here. From 09:00 to 09:30, before the recording started, the
+experimenter tested pulse levels (experimenter, 2026-11-10); those
+pulses are not in the recording.

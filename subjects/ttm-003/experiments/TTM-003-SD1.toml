@@ -15,9 +15,14 @@
 # Multi-unit threshold crossings dip to 0.88 of their rate
 # before onset from 10 to 50 ms after line 1 onsets and do not change after
 # line 3 onsets. Lights on at 08:53 and off at 20:53 as for TTM-003-48H-2
-# (Graham Findlay, 2026-11-07). The sleep deprivation's start and end are not
-# entered until the experimenter confirms them; the stimulation ran about
-# 30 min later than the protocol's 09:00 to 14:00. A1_CH22 (TT15) is carried
+# (Graham Findlay, 2026-11-07). The sleep deprivation ran from 09:00 to
+# 14:30 (experimenter, 2026-11-10), against the protocol's 09:00 to 14:00;
+# the method, novel objects in the protocol, was not restated. From 09:00 to
+# 09:30, before the recording started, the experimenter tested pulse levels
+# (not recorded). The recording runs from 09:30:20 to 14:32:08, so it
+# starts 30 min into the deprivation and ends 2 min after it, and the
+# second pulse window ends at 14:31:02, a minute after it.
+# A1_CH22 (TT15) is carried
 # over from TTM-003-48H-2 and was not re-checked with scripts/channel_qc.py
 # on this recording.
 session = "2026-11-07_09-29-59"
@@ -25,6 +30,8 @@ acquisition = "TTM3/2026-11-07_09-29-59"
 
 lightsOn = ["2026-11-07T08:53:00"]
 lightsOff = ["2026-11-07T20:53:00"]
+novel_objects_start = "2026-11-07T09:00:00"
+novel_objects_end = "2026-11-07T14:30:00"
 badChannels = ["A1_CH22"]
 badTetrodes = []
 # ttm-emg's tetrodes (Graham Findlay, 2026-11-09): TT5, TT8 and TT12, on the

@@ -273,9 +273,15 @@ same Channel Map as the second 48 h recording. Laser pulses (TTL line 1,
 20 ms, 0.14 mW) and shams (line 3, 10 ms) ran in its first and last hour
 (the manifest, `optogenetic_stimulation.md`, `scripts/sd_events.py`);
 `results/laser_pulses_2026-11-07_09-29-59.csv` holds the 960 laser
-pulses, in seconds from the first sample. The sleep deprivation's start
-and end are not in the manifest, so the SWA and EMG figures do not draw
-it.
+pulses, in seconds from the first sample. The sleep deprivation ran from
+09:00 to 14:30 (experimenter, 2026-11-10), against 09:00 to 14:00 in the
+protocol (`docs/plans/2026-11-06_sd_first_last_hour_stimulation.md`),
+and from 09:00 to 09:30, before the recording started, the experimenter
+tested pulse levels. The recording runs from 09:30:20 to 14:32:08, so
+the first pulse window (09:30:32 to 10:30:16) lies 0.5 to 1.5 h into
+the deprivation, after the test pulses, and the second (13:31:18 to
+14:31:02) covers its last hour, where the protocol put the windows in
+its first and last hour. The SWA and EMG figures draw the deprivation.
 
 Steps 1 to 5 of `docs/pipeline.md`, with `ttm-bad-periods` after step 2,
 ran on 2026-11-10. `ttm-convert` wrote the blosc-zstd store in 3.7 min of
