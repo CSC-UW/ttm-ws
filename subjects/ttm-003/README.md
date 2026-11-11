@@ -1,6 +1,6 @@
 ---
 title: Subject TTM-003
-updated: 2026-11-10
+updated: 2026-11-11
 ---
 
 # TTM-003
@@ -273,8 +273,9 @@ same Channel Map as the second 48 h recording. Laser pulses (TTL line 1,
 20 ms, 0.14 mW) and shams (line 3, 10 ms) ran in its first and last hour
 (the manifest, `optogenetic_stimulation.md`, `scripts/sd_events.py`);
 `results/laser_pulses_2026-11-07_09-29-59.csv` holds the 960 laser
-pulses, in seconds from the first sample. The sleep deprivation ran from
-09:00 to 14:30 (experimenter, 2026-11-10), against 09:00 to 14:00 in the
+pulses, in seconds from the first sample. The sleep deprivation, with
+novel objects, ran from 09:00 to 14:30 (experimenter, 2026-11-10 and
+2026-11-11), against 09:00 to 14:00 in the
 protocol (`docs/plans/2026-11-06_sd_first_last_hour_stimulation.md`),
 and from 09:00 to 09:30, before the recording started, the experimenter
 tested pulse levels. The recording runs from 09:30:20 to 14:32:08, so
