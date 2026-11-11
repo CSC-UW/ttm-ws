@@ -1,6 +1,6 @@
 ---
 title: Subject TTM-003
-updated: 2026-11-09
+updated: 2026-11-10
 ---
 
 # TTM-003
@@ -264,3 +264,42 @@ has not yet checked the others.
 ratio 1.712), repairing three timestamp glitches (at samples 757,632,230,
 2,368,244,966 and 3,978,857,702; `slice_table.csv`). Three 1 s stretches of
 the store (start, middle, end) equal the acquisition's samples.
+
+## The sleep deprivation recording
+
+`TTM-003-SD1` (`2026-11-07_09-29-59`, 5.03 h) holds only recording2 of
+experiment1. Its `settings.xml` was uploaded on 2026-11-10, with the
+same Channel Map as the second 48 h recording. Laser pulses (TTL line 1,
+20 ms, 0.14 mW) and shams (line 3, 10 ms) ran in its first and last hour
+(the manifest, `optogenetic_stimulation.md`, `scripts/sd_events.py`);
+`results/laser_pulses_2026-11-07_09-29-59.csv` holds the 960 laser
+pulses, in seconds from the first sample. The sleep deprivation's start
+and end are not in the manifest, so the SWA and EMG figures do not draw
+it.
+
+Steps 1 to 5 of `docs/pipeline.md`, with `ttm-bad-periods` after step 2,
+ran on 2026-11-10. `ttm-convert` wrote the blosc-zstd store in 3.7 min of
+wall time (42.4 GB, ratio 1.641, no timestamp glitches). Three 1 s
+stretches of the store (start, middle, end) equal the acquisition's
+samples, and its time vector is the sample index over 30 kHz to within
+0.5 us, the same time base as the pulse table. `ttm-bad-periods` flags
+one to four 3 s intervals per tetrode, 12 s at most (TT13).
+`ttm-make-lfp --subsample 125`, `ttm-swa all` and `ttm-emg --full` (TT5,
+TT8 and TT12) followed; the 30 min EMG check was skipped, as its window
+starts 10 h in.
+
+`ttm-sort all --pulses results/laser_pulses_2026-11-07_09-29-59.csv
+--no-pulse-relax`, with the circus-omp fix and the amplitude guard (the
+stages and terms are in `docs/sorting_pipeline.md`), took 2.98 h of wall
+time at 33.7 GB peak memory: the preprocessed binary 8.4 min with its
+wire timing, the MountainSort5 seed sort of window 0 17 min, the carry
+2.2 h over eleven 30 min windows (the last 1.8 min long) and the
+analyzer stage 21 min (noise levels, multi-unit events, PC metrics and
+the SortingAnalyzer, which took 8.1 min of it). The seed sort found 51
+units, 46 with an SNR of 5 or more and at least 100 spikes, and 39 after
+merging at cosine 0.95. The carry re-seeds every 12 windows, so with 11
+windows every unit comes from the seed sort of window 0. The amplitude
+guard reset 2,488 fits with an amplitude over 10 to 1 (1,493 in window
+2, 951 in window 7, 44 in window 4). The sorting has 11,122,108 spikes in
+39 units on 15 tetrodes; TT3 has none. The analyzer adds one multi-unit
+unit on each of those tetrodes (428,090 spikes), 54 units in all.
