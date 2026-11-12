@@ -1,6 +1,6 @@
 ---
 title: Data products of a 48 h tetrode recording
-updated: 2026-11-05
+updated: 2026-11-11
 ---
 
 # Data products
@@ -42,6 +42,7 @@ flowchart LR
         ST["<b>slice table</b><br/>CSV<br/>under 1 KB<br/>ttm-convert"]:::keep
         LFP["<b>LFP, 625 Hz</b><br/>Zarr, float32, blosc-zstd<br/>21 GB<br/>ttm-make-lfp"]:::keep
         LFP125["<b>LFP, 125 Hz, 16 leads</b><br/>Zarr, float32, blosc-zstd<br/>1.1 GB<br/>ttm-make-lfp"]:::keep
+        IMU["<b>IMU, 100 Hz</b><br/>Zarr, int16 counts, blosc-lz4<br/>249 MB<br/>ttm-imu"]:::keep
         BP["<b>bad periods</b><br/>CSV, JSON, npz cache<br/>0.2 MB, 2 GB<br/>ttm-bad-periods"]:::keep
         GBIN["<b>global-median binary</b><br/>binary, float32<br/>1.3 TB<br/>mp_baseline.py"]:::temp
     end
@@ -50,7 +51,8 @@ flowchart LR
         PAR["<b>experiment params</b><br/>JSON<br/>2 KB<br/>ttm-experiment-params"]:::keep
         SWA["<b>delta, band powers</b><br/>Zarr, float32, blosc-lz4<br/>1.1 GB<br/>ttm-swa"]:::keep
         EMG["<b>synthetic EMG</b><br/>Zarr, float64, blosc-lz4<br/>42 MB<br/>ttm-emg"]:::keep
-        FIG["<b>figures</b><br/>PNG<br/>160 MB<br/>ttm-swa, ttm-emg"]:::temp
+        IMUMV["<b>head movement</b><br/>Zarr, float32, blosc-lz4<br/>24 MB<br/>ttm-imu"]:::keep
+        FIG["<b>figures</b><br/>PNG<br/>160 MB<br/>ttm-swa, ttm-emg, ttm-imu"]:::temp
     end
 
     subgraph RUN["sorting run directory"]
@@ -85,6 +87,10 @@ flowchart LR
     SWA --> EMG
     SWA --> FIG
     EMG --> FIG
+    RAW --> IMU
+    ST --> IMU
+    IMU --> IMUMV
+    IMUMV --> FIG
     STORE --> BP
     MAN --> BP
     STORE --> GBIN
@@ -131,7 +137,9 @@ flowchart LR
 | LFP, 125 Hz, 16 leads | `<session>/<session>.lfp.125hz.zarr` | Zarr, float32 (uV), blosc-zstd | `ttm-make-lfp --subsample 125` | 625 Hz LFP | 1.1 GB | yes |
 | Delta, band powers | `<experiment>/delta.idelta.zarr`, `stft_bandpowers.zarr` | Zarr, float32, blosc-lz4 | `ttm-swa all` | 625 Hz LFP | 1.1 GB, 29 MB | yes |
 | Synthetic EMG | `<experiment>/synthetic_emg_methods.zarr` | Zarr, float64, blosc-lz4 | `ttm-emg --full` | store, slice table, delta | 42 MB | yes |
-| Figures | `<experiment>/figures/` | PNG | `ttm-swa plot`, `ttm-emg` | the above | 160 MB | regenerable |
+| IMU, 100 Hz | `<session>/<session>.imu.zarr` | Zarr, int16 counts with their scale (decoded to physical units), blosc-lz4 | `ttm-imu` | session's IMU stream, slice table | 249 MB | yes |
+| Head movement | `<experiment>/imu_movement.zarr` | Zarr, float32, 50 ms bins, blosc-lz4 | `ttm-imu` | IMU | 24 MB | yes |
+| Figures | `<experiment>/figures/` | PNG | `ttm-swa plot`, `ttm-emg`, `ttm-imu` | the above | 160 MB | regenerable |
 | Bad periods | `<session>/bad_periods/` | CSV table; JSON of its input and thresholds; npz cache of the scan | `ttm-bad-periods` | store (aligned median, lazily), manifest; or a binary | 0.2 MB table, 2 GB cache | the table yes; the cache only to rerun thresholds |
 | Global-median binary | `<session>/sortings_seed42_pcafix/mp_baseline/binary/` | binary, float32 (ADC counts) | `mp_baseline.py` | store | 1.3 TB | only while sortings made on it are in use; the pipeline no longer reads it |
 | Aligned-median binary | `<run>/binary/` | binary, int16 (ADC counts, rounded) | `ttm-sort binary` | store, manifest | about 660 GB | while its sorting is analysed or curated; 40 min to rewrite |

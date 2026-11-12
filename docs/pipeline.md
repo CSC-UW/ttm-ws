@@ -1,6 +1,6 @@
 ---
 title: Per-subject pipeline and command-line tools
-updated: 2026-11-09
+updated: 2026-11-11
 ---
 
 # Per-subject pipeline
@@ -18,13 +18,14 @@ environment. There is no default.
 | 3. LFP | `ttm-make-lfp [--subsample 125] [--check-plot]` | blosc-zstd store | `<session>.lfp.zarr` (625 Hz), `<session>.lfp.125hz.zarr` (tetrode leads) |
 | 4. SWA | `ttm-swa all` (or `inst`, `stft`, `plot`) | 625 Hz LFP, params | `delta.idelta.zarr`, `stft_bandpowers.zarr`, `figures/swa_*.png` |
 | 5. EMG | `ttm-emg --full` (default: 30 min window, plot only) | blosc-zstd store, `slice_table.csv`, `delta.idelta.zarr` | `synthetic_emg_methods.zarr`, `figures/emg_*.png` |
-| 6. Sort | `ttm-sort all [--pulses CSV] [--run NAME]` (steps and parameters in `docs/sorting_pipeline.md`; `ttm-sort analyzer` alone builds the analyzer of an exported sorting) | store, bad periods, laser pulses | `<session>/sortings_carry/<run>/`, its analyzer `analyzer.zarr` |
-| 7. Curate | `ttm-curation-manifest`, `ttm-fetch-bundle curation`, `ttm-curate` | analyzer + the recording it was sorted from | `curation_bundles/<sorting>.manifest.json` |
-| 8. View | `ttm-viz-bundle`, `ttm-fetch-bundle viz`, `ttm-loupe` | EMG, 125 Hz LFP, sorting | `<session>/viz_bundle/` |
+| 6. IMU | `ttm-imu` | the raw acquisition's IMU stream, `slice_table.csv`; EMG and SWA stores for the plots | `<session>.imu.zarr`, `imu_movement.zarr`, `figures/imu_*.png` |
+| 7. Sort | `ttm-sort all [--pulses CSV] [--run NAME]` (steps and parameters in `docs/sorting_pipeline.md`; `ttm-sort analyzer` alone builds the analyzer of an exported sorting) | store, bad periods, laser pulses | `<session>/sortings_carry/<run>/`, its analyzer `analyzer.zarr` |
+| 8. Curate | `ttm-curation-manifest`, `ttm-fetch-bundle curation`, `ttm-curate` | analyzer + the recording it was sorted from | `curation_bundles/<sorting>.manifest.json` |
+| 9. View | `ttm-viz-bundle`, `ttm-fetch-bundle viz`, `ttm-loupe` | EMG, 125 Hz LFP, sorting | `<session>/viz_bundle/` |
 
 `<session>` is `<data_root>/<session>/`, `<subject>/<experiment>` is
-`<data_root>/<subject>/<experiment>/`. Steps 1 to 6 run on the server; 7 and
-8 are hand-offs to a laptop. The library functions behind each step are in
+`<data_root>/<subject>/<experiment>/`. Steps 1 to 7 run on the server; 8 and
+9 are hand-offs to a laptop. The library functions behind each step are in
 `packages/ttm/README.md`. `docs/data_products.md` draws every product,
 what makes it and its size.
 
@@ -78,7 +79,32 @@ manifests name TT1, TT8 and TT16, and an experiment without
 `emgTetrodes` needs `--tetrodes`. Run it without `--full` first (a 30 min window 10 h in) to check
 the channels, then `--full` to write the store.
 
-## Curation (step 7)
+## IMU (step 6)
+
+`ttm-imu` reads the headstage IMU straight from the raw acquisition rather
+than through SpikeInterface, whose times for this stream are the sample
+counter divided by 100, starting from zero. The headstage's BNO055 records
+only its fused outputs, at 100 Hz: Euler angles, a quaternion, linear
+acceleration with gravity removed, the gravity vector, temperature and four
+calibration-status channels. There is no raw gyroscope, accelerometer or
+magnetometer channel. `<session>.imu.zarr` keeps every channel in physical
+units, stored as the recorded int16 counts with their scale (249 MB for
+TTM-003-48H), and flags quaternions that repeat the previous sample
+(`stale`, 4.8% of TTM-003-48H's samples). Sample times are the stream's
+counter fitted against its `timestamps.npy` and placed on the session
+timeline through the slice table, as the neural stream is.
+
+`imu_movement.zarr` holds two measures of head movement in 50 ms bins:
+angular speed (rad/s), the summed rotation between consecutive quaternions,
+and the RMS of linear acceleration about its 1 s running mean (m/s^2). The
+running mean removes a constant offset of about 0.1 m/s^2 seen in sleep.
+In TTM-003-48H both follow the synthetic EMG (Spearman 0.76 to 0.78 in 1 s
+bins, 0.90 to 0.91 in 60 s bins). The plots put them between EMG and SWA
+for the whole session and for the 10 min windows `ttm-emg` zooms to.
+`docs/developer_notes/imu.md` has the stream's timing, its stale samples
+and the open question about its calibration channels.
+
+## Curation (step 8)
 
 On the server, `ttm-curate` opens the selected experiment's chunk-tracked
 analyzer (`sortings_seed42_pcafix/tracked_48h/analyzer_clustered.zarr` by
