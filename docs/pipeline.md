@@ -21,7 +21,7 @@ environment. There is no default.
 | 6. IMU | `ttm-imu` | the raw acquisition's IMU stream, `slice_table.csv`; EMG and SWA stores for the plots | `<session>.imu.zarr`, `imu_movement.zarr`, `figures/imu_*.png` |
 | 7. Sort | `ttm-sort all [--pulses CSV] [--run NAME]` (steps and parameters in `docs/sorting_pipeline.md`; `ttm-sort analyzer` alone builds the analyzer of an exported sorting) | store, bad periods, laser pulses | `<session>/sortings_carry/<run>/`, its analyzer `analyzer.zarr` |
 | 8. Curate | `ttm-curation-manifest`, `ttm-fetch-bundle curation`, `ttm-curate` | analyzer + the recording it was sorted from | `curation_bundles/<sorting>.manifest.json` |
-| 9. View | `ttm-viz-bundle`, `ttm-fetch-bundle viz`, `ttm-loupe` | EMG, 125 Hz LFP, sorting | `<session>/viz_bundle/` |
+| 9. View | `ttm-viz-bundle [--no-imu]`, `ttm-fetch-bundle viz`, `ttm-loupe [--no-imu]` | EMG, IMU movement when `ttm-imu` has made it, 125 Hz LFP, sorting | `<session>/viz_bundle/` |
 
 `<session>` is `<data_root>/<session>/`, `<subject>/<experiment>` is
 `<data_root>/<subject>/<experiment>/`. Steps 1 to 7 run on the server; 8 and
@@ -146,10 +146,11 @@ The analyzer's persisted unit properties (`tier`, `tier_level`, `n_chunks`,
 list. The UnitRefine columns are an advisory ranking: sort by
 `unitrefine_neural_prob`, do not threshold at the 0.5 label.
 
-## Visualization (step 8)
+## Visualization (step 9)
 
-`ttm-viz-bundle` assembles `<session>/viz_bundle/`: the EMG store copied
-verbatim, the 125 Hz LFP re-exported as a plain xarray zarr (a
+`ttm-viz-bundle` assembles `<session>/viz_bundle/`: the EMG store and,
+when `ttm-imu` has made it and `--no-imu` is not given, the IMU movement
+store copied verbatim, the 125 Hz LFP re-exported as a plain xarray zarr (a
 SpikeInterface-saved zarr is not directly `xr.open_zarr`-able), the sorting
 flattened to `spikes.parquet` in session seconds (one `sample_index_to_time`
 pass over the whole spike vector), the loupe `state_definitions.json`, and a
@@ -162,7 +163,8 @@ ttm-loupe --data-dir /Volumes/Drive/ttm_nod_viz
 ```
 
 `ttm-loupe` needs only the `viz` extra: no SpikeInterface, no source
-recording, no server mounts. Panes: both EMG estimators, the 16 LFP leads
+recording, no server mounts. Panes: both EMG estimators, the two IMU movement measures when the bundle
+has them (`--no-imu` hides them), the 16 LFP leads
 coloured by tetrode with the Open Ephys "Classic" palette, and a single-pane
 raster with horizontal separators between tetrodes. Interval scoring uses
 the bundled state definitions.

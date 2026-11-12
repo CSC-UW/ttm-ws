@@ -118,6 +118,7 @@ flowchart LR
     AN --> CB
     CB --> CUR
     EMG --> VIZ
+    IMUMV --> VIZ
     LFP125 --> VIZ
     SORT --> VIZ
     VIZ -- "scored in ttm-loupe" --> HYP
@@ -150,7 +151,7 @@ flowchart LR
 | Sorting | `<run>/sorting/` | SpikeInterface folder (npy) | `ttm-sort export` | per-window spikes | 3.3 GB | yes |
 | Noise levels, multi-unit events, sorting with them | `<run>/noise_levels.csv`, `<run>/multi_unit/`, `<run>/sorting_mua/` | CSV; npz per window and CSV of cutoffs; SpikeInterface folder (npy) | `ttm-sort analyzer` | binary, sorting, bad periods | 3 KB, 0.2 GB, 3.4 GB | regenerable (10 min, 12 min and 1 min) |
 | SortingAnalyzer | `<run>/analyzer.zarr`, with `pc_metrics.csv` | Zarr, float32 (uV) | `ttm-sort analyzer` | binary, noise levels, sorting with the multi-unit units, bad periods | 1.2 GB | yes |
-| Viz bundle | `<session>/viz_bundle/` | Zarr, Parquet, JSON | `ttm-viz-bundle` | EMG, 125 Hz LFP, a sorting | 2.0 GB | regenerable |
+| Viz bundle | `<session>/viz_bundle/` | Zarr, Parquet, JSON | `ttm-viz-bundle` | EMG, head movement, 125 Hz LFP, a sorting | 2.0 GB | regenerable |
 | Investigation products | `<session>/sortings_seed42_pcafix/` (hybrids, arms, the first 6 h binaries, earlier sorts) | various | `investigations/` |  | 1.1 TB besides the two 48 h float32 binaries (global and aligned median, `mp_baseline/` and `mp_aligned/`, 1.3 TB each) | until the user decides |
 
 Not yet produced: the hypnogram (scored in `ttm-loupe`), quality
