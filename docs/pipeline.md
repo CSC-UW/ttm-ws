@@ -82,8 +82,9 @@ the channels, then `--full` to write the store.
 ## IMU (step 6)
 
 `ttm-imu` reads the headstage IMU straight from the raw acquisition rather
-than through SpikeInterface, whose times for this stream are the sample
-counter divided by 100, starting from zero. The headstage's BNO055 records
+than through SpikeInterface, which times this stream by its own sample
+numbers divided by 100, off its timestamps and off the session timeline.
+The headstage's BNO055 records
 only its fused outputs, at 100 Hz: Euler angles, a quaternion, linear
 acceleration with gravity removed, the gravity vector, temperature and four
 calibration-status channels. There is no raw gyroscope, accelerometer or
