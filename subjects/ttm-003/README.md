@@ -112,9 +112,13 @@ store. In all five the IMU's sample counter runs at 100 Hz against its
 timestamps to within 5 parts in 10^8, every timestamp lies between 1.05
 ms before and 4.31 ms after the counter's line, and the counter has no
 gaps. From 2.8% (TTM-003-SD1) to 4.9% (TTM-003-48H-2) of the quaternion
-samples repeat the previous one (`docs/developer_notes/imu.md`). This
-recording's `viz_bundle/` gained `imu_movement.zarr` from
-`ttm-viz-bundle` with the arguments above, without `--overwrite`.
+samples repeat the previous one (`docs/developer_notes/imu.md`). The viz
+bundles of this recording and of TTM-003-48H-2 gained
+`imu_movement.zarr` from `ttm-viz-bundle --sortings-subdir
+sortings_carry --sorting main --sorting-folder sorting`, the arguments
+each was built with, without `--overwrite`. TTM-003-SD1 had no bundle;
+one was built the same way on 2026-11-11 (186 MB, the 11,122,108 spikes
+of its 39 sorted units).
 
 The June TTM-001 production pipeline ran unchanged on it as the baseline
 (`mp_baseline.py`, 2026-10-22 to 23, 12.4 h in all: materialise 0.77 h
