@@ -83,27 +83,30 @@ the channels, then `--full` to write the store.
 
 `ttm-imu` reads the headstage IMU straight from the raw acquisition rather
 than through SpikeInterface, which times this stream by its own sample
-numbers divided by 100, off its timestamps and off the session timeline.
-The headstage's BNO055 records
-only its fused outputs, at 100 Hz: Euler angles, a quaternion, linear
-acceleration with gravity removed, the gravity vector, temperature and four
-calibration-status channels. There is no raw gyroscope, accelerometer or
-magnetometer channel. `<session>.imu.zarr` keeps every channel in physical
-units, stored as the recorded int16 counts with their scale (249 MB for
-TTM-003-48H), and flags quaternions that repeat the previous sample
-(`stale`, 4.8% of TTM-003-48H's samples). Sample times are the stream's
-counter fitted against its `timestamps.npy` and placed on the session
-timeline through the slice table, as the neural stream is.
+numbers divided by 100: 15 ms before its timestamps in TTM-003-48H, and not
+on the session timeline. The headstage's BNO055 records only its fused
+outputs, at 100 Hz: Euler angles, a quaternion, linear acceleration with
+gravity removed, the gravity vector, temperature and four calibration-status
+channels. There is no raw gyroscope, accelerometer or magnetometer channel.
+`<session>.imu.zarr` keeps every channel in physical units, stored as the
+recorded int16 counts with their scale (249 MB for TTM-003-48H), and flags
+quaternions that repeat the previous sample (`stale`, 4.8% of TTM-003-48H's
+samples). Sample times are the stream's counter fitted against its
+`timestamps.npy` and placed on the session timeline through the slice table,
+as the neural stream is.
 
 `imu_movement.zarr` holds two measures of head movement in 50 ms bins:
-angular speed (rad/s), the summed rotation between consecutive quaternions,
-and the RMS of linear acceleration about its 1 s running mean (m/s^2). The
-running mean removes a constant offset of about 0.1 m/s^2 seen in sleep.
-In TTM-003-48H both follow the synthetic EMG (Spearman 0.76 to 0.78 in 1 s
-bins, 0.90 to 0.91 in 60 s bins). The plots put them between EMG and SWA
-for the whole session and for the 10 min windows `ttm-emg` zooms to.
-`docs/developer_notes/imu.md` has the stream's timing, its stale samples
-and the open question about its calibration channels.
+angular speed (rad/s), the rotation between consecutive quaternions summed
+over the bin and divided by its duration, and the RMS of linear acceleration
+about its 1 s running mean (m/s^2). The running mean removes a constant
+offset of about 0.1 m/s^2 seen in sleep. In TTM-003-48H both follow the
+synthetic EMG's `per_window` estimator over the whole 48 h (Spearman 0.76
+for angular speed and 0.78 for linear acceleration in 1 s bins, 0.90 and
+0.91 in 60 s bins). The plots put them between EMG and SWA for the whole
+session and for the 10 min windows that `ttm-emg --full` zooms to: around
+the lowest and the highest EMG outside the deprivation, and the middle of
+the deprivation. `docs/developer_notes/imu.md` has the stream's timing, its
+stale samples and the open question about its calibration channels.
 
 ## Curation (step 8)
 

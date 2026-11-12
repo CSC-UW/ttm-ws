@@ -4,13 +4,17 @@ updated: 2026-11-11
 status: needs_verification
 ---
 
-Every TTM2 and TTM3 acquisition has a stream from the inertial measurement
-unit on the headstage, `Acquisition_Board-101.IMU_port_A`, written by the
-Acquisition Board plugin 2.0.0 (third-generation board, OEPS-6571
-headstage). TTM1's acquisitions have none. `ttm.imu` reads it and
-`ttm-imu` writes it to `<session>.imu.zarr`; this note records how the
-stream behaves. Numbers are from TTM-003-48H (`TTM3/2026-10-20_09-02-12`)
-unless another session is named.
+Every acquisition of subjects TTM-002 and TTM-003 (archive folders `TTM2/`
+and `TTM3/`) has a stream from the inertial measurement unit on the
+headstage, `Acquisition_Board-101.IMU_port_A`, written by the Open Ephys
+Acquisition Board plugin 2.0.0. The rig is a third-generation Open Ephys
+acquisition board with the OEPS-6571 headstage. TTM-001's acquisitions
+(`TTM1/`) have no such stream. `ttm.imu` reads it and `ttm-imu` writes it
+to `<session>.imu.zarr`; this note records how the stream behaves. Numbers
+are from TTM-003's 48 h recording, TTM-003-48H (acquisition
+`TTM3/2026-10-20_09-02-12`, manifest
+`subjects/ttm-003/experiments/TTM-003-48H.toml`), unless another recording
+is named.
 
 ## Channels
 
@@ -39,54 +43,67 @@ quaternion has the finest resolution: one count is a rotation of about
 timestamps differ by 5.2 to 14.6 ms (0.1 and 99.9 percentiles) instead of
 10 ms. `sample_numbers.npy` is the IMU's own counter and has no gaps. A
 least-squares line through the timestamps against the counter gives
-100.00000004 Hz, and the timestamps sit 1.04 ms before to 4.31 ms after
-the line, with no drift across the 48 h. `ttm.imu` therefore times each
-sample by that line and places it on the session timeline through the
-slice table, the same mapping the neural stream gets:
-`t_start + (fitted timestamp - oe_t_start)`. The first IMU sample falls at
-session time 2.2 ms.
+100.00000004 Hz, every timestamp lies between 1.04 ms before and 4.31 ms
+after the line, and there is no drift across the 48 h. `ttm.imu` therefore
+times each sample by that line and places it on the session timeline the
+way the neural stream is placed. The slice table (`slice_table.csv`, one
+row per recorded segment) gives each segment's first neural timestamp,
+`oe_t_start`, and its start on the session timeline, `t_start`; a sample's
+session time is `t_start + (fitted timestamp - oe_t_start)`. The first IMU
+sample falls at session time 2.2 ms.
 
 SpikeInterface reads the stream
 (`read_openephys(folder, stream_name="Record Node 102#Acquisition_Board-101.IMU_port_A")`,
 gains equal to `bit_volts`), but times it by its sample numbers divided by
-100: 28.340 s for the first sample, whose timestamp is 28.355 s, against a
-first neural timestamp of 28.353 s. In TTM-003-SD1 the first sample's
-number over 100 is 21.6 ms before its timestamp. Neither is session time
-until the neural stream's first timestamp is subtracted.
+100: 28.340 s for the first sample, whose timestamp is 28.355 s, while the
+first neural timestamp is 28.353 s. In TTM-003-SD1, a 5 h recording made
+during sleep deprivation, the first sample's number over 100 is 21.6 ms
+before its timestamp. Neither the sample number over 100 nor the timestamp
+is session time until the mapping above is applied.
 
 ## Repeated quaternions
 
-4.8% of samples repeat the previous sample's quaternion exactly
-(`stale` in the store). 88% of these runs are a single sample, and the
-repeats recur every 5 samples (autocorrelation of the flag 0.39 at a lag
-of 5 samples and 0.32 at 10, below 0.14 at other lags up to 10), which
-puts lines at 20 and 40 Hz in the angular speed computed sample by
-sample. Runs of 2 to 46 samples also occur; some may be a head that is
-still to within the quaternion's resolution. The 50 ms bins of
-`imu_movement.zarr` sum the rotation between consecutive samples, so a
-single repeated sample adds nothing and the next step carries its
-rotation.
+4.8% of samples repeat the previous sample's quaternion exactly (`stale`
+in the store). The repeats come in runs: 88% of runs are a single sample,
+12% last 2 to 9 samples, and 381 runs last 10 to 46 samples. Single
+repeats recur every 5 samples (the flag's autocorrelation is 0.39 at a lag
+of 5 samples and 0.32 at 10, and below 0.14 at the other lags up to 10),
+which puts lines at 20 and 40 Hz in an angular speed computed sample by
+sample. Some of the longer runs may be a head that is still to within the
+quaternion's resolution. In `imu_movement.zarr` a bin's angular speed is
+the rotation between consecutive quaternions summed over the bin's five
+samples and divided by its 50 ms, so a single repeated sample adds nothing
+and the next step carries its rotation.
 
-## Linear acceleration offset
+## Linear acceleration and the synthetic EMG
 
-The 30 s windows used below as sleep-like are those in the top quarter of
-mean delta power across tetrodes (`delta.idelta.zarr`) and the bottom
-quarter of synthetic EMG (`per_window`), outside the deprivation (23.9 to
-29.0 h); active windows are the top tenth of EMG outside it. In the 759
-sleep-like windows the mean linear-acceleration vector has a median
-length of 0.099 m/s^2, against 0.108 m/s^2 for its fluctuation about that
-mean. A constant 0.1 m/s^2 is the size gravity would leak into the
-output through about 0.6 deg of error in the chip's tilt estimate. Raw RMS
-therefore overstates movement in sleep, and `imu_movement.zarr` takes the
-RMS about a 1 s running mean instead.
+The comparisons below use the synthetic EMG of `ttm-emg`, its
+`per_window` estimator: the mean pairwise correlation of 300 to 600 Hz
+activity across one channel on each of three tetrodes, high when the
+muscles of the head and neck are active. Sleep-like windows are the 30 s
+windows in the top quarter of mean delta power across tetrodes
+(`delta.idelta.zarr`, `ttm-swa`) and the bottom quarter of synthetic EMG;
+active windows are the top tenth of synthetic EMG. Both exclude 23.9 to
+29.0 h, which covers the sleep deprivation by novel objects (23.96 to
+28.96 h after the recording started).
+
+In the 759 sleep-like windows the mean linear-acceleration vector has a
+median length of 0.099 m/s^2, against a median RMS of 0.108 m/s^2 for the
+vector about that mean. Whatever its source, a constant offset that size
+inflates the RMS of a nearly still head, so `imu_movement.zarr` takes the
+RMS about a 1 s running mean instead. A guess at the source: 0.1 m/s^2 is
+what gravity would leak into the output through about 0.6 deg of error in
+the chip's tilt estimate.
 
 | measure | sleep-like median | active median | ratio |
 |---|---|---|---|
 | angular speed (rad/s) | 0.050 | 1.29 | 26 |
 | linear acceleration RMS about its 1 s mean (m/s^2) | 0.096 | 1.41 | 15 |
 
-Both follow the synthetic EMG: Spearman correlations 0.76 and 0.78 in 1 s
-bins, 0.84 and 0.85 in 10 s bins, 0.90 and 0.91 in 60 s bins.
+Over the whole 48 h, deprivation included, the Spearman correlation with
+the synthetic EMG is 0.76 for angular speed and 0.78 for linear
+acceleration RMS in 1 s bins, 0.84 and 0.85 in 10 s bins, and 0.90 and
+0.91 in 60 s bins.
 
 In the sleep-like windows the quaternion also carries an oscillation
 whose peak frequency varies from window to window between 2.6 and 3.9 Hz
@@ -100,34 +117,41 @@ respiratory signal.
 The plugin splits the BNO055's calibration status byte into four
 channels, taking bits `2i+1:2i` for channel `i` and naming channels 0 to 3
 Mag, Acc, Gyr and Sys
-([AcqBoardONI.cpp, lines 382 and 2055 to 2061](https://github.com/open-ephys-plugins/acquisition-board/blob/v2.0.0/Source/devices/oni/AcqBoardONI.cpp#L382)).
-That is the register layout in Bosch's datasheet (SYS bits 7:6, GYR 5:4,
-ACC 3:2, MAG 1:0). The byte reaches the plugin from the board's firmware,
-whose source is not public. The ONIX BNO055 device page
+([AcqBoardONI.cpp line 382](https://github.com/open-ephys-plugins/acquisition-board/blob/v2.0.0/Source/devices/oni/AcqBoardONI.cpp#L382)
+for the names,
+[lines 2055 to 2061](https://github.com/open-ephys-plugins/acquisition-board/blob/v2.0.0/Source/devices/oni/AcqBoardONI.cpp#L2055-L2061)
+for the bits). That is the register layout in Bosch's datasheet (SYS bits
+7:6, GYR 5:4, ACC 3:2, MAG 1:0). The byte reaches the plugin from the
+board's firmware, whose source is not public. ONIX, Open Ephys's other
+acquisition system, documents the same BNO055 device
 ([bno055.rst](https://github.com/open-ephys/onix-docs/blob/2c71c5a/source/Hardware%20Guide/Datasheets/bno055.rst))
-lists the fields in the reverse order, which may only be a matter of how
-the list is drawn.
+and lists the four fields in the reverse order, which may only be a matter
+of how the list is drawn.
 
 The recorded values do not fit the labels. Cal-Acc is 3 and Cal-Gyr is 0
 at every sample of the 48 h, from the first. According to Bosch the
-gyroscope calibrates after a few seconds in one stable position and the
+gyroscope calibrates after a few seconds in one stable position, and the
 accelerometer needs six stable positions, one with each axis
-perpendicular to gravity. A mouse that sleeps for hours gives the
-gyroscope that, and cannot give the accelerometer six positions. The values
-would fit the two labels exchanged; that is conjecture. Cal-Mag is 3 in
-94% of the seconds in the top tenth of angular speed, 4% of those in the
-stillest quarter, and 97% of the time during the deprivation. Cal-Sys is
-low when Cal-Mag is low (0 whenever Cal-Mag is 0, and in 73% of the
-samples where Cal-Mag is 1), and the data do not show whether those two
-are exchanged as well.
+perpendicular to gravity. The following is conjecture: a mouse that
+sleeps for hours keeps its head still long enough for the gyroscope, and
+cannot turn the headstage through six positions for the accelerometer,
+so the values would fit the two labels exchanged. Bosch's note that the
+accelerometer is factory calibrated (below) could explain Cal-Acc reading
+3 from the start, but not a gyroscope that never calibrates.
+
+Cal-Mag is 3 in 94% of the seconds in the top tenth of angular speed, 4%
+of those in the stillest quarter, and 97% of the time from 23.9 to 29.0 h.
+Cal-Sys is 0 whenever Cal-Mag is 0 and in 73% of the samples where
+Cal-Mag is 1. The data do not show whether Mag and Sys are exchanged as
+well.
 
 The chip calibrates continuously in the background, which cannot be
 turned off, and Bosch's calibration steps apply after every power-on
 reset. The plugin's source has no code that reads, saves or restores the
-calibration offsets. According to the ONIX
-firmware's documentation the chip runs in NDOF mode (full fusion with
-the magnetometer); that the third-generation board does the same is an
-inference from the identical frame. The Open Ephys wiki's
+calibration offsets. According to ONIX's documentation of the device's
+firmware, the chip runs in NDOF mode (full fusion with the magnetometer);
+that the third-generation board does the same is an inference from its
+identical frame layout, scales and rate. The Open Ephys wiki's
 [IMU-Data page](https://github.com/open-ephys/wiki/wiki/IMU-Data) quotes
 Bosch: the accelerometer is factory calibrated, so calibrating it is not
 mandatory; the magnetometer must be calibrated after every power-on,
