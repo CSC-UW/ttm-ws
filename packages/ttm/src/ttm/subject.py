@@ -192,6 +192,16 @@ class Experiment:
     def emg_path(self) -> pathlib.Path:
         return self.experiment_dir / "synthetic_emg_methods.zarr"
 
+    @property
+    def imu_path(self) -> pathlib.Path:
+        """Headstage IMU, every channel at 100 Hz on the session timeline (``ttm-imu``)."""
+        return self.session_dir / f"{self.session}.imu.zarr"
+
+    @property
+    def imu_movement_path(self) -> pathlib.Path:
+        """Angular speed and linear-acceleration RMS in 50 ms bins (``ttm-imu``)."""
+        return self.experiment_dir / "imu_movement.zarr"
+
     def sorting_dir(self, sorting: str, subdir: str = "sortings_seed42_pcafix") -> pathlib.Path:
         return self.session_dir / subdir / sorting
 
