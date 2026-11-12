@@ -103,6 +103,19 @@ store's is 0.19 against its own recomputation.
 and not in the bundle). The 2026-11-04 bundle's came from the run that
 is now `main_noguard` (138.68 M spikes, 61 units).
 
+`ttm-imu` (`docs/pipeline.md`, step 6) ran on 2026-11-11 on this
+recording and on TTM-003-48H-2, TTM-003-OPTO1, TTM-003-OPTO2 and
+TTM-003-SD1, writing each session's `<session>.imu.zarr`, each
+experiment's `imu_movement.zarr` and the `imu_*` figures; the two OPTO
+figures have no EMG or SWA panels, since those recordings have neither
+store. In all five the IMU's sample counter runs at 100 Hz against its
+timestamps to within 5 parts in 10^8, every timestamp lies between 1.05
+ms before and 4.31 ms after the counter's line, and the counter has no
+gaps. From 2.8% (TTM-003-SD1) to 4.9% (TTM-003-48H-2) of the quaternion
+samples repeat the previous one (`docs/developer_notes/imu.md`). This
+recording's `viz_bundle/` gained `imu_movement.zarr` from
+`ttm-viz-bundle` with the arguments above, without `--overwrite`.
+
 The June TTM-001 production pipeline ran unchanged on it as the baseline
 (`mp_baseline.py`, 2026-10-22 to 23, 12.4 h in all: materialise 0.77 h
 for the 1.33 TB binary, seed and carry-forward 6.8 h, peaks 0.07 h,
