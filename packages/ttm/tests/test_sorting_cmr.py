@@ -64,3 +64,17 @@ def test_quantize_int16_rounds_and_clips() -> None:
     assert q.get_dtype() == np.int16
     got = q.get_traces()[:, 0].tolist()
     assert got == [1, 2, -1, -2, 2, 32767, -32768, 32767]
+
+
+def test_freq_max_none_is_highpass_only() -> None:
+    t = np.arange(int(FS * 0.5)) / FS
+    tone = (np.sin(2 * np.pi * 10000.0 * t) + np.sin(2 * np.pi * 50.0 * t)).astype("float32")
+    rec = si.NumpyRecording(np.repeat(tone[:, None], 4, axis=1), sampling_frequency=FS)
+    rec.set_property("group", np.zeros(4, int))
+    mid = slice(3000, -3000)
+    hp = preprocess_for_sorting(rec, cmr="none", freq_max=None).get_traces()[mid, 0]
+    bp = preprocess_for_sorting(rec, cmr="none").get_traces()[mid, 0]
+    hi = np.sin(2 * np.pi * 10000.0 * t[mid])
+    assert abs(np.dot(hp, hi) / np.dot(hi, hi) - 1) < 0.01
+    assert abs(np.dot(bp, hi) / np.dot(hi, hi)) < 0.01
+    assert np.std(hp - hi) < 0.01

@@ -2,9 +2,10 @@
 
 Stages, each resumable, in ``<session>/sortings_carry/<run>/``:
 
-  binary    bandpass and aligned median reference (``preprocess_for_sorting`` defaults), rounded to
-            int16 ADC counts (``quantize_int16``; ``--binary-dtype float32`` keeps float32) and
-            written to ``binary/``, its wire timing to ``wire_timing.npz``
+  binary    bandpass (``--freq-max none``: high-pass only) and aligned median reference
+            (``preprocess_for_sorting`` defaults), rounded to int16 ADC counts (``quantize_int16``;
+            ``--binary-dtype float32`` keeps float32) and written to ``binary/``, its wire timing to
+            ``wire_timing.npz``
   seed      MountainSort5 on window 0 (``seed_sort/``), the starting bank ``bank0.npz``, and the
             whitening ``whitening.npz``
   carry     the windows (``carry/spikes_wNN.npz``, ``bank_wNN.npz``), re-seed sorts in ``reseed_sorts/``
@@ -48,6 +49,10 @@ import numpy as np
 from ttm.cli._common import add_experiment_args, experiment_from_args, line_buffered
 
 
+def _freq_max(v: str) -> float | None:
+    return None if v.lower() == "none" else float(v)
+
+
 def _windows(spec: str | None):
     if spec is None:
         return None
@@ -82,6 +87,11 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--windows", default=None, help="carry only windows A-B (inclusive)")
     ap.add_argument("--binary-dtype", choices=["int16", "float32"], default="int16",
                     help="sample type of the binary stage's output")
+    ap.add_argument("--freq-max", type=_freq_max, default=6000.0,
+                    help="low-pass edge of the binary stage's filter in Hz, or none for the 300 Hz high-pass only")
+    ap.add_argument("--method", default=None,
+                    help="the carry's template matcher, a key of SpikeInterface's matching_methods "
+                         "(default: CarryParams)")
     ap.add_argument("--keep-bad-channels", action="store_true",
                     help="keep the manifest's badChannels and badTetrodes in the reference and the sort")
     ap.add_argument("--n-jobs", type=int, default=16)
@@ -106,7 +116,7 @@ def main(argv: list[str] | None = None) -> None:
     over = {"pulse_relax": False} if a.no_pulse_relax else {}
     if a.no_amp_guard:
         over["amp_guard"] = None
-    for key in ("pulse_relax_post_ms", "pulse_exclude_post_ms", "sustained_start_ms"):
+    for key in ("pulse_relax_post_ms", "pulse_exclude_post_ms", "sustained_start_ms", "method"):
         if getattr(a, key) is not None:
             over[key] = getattr(a, key)
     params = dataclasses.replace(cr.CarryParams(), **over)
@@ -133,6 +143,7 @@ def main(argv: list[str] | None = None) -> None:
         cr.write_run_info(run_dir / "carry_params.json", params, store=exp.store_path(), binary=binary,
                           dropped_channels=[str(c) for c in drop],
                           binary_dtype=a.binary_dtype if not a.binary else "as given",
+                          freq_max=a.freq_max if not a.binary else "as given",
                           bad_periods=bad_path, pulses=a.pulses, bank=bank_path, whitening=whitening,
                           reseed_sorts=a.reseed_sorts or run_dir / "reseed_sorts")
 
@@ -146,7 +157,7 @@ def main(argv: list[str] | None = None) -> None:
         np.savez(run_dir / "wire_timing.npz", **timing, channel_ids=np.asarray(raw.channel_ids).astype(str))
         cr.log(f"wire timing in {(time.time() - t0) / 60:.1f} min; windows filled from a neighbour: "
                f"{np.flatnonzero(timing['filled']).tolist()}")
-        pp = preprocess_for_sorting(raw, wire_timing=timing)
+        pp = preprocess_for_sorting(raw, wire_timing=timing, freq_max=a.freq_max)
         if a.binary_dtype == "int16":
             pp = quantize_int16(pp)
         t0 = time.time()

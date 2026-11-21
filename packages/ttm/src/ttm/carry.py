@@ -453,13 +453,16 @@ def guard_amplitudes(amps: np.ndarray, params: CarryParams) -> np.ndarray:
 
 
 def match_window(recording, bank: Bank, amplitudes: np.ndarray, params: CarryParams, *, n_jobs: int) -> np.ndarray:
-    """Spikes of every tetrode in ``recording`` (one window), each tetrode matched on its own."""
+    """Spikes of every tetrode in ``recording`` (one window), each tetrode matched on its own.
+
+    ``amplitudes`` (``amplitude_bounds``) are passed to circus-omp only; another ``params.method``
+    gets no bounds."""
     from spikeinterface.core.node_pipeline import run_node_pipeline
 
     from ttm.matching import PerGroupMatching
 
-    node = PerGroupMatching(recording, bank.templates(recording, params.nbefore), method=params.method,
-                            amplitudes=amplitudes)
+    kw = {"amplitudes": amplitudes} if params.method == "circus-omp" else {}
+    node = PerGroupMatching(recording, bank.templates(recording, params.nbefore), method=params.method, **kw)
     spikes = run_node_pipeline(recording, [node], {"n_jobs": n_jobs, "chunk_duration": "1s", "progress_bar": False},
                                job_name="per-tetrode matching", squeeze_output=True, names=["spikes"])
     node.clean()

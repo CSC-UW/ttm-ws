@@ -50,7 +50,7 @@ def preprocess_for_sorting(
     *,
     cmr: str = "global_aligned",
     freq_min: float = 300.0,
-    freq_max: float = 6000.0,
+    freq_max: float | None = 6000.0,
     dtype: str = "float32",
     wire_timing: dict | None = None,
     timing_window_s: float = 1800.0,
@@ -59,6 +59,9 @@ def preprocess_for_sorting(
     bad_channel_ids=None,
 ):
     """Bandpass + common median reference (full recording, lazy apart from the wire timing).
+
+    ``freq_max=None`` high-passes at ``freq_min`` with no low-pass (same Butterworth order, zero
+    phase and margin as the bandpass).
 
     ``bad_channel_ids`` are removed first, so they are neither in the median nor in the output
     (``bad_channel_ids`` resolves an experiment's bad channels and tetrodes to ids).
@@ -83,9 +86,10 @@ def preprocess_for_sorting(
     """
     if bad_channel_ids is not None and len(bad_channel_ids):
         recording = recording.remove_channels(list(bad_channel_ids))
-    rec_f = spre.bandpass_filter(
-        recording, freq_min=freq_min, freq_max=freq_max, dtype=dtype
-    )
+    if freq_max is None:
+        rec_f = spre.highpass_filter(recording, freq_min=freq_min, dtype=dtype)
+    else:
+        rec_f = spre.bandpass_filter(recording, freq_min=freq_min, freq_max=freq_max, dtype=dtype)
     if cmr == "none":
         return rec_f
     if cmr == "global":
