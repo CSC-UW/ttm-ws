@@ -1,0 +1,170 @@
+---
+title: Re-evaluating the tetrode sorting pipeline
+updated: 2026-11-22
+---
+
+# Re-evaluating the tetrode sorting pipeline
+
+Every stage of `docs/sorting_pipeline.md` is open to change. The
+question is which choices still hold once they are judged with what the
+peel matcher's development measured on these tetrodes, and with sorts
+made end to end without the software low-pass. The work and its scripts
+are in `investigations/pipeline-reevaluation/`. Peel is read, unchanged,
+from `~/projects/spikeinterface-circus-omp-notes/wobble/design/`, and
+each run copies its two source files into the run directory with their
+md5s.
+
+## Why now
+
+- Hybrid tests that inject copies of templates gave the wrong ranking of
+  matchers. With template copies, peel with temporal whitening found
+  0.06 to 0.09 more injected spikes than the other matchers at 0.39
+  false per injected spike; with real single spikes it found 0.14 to
+  0.18 fewer, until its template ends were ramped
+  (`design/real/hybrid_snip/summary.txt`). The carry bake-off's hybrid,
+  on which spatial whitening, per-tetrode matching, the admission
+  floors and the 0.2 blend were chosen, injected moved seed templates
+  with jitter (`investigations/carry-bakeoff/`). None of those choices
+  has been tested with real spikes. The aligned reference and
+  per-tetrode matching also rest on real-data measures (spikes on the
+  silent tetrodes, the light-driven cells' spikes), which stand.
+- The 6000 Hz low-pass empties the band above 6 kHz; a temporal
+  whitening filter then raises that band about 40 times, and the cut
+  ends of the 90-sample templates become their largest feature (37 % of
+  the whitened energy in the first and last 8 samples, against 1.9 %
+  with the 300 Hz high-pass alone). Template SNR and separation from
+  the nearest neighbour do not change with the band
+  (`design/real/lowpass/summary.txt`). The headstage's analog upper
+  cutoff is 7.6 kHz (`settings.xml`).
+- After the spatial whitening, neighbouring samples correlate at 0.81 to
+  0.85, so noise on a fitted amplitude is about twice what a formula
+  that assumes white noise gives (`design/real/SUMMARY.md`). The
+  pipeline whitens across wires only.
+- Seed templates are means of 500 random spikes and the update averages
+  neighbour-subtracted lead spikes. Neither was compared with the mean
+  of isolated spikes, which peel's tests used; a per-sample median was
+  worse than a mean under temporal whitening.
+- On Neuropixels, errors of grouping (cells split or merged by the
+  clustering) moved scores more than the choice of matcher
+  (`design/s3_diag/`, `design/heldout/`), and letting a weak unit's
+  template follow its own fits made it slide into the background
+  (`design/diag_fit_real.py`). The per-tetrode matching study saw small
+  units' templates shrink toward noise over 14 windows
+  (`investigations/per-tetrode-matching/`).
+
+## Evidence
+
+Two kinds, weighed together.
+
+1. A hybrid of the whole pipeline. Real spikes of donor units from
+   TTM-003-48H and TTM-003-48H-2 are added to TTM-003-SD1 before any
+   filtering, so every variant's filter, reference, whitening,
+   detection, clustering and matching meet them as they meet native
+   spikes. Hybrid binaries are written to `/Volumes/scratch`.
+   - Whole donor trains: each donor spike's own snippet at its own time,
+     isolated or not, so refractoriness, bursts, slow amplitude change
+     and state dependence come along. Each snippet carries the donor
+     tetrode's noise and neighbouring spikes; at 20 Hz with 170-sample
+     snippets about 11 % of the target's samples get doubled noise
+     variance.
+   - Snippets are cut from the donor's raw store after its own wire
+     alignment and added with the target wires' offsets put back, so
+     the target's alignment treats them as its own spikes. Wires are
+     permuted onto the target tetrode.
+   - The pipeline is never given a donor's template. Sorted units are
+     matched to planted trains by a rule fixed before any run is scored;
+     splits and merges are reported apart from recall and precision,
+     and found spikes are always reported with false ones.
+   - Negative control: two look-alike donors planted on one tetrode,
+     which must come out as two units.
+   - The recipe and scoring are fixed before looking at results, and
+     some donors and target tetrodes are held out.
+   - Limits: truth is only as good as the donor's sorting; the donors'
+     missed small spikes are absent, so bursts are tested too kindly;
+     pulses and bad periods travel with donor times and are excluded on
+     both sides.
+
+   An injection test shows how stages fail more reliably than it ranks
+   them: donor units may be poorly isolated, and "isolated" is defined
+   by what a matcher found.
+
+2. Checks on the real recording, per variant: spikes rejected by the
+   refractory rule and pairs under 1.5 ms before it; the light responses
+   of the known transient and sustained responders; spikes on the
+   tetrodes without live cells (TT3, TT13, TT14, TT16); unit stability
+   across windows; and what the spikes that differ between two variants
+   look like.
+
+Quality metrics of sortings made on different bands are computed on one
+common recording, since SNR, amplitudes, noise levels and PC features
+change with the band. SpikeInterface's own PC metrics use a capped
+random draw and are not compared between sortings; the analyzer stage's
+all-spike PC metrics are, with units of similar size (the unit's
+covariance makes D² read high by about (n-1)/(n-p-2) for n spikes), and
+remembering that each unit's metrics depend on its neighbours on the
+tetrode.
+
+## Stages and what is tried
+
+| Stage | Now | Tried |
+|---|---|---|
+| Filter | 300-6000 Hz, Butterworth order 5, zero phase | 300 Hz high-pass only; later order 3 |
+| Reference | aligned median | kept; low priority |
+| Whitening | ZCA per tetrode from the first 300 s | temporal whitening as well; one whitening for detection, clustering and matching |
+| Seed | MountainSort5 on window 0, its own whitening, threshold 5.5 | the same on the new band; MountainSort5 on the pipeline's whitened traces; SpikeInterface sorting components; Kilosort 4 (the pinned fork has the `check_CCG` fix) |
+| Templates | mean of 500 random spikes; update 0.8 old + 0.2 neighbour-subtracted mean | mean of isolated spikes; length 90 against 128 |
+| Matcher | circus-omp with the LocOMP fix | peel (ends ramped over 8 samples at 300-6000, none on the high-pass band) |
+| Admission | snr 4.5, cosine 0.5, relative floor 0.5, refractory 1.5 ms per spike | floors re-derived for peel; a refractory test on groups of spikes |
+| Windows | 30 min, re-seed every 12 | later |
+
+Peel takes no spike under 0.6 of its template. A sustained responder's
+spikes during long pulses are about half size, so peel cannot sort
+TTM-003-48H's pulses as it stands; SD1 was sorted without the pulse rule
+(`--no-pulse-relax`), so it is unaffected.
+
+## Order
+
+1. Band against matcher on SD1, everything else as now. Done for the
+   real recording (below); the hybrid follows.
+2. Build the hybrid and its scorer, and check the scorer on the current
+   pipeline, first on the first one or two hours of SD1.
+3. From the better cells of step 1, one stage at a time, starting with
+   the seed sort and the template update.
+4. Confirm on a 48 h recording. A high-pass binary of TTM-003-48H is
+   about 660 GB, more than `/nvme` has free.
+
+## First results: SD1, band against matcher
+
+All four sorts use SD1's pulse table with `--no-pulse-relax` and the
+same bad periods. `main` is the production sort of 2026-11-10; the carry
+code has not changed since. `peel` uses `main`'s binary, whitening and
+seed bank; `hp_peel` uses `hp`'s.
+
+| Run | Band | Matcher | Units | Fits | Accepted |
+|---|---|---|---|---|---|
+| `main` | 300-6000 | circus-omp | 39 | 68.4 M | 11.12 M (16 %) |
+| `peel` | 300-6000 | peel, ends ramped | 39 | 10.4 M | 8.33 M (80 %) |
+| `hp` | 300- | circus-omp | 42 | 69.3 M | 11.40 M (16 %) |
+| `hp_peel` | 300- | peel, no ramp | 42 | 15.8 M | 9.10 M (58 %) |
+
+- With the same bank, 91 % of peel's accepted spikes lie within 0.4 ms
+  of an accepted circus-omp spike of the same unit in both bands, and
+  peel holds 68 % (300-6000) and 73 % (high-pass) of circus-omp's.
+  Per unit, peel's count is a median 0.69 and 0.76 of circus-omp's.
+  Which side is right is not known from this.
+- Peel's rejected fits are mostly the cosine rule on the high-pass band
+  (26 % of its fits, against 11 % at 300-6000). Not yet examined.
+- On the high-pass band the seed sort found one unit on TT3 (none at
+  300-6000) and two more on TT16. All three fire at multiples of 49.8 ms
+  and lock to one frequency, 20.07 Hz (resultant length 0.97 to 0.99 in
+  300 s); of their intervals, 6, 4 and 1 are under 10 ms; their rates
+  rise through the recording (TT3: 1,018 spikes in window 0, 13,583 in
+  window 9), and together they hold 355,000 spikes in `hp`. The
+  frequency drifts from 20.069 to 20.071 to 20.067 Hz over the five
+  hours, so it is not locked to the acquisition clock. The IMU stream's
+  timestamps are exactly 100 Hz on that clock, which says nothing about
+  the IMU's own oscillator. The source is unknown. Conjecture: an
+  interference whose energy lies mostly above 6 kHz, which the low-pass
+  had kept below detection.
+- Carry time with the machine at a load of about 140 of 224: peel 0.7 to
+  4.1 min of matching per window, circus-omp 3.9 to 4.8 min.
