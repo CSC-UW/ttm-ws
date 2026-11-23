@@ -218,3 +218,22 @@ and `results_h2_dev.csv`.
   donors at 300 to 6000 Hz; circus-omp needs the rule to hold false down.
 - Neither matcher finds more on the high-pass band once the shape rule is
   set aside.
+- Of the seed sorters tried (MountainSort5 at thresholds 5.5 and 4.5, with
+  wider snippets, and on the carry's whitening; Kilosort 4; Tridesclous2
+  and Lupin without their preprocessing), none keeps the look-alike pair
+  apart, though a linear discriminant on 12 principal components separates
+  its spikes at 0.96, and none finds the smallest donor. MountainSort5 at
+  4.5 disturbs SD1's own units least where donors are planted; the others
+  merge donors or lose units.
+- MountainSort5 at 4.5 with peel and no shape floor finds the most on the
+  live target tetrodes (d07 0.90 with false 0.02, d04 0.84 with 0.02,
+  against 0.86/0.03 and 0.84/0.13 in production) and adds false on group
+  15, where two units take the same spikes.
+- Spikes of two units of one tetrode within 0.5 ms of each other are 1.8
+  to 6 times more common than the units' rates predict, on SD1 as on the
+  hybrid, fewer with peel. Keeping the higher-snr spike of each pair
+  lowers false but loses found, because that spike is often the wrong
+  unit's; assigning such a spike is a question for the matcher.
+- Over 2 h, the template update changes nothing measurable; a 5 h run of
+  the hybrid with the production pipeline and with the two changes, in
+  both bands, is under way.
