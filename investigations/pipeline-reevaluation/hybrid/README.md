@@ -98,7 +98,10 @@ Truth is only as good as the donor sort, which misses small spikes, so
 bursts are tested too kindly. The pieces of the donor tetrode's other cells
 that come with each segment are not in the truth; they can be sorted as new
 units or add to false. Where a segment lies, the target's noise has the
-donor's added to it.
+donor's added to it: the two donors' segments on one target tetrode cover
+16 to 28 % of its samples (sum of the two; `cut.log`). Over SD1's 5.03 h
+the donors plant 63,542 to 626,631 spikes each; donor spikes left out for
+bad periods and pulses are 0.01 to 0.34 % of each donor's.
 
 ## Checks
 
