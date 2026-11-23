@@ -153,7 +153,22 @@ seed bank; `hp_peel` uses `hp`'s.
   Per unit, peel's count is a median 0.69 and 0.76 of circus-omp's.
   Which side is right is not known from this.
 - Peel's rejected fits are mostly the cosine rule on the high-pass band
-  (26 % of its fits, against 11 % at 300-6000). Not yet examined.
+  (26 % of its fits, against 11 % at 300-6000). Of its 4.18 M cosine
+  rejections, 3.20 M are on TT1, TT2 and TT15 (tetrodes with small units
+  only, or bad signal) and 0.54 M on TT3 and TT16, nearly all within 2 ms
+  of the periodic bursts below; the live tetrodes TT4 to TT12 have 0.43 M,
+  against 0.37 M for peel at 300-6000. Circus-omp on the high-pass band
+  has the same excess on TT1, TT2 and TT15.
+- The high-pass seed sort found fewer units on live tetrodes TT10 (3
+  against 5), TT11 (5 against 6) and TT7 (2 against 3), and one more on
+  TT1, TT2, TT12 and TT15. Matched by spike times, one `hp` unit on TT7
+  holds 93 % and 66 % of two `main` units; on TT10 two `main` units are
+  mostly gone, 34 % and 42 % of their spikes in neighbouring `hp` units;
+  on TT11 the lost unit is `main`'s worst isolated (L-ratio 3.2); on TT12
+  one `main` unit is split between two `hp` units (55 % and 31 %).
+- Per 100 accepted spikes, the refractory rule rejects 0.3 to 3.3 fits on
+  TT4 to TT12 with peel and 1.0 to 6.5 with circus-omp; fewer with peel on
+  each of those tetrodes, in both bands.
 - On the high-pass band the seed sort found one unit on TT3 (none at
   300-6000) and two more on TT16. All three fire at multiples of 49.8 ms
   and lock to one frequency, 20.07 Hz (resultant length 0.97 to 0.99 in
@@ -163,8 +178,19 @@ seed bank; `hp_peel` uses `hp`'s.
   frequency drifts from 20.069 to 20.071 to 20.067 Hz over the five
   hours, so it is not locked to the acquisition clock. The IMU stream's
   timestamps are exactly 100 Hz on that clock, which says nothing about
-  the IMU's own oscillator. The source is unknown. Conjecture: an
-  interference whose energy lies mostly above 6 kHz, which the low-pass
-  had kept below detection.
+  the IMU's own oscillator. Each event is a burst of about 2.5 ms at 7.7
+  to 7.8 kHz (81 to 84 % of the mean waveform's power above 6 kHz) on all
+  16 tetrodes at once. High-passed and unreferenced, its envelope is 57 to
+  129 counts per tetrode; the aligned median reference lowers that to 20
+  to 54 (to 54 from 57 on TT16), and the 7 to 8.6 kHz power during a
+  burst stays 4.1 times that between bursts. It became units only on TT3
+  and TT16, which have no live cells. The source is unknown. Conjecture:
+  these bursts are the noise bump at 7.5 to 8.1 kHz in peel's noise
+  measurements. Wire shifts and gains fitted in a 6.5 to 9 kHz band
+  instead of 300 to 6000 Hz leave as much of the bursts (2.6 to 3.2 times
+  the power between bursts, against 2.8 to 3.0, in three 20 s blocks) and
+  1.6 to 4.7 times more 300 to 6000 Hz power between them, so the
+  reference as it is built cannot remove them; blanking them or
+  subtracting a burst template would be the alternatives.
 - Carry time with the machine at a load of about 140 of 224: peel 0.7 to
   4.1 min of matching per window, circus-omp 3.9 to 4.8 min.
