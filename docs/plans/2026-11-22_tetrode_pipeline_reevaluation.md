@@ -125,9 +125,10 @@ TTM-003-48H's pulses as it stands; SD1 was sorted without the pulse rule
 ## Order
 
 1. Band against matcher on SD1, everything else as now. Done for the
-   real recording (below); the hybrid follows.
+   real recording and for the hybrid's first 2 h (below).
 2. Build the hybrid and its scorer, and check the scorer on the current
-   pipeline, first on the first one or two hours of SD1.
+   pipeline, first on the first one or two hours of SD1. Done
+   (`investigations/pipeline-reevaluation/hybrid/`).
 3. From the better cells of step 1, one stage at a time, starting with
    the seed sort and the template update.
 4. Confirm on a 48 h recording. A high-pass binary of TTM-003-48H is
@@ -194,3 +195,26 @@ seed bank; `hp_peel` uses `hp`'s.
   subtracting a burst template would be the alternatives.
 - Carry time with the machine at a load of about 140 of 224: peel 0.7 to
   4.1 min of matching per window, circus-omp 3.9 to 4.8 min.
+- Of circus-omp's accepted spikes, 32 % (300-6000) and 28 % (high-pass)
+  have no peel spike of the same unit. They are not mainly small: 7 % of
+  them have a fitted amplitude under 0.6 of the template (peel's lower
+  bound) and 56 % have 0.8 or more. At 300-6000 peel rejected 2.1 M of
+  its 10.4 M fits, fewer than the 3.6 M circus-omp spikes it lacks, so at
+  least 1.5 M of those are events peel did not fit.
+
+## First results: the hybrid, SD1's first 2 h, dev set
+
+The tables are in `investigations/pipeline-reevaluation/hybrid/README.md`
+and `results_h2_dev.csv`.
+
+- The seed sort is the first stage to fail. MountainSort5 gave the
+  look-alike pair one cluster in both bands, the smallest donor (SNR 3.6
+  in its own sort) never became a unit, and on the tetrode where two
+  strong donors were planted, two of SD1's five units lost their identity.
+- The carry's shape rule (cosine 0.5) causes most of the misses: 3 to 24 %
+  of planted spikes with circus-omp and 4 to 43 % with peel, more on the
+  high-pass band. Replayed without it, peel's false hardly rises and peel
+  finds as much as circus-omp or more at about the same false on most
+  donors at 300 to 6000 Hz; circus-omp needs the rule to hold false down.
+- Neither matcher finds more on the high-pass band once the shape rule is
+  set aside.
