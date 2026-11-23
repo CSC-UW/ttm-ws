@@ -234,6 +234,50 @@ and `results_h2_dev.csv`.
   hybrid, fewer with peel. Keeping the higher-snr spike of each pair
   lowers false but loses found, because that spike is often the wrong
   unit's; assigning such a spike is a question for the matcher.
-- Over 2 h, the template update changes nothing measurable; a 5 h run of
-  the hybrid with the production pipeline and with the two changes, in
-  both bands, is under way.
+- Over 2 h, the template update changes nothing measurable.
+
+## Results: the hybrid of all of SD1, dev and held-out
+
+`investigations/pipeline-reevaluation/hybrid/README.md`, `results_h5.csv`.
+Over the six donors of each split that are not look-alike pairs, median
+found and false:
+
+| Run | dev | held-out |
+|---|---|---|
+| production (MountainSort5 5.5, circus-omp, shape floor 0.5) | 0.865, 0.149 | 0.697, 0.431 |
+| MountainSort5 4.5, peel, no shape floor, 300-6000 | 0.908, 0.200 | 0.803, 0.185 |
+| the same, high-pass only | 0.861, 0.222 | 0.760, 0.197 |
+
+- At 300 to 6000 Hz the two changes find as much as production or more on
+  every held-out donor, with less false on five of the six; on the dev set
+  they add false on group 15, where two units take the same spikes.
+- The high-pass band gains nothing: it lost one held-out donor to other
+  units and merged a dev donor with SD1's own unit.
+- Both look-alike pairs are one unit in every run, and the two smallest
+  donors (SNR 3.6 and 4.3 in their own sorts) are found at 0.05 and 0.31
+  at best.
+- One donor's found falls over the 5 h in every run (to 0.55 to 0.68 in
+  the last window), most where the 4.5 seed gave its tetrode more units.
+- On SD1 itself the two changes add near-noise units on TT2, TT14 and
+  TT15, from the 4.5 seed; a shape floor of 0.3 or 0.4 does not remove
+  them.
+
+## Where the stages stand
+
+Proposals, not yet signed off.
+
+- Filter: keep 300 to 6000 Hz. The high-pass band gave no gain on the
+  hybrid for either matcher and brings the 7.8 kHz bursts.
+- Seed: the weakest stage. No sorter tried separates a look-alike pair
+  that a linear discriminant separates at 0.96. MountainSort5 at 4.5
+  helps on live tetrodes and adds noise units on tetrodes without cells,
+  so the threshold alone does not settle it. Next: a split test on each
+  seed cluster, or a clustering that uses the template-length waveform.
+- Matcher and admission: peel without the shape floor, or with a floor of
+  0.3, which costs nothing on the hybrid; circus-omp needs its floor of
+  0.5 to hold false down.
+- Template update: no measurable effect over 2 h; one donor's decline
+  over 5 h is the case to study, with the 48 h hybrid.
+- Coincident spikes of two units: in excess on SD1 and the hybrid; a rule
+  that keeps the higher-snr spike drops true spikes, so the assignment
+  belongs in the matcher.
