@@ -177,3 +177,38 @@ With the shape rule replayed at lower floors:
   0.82/0.10 and 0.88/0.22).
 - Without the shape rule, peel finds less on the high-pass band than at
   300 to 6000 on d07 and d04, and the same on d05, d02 and d03.
+
+Carried with the shape rule off (`runs_params.sh`, `param_sort.py`), peel
+gives what the replay gave: found equal on every donor to 0.02, false
+higher by up to 0.05 on d02 and d03 (300 to 6000) and up to 0.10
+(high-pass). With the template update off as well (blend 0), found and
+false change by at most 0.01 over these 2 h.
+
+## Seed sorters (`runs_seed.sh`, `../seed_sort.py`)
+
+On the 300 to 6000 hybrid, with the production carry (circus-omp, shape
+floor 0.5), found/false:
+
+| Seed | d00 | d01 | d07 | d04 | d05 | d02 | d03 | d06 |
+|---|---|---|---|---|---|---|---|---|
+| MountainSort5, threshold 5.5 (production) | 0.79/5.05 | 0.94/0.38 | 0.86/0.03 | 0.84/0.13 | 0.91/0.14 | 0.95/0.21 | 0.82/0.10 | 0.06/8.55 |
+| MountainSort5, threshold 4.5 | 0.79/5.09 | 0.94/0.40 | 0.80/0.02 | 0.85/0.03 | 0.93/0.15 | 0.94/0.21 | 0.79/0.11 | 0.05/8.91 |
+| MountainSort5 on the carry's whitening | 0.81/5.16 | 0.94/0.42 | 0.84/0.03 | 0.84/0.04 | 0.93/0.15 | 0.00/0.00 | 0.00/0.00 | 0.05/8.82 |
+| Kilosort 4 | 0.60/4.73 | 0.88/0.33 | 0.14/0.70 | 0.05/0.59 | 0.89/0.19 | 0.96/0.53 | 0.90/0.25 | 0.02/6.43 |
+
+- No seed keeps the look-alike pair apart, though the pair can be told
+  apart: on the carry's whitened traces their mean waveforms have cosine
+  0.83 (norms 26 and 35), and a linear discriminant on 12 principal
+  components of 2,000 spikes of each tells them apart with 5-fold
+  accuracy 0.963 in both bands.
+- No seed finds d06; no MountainSort5 cluster holds more than 7 % of its
+  spikes.
+- With threshold 4.5 SD1's units on group 9 keep more of their identity
+  (agreement with `main` 0.47, 0.11, 0.26, 0.82 and 0.51 against 0.43,
+  0.01, 0.08, 0.58 and 0.19) and d04's unit no longer takes their spikes.
+- MountainSort5 on the carry's whitening put d02 and d03 into one cluster
+  of 165,507 spikes, which the seed's floors then dropped, leaving group
+  15 without units.
+- Kilosort 4 (`ttm.tracking.sort_chunk_ks4`, one pass over all channels)
+  returned 98 clusters, of which 30 passed the seed's floors; it merged
+  d04 into d05's unit and split d03 over five units.

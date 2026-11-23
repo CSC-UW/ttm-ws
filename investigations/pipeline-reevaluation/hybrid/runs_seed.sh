@@ -21,6 +21,6 @@ one() {
     echo "$v done"
 }
 
-for v in ks4 ms5-t45 ms5-white; do one $v & done
+for v in ${VARIANTS:-ks4 ms5-t45 ms5-white}; do one $v & done
 wait
 echo "all done"
