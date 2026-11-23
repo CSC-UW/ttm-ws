@@ -110,3 +110,70 @@ SD1's (same steps, no donors), averaged at each donor's planted spikes,
 match the donor's own processed spikes with the target's filter applied:
 cosine 0.993 to 0.9997, least-squares scale 0.95 to 1.02 (the taper lowers
 the segment's ends), and no wire more than 0.3 sample off.
+
+Each planted spike carries the donor's noise on top of SD1's, so it is
+noisier than a native spike of the same size, and found is lower than it
+would be for such a unit; every variant meets the same planted spikes.
+
+## Admission replayed (`readmit_floors.py`)
+
+A finished carry's fits and scores are given again to `ttm.carry.admit`
+with other floors; the templates stay the run's, so the floors' effect on
+the template updates is not included. With the run's own floors the replay
+gives back every saved reason.
+
+## First results: SD1's first 2 h, dev set (`results_h2_dev.csv`)
+
+`runs.sh h2 7200` built the hybrid of SD1's first 7200 s (carry windows 0
+to 3) in both bands and sorted each with circus-omp (seed and carry) and
+then peel on that run's seed bank and whitening (`peel-e8` at 300 to 6000
+Hz, `peel-e0` high-pass only). Found and false per planted unit, as
+found/false, with the production floors:
+
+| Run | d07 | d04 | d05 | d02 | d03 |
+|---|---|---|---|---|---|
+| 300-6000, circus-omp | 0.86/0.03 | 0.84/0.13 | 0.91/0.14 | 0.95/0.21 | 0.82/0.10 |
+| 300-6000, peel | 0.60/0.01 | 0.59/0.06 | 0.81/0.08 | 0.93/0.19 | 0.80/0.08 |
+| high-pass, circus-omp | 0.67/0.02 | 0.70/0.12 | 0.87/0.08 | 0.95/0.16 | 0.82/0.06 |
+| high-pass, peel | 0.41/0.01 | 0.45/0.08 | 0.73/0.05 | 0.89/0.13 | 0.67/0.03 |
+
+- In every run the look-alike pair on group 2 is one unit, and the seed
+  sort made it so: MountainSort5 gave one cluster on that tetrode, holding
+  42 % of d00's and 79 % of d01's spikes in window 0, before the merge at
+  cosine 0.95.
+- d06, the smallest donor (SNR 3.6 in its own sort), never became a unit
+  (found 0.03 to 0.06).
+- SD1's own units on group 9 lost their identity where two donors were
+  planted: of its five units in `main`, two have agreement 0.01 and 0.08
+  with their best hybrid unit, and the hybrid run has four units there,
+  two of them the donors'. On group 15, the three high-pass units of the
+  periodic bursts have no counterpart in the hybrid (agreement at most
+  0.005).
+- Most of what the runs miss of d07, d04, d05, d02 and d03 are fits the
+  shape rule (cosine 0.5) rejected: 3 to 24 % of the planted spikes with
+  circus-omp and 4 to 43 % with peel, more on the high-pass band than at
+  300 to 6000 for each of them.
+
+With the shape rule replayed at lower floors:
+
+| Run, shape floor | d07 | d04 | d05 | d02 | d03 |
+|---|---|---|---|---|---|
+| 300-6000, circus-omp, 0.4 | 0.94/0.05 | 0.92/0.18 | 0.96/0.29 | 0.97/0.50 | 0.88/0.22 |
+| 300-6000, circus-omp, none | 0.94/0.05 | 0.93/0.18 | 0.97/0.32 | 0.97/1.15 | 0.90/0.45 |
+| 300-6000, peel, none | 0.89/0.02 | 0.84/0.09 | 0.95/0.15 | 0.97/0.35 | 0.91/0.26 |
+| high-pass, circus-omp, 0.4 | 0.90/0.04 | 0.88/0.17 | 0.95/0.22 | 0.98/0.44 | 0.91/0.15 |
+| high-pass, circus-omp, none | 0.91/0.04 | 0.89/0.17 | 0.97/0.29 | 0.98/1.76 | 0.93/0.62 |
+| high-pass, peel, none | 0.83/0.02 | 0.80/0.12 | 0.95/0.15 | 0.97/0.44 | 0.91/0.18 |
+
+- Peel's false hardly changes between a shape floor of 0.3 and none
+  (`results_h2_dev.csv`); circus-omp's rises without the floor, most on
+  group 15, where the bursts are.
+- At 300 to 6000 Hz without the shape rule, peel finds more than
+  circus-omp with the production floor at about the same false on d07
+  (0.89/0.02 against 0.86/0.03) and d05 (0.95/0.15 against 0.91/0.14),
+  and as much with less false on d04 (0.84/0.09 against 0.84/0.13). On
+  d02 and d03 it lies between circus-omp's floors of 0.5 and 0.4 (d02
+  0.97/0.35 against 0.95/0.21 and 0.97/0.50; d03 0.91/0.26 against
+  0.82/0.10 and 0.88/0.22).
+- Without the shape rule, peel finds less on the high-pass band than at
+  300 to 6000 on d07 and d04, and the same on d05, d02 and d03.
