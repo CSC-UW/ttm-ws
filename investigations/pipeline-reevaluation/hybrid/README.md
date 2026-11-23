@@ -213,3 +213,53 @@ floor 0.5), found/false:
 - Kilosort 4 (`ttm.tracking.sort_chunk_ks4`, one pass over all channels)
   returned 98 clusters, of which 30 passed the seed's floors; it merged
   d04 into d05's unit and split d03 over five units.
+
+Three more seed sorters, same carry:
+
+| Seed | d00 | d01 | d07 | d04 | d05 | d02 | d03 | d06 |
+|---|---|---|---|---|---|---|---|---|
+| MountainSort5, snippets 30 + 60 samples, 6 PCs per channel | 0.79/5.04 | 0.94/0.38 | 0.85/0.09 | 0.83/0.14 | 0.91/0.13 | 0.97/0.32 | 0.86/0.29 | 0.02/7.13 |
+| Tridesclous2, no preprocessing | 0.80/5.04 | 0.94/0.38 | 0.27/0.61 | 0.40/0.69 | 0.71/1.13 | 0.94/0.20 | 0.77/0.21 | 0.03/6.67 |
+| Lupin, no preprocessing | 0.80/5.07 | 0.94/0.39 | 0.00/0.00 | 0.00/0.00 | 0.00/0.00 | 0.94/0.22 | 0.76/0.21 | 0.00/0.00 |
+
+Tridesclous2 and Lupin were run without their own preprocessing, which
+would have taken a median reference over the tetrode's four wires, and so
+also without whitening; their seed banks had 23 and 10 units against
+MountainSort5's 54, and Lupin left groups 7 and 9 without units.
+
+## The two changes together
+
+MountainSort5 at threshold 4.5 for the seed and peel without the shape
+floor for the carry (`runs_params.sh` with `SEEDRUN=seed_ms5-t45`), at 300
+to 6000 Hz:
+
+| Run | d00 | d01 | d07 | d04 | d05 | d02 | d03 | d06 |
+|---|---|---|---|---|---|---|---|---|
+| production | 0.79/5.05 | 0.94/0.38 | 0.86/0.03 | 0.84/0.13 | 0.91/0.14 | 0.95/0.21 | 0.82/0.10 | 0.06/8.55 |
+| MountainSort5 4.5, peel, no shape floor | 0.83/5.34 | 0.94/0.47 | 0.90/0.02 | 0.84/0.02 | 0.95/0.15 | 0.97/0.49 | 0.90/0.30 | 0.04/6.95 |
+
+SD1's own units on group 9 keep the agreement the 4.5 seed gave them
+(0.44, 0.09, 0.30, 0.73, 0.47). The added false is on group 15: of the
+49,043 spikes of d02's unit that match no d02 spike, 32 % lie within 0.5
+ms of a d03 spike, 31 % within 5 ms of a d02 spike, 7 % within 2.5 ms of
+one of the periodic bursts, and 38 % near none of these; and 60 % of
+d03's spikes are also found by other units (36 % in production).
+
+## Coincident spikes of two units
+
+Share of accepted spikes with an accepted spike of another unit of the
+same tetrode within 0.5 ms, windows 0 to 3, with the share expected from
+the units' rates if they fired independently in brackets:
+
+| Run | group 3 | group 4 | group 10 | group 15 |
+|---|---|---|---|---|
+| SD1 `main` | 0.141 (0.052) | 0.100 (0.045) | 0.102 (0.058) | one unit |
+| SD1 `peel` | 0.094 (0.039) | 0.073 (0.029) | 0.072 (0.038) | one unit |
+| hybrid, production | 0.142 (0.052) | 0.168 (0.068) | 0.163 (0.063) | 0.364 (0.064) |
+| hybrid, MountainSort5 4.5 and peel, no shape floor | 0.130 (0.046) | 0.128 (0.051) | 0.181 (0.067) | 0.545 (0.089) |
+
+`group_refractory.py` gives the lower-snr spike of each such pair a new
+reason (6). It lowers false on group 15 (d02 0.49 to 0.24, d03 0.30 to
+0.20 with the two changes) but loses found, most of it d03's (0.90 to
+0.74) and d04's (0.84 to 0.81), because the higher-snr fit of a pair is
+often the wrong unit's.
