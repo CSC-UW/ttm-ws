@@ -292,3 +292,40 @@ often the wrong unit's.
   spikes in the `main` unit for 18 of `main`'s 31 units there). It merges `main`'s
   units 14 and 15 on TT7, as the high-pass sort did, and 21 and 22 on
   TT10, and has nothing for `main`'s unit 27 on TT11 (L-ratio 9.0).
+
+## All of SD1, dev and held-out (`runs_h5.sh`, `results_h5.csv`)
+
+The hybrid of all 5.03 h, carried with the 2 h runs' seed banks; windows 0
+to 3 reproduce the 2 h runs' accepted counts exactly. The held-out donors
+and tetrodes were scored once, here, with the three variants already
+chosen on the dev set. Found/false:
+
+| Donor | Split | Production | MountainSort5 4.5, peel, no shape floor, 300-6000 | Same, high-pass |
+|---|---|---|---|---|
+| d07 | dev | 0.88/0.03 | 0.92/0.02 | 0.81/0.21 |
+| d04 | dev | 0.80/0.16 | 0.78/0.02 | 0.76/0.02 |
+| d05 | dev | 0.90/0.14 | 0.94/0.14 | 0.95/0.15 |
+| d02 | dev | 0.96/0.19 | 0.97/0.38 | 0.97/0.48 |
+| d03 | dev | 0.85/0.13 | 0.90/0.26 | 0.91/0.24 |
+| d06 | dev | 0.05/7.41 | 0.04/5.85 | 0.04/7.43 |
+| d10 | held | 0.69/1.13 | 0.73/0.50 | 0.84/0.76 |
+| d11 | held | 0.93/0.02 | 0.99/0.05 | 0.99/0.08 |
+| d12 | held | 0.67/0.43 | 0.91/0.01 | 0.45/0.00 |
+| d13 | held | 0.80/0.44 | 0.87/0.22 | 0.86/0.23 |
+| d14 | held | 0.27/3.16 | 0.31/2.98 | 0.30/2.89 |
+| d15 | held | 0.71/0.19 | 0.71/0.15 | 0.68/0.16 |
+
+Medians over the six donors of each split that are not look-alike pairs,
+found and false: dev 0.865 and 0.149 (production), 0.908 and 0.200
+(300-6000), 0.861 and 0.222 (high-pass); held-out 0.697 and 0.431, 0.803
+and 0.185, 0.760 and 0.197.
+
+- The held-out look-alike pair on group 12 (d08, d09) is one unit in all
+  three, as the dev pair is.
+- d04's found falls over the hours in all three (window 0 to window 10:
+  0.86 to 0.68 in production, 0.87 to 0.57 at 300 to 6000 and 0.87 to
+  0.55 high-pass); with the two changes, other units take 7 % of its
+  spikes against 0.2 % in production.
+- On the high-pass band the seed gave group 7 one unit, which took d07
+  and SD1's own unit together (false 0.21), and d12's spikes went mostly
+  to other units (found 0.45, split 0.84).
