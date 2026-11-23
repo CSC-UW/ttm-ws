@@ -263,3 +263,32 @@ reason (6). It lowers false on group 15 (d02 0.49 to 0.24, d03 0.30 to
 0.20 with the two changes) but loses found, most of it d03's (0.90 to
 0.74) and d04's (0.84 to 0.81), because the higher-snr fit of a pair is
 often the wrong unit's.
+
+## The two changes on SD1 itself
+
+`seed_ms5-t45` (MountainSort5 at 4.5 on `main`'s binary) and
+`t45_peel_cos0` (peel-e8, no shape floor, on that seed bank) in SD1's
+`sortings_carry/`, against `main`, accepted spikes in millions:
+
+| Run | TT1 | TT2 | TT3 | TT4 | TT5 | TT6 | TT7 | TT8 | TT9 | TT10 | TT11 | TT12 | TT13 | TT14 | TT15 | TT16 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `main` | 0.414 | 0.243 | 0 | 1.507 | 1.048 | 0.258 | 0.658 | 0.565 | 0.502 | 1.031 | 1.498 | 1.175 | 0.015 | 0.009 | 2.152 | 0.048 |
+| `t45_peel_cos0` | 0.472 | 1.307 | 0.011 | 1.372 | 0.847 | 0.155 | 0.515 | 0.424 | 0.394 | 0.856 | 1.201 | 1.096 | 0.013 | 0.029 | 2.197 | 0 |
+
+- 46 units against 39. TT2, which had no spikes in the live recording, has
+  four units against one, three of them at 12.5 to 31.5 Hz with mean
+  peaks of 180 to 212 counts against a spread of 36 to 53 counts at the
+  peak; two of those three lock to the 20.07 Hz bursts (resultant 0.37
+  and 0.30 in the first 300 s). TT14 has three units against one, TT15
+  five against two.
+- Replayed with shape floors of 0.3 and 0.4, TT2 keeps 1.307 and 1.238 M
+  spikes, so the added units come from the seed, not from the missing
+  floor. On the hybrid, a floor of 0.3 changes found and false by at most
+  0.01; 0.4 lowers found by up to 0.03 and d03's false from 0.30 to 0.24.
+- On the live tetrodes TT4 to TT12, refractory rejections per 100
+  accepted spikes fall on six of nine (TT8 6.52 to 2.88, TT12 3.72 to
+  1.39) and rise on TT7, TT9 and TT10. The candidate's units are mostly
+  subsets of `main`'s (80 to 99 % of the best-matching candidate unit's
+  spikes in the `main` unit for 18 of `main`'s 31 units there). It merges `main`'s
+  units 14 and 15 on TT7, as the high-pass sort did, and 21 and 22 on
+  TT10, and has nothing for `main`'s unit 27 on TT11 (L-ratio 9.0).
