@@ -181,8 +181,9 @@ With the shape rule replayed at lower floors:
 Carried with the shape rule off (`runs_params.sh`, `param_sort.py`), peel
 gives what the replay gave: found equal on every donor to 0.02, false
 higher by up to 0.05 on d02 and d03 (300 to 6000) and up to 0.10
-(high-pass). With the template update off as well (blend 0), found and
-false change by at most 0.01 over these 2 h.
+(high-pass). With the template update off as well (blend 0), found
+changes by at most 0.01 and false by at most 0.04 over these 2 h, apart
+from d06's false (6.13 against 5.88).
 
 ## Seed sorters (`runs_seed.sh`, `../seed_sort.py`)
 
