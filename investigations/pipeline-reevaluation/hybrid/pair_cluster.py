@@ -1,8 +1,10 @@
 """The look-alike pairs: (a) MountainSort5's clusters on their tetrode in the seed (window 0, before the
 merge at cosine 0.95), share of each donor's window-0 spikes held; (b) a linear discriminant
 (5-fold) on 12 PCs of the whitened 90-sample snippets of 2,000 isolated spikes of each, next to
-unsupervised clusterings (isosplit6, as MountainSort5 uses, and a 2-component GMM) on the same
-12 PCs, scored by the best one-to-one agreement with the labels.
+unsupervised clusterings on the same 12 PCs: isosplit6 (the C++ package MountainSort5 uses) on the
+rows in 3 random orders (its result depends on row order; rows grouped by donor gave one cluster),
+SpikeInterface's isosplit (iterative-isosplit's clusterer) at seeds 0 to 2, and a 2-component GMM;
+each scored by the best one-cluster-versus-rest agreement with the labels.
 ~/projects/ttm-ws/.venv/bin/python pair_cluster.py"""
 import sys, os
 import numpy as np, spikeinterface as si, spikeinterface.sorters as ss
@@ -11,6 +13,7 @@ from sklearn.discriminant_analysis import LinearDiscriminantAnalysis as LDA
 from sklearn.mixture import GaussianMixture
 from sklearn.model_selection import cross_val_score
 import isosplit6
+from spikeinterface.sortingcomponents.clustering.isosplit_isocut import isosplit
 sys.path.insert(0, os.path.expanduser("~/projects/ttm-ws/packages/ttm/src"))
 from ttm.carry import whitened_recording
 O = "/Volumes/scratch/gfindlay/ttm_pipeline_reeval/hybrid"
@@ -47,11 +50,17 @@ for a, b, grp in (("d00", "d01", 2), ("d08", "d09", 12)):
     print(f"   LDA on 12 PCs, 5-fold accuracy {cross_val_score(LDA(), Z, y, cv=5).mean():.3f}")
     nrm = np.linalg.norm(X, axis=1)
     print(f"   snippet norm alone (one threshold, best): {max(np.mean((nrm > th) == y) for th in np.percentile(nrm, np.arange(1, 100))):.3f}")
-    for name, lab in (("isosplit6", isosplit6.isosplit6(Z.astype(np.float64))),
-                      ("GMM, 2 components", GaussianMixture(2, covariance_type="full", random_state=0).fit_predict(Z))):
+    runs = []
+    for r in range(3):
+        p = np.random.default_rng(r).permutation(len(Z))
+        lab = np.empty(len(Z), int); lab[p] = isosplit6.isosplit6(Z[p].astype(np.float64))
+        runs.append((f"isosplit6, row order {r}", lab))
+    for sd in range(3):
+        runs.append((f"SpikeInterface isosplit, seed {sd}", isosplit(Z.astype(np.float64), seed=sd)))
+    runs.append(("GMM, 2 components", GaussianMixture(2, covariance_type="full", random_state=0).fit_predict(Z)))
+    for name, lab in runs:
         ks = np.unique(lab)
-        sizes = [(k, (lab == k).sum(), np.mean(y[lab == k])) for k in ks]
-        best = max(np.mean(np.where(lab == k, 0, 1) == y) for k in ks)
-        best = max(best, max(np.mean(np.where(lab == k, 1, 0) == y) for k in ks))
-        print(f"   {name}: {len(ks)} clusters " + ", ".join(f"[{n} spikes, {fb:.2f} {b}]" for _, n, fb in sizes)
-              + f"; best one-cluster-vs-rest agreement {best:.3f}")
+        best = max(max(np.mean(np.where(lab == k, 0, 1) == y), np.mean(np.where(lab == k, 1, 0) == y)) for k in ks)
+        big = sorted([(int((lab == k).sum()), float(np.mean(y[lab == k]))) for k in ks], reverse=True)[:3]
+        print(f"   {name}: {len(ks)} clusters, largest " + ", ".join(f"[{n}, {fb:.2f} {b}]" for n, fb in big)
+              + f"; best one-vs-rest {best:.3f}")

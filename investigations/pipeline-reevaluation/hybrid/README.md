@@ -216,12 +216,20 @@ floor 0.5), found/false:
 - The discriminant is told which donor each spike came from. Without
   labels, on the same 12 components of the same 4,000 isolated spikes
   (`pair_cluster.py`, 300 to 6000 Hz), isosplit6, the clustering
-  MountainSort5 uses, returns one cluster; a Gaussian mixture told there
-  are two returns them with agreement 0.953. Snippet norm alone separates
-  them at 0.74.
+  MountainSort5 uses, separates them with agreement 0.952 to 0.958 over
+  three row orders, SpikeInterface's isosplit 0.861 to 0.896 over three
+  seeds, and a Gaussian mixture told there are two 0.953. isosplit6's
+  result depends on row order: with the rows grouped by donor it returned
+  one cluster. Snippet norm alone separates them at 0.74. Since the
+  clustering step separates the pair on features fitted to the pair,
+  MountainSort5's merge points to what it clusters (its snippets,
+  whitening and its 12 components over all of the tetrode's events) rather
+  than to the merge test; which of these is not tested.
 - The held-out pair (d08, d09, checked after the held-out scoring, with
   no variant chosen on it) is harder: the discriminant reaches 0.849,
-  isosplit6 returns one cluster and the two-component mixture 0.557.
+  isosplit6 returns one cluster in all three row orders, SpikeInterface's
+  isosplit one cluster (or one of 26 spikes) and the two-component mixture
+  0.557.
   MountainSort5 gave d08's cluster 61 % of d08's window-0 spikes and 27 %
   of d09's, and spread d09 over three clusters (12, 27 and 10 %).
 - No seed finds d06; no MountainSort5 cluster holds more than 7 % of its

@@ -236,9 +236,11 @@ and `results_h2_dev.csv`.
   and Lupin without their preprocessing), none keeps the look-alike pair
   apart, though a linear discriminant on 12 principal components separates
   its spikes at 0.96, and none finds the smallest donor. The discriminant
-  is given the labels; on the same features isosplit6 returns one cluster
-  and a two-component Gaussian mixture separates the pair at 0.95. The
-  held-out pair is harder (discriminant 0.85, mixture 0.56). MountainSort5 at
+  is given the labels; on the same features isosplit6 separates the pair
+  at 0.95, as a two-component Gaussian mixture does, which points
+  MountainSort5's merge to what it clusters rather than its merge test. The
+  held-out pair is harder (discriminant 0.85; isosplit6 one cluster,
+  mixture 0.56). MountainSort5 at
   4.5 disturbs SD1's own units least where donors are planted; the others
   merge donors or lose units.
 - MountainSort5 at 4.5 with peel and no shape floor finds the most on the
@@ -285,9 +287,10 @@ Proposals, not yet signed off.
 - Filter: keep 300 to 6000 Hz. The high-pass band gave no gain on the
   hybrid for either matcher and brings the 7.8 kHz bursts.
 - Seed: the weakest stage. No sorter tried separates a look-alike pair
-  that a linear discriminant separates at 0.96, and isosplit6 merges it
-  on the discriminant's own features where a two-component mixture does
-  not. MountainSort5 at 4.5
+  that a linear discriminant separates at 0.96 and isosplit6 separates at
+  0.95 on features fitted to the pair; what MountainSort5 clusters (its
+  snippets, whitening and components over all of the tetrode's events)
+  is the likely place it is lost. MountainSort5 at 4.5
   helps on live tetrodes and adds noise units on tetrodes without cells,
   so the threshold alone does not settle it. Next: a split test on each
   seed cluster, or a clustering that uses the template-length waveform.
