@@ -19,6 +19,15 @@ holds the questions, the order of work and the results so far.
   TTM-003-SD1 (its README).
 - `shape_floor_snr.py` bins a carry window's fits by snr and gives the
   share the shape floor (cosine 0.5) rejects in each bin.
+- `rebuild_slices.py` replays a finished carry's template rebuilds from its
+  saved spikes and counts how many would still have enough spikes if the
+  rebuild saw only k 1-minute blocks of each window. On 48H-2 the replay
+  matches the saved spike counts in all 4,605 unit-windows, and 4,558 of
+  the 4,593 rebuilds hit the 500-spike cap.
+- `blend_drift.py` recovers each window's raw template estimate from a
+  carry's banks (before and after the 0.2 blend) and fits, per unit,
+  estimate noise and drift per window, the Kalman gain they imply, and the
+  window-to-window change over the recording.
 
 SD1's real sorts are in
 `/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59/sortings_carry/`:
