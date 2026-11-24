@@ -1,6 +1,6 @@
 ---
 title: Re-evaluating the tetrode sorting pipeline
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # Re-evaluating the tetrode sorting pipeline
@@ -216,13 +216,22 @@ and `results_h2_dev.csv`.
   high-pass band. Replayed without it, peel's false hardly rises and peel
   finds as much as circus-omp or more at about the same false on most
   donors at 300 to 6000 Hz; circus-omp needs the rule to hold false down.
+- The rule's cosine is taken over the whole 90-sample, 4-wire snippet,
+  so noise lowers it and it acts partly as a second snr floor. On
+  TTM-003-48H-2's window 0 (`shape_floor_snr.py`) it rejects 22 % of the
+  fits with snr 4.5 to 6 that pass the snr floor, 2 % at 6 to 8 and none
+  above 8. On the hybrid's window 0 it rejects 35 % of the fits even at
+  snr 10 to 14.
 - Neither matcher finds more on the high-pass band once the shape rule is
   set aside.
 - Of the seed sorters tried (MountainSort5 at thresholds 5.5 and 4.5, with
   wider snippets, and on the carry's whitening; Kilosort 4; Tridesclous2
   and Lupin without their preprocessing), none keeps the look-alike pair
   apart, though a linear discriminant on 12 principal components separates
-  its spikes at 0.96, and none finds the smallest donor. MountainSort5 at
+  its spikes at 0.96, and none finds the smallest donor. The discriminant
+  is given the labels; on the same features isosplit6 returns one cluster
+  and a two-component Gaussian mixture separates the pair at 0.95. The
+  held-out pair is harder (discriminant 0.85, mixture 0.56). MountainSort5 at
   4.5 disturbs SD1's own units least where donors are planted; the others
   merge donors or lose units.
 - MountainSort5 at 4.5 with peel and no shape floor finds the most on the
@@ -269,7 +278,9 @@ Proposals, not yet signed off.
 - Filter: keep 300 to 6000 Hz. The high-pass band gave no gain on the
   hybrid for either matcher and brings the 7.8 kHz bursts.
 - Seed: the weakest stage. No sorter tried separates a look-alike pair
-  that a linear discriminant separates at 0.96. MountainSort5 at 4.5
+  that a linear discriminant separates at 0.96, and isosplit6 merges it
+  on the discriminant's own features where a two-component mixture does
+  not. MountainSort5 at 4.5
   helps on live tetrodes and adds noise units on tetrodes without cells,
   so the threshold alone does not settle it. Next: a split test on each
   seed cluster, or a clustering that uses the template-length waveform.

@@ -1,6 +1,6 @@
 ---
 title: Re-evaluating the tetrode sorting pipeline
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # Re-evaluating the tetrode sorting pipeline
@@ -17,6 +17,8 @@ holds the questions, the order of work and the results so far.
   needs is in its docstring.
 - `hybrid/` builds and scores a hybrid of the whole pipeline on
   TTM-003-SD1 (its README).
+- `shape_floor_snr.py` bins a carry window's fits by snr and gives the
+  share the shape floor (cosine 0.5) rejects in each bin.
 
 SD1's real sorts are in
 `/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59/sortings_carry/`:

@@ -1,6 +1,6 @@
 ---
 title: SD1 hybrid of the whole pipeline
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # SD1 hybrid of the whole pipeline
@@ -202,6 +202,17 @@ floor 0.5), found/false:
   0.83 (norms 26 and 35), and a linear discriminant on 12 principal
   components of 2,000 spikes of each tells them apart with 5-fold
   accuracy 0.963 in both bands.
+- The discriminant is told which donor each spike came from. Without
+  labels, on the same 12 components of the same 4,000 isolated spikes
+  (`pair_cluster.py`, 300 to 6000 Hz), isosplit6, the clustering
+  MountainSort5 uses, returns one cluster; a Gaussian mixture told there
+  are two returns them with agreement 0.953. Snippet norm alone separates
+  them at 0.74.
+- The held-out pair (d08, d09, checked after the held-out scoring, with
+  no variant chosen on it) is harder: the discriminant reaches 0.849,
+  isosplit6 returns one cluster and the two-component mixture 0.557.
+  MountainSort5 gave d08's cluster 61 % of d08's window-0 spikes and 27 %
+  of d09's, and spread d09 over three clusters (12, 27 and 10 %).
 - No seed finds d06; no MountainSort5 cluster holds more than 7 % of its
   spikes.
 - With threshold 4.5 SD1's units on group 9 keep more of their identity
