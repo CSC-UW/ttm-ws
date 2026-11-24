@@ -103,6 +103,17 @@ donor's added to it: the two donors' segments on one target tetrode cover
 the donors plant 63,542 to 626,631 spikes each; donor spikes left out for
 bad periods and pulses are 0.01 to 0.34 % of each donor's.
 
+The added noise biases the shape rule against planted spikes, so the
+hybrid overstates what that rule costs and favours variants without it. In
+window 0 of `h5_bp/cx`, fits with snr 6 to 14 at a planted spike have a
+median residual energy 1.3 to 2.0 times that of SD1's own fits on the same
+tetrode, and 4.5 and 7.5 times on groups 1 and 15 (group 2 has no SD1 fits
+there; `shape_bias_resid.py`). At snr 6 to 14, the donors' fits in their
+home sorts (window 48) fall under the cosine of 0.5 in 0 to 7 % of cases;
+planted, 0.1 to 98 % (d02 96 %, d03 98 %, d10 69 %, d11 34 %;
+`shape_bias_home.py`). SD1's own fits there fall under it in 1.7 % of
+cases at snr 6 to 8 and almost never above (`shape_bias_planted.py`).
+
 ## Checks
 
 On the first minute, with both bands, the hybrid's processed traces minus

@@ -220,8 +220,15 @@ and `results_h2_dev.csv`.
   so noise lowers it and it acts partly as a second snr floor. On
   TTM-003-48H-2's window 0 (`shape_floor_snr.py`) it rejects 22 % of the
   fits with snr 4.5 to 6 that pass the snr floor, 2 % at 6 to 8 and none
-  above 8. On the hybrid's window 0 it rejects 35 % of the fits even at
-  snr 10 to 14.
+  above 8, and SD1 without donors is the same.
+- The hybrid overstates the rule's cost. Planted snippets carry the
+  donor's noise on top of SD1's: at snr 6 to 14 their residual energy is
+  1.3 to 2.0 times that of SD1's own fits on the same tetrode (4.5 and 7.5
+  times on groups 1 and 15; group 2 has no SD1 fits there). There the
+  donors' fits fall under the cosine of 0.5 in 0 to 7 % of cases in their
+  home sorts and in up to 98 % planted. Comparisons of variants that
+  differ in the shape floor are biased toward dropping it; what the floor
+  costs on real spikes is open.
 - Neither matcher finds more on the high-pass band once the shape rule is
   set aside.
 - Of the seed sorters tried (MountainSort5 at thresholds 5.5 and 4.5, with
@@ -284,9 +291,12 @@ Proposals, not yet signed off.
   helps on live tetrodes and adds noise units on tetrodes without cells,
   so the threshold alone does not settle it. Next: a split test on each
   seed cluster, or a clustering that uses the template-length waveform.
-- Matcher and admission: peel without the shape floor, or with a floor of
-  0.3, which costs nothing on the hybrid; circus-omp needs its floor of
-  0.5 to hold false down.
+- Matcher and admission: on the hybrid, peel without the shape floor, or
+  with a floor of 0.3, does best and circus-omp needs its floor of 0.5 to
+  hold false down. The hybrid is biased against the floor (the planted
+  noise above), so the floor needs a test that adds no noise, such as
+  a hybrid of scaled templates or a look at the fits it rejects on real
+  data.
 - Template update: no measurable effect over 2 h; one donor's decline
   over 5 h is the case to study, with the 48 h hybrid.
 - Coincident spikes of two units: in excess on SD1 and the hybrid; a rule
