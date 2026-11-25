@@ -192,7 +192,10 @@ production's bank and the same matcher:
   GT15, and 0.05 to 0.13 less of the burst tails on six units.
 - Whether the extra templates of a 4.5 floor would be units or noise on
   real tetrodes is not tested here. On SD1, MountainSort5 at 4.5 with the
-  floor at 5.0 already added near-noise units on TT2, TT14 and TT15.
+  floor at 5.0 already added near-noise units on TT2, TT14 and TT15. On
+  SD1 the floor at 4.5 adds eight units, three of them `main`'s units
+  that the floor of 5.0 lost and three with under 400 spikes on TT3
+  (`../hybrid/README.md`, "The seed floor at 4.5").
 
 ### Floors replayed on `cx`
 
@@ -253,8 +256,9 @@ Median found and false, over the donors that are not look-alike pairs
 | Run | SD1 dev | SD1 held-out | Template hybrid |
 |---|---|---|---|
 | production | 0.865/0.149 | 0.697/0.431 | 0.971/0.018 |
+| MountainSort5 4.5 with seed floor 4.5, circus-omp | 0.850/0.139 | 0.747/0.327 | 0.972/0.012 |
 | MountainSort5 4.5, peel, no shape floor | 0.908/0.200 | 0.803/0.185 | 0.954/0.014 |
-| the same with seed floor 4.5 | not run | not run | 0.958/0.009 |
+| the same with seed floor 4.5 | 0.910/0.218 | 0.804/0.188 | 0.958/0.009 |
 
 - On both hybrids peel has less false than circus-omp on most of the
   units where circus-omp's false is highest.
@@ -262,12 +266,13 @@ Median found and false, over the donors that are not look-alike pairs
   with circus-omp it holds false down on both.
 - On the SD1 hybrid the 4.5 seed let SD1's own units on group 9 keep more
   of their identity. Here, with the seed bank's snr floor at 5.0 as in
-  the SD1 runs, it lost three planted units. With the floor at 4.5 it
-  lost none, and with circus-omp no unit's found fell or false rose by
-  more than 0.011 against production.
+  the first SD1 runs, it lost three planted units. With the floor at 4.5
+  it lost none, and with circus-omp no unit's found fell or false rose
+  by more than 0.011 against production. On the SD1 hybrid, with peel,
+  the floor of 4.5 moves no donor's found by more than 0.016.
 - Here production is close to the best circus-omp variant and loses
   mostly the units whose size falls toward the floors. With the 4.5 seed
   at floor 4.5, peel and no shape floor, 13 units reach found 0.8 with
   false 0.1 against production's 10, with median found 0.013 lower. On
-  SD1's held-out donors the same variant at floor 5.0 found more than
-  production (0.80 against 0.70) with less false.
+  SD1's held-out donors the same variant found more than production at
+  either floor (0.80 against 0.70) with less false.

@@ -1,6 +1,6 @@
 ---
 title: SD1 hybrid of the whole pipeline
-updated: 2026-11-24
+updated: 2026-11-25
 ---
 
 # SD1 hybrid of the whole pipeline
@@ -327,8 +327,9 @@ often the wrong unit's.
 
 The hybrid of all 5.03 h, carried with the 2 h runs' seed banks; windows 0
 to 3 reproduce the 2 h runs' accepted counts exactly. The held-out donors
-and tetrodes were scored once, here, with the three variants already
-chosen on the dev set. Found/false:
+and tetrodes were first scored here, with the three variants already
+chosen on the dev set, and a second time for the seed floor below.
+Found/false:
 
 | Donor | Split | Production | MountainSort5 4.5, peel, no shape floor, 300-6000 | Same, high-pass |
 |---|---|---|---|---|
@@ -359,3 +360,92 @@ and 0.185, 0.760 and 0.197.
 - On the high-pass band the seed gave group 7 one unit, which took d07
   and SD1's own unit together (false 0.21), and d12's spikes went mostly
   to other units (found 0.45, split 0.84).
+
+## The seed floor at 4.5 (`runs_seedfloor.sh`, `results_h5_seedfloor.csv`, `sd1_units.py`)
+
+On the template hybrid the seed bank's snr floor of 5.0 dropped clusters
+that MountainSort5 at 4.5 had made cleanly (`../template_hybrid/README.md`).
+`runs_seedfloor.sh` rebuilds the 4.5 seed with the floor at 4.5 from the
+same MountainSort5 sort (`seed_ms5-t45s45`, whose whitening is identical
+to `seed_ms5-t45`'s), carries the hybrid with peel-e8 and no shape floor
+and with circus-omp and the floor of 0.5, and carries SD1 itself with
+peel-e8 and no shape floor. These two variants are the second scoring of
+the held-out donors.
+
+The hybrid's seed bank has 62 units against 61. The added unit is on
+group 7, with 33,010 accepted spikes, 18 % of them within 10 samples of
+a d07 spike; production carries two units like it there (55,051 and
+58,137 spikes, 18 and 17 %). Found/false:
+
+| Donor | Split | Production | MountainSort5 4.5, peel, no shape floor | Same, seed floor 4.5 | MountainSort5 4.5, seed floor 4.5, circus-omp |
+|---|---|---|---|---|---|
+| d07 | dev | 0.88/0.03 | 0.92/0.02 | 0.92/0.02 | 0.88/0.04 |
+| d04 | dev | 0.80/0.16 | 0.78/0.02 | 0.77/0.02 | 0.79/0.04 |
+| d05 | dev | 0.90/0.14 | 0.94/0.14 | 0.94/0.14 | 0.92/0.14 |
+| d02 | dev | 0.96/0.19 | 0.97/0.38 | 0.97/0.38 | 0.96/0.20 |
+| d03 | dev | 0.85/0.13 | 0.90/0.26 | 0.90/0.29 | 0.82/0.13 |
+| d06 | dev | 0.05/7.41 | 0.04/5.85 | 0.04/5.68 | 0.04/7.22 |
+| d10 | held | 0.69/1.13 | 0.73/0.50 | 0.74/0.49 | 0.78/0.84 |
+| d11 | held | 0.93/0.02 | 0.99/0.05 | 0.99/0.05 | 0.95/0.01 |
+| d12 | held | 0.67/0.43 | 0.91/0.01 | 0.92/0.01 | 0.71/0.09 |
+| d13 | held | 0.80/0.44 | 0.87/0.22 | 0.87/0.21 | 0.82/0.46 |
+| d14 | held | 0.27/3.16 | 0.31/2.98 | 0.33/3.02 | 0.28/3.17 |
+| d15 | held | 0.71/0.19 | 0.71/0.15 | 0.72/0.16 | 0.72/0.19 |
+
+Medians over the six donors of each split that are not look-alike pairs,
+found and false: dev 0.910 and 0.218 (peel, seed floor 4.5) against 0.908
+and 0.200 at floor 5.0, and 0.850 and 0.139 (circus-omp, seed floor 4.5)
+against production's 0.865 and 0.149; held-out 0.804 and 0.188 against
+0.803 and 0.185, and 0.747 and 0.327 against 0.697 and 0.431.
+
+- With peel, the floor moves no donor's found by more than 0.016 and no
+  donor's false by more than 0.036 (d03, 0.257 to 0.293), apart from
+  d06's (5.85 to 5.68).
+- With circus-omp, against production, found changes by -0.021 (d03) to
+  0.092 (d10), and false falls by 0.29 on d10, 0.33 on d12 and 0.12 on
+  d04 and rises by at most 0.027 on the donors that are not look-alike
+  pairs.
+- Both look-alike pairs stay one unit, and the count of donors with found
+  0.8 or more and false 0.1 or less is the same as at floor 5.0 (dev 1,
+  held-out 2 with peel and 1 with circus-omp).
+
+On SD1, `seed_ms5-t45s45` keeps all 65 of MountainSort5's clusters and
+has 54 units after merging (59 and 46 at floor 5.0). Units carried per
+tetrode:
+
+| Run | TT1 | TT2 | TT3 | TT4 | TT5 | TT6 | TT7 | TT8 | TT9 | TT10 | TT11 | TT12 | TT13 | TT14 | TT15 | TT16 | all |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `main` | 2 | 1 | 0 | 3 | 4 | 4 | 3 | 1 | 2 | 5 | 6 | 3 | 1 | 1 | 2 | 1 | 39 |
+| `t45_peel_cos0` | 1 | 4 | 1 | 3 | 5 | 4 | 2 | 1 | 2 | 4 | 5 | 5 | 1 | 3 | 5 | 0 | 46 |
+| `t45s45_peel_cos0` | 2 | 5 | 4 | 3 | 5 | 4 | 2 | 1 | 2 | 5 | 5 | 5 | 1 | 3 | 6 | 1 | 54 |
+
+Accepted spikes in millions for `t45s45_peel_cos0`, in the order of the
+table above: 0.499, 1.339, 0.012, 1.370, 0.848, 0.156, 0.513, 0.427,
+0.377, 0.884, 1.185, 1.089, 0.013, 0.028, 2.215, 0.040 (10.996 in all,
+against 10.889 at floor 5.0 and 11.122 in `main`).
+
+- Three of the eight added units are units of `main` that the floor of
+  5.0 lost: TT1's second unit (the new unit holds 0.49 of `main`'s unit
+  1 and has 0.77 of its spikes in it), TT16's unit (0.59 and 0.70), and
+  on TT10 `main`'s units 21 and 22, which the floor of 5.0 merged, are
+  apart again (0.64 and 0.82, 0.80 and 0.52).
+- Three are on TT3, which has no unit in `main`, with 182, 191 and 314
+  spikes over the 5 h. One is a fifth unit on TT2 at 0.3 Hz (5,084
+  spikes, mean peak 165 counts against a spread of 58). TT2's three
+  units at 12 to 32 Hz are there at both floors, and two of them still
+  lock to the 20.07 Hz bursts (resultant 0.37 and 0.31).
+- The last is on TT15. Most of `main`'s unit 37 there (intervals under
+  3 ms 0.166, resultant 0.34) was one unit at floor 5.0 (0.67 of it, with
+  0.83 of that unit's spikes in it) and is two at floor 4.5: a unit
+  aligned 7 samples later holds 0.45 of it and has 0.87 of its spikes in
+  it (resultant 0.34), and a unit at lag 0 holds 0.26 and has 0.79
+  (resultant 0.38).
+- On TT4 to TT12, 20 of `main`'s 31 units have a best match with 80 to
+  99 % of its spikes in the `main` unit, against 18 at floor 5.0.
+
+`sd1_units.py` reproduces the counts, sizes and resultants in "The two
+changes on SD1 itself". It matches each `main` unit to a unit of the
+other run at the lag (-15 to 15 samples) where most of their spikes
+coincide; against matching at lag 0 within 5 samples this changes no
+share there by more than 0.04, and finds the TT15 unit aligned 7
+samples later, which matching at lag 0 misses.

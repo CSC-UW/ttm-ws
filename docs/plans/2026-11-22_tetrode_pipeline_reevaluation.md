@@ -314,8 +314,8 @@ false over the 19 units not mixed with a real unit, and how many of the
   MountainSort5 at 4.5 put into clusters of purity 0.91 to 1.00, because
   those clusters had seed snr 4.90 to 4.98. At 5.5, which detects only the
   larger spikes, the same units' clusters had 5.3 to 5.6. With the
-  floor at 4.5 no unit is lost. The SD1 hybrid's 4.5 runs kept the floor
-  at 5.0.
+  floor at 4.5 no unit is lost. The SD1 hybrid's first 4.5 runs kept
+  the floor at 5.0; the floor at 4.5 on SD1 is in the next section.
 - Two of the dropped units took over a neighbouring template through the
   0.2 blend. One template went from 64 % of the planted unit's spikes in
   window 0 to nearly all of them by window 4, and had about 10 spikes a
@@ -323,6 +323,34 @@ false over the 19 units not mixed with a real unit, and how many of the
 - For units of constant size, found moves by a median of 0.013 to 0.030
   over the 12 windows. Where size changes, found follows it in every
   variant.
+
+## Results: the seed floor at 4.5 on SD1
+
+`investigations/pipeline-reevaluation/hybrid/README.md`, "The seed floor
+at 4.5", `results_h5_seedfloor.csv`. The 4.5 seed rebuilt with the seed
+bank's snr floor at 4.5, on the hybrid of all of SD1 and on SD1 itself.
+The held-out donors were scored a second time for these two variants.
+Median found and false over the six donors of each split that are not
+look-alike pairs:
+
+| Run | dev | held-out |
+|---|---|---|
+| production | 0.865, 0.149 | 0.697, 0.431 |
+| MountainSort5 4.5 with seed floor 4.5, circus-omp | 0.850, 0.139 | 0.747, 0.327 |
+| MountainSort5 4.5, peel, no shape floor | 0.908, 0.200 | 0.803, 0.185 |
+| the same with seed floor 4.5 | 0.910, 0.218 | 0.804, 0.188 |
+
+- On the hybrid the floor adds one seed unit, of a kind production also
+  carries on that tetrode, and with peel moves no donor's found by more
+  than 0.016.
+- On SD1 itself the 4.5 seed with peel carries 54 units at floor 4.5,
+  46 at floor 5.0 and `main` 39. Of the eight added, three are `main`'s
+  units that the floor of 5.0 lost (on TT1 and TT16, and a merge on TT10
+  undone), three are on TT3 with under 400 spikes each over the 5 h, one
+  is a fifth unit on TT2 at 0.3 Hz, and one splits most of `main`'s TT15
+  unit 37 in two.
+- TT2's three units at 12 to 32 Hz, two of them locked to the 20.07 Hz
+  bursts, come with the 4.5 sort at either floor.
 
 ## Where the stages stand
 
@@ -338,8 +366,10 @@ Proposals, not yet signed off.
   helps on live tetrodes and adds noise units on tetrodes without cells,
   so the threshold alone does not settle it. A lower threshold needs a
   seed bank snr floor to match: on the template hybrid the 5.0 floor
-  dropped three units that MountainSort5 at 4.5 clustered cleanly, and
-  the SD1 hybrid's 4.5 runs had that floor. Next: a split test on each
+  dropped three units that MountainSort5 at 4.5 clustered cleanly. On
+  SD1 the floor of 4.5 brings back three of `main`'s units and adds
+  three nearly empty ones, and on the SD1 hybrid it changes little.
+  Next: a split test on each
   seed cluster, or a clustering that uses the template-length waveform.
 - Matcher and admission: on the hybrid, peel without the shape floor, or
   with a floor of 0.3, does best and circus-omp needs its floor of 0.5 to
