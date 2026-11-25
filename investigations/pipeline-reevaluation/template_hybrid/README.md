@@ -1,0 +1,273 @@
+---
+title: The SD1 variants on the template hybrid
+updated: 2026-11-25
+---
+
+# The SD1 variants on the template hybrid
+
+The SD1 hybrid (`../hybrid/`) plants real spikes of donor units, so each
+planted spike carries the donor's noise on top of SD1's, and the shape
+floor rejects more of them than it would of native spikes of the same
+size. The carry bake-off's hybrid (`investigations/carry-bakeoff/`,
+"Ground truth") plants clean templates and so errs the other way. The
+variants chosen on the SD1 hybrid were run on it unchanged and scored by
+the SD1 hybrid's rule, to see which of the SD1 results hold on both.
+Bulk files are under
+`/Volumes/scratch/gfindlay/ttm_pipeline_reeval/template_hybrid/`, and the
+admission replays under
+`/Volumes/scratch/gfindlay/ttm_pipeline_reeval/hybrid/replay/tmpl_*`.
+
+## The hybrid
+
+21 units added to the first 12 windows (6 h) of TTM-003-48H on the aligned
+reference (`make_hybrid.py` there has the full plan). Each is a seed-bank
+template from another tetrode with its wires permuted, scaled to a trough
+of 5 to 14 excised-MAD noise units on its destination tetrode. Two
+("similar", GT12 on TT4 and GT17 on TT11) are mixed with a real unit of
+their tetrode to cosine about 0.85, three fire in every laser pulse
+(GT6, GT13, GT16), and two stop at window 6 (GT7, GT8). Spikes come in
+bursts with tails at 0.85, 0.7 and 0.6 of full size, vary 7 % in size,
+and are silent in and after pulses for the units not driven. Sizes
+follow a course over the 6 h (constant, falling to 0.6, rising to 1.3, a
+dip to 0.7, or a step to 0.75 at 2.5 h), and each wire's gain drifts by
+up to 20 %.
+
+## Code
+
+- `runs.sh` runs the two seeds (MountainSort5 at 5.5 and at 4.5 on the
+  hybrid's window 0) and the five carries below, with the SD1 runs'
+  settings (`--no-pulse-relax`, 48H's pulse table and bad periods).
+- `runs_seedfloor.sh` rebuilds the 4.5 seed's bank from the same sort with
+  the seed bank's snr floor at 4.5 (production 5.0) and carries it. Its
+  circus-omp carry was first refused for a floor that differed from the
+  seed's and was run again with the floor set, as the script now has it.
+  Bash re-read the script after that edit and started a second copy of
+  the same carry, which resumed in the same directory from window 5 and
+  logged the same counts as the first in every window. Every saved file
+  of that run passes its CRC check, and scoring it twice gave the same
+  `template_score.csv`.
+- `score.py` scores one run by `../hybrid/score.py`'s rule and functions
+  (the one-to-one match within 10 samples, the best unit b, found, false,
+  split, merged and the reasons for misses), with the hybrid's own truth.
+  Scored time is the hybrid less 0.1 s at each end, the planted unit's
+  tetrode's bad periods, and every laser pulse from onset to 100 ms after
+  offset. It also gives found for burst tails alone and found and false
+  per window.
+- `compare.py` puts runs side by side and writes `results.csv` and
+  `results_windows.csv` (per planted unit and run, and per window).
+- Floors are replayed on a finished run's fits with
+  `../hybrid/readmit_floors.py` (templates stay the run's).
+
+## Runs
+
+| Run | Seed | Matcher | Shape floor |
+|---|---|---|---|
+| `cx` (production) | MountainSort5 5.5 | circus-omp | 0.5 |
+| `t45_cx` | MountainSort5 4.5 | circus-omp | 0.5 |
+| `peel` | `cx`'s bank | peel-e8 | 0.5 |
+| `peel_cos0` | `cx`'s bank | peel-e8 | none |
+| `t45_peel_cos0` | `t45_cx`'s bank | peel-e8 | none |
+| `t45s45_cx` | MountainSort5 4.5, seed floor 4.5 | circus-omp | 0.5 |
+| `t45s45_peel_cos0` | `t45s45_cx`'s bank | peel-e8 | none |
+
+`t45_peel_cos0` is the variant the SD1 hybrid favoured. The seed bank's
+snr floor is production's 5.0 in all but the last two.
+
+## Results
+
+Found/false per planted unit (MAD is the trough in window 0):
+
+| Unit | Tetrode | MAD | Kind | Course | cx | t45_cx | peel | peel_cos0 | t45_peel_cos0 |
+|---|---|---|---|---|---|---|---|---|---|
+| GT0 | TT1 | 5.0 | plain | down | 0.32/0.03 | 0.33/0.02 | 0.21/0.00 | 0.24/0.05 | 0.25/0.01 |
+| GT1 | TT1 | 9.0 | plain | flat | 0.99/0.46 | 0.99/0.12 | 0.97/0.15 | 0.97/0.30 | 0.95/0.02 |
+| GT2 | TT3 | 5.5 | plain | up | 1.00/0.00 | 1.00/0.00 | 1.00/0.00 | 1.00/0.00 | 1.00/0.00 |
+| GT3 | TT3 | 12.0 | plain | dip | 0.99/0.00 | 0.99/0.00 | 0.99/0.00 | 0.99/0.00 | 0.99/0.00 |
+| GT4 | TT9 | 5.0 | plain | flat | 0.97/0.29 | 0.74/0.33 | 0.94/0.09 | 0.96/0.16 | 0.83/0.15 |
+| GT5 | TT9 | 7.0 | plain | step | 0.61/0.03 | 0.61/0.01 | 0.49/0.00 | 0.60/0.03 | 0.59/0.01 |
+| GT6 | TT13 | 9.0 | driven | dip | 0.99/0.10 | 0.99/0.11 | 0.96/0.03 | 0.96/0.04 | 0.96/0.02 |
+| GT7 | TT13 | 10.0 | leaves | flat | 1.00/0.06 | 1.00/0.07 | 1.00/0.01 | 1.00/0.01 | 1.00/0.00 |
+| GT8 | TT14 | 5.0 | leaves | flat | 0.94/0.00 | 0.52/0.02 | 0.93/0.00 | 0.94/0.01 | 0.56/0.28 |
+| GT9 | TT14 | 8.0 | plain | down | 1.00/0.00 | 1.00/0.00 | 0.99/0.00 | 0.99/0.00 | 0.99/0.00 |
+| GT10 | TT16 | 5.5 | plain | flat | 0.97/0.00 | 0.97/0.00 | 0.95/0.00 | 0.96/0.00 | 0.96/0.01 |
+| GT11 | TT16 | 14.0 | plain | up | 1.00/0.00 | 1.00/0.00 | 0.99/0.00 | 0.99/0.00 | 0.99/0.00 |
+| GT12 | TT4 | 6.0 | similar | down | 0.73/0.39 | 0.75/0.27 | 0.68/0.11 | 0.68/0.26 | 0.72/0.09 |
+| GT13 | TT6 | 10.0 | driven | flat | 0.98/0.02 | 0.99/0.02 | 0.96/0.00 | 0.98/0.01 | 0.98/0.02 |
+| GT14 | TT6 | 9.0 | plain | step | 0.88/0.12 | 0.88/0.14 | 0.76/0.02 | 0.84/0.05 | 0.85/0.07 |
+| GT15 | TT7 | 5.0 | plain | dip | 0.48/0.02 | 0.49/0.02 | 0.36/0.00 | 0.43/0.02 | 0.44/0.01 |
+| GT16 | TT10 | 5.0 | driven | flat | 0.96/0.02 | 0.04/2.26 | 0.87/0.00 | 0.97/0.03 | 0.03/1.81 |
+| GT17 | TT11 | 7.0 | similar | up | 0.96/0.86 | 0.96/0.81 | 0.94/0.35 | 0.95/0.53 | 0.95/0.51 |
+| GT18 | TT12 | 5.5 | plain | down | 0.54/0.00 | 0.73/0.00 | 0.49/0.00 | 0.59/0.00 | 0.58/0.00 |
+| GT19 | TT5 | 12.0 | plain | flat | 1.00/0.00 | 1.00/0.00 | 1.00/0.00 | 1.00/0.00 | 1.00/0.00 |
+| GT20 | TT8 | 6.0 | plain | down | 0.16/0.68 | 0.26/0.34 | 0.09/1.21 | 0.11/1.64 | 0.20/0.54 |
+
+Medians over the 19 units that are not "similar", and the number of the
+21 with found at least 0.8 and false at most 0.1:
+
+| Run | Found | False | Found >= 0.8, false <= 0.1 |
+|---|---|---|---|
+| cx | 0.971 | 0.018 | 10 |
+| t45_cx | 0.968 | 0.020 | 8 |
+| peel | 0.953 | 0.002 | 12 |
+| peel_cos0 | 0.963 | 0.011 | 12 |
+| t45_peel_cos0 | 0.954 | 0.014 | 11 |
+
+- Production's seed bank has a template within shift-cosine 0.98 of 20
+  of the 21 planted units, and 0.91 of GT20's (unit 31, which also holds
+  a real unit of TT8: 81 % of its accepted spikes match no planted
+  spike). Both
+  "similar" units have their own templates; the SD1 hybrid's look-alike
+  pairs, at cosine 0.95, never did.
+- What production misses is mostly fits under the snr floor (4.5): 0.50
+  of GT0's planted spikes, 0.44 of GT15's, 0.56 of GT20's and 0.23 of
+  GT12's. The shape floor rejects 0.23 of GT5's and 0.10 of GT0's, and at
+  most 0.04 of any other unit's. Another unit of TT12 takes 0.33 of GT18's
+  spikes.
+- Of the seven units where production's false is over 0.1, peel has less
+  on six (GT1 0.46 to 0.15, GT4 0.29 to 0.09, GT12 0.39 to 0.11, GT17 0.86
+  to 0.35, GT14 0.12 to 0.02, GT6 0.10 to 0.03) and more on GT20 (0.68 to
+  1.21). It finds less of the small units (GT0 0.32 to 0.21, GT5 0.61 to
+  0.49, GT14 0.88 to 0.76, GT15 0.48 to 0.36, GT16 0.96 to 0.87) and of
+  the burst tails (0.05 to 0.19 less on 15 of the 21 units). Without the shape floor peel regains most of that
+  found (GT5 0.60, GT14 0.84, GT16 0.97) and keeps most of its lower false
+  (GT1 0.30, GT4 0.16, GT12 0.26, GT17 0.53).
+- All of `t45_cx`'s losses (GT4, GT8, GT16) come from the seed bank's snr
+  floor, not from the clustering. MountainSort5 at 4.5 put 68 % of GT16's
+  window-0 spikes into one cluster of purity 0.99 (45 % at 5.5), 51 % of
+  GT4's into one of purity 0.91 (11 %) and 84 % of GT8's into one of
+  purity 1.00 (55 %). None of the three is in the seed bank. Recomputed
+  from 500 spikes each, their snr is 4.90, 4.98 and 4.91, under the seed
+  floor of 5.0. At 5.5, which detects fewer of each unit's spikes and so
+  the larger ones, the same units' clusters have snr 5.26, 5.56 and 5.43
+  and were kept.
+- Two of the three dropped units then took over a neighbouring template.
+  GT4's and GT8's spikes were fitted by a template of TT9 and one of TT14
+  (shift-cosine 0.74 and 0.79 to them), which moved toward them through
+  the 0.2 blend. Their found rose from 0.05 and 0.06 in window 0 to 0.90
+  and 0.88 by window 4 or 5. TT14's template (unit 58) had 447 accepted
+  spikes in window 0, 64 % of them GT8's, and 4,136 in window 4, nearly
+  all GT8's. After GT8 stopped it had about 10 per window, so whatever it
+  was seeded from was no longer tracked. Whether that seed cluster was a
+  real unit cannot be told on this hybrid. GT16's nearest template had
+  shift-cosine 0.53, fits under the snr floor took 0.59 of its planted
+  spikes, and it was never found (0.04). The next section rebuilds the
+  bank with the floor at 4.5.
+
+### The 4.5 seed with a seed floor of 4.5 (`runs_seedfloor.sh`)
+
+`t45_cx`'s MountainSort5 sort, with the seed bank's snr floor at 4.5: 93
+clusters, 87 with snr at least 4.5 and 100 spikes, 78 after merging at
+cosine 0.95 (production's bank has 65 templates, `t45_cx`'s 68). Every
+planted unit has a template within shift-cosine 0.96 of it.
+
+Units whose found or false moves by 0.03 or more from the run with
+production's bank and the same matcher:
+
+| Unit | cx | t45s45_cx | peel_cos0 | t45s45_peel_cos0 |
+|---|---|---|---|---|
+| GT0 | 0.32/0.03 | 0.35/0.03 | 0.24/0.05 | 0.25/0.01 |
+| GT1 | 0.99/0.46 | 0.99/0.13 | 0.97/0.30 | 0.95/0.02 |
+| GT12 | 0.73/0.39 | 0.75/0.27 | 0.68/0.26 | 0.72/0.10 |
+| GT18 | 0.54/0.00 | 0.71/0.00 | 0.59/0.00 | 0.58/0.00 |
+| GT20 | 0.16/0.68 | 0.27/0.35 | 0.11/1.64 | 0.20/0.52 |
+| median, not similar | 0.971/0.018 | 0.972/0.012 | 0.963/0.011 | 0.958/0.009 |
+| found >= 0.8, false <= 0.1 | 10 | 10 | 12 | 13 |
+
+- GT4, GT8 and GT16, which the 4.5 seed lost with the floor at 5.0, are
+  found as in production: 0.97/0.29, 0.95/0.00 and 0.96/0.01 with
+  circus-omp, 0.96/0.14, 0.95/0.01 and 0.97/0.01 with peel.
+- Every unit not in the table moves by less than 0.03 in found and in
+  false; with circus-omp none loses more than 0.002 of found or gains
+  more than 0.011 of false. The changes are on tetrodes where the bank
+  differs. TT1 has four
+  templates against production's two, and the share of GT1's matched
+  unit's spikes that match no planted spike falls from 0.32 to 0.11 with
+  circus-omp (0.24 to 0.02 with peel). TT8 has four against two, and
+  GT20's share falls from 0.81 to 0.57 (0.94 to 0.72). TT12 has six
+  against seven, and another unit takes 0.09 of GT18's spikes against
+  0.28 with circus-omp, but 0.26 against 0.27 with peel.
+- Against production, `t45s45_peel_cos0` reaches found 0.8 with false 0.1
+  on GT1, GT6 and GT14 as well, through lower false, and loses no unit
+  from that count. It finds 0.03 to 0.07 less of GT0, GT1, GT5, GT14 and
+  GT15, and 0.05 to 0.13 less of the burst tails on six units.
+- Whether the extra templates of a 4.5 floor would be units or noise on
+  real tetrodes is not tested here. On SD1, MountainSort5 at 4.5 with the
+  floor at 5.0 already added near-noise units on TT2, TT14 and TT15.
+
+### Floors replayed on `cx`
+
+Templates stay `cx`'s, so the floors' effect on the template updates is
+not included; with `cx`'s own floors the replay gives back every saved
+reason.
+
+| Unit | cx | shape 0.4 | shape none | snr 4.0 | snr 3.5 | snr 3.5, shape none |
+|---|---|---|---|---|---|---|
+| GT0 | 0.32/0.03 | 0.42/0.11 | 0.43/0.12 | 0.35/0.03 | 0.36/0.03 | 0.72/1.02 |
+| GT1 | 0.99/0.46 | 0.99/0.99 | 0.99/1.02 | 0.99/0.47 | 0.99/0.48 | 1.00/4.36 |
+| GT4 | 0.97/0.29 | 0.97/0.47 | 0.97/0.47 | 0.97/0.33 | 0.97/0.33 | 0.99/1.70 |
+| GT5 | 0.61/0.03 | 0.84/0.29 | 0.84/0.35 | 0.61/0.03 | 0.61/0.03 | 0.95/2.60 |
+| GT8 | 0.94/0.00 | 0.99/0.07 | 0.99/0.13 | 0.94/0.00 | 0.94/0.00 | 1.00/3.34 |
+| GT12 | 0.73/0.39 | 0.73/0.47 | 0.73/0.47 | 0.81/0.57 | 0.85/0.68 | 0.90/1.74 |
+| GT14 | 0.88/0.12 | 0.92/0.31 | 0.92/0.32 | 0.88/0.13 | 0.88/0.13 | 0.97/1.30 |
+| GT15 | 0.48/0.02 | 0.51/0.03 | 0.51/0.03 | 0.54/0.03 | 0.55/0.03 | 0.80/0.38 |
+| GT16 | 0.96/0.02 | 0.98/0.21 | 0.99/0.32 | 0.96/0.02 | 0.96/0.02 | 1.00/2.26 |
+| GT17 | 0.96/0.86 | 0.96/0.97 | 0.96/0.97 | 0.97/1.10 | 0.97/1.22 | 0.98/2.47 |
+| GT18 | 0.54/0.00 | 0.58/0.01 | 0.58/0.01 | 0.54/0.00 | 0.54/0.00 | 0.63/0.16 |
+| GT20 | 0.16/0.68 | 0.18/0.89 | 0.18/0.90 | 0.21/0.84 | 0.23/0.90 | 0.43/2.44 |
+| median, not similar | 0.971/0.018 | 0.989/0.066 | 0.990/0.104 | 0.972/0.018 | 0.972/0.018 | 0.997/0.997 |
+| found >= 0.8, false <= 0.1 | 10 | 8 | 7 | 10 | 10 | 4 |
+
+The units not shown change by 0.02 or less in found and false between
+`cx` and no shape floor, except the false of GT6, GT7 and GT13, which
+rises by 0.08, 0.04 and 0.03.
+
+- With circus-omp, removing the shape floor raises found by 0.03 or more
+  on six units, most on GT5 (0.23) and GT0 (0.10), and false by 0.05 or
+  more on eleven (by 0.08 to 0.56). A floor of 0.4 does about what no
+  floor does.
+- Lowering the snr floor alone finds little more, because the fits it
+  frees then fail the shape floor (GT0's shape rejections go from 0.10 to
+  0.37 of its planted spikes at 3.5). With both floors down, found nears
+  1 and false is about 1 for the median unit: what the two floors reject
+  together is mostly not the planted units' spikes.
+
+### Over the 6 h
+
+- For the eight units of constant size, found moves by a median of 0.013
+  over the 12 windows (largest minus smallest window) in production,
+  0.019 to 0.030 in the others, and the mean change from one window to
+  the next is 0.004 to 0.006.
+- Found follows the planted size where it changes, alike in every
+  variant. In production GT0 (falling to 0.6 of 5 MAD) goes from 0.72 in
+  window 0 to 0.08 in window 11, GT18 from 0.73 to 0.32, GT20 from 0.30
+  to 0.04 and GT12 from 0.89 to 0.48. GT15 (the dip to 0.7) goes 0.70,
+  0.26 at the bottom, 0.80. After the step to 0.75 at 2.5 h, GT5 goes
+  from 0.87 in window 4 to 0.40 to 0.49 in windows 5 to 11 and GT14 from
+  0.97 to 0.78 to 0.84, with no trend back up.
+
+## Against the SD1 hybrid
+
+Median found and false, over the donors that are not look-alike pairs
+(SD1) and the units that are not "similar" (here):
+
+| Run | SD1 dev | SD1 held-out | Template hybrid |
+|---|---|---|---|
+| production | 0.865/0.149 | 0.697/0.431 | 0.971/0.018 |
+| MountainSort5 4.5, peel, no shape floor | 0.908/0.200 | 0.803/0.185 | 0.954/0.014 |
+| the same with seed floor 4.5 | not run | not run | 0.958/0.009 |
+
+- On both hybrids peel has less false than circus-omp on most of the
+  units where circus-omp's false is highest.
+- On both, the shape floor costs found, much less here than on SD1, and
+  with circus-omp it holds false down on both.
+- On the SD1 hybrid the 4.5 seed let SD1's own units on group 9 keep more
+  of their identity. Here, with the seed bank's snr floor at 5.0 as in
+  the SD1 runs, it lost three planted units. With the floor at 4.5 it
+  lost none, and with circus-omp no unit's found fell or false rose by
+  more than 0.011 against production.
+- Here production is close to the best circus-omp variant and loses
+  mostly the units whose size falls toward the floors. With the 4.5 seed
+  at floor 4.5, peel and no shape floor, 13 units reach found 0.8 with
+  false 0.1 against production's 10, with median found 0.013 lower. On
+  SD1's held-out donors the same variant at floor 5.0 found more than
+  production (0.80 against 0.70) with less false.

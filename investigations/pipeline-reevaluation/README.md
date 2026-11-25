@@ -17,6 +17,9 @@ holds the questions, the order of work and the results so far.
   needs is in its docstring.
 - `hybrid/` builds and scores a hybrid of the whole pipeline on
   TTM-003-SD1 (its README).
+- `template_hybrid/` runs the SD1 hybrid's variants on the carry
+  bake-off's hybrid of clean templates and scores them by the SD1 rule
+  (its README).
 - `shape_floor_snr.py` bins a carry window's fits by snr and gives the
   share the shape floor (cosine 0.5) rejects in each bin.
 - `rebuild_slices.py` replays a finished carry's template rebuilds from its

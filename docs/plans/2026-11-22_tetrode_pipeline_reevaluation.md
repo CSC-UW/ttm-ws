@@ -1,6 +1,6 @@
 ---
 title: Re-evaluating the tetrode sorting pipeline
-updated: 2026-11-24
+updated: 2026-11-25
 ---
 
 # Re-evaluating the tetrode sorting pipeline
@@ -280,6 +280,50 @@ found and false:
   TT15, from the 4.5 seed; a shape floor of 0.3 or 0.4 does not remove
   them.
 
+## Results: the template hybrid
+
+`investigations/pipeline-reevaluation/template_hybrid/README.md`,
+`results.csv`. The carry bake-off's hybrid plants clean templates (21
+units of 5 to 14 MAD in the first 6 h of TTM-003-48H, with sizes that
+change over the 6 h), so it errs the other way from the SD1 hybrid's
+donor noise. The SD1 variants, scored by the SD1 rule; median found and
+false over the 19 units not mixed with a real unit, and how many of the
+21 have found at least 0.8 with false at most 0.1:
+
+| Run | found, false | found >= 0.8, false <= 0.1 |
+|---|---|---|
+| production | 0.971, 0.018 | 10 |
+| MountainSort5 4.5, circus-omp | 0.968, 0.020 | 8 |
+| MountainSort5 4.5 with seed floor 4.5, circus-omp | 0.972, 0.012 | 10 |
+| peel, shape floor 0.5 | 0.953, 0.002 | 12 |
+| peel, no shape floor | 0.963, 0.011 | 12 |
+| MountainSort5 4.5, peel, no shape floor | 0.954, 0.014 | 11 |
+| the same with seed floor 4.5 | 0.958, 0.009 | 13 |
+
+- Production's seed bank has a template within shift-cosine 0.98 of 20
+  of the planted units and 0.91 of the last. What production misses is mostly fits under the snr floor on units of 5 to
+  6 MAD, more as their size falls. Lowering the snr floor alone frees
+  fits that then fail the shape floor; with both floors down found nears
+  1 and the median false is about 1.
+- Peel lowers false on six of the seven units where production's is over
+  0.1, as on the SD1 hybrid, and finds less of the small units and of the
+  burst tails; without the shape floor it regains most of that found.
+- With circus-omp, removing the shape floor raises false by 0.05 or more
+  on 11 units and found by 0.03 or more on six.
+- The seed bank's snr floor of 5.0 dropped three planted units that
+  MountainSort5 at 4.5 put into clusters of purity 0.91 to 1.00, because
+  those clusters had seed snr 4.90 to 4.98. At 5.5, which detects only the
+  larger spikes, the same units' clusters had 5.3 to 5.6. With the
+  floor at 4.5 no unit is lost. The SD1 hybrid's 4.5 runs kept the floor
+  at 5.0.
+- Two of the dropped units took over a neighbouring template through the
+  0.2 blend. One template went from 64 % of the planted unit's spikes in
+  window 0 to nearly all of them by window 4, and had about 10 spikes a
+  window after that unit stopped.
+- For units of constant size, found moves by a median of 0.013 to 0.030
+  over the 12 windows. Where size changes, found follows it in every
+  variant.
+
 ## Where the stages stand
 
 Proposals, not yet signed off.
@@ -292,14 +336,18 @@ Proposals, not yet signed off.
   snippets, whitening and components over all of the tetrode's events)
   is the likely place it is lost. MountainSort5 at 4.5
   helps on live tetrodes and adds noise units on tetrodes without cells,
-  so the threshold alone does not settle it. Next: a split test on each
+  so the threshold alone does not settle it. A lower threshold needs a
+  seed bank snr floor to match: on the template hybrid the 5.0 floor
+  dropped three units that MountainSort5 at 4.5 clustered cleanly, and
+  the SD1 hybrid's 4.5 runs had that floor. Next: a split test on each
   seed cluster, or a clustering that uses the template-length waveform.
 - Matcher and admission: on the hybrid, peel without the shape floor, or
   with a floor of 0.3, does best and circus-omp needs its floor of 0.5 to
   hold false down. The hybrid is biased against the floor (the planted
-  noise above), so the floor needs a test that adds no noise, such as
-  a hybrid of scaled templates or a look at the fits it rejects on real
-  data.
+  noise above). On the template hybrid, which adds no donor noise, the
+  floor costs circus-omp little and holds its false down on 11 units,
+  and peel without it finds a little more with a little more false. A
+  look at the fits the floor rejects on real data is still open.
 - Template update: no measurable effect over 2 h; one donor's decline
   over 5 h is the case to study, with the 48 h hybrid.
 - Coincident spikes of two units: in excess on SD1 and the hybrid; a rule
