@@ -1,6 +1,6 @@
 ---
 title: SD1 hybrid of the whole pipeline
-updated: 2026-11-25
+updated: 2026-11-29
 ---
 
 # SD1 hybrid of the whole pipeline
@@ -225,6 +225,10 @@ floor 0.5), found/false:
   MountainSort5's merge points to what it clusters (its snippets,
   whitening and its 12 components over all of the tetrode's events) rather
   than to the merge test; which of these is not tested.
+- Those snippets are cut at each donor's planted time, which is where the
+  donor's own sort placed each spike against its own template. Cut where
+  MountainSort5 placed them, inside its cluster, the discriminant reaches
+  0.82 (`pair_alignment.py`, "A split test on the seed clusters" below).
 - The held-out pair (d08, d09, checked after the held-out scoring, with
   no variant chosen on it) is harder: the discriminant reaches 0.849,
   isosplit6 returns one cluster in all three row orders, SpikeInterface's
@@ -449,3 +453,58 @@ other run at the lag (-15 to 15 samples) where most of their spikes
 coincide; against matching at lag 0 within 5 samples this changes no
 share there by more than 0.04, and finds the TT15 unit aligned 7
 samples later, which matching at lag 0 misses.
+
+## A split test on the seed clusters (`../split_test.py`, `pair_alignment.py`)
+
+Each MountainSort5 cluster of a seed sort with 100 spikes or more is
+clustered again on its own spikes: 10 principal components of up to 2,000
+of its snippets on the carry's whitened traces, isosplit6 in three row
+orders, and every spike given the nearest subcluster. Subclusters under 5 %
+of the cluster are not counted. Outputs are in
+`/Volumes/scratch/gfindlay/ttm_pipeline_reeval/split_test/`.
+
+| Seed | Clusters | Split | Split in all three row orders |
+|---|---|---|---|
+| this hybrid, production (`h2_bp/cx`) | 59 | 2 | 1 |
+| the template hybrid, production (`template_hybrid/cx`) | 76 | 4 | 2 |
+| SD1 `main` | 46 | 1 | 1 |
+
+- The cluster that holds the dev pair on group 2 (50,322 spikes, with 0.43
+  of d00's window-0 spikes and 0.80 of d01's) is not split, nor with
+  10,000 or all of its spikes, with 3, 5 or 12 components, or with only
+  the spikes that have no other spike of the cluster within 2 ms. Nor is
+  the 4.5 seed's cluster there (63,878 spikes, 0.64 and 0.89), in any of
+  the same settings. d00's spikes are 9 and 10.5 % of the two clusters.
+- The held-out pair is not one cluster to split: d08 is mostly in one
+  (purity 0.89) and d09 is spread over three, as above.
+- What it does split: on this hybrid, a 2,467-spike cluster on group 7
+  into 74 and 26 %, the second with purity 0.86 for d07, and an 806-spike
+  cluster on TT15 into three; on the template hybrid, a 1,312-spike
+  cluster on TT12 with a 16 % subcluster of purity 0.99 for GT18, a
+  4,606-spike cluster on TT4 into two subclusters that are both GT12
+  (purity 0.87 and 0.96, mean waveforms at cosine 0.93), so one planted
+  unit in two, and two clusters on TT15 of 135 and 564 spikes in one or
+  two of the three orders; on SD1, an 833-spike cluster on TT15 into
+  three.
+
+`pair_alignment.py` takes the spikes of the dev pair's cluster that d00
+alone or d01 alone holds and cuts them at four times. With 2,000 d01
+spikes and 2,000 or 222 d00 spikes (d00 at 50 or 10 %), in three random
+draws, the linear discriminant's 5-fold accuracy on 10 components and what
+isosplit6 makes of them:
+
+| Snippets cut at | Discriminant, d00 50 % | isosplit6, d00 50 % | Discriminant, d00 10 % | isosplit6, d00 10 % |
+|---|---|---|---|---|
+| MountainSort5's spike time | 0.82 to 0.83 | one cluster | 0.89 to 0.91 | one cluster |
+| the trough of the cluster's peak wire | 0.81 | one cluster | 0.90 | one cluster |
+| aligned to the cluster's mean waveform | 0.84 | one cluster | 0.90 | one cluster |
+| the donor spike's planted time | 0.955 to 0.963 | two clusters, agreement 0.50 to 0.53, 0.84 to 0.90 or 0.95 by draw | 0.97 to 0.98 | one cluster |
+
+With d00 at 10 %, 0.90 is what calling every spike d01 scores. Aligned to
+the cluster's mean waveform, d00's spikes sit a median of 1 sample after
+their planted times (sd 2.3) and d01's 1 sample before (sd 1.7).
+
+- The 0.96 that `pair_cluster.py` measured needs each spike cut at its own
+  donor's time. Conjecture: telling the pair apart takes aligning each
+  spike to its own unit's template, which a matcher does with both
+  templates and a clustering of one cluster's snippets cannot.

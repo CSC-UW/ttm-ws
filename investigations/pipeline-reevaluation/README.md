@@ -1,6 +1,6 @@
 ---
 title: Re-evaluating the tetrode sorting pipeline
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 # Re-evaluating the tetrode sorting pipeline
@@ -27,6 +27,10 @@ holds the questions, the order of work and the results so far.
   rebuild saw only k 1-minute blocks of each window. On 48H-2 the replay
   matches the saved spike counts in all 4,605 unit-windows, and 4,558 of
   the 4,593 rebuilds hit the 500-spike cap.
+- `split_test.py` clusters each MountainSort5 seed cluster again on its own
+  spikes (principal components and isosplit6) and reports the subclusters,
+  with the planted units each holds on the two hybrids (`hybrid/README.md`,
+  "A split test on the seed clusters").
 - `blend_drift.py` recovers each window's raw template estimate from a
   carry's banks (before and after the 0.2 blend) and fits, per unit,
   estimate noise and drift per window, the Kalman gain they imply, and the

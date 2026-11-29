@@ -1,6 +1,6 @@
 ---
 title: Re-evaluating the tetrode sorting pipeline
-updated: 2026-11-25
+updated: 2026-11-29
 ---
 
 # Re-evaluating the tetrode sorting pipeline
@@ -238,7 +238,10 @@ and `results_h2_dev.csv`.
   its spikes at 0.96, and none finds the smallest donor. The discriminant
   is given the labels; on the same features isosplit6 separates the pair
   at 0.95, as a two-component Gaussian mixture does, which points
-  MountainSort5's merge to what it clusters rather than its merge test. The
+  MountainSort5's merge to what it clusters rather than its merge test.
+  Those snippets are cut where each donor's own sort placed its spikes;
+  cut where MountainSort5 placed them the discriminant reaches 0.82 (see
+  "Results: laser pulses and a split test"). The
   held-out pair is harder (discriminant 0.85; isosplit6 one cluster,
   mixture 0.56). MountainSort5 at
   4.5 disturbs SD1's own units least where donors are planted; the others
@@ -352,32 +355,62 @@ look-alike pairs:
 - TT2's three units at 12 to 32 Hz, two of them locked to the 20.07 Hz
   bursts, come with the 4.5 sort at either floor.
 
+## Results: laser pulses and a split test
+
+`investigations/pipeline-reevaluation/template_hybrid/README.md`, "Laser
+pulses", and `hybrid/README.md`, "A split test on the seed clusters".
+
+- On the template hybrid, three planted units fire in every pulse, the
+  first three spikes near full size and the rest at half size. Of the
+  half-size spikes (units of 9, 10 and 5 MAD), production with the pulse
+  rule finds 0.54, 0.69 and 0.28, and peel without the shape floor 0.22,
+  0.31 and 0.17. Peel has
+  no fit near 68 to 83 % of them, against 2 to 7 % for circus-omp,
+  because it takes no spike under 0.6 of its template, so the pulse rule
+  changes nothing for peel. The 4.5 seed with floor 4.5 gives the same
+  picture with either matcher.
+- Re-clustering each MountainSort5 seed cluster on its own spikes
+  (principal components and isosplit6) splits 1 to 4 of 46 to 76
+  clusters per seed and never the dev look-alike pair, at any of the
+  sample sizes, component counts or isolation settings tried, in the
+  production or the 4.5 seed. On the template hybrid it splits one
+  planted unit in two.
+- The pair's two donors separate at 0.96 with labels only when each spike
+  is cut at its own donor's planted time. Cut at MountainSort5's times,
+  at the trough or aligned to the cluster's mean, 0.81 to 0.84; isosplit6
+  makes one cluster of them every time. Conjecture: telling the pair
+  apart needs each spike aligned to its own unit's template, which a
+  matcher does and a clustering of one cluster's snippets cannot.
+
 ## Where the stages stand
 
 Proposals, not yet signed off.
 
 - Filter: keep 300 to 6000 Hz. The high-pass band gave no gain on the
   hybrid for either matcher and brings the 7.8 kHz bursts.
-- Seed: the weakest stage. No sorter tried separates a look-alike pair
-  that a linear discriminant separates at 0.96 and isosplit6 separates at
-  0.95 on features fitted to the pair; what MountainSort5 clusters (its
-  snippets, whitening and components over all of the tetrode's events)
-  is the likely place it is lost. MountainSort5 at 4.5
+- Seed: the weakest stage. No sorter tried separates the dev look-alike
+  pair, and the pair is less separable than first measured: 0.82 with
+  labels where MountainSort5 cuts its spikes, 0.96 only where each
+  donor's own sort placed them. MountainSort5 at 4.5
   helps on live tetrodes and adds noise units on tetrodes without cells,
   so the threshold alone does not settle it. A lower threshold needs a
   seed bank snr floor to match: on the template hybrid the 5.0 floor
   dropped three units that MountainSort5 at 4.5 clustered cleanly. On
   SD1 the floor of 4.5 brings back three of `main`'s units and adds
-  three nearly empty ones, and on the SD1 hybrid it changes little.
-  Next: a split test on each
-  seed cluster, or a clustering that uses the template-length waveform.
+  three nearly empty ones, and on the SD1 hybrid it changes little. A
+  split test on each seed cluster does not split the pair and splits one
+  planted unit in two, so it is not proposed; no other seed change has
+  evidence for it yet.
 - Matcher and admission: on the hybrid, peel without the shape floor, or
   with a floor of 0.3, does best and circus-omp needs its floor of 0.5 to
   hold false down. The hybrid is biased against the floor (the planted
   noise above). On the template hybrid, which adds no donor noise, the
   floor costs circus-omp little and holds its false down on 11 units,
   and peel without it finds a little more with a little more false. A
-  look at the fits the floor rejects on real data is still open.
+  look at the fits the floor rejects on real data is still open. Peel as
+  it stands misses most of a sustained responder's half-size spikes in
+  pulses (above); it needs a way to fit them before it can sort
+  TTM-003-48H.
 - Template update: no measurable effect over 2 h; one donor's decline
   over 5 h is the case to study, with the 48 h hybrid.
 - Coincident spikes of two units: in excess on SD1 and the hybrid; a rule
