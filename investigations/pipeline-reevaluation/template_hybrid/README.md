@@ -1,6 +1,6 @@
 ---
 title: The SD1 variants on the template hybrid
-updated: 2026-11-25
+updated: 2026-11-29
 ---
 
 # The SD1 variants on the template hybrid
@@ -57,6 +57,8 @@ up to 20 %.
   `results_windows.csv` (per planted unit and run, and per window).
 - Floors are replayed on a finished run's fits with
   `../hybrid/readmit_floors.py` (templates stay the run's).
+- `score_pulses.py` scores the laser pulses, which `score.py` leaves out
+  (below).
 
 ## Runs
 
@@ -247,6 +249,46 @@ rises by 0.08, 0.04 and 0.03.
   0.26 at the bottom, 0.80. After the step to 0.75 at 2.5 h, GT5 goes
   from 0.87 in window 4 to 0.40 to 0.49 in windows 5 to 11 and GT14 from
   0.97 to 0.78 to 0.84, with no trend back up.
+
+## Laser pulses (`score_pulses.py`, `results_pulses.csv`)
+
+GT6, GT13 and GT16 fire in most of the 232 delivered pulses of the 6 h:
+from 3.5 to 8 ms after onset, a spike every 7 ms (at least 4 ms) until
+offset, the first three at 1.0, 0.85 and 0.7 of full size and the rest
+at 0.5, all copies of the unit's template. The runs above were made
+without the pulse rule (`--no-pulse-relax`), as the SD1 runs were; the
+pulse rule is replayed on their fits with `readmit_floors.py
+pulse_relax=1` (`replay/tmpl_*_pulse`), which is exact because the
+template updates leave out the pulses and 100 ms after them. In each
+pulse, onset to offset plus 5 ms, GT6/GT13/GT16 (9, 10 and 5 MAD): found
+for the first three spikes and for the half-size spikes, the share of
+half-size spikes with no fit of the unit within 10 samples, the mean
+rate of accepted spikes of the 18 silent planted units' best units from
+5 ms after onset to 60 ms after offset (all false), and the median over
+real units of their in-pulse over outside rate:
+
+| Run | First three | Half size | Half size, no fit | Silent units, Hz | Real units, in/out |
+|---|---|---|---|---|---|
+| production as run (no pulse rule) | 0.97/0.99/0.84 | 0.44/0.52/0.27 | 0.04/0.02/0.06 | 1.04 | 0.25 |
+| production with the pulse rule | 0.98/0.99/0.84 | 0.54/0.69/0.28 | 0.04/0.02/0.06 | 1.04 | 0.25 |
+| peel, shape floor 0.5 | 0.91/0.95/0.53 | 0.22/0.29/0.10 | 0.78/0.69/0.83 | 0.43 | 0.05 |
+| peel, no shape floor | 0.91/0.98/0.89 | 0.22/0.31/0.17 | 0.78/0.69/0.83 | 0.63 | 0.09 |
+| 4.5 seed, floor 4.5, circus-omp, pulse rule | 0.98/1.00/0.86 | 0.57/0.70/0.29 | 0.05/0.02/0.07 | 0.88 | 0.28 |
+| 4.5 seed, floor 4.5, peel, no shape floor | 0.90/0.98/0.90 | 0.21/0.32/0.18 | 0.79/0.68/0.82 | 0.48 | 0.12 |
+
+- Peel has no fit near 68 to 83 % of the half-size spikes, against 2 to
+  7 % for circus-omp. Peel takes no spike under 0.6 of its template
+  (`amp_floor_z` 4 times `amp_sd` 0.10 under 1), so the pulse rule,
+  which admits fits down to 0.3 of the unit's median, changes 1 to 27 of
+  peel's fits and none of these numbers.
+- With circus-omp, the pulse rule raises found for the half-size spikes
+  of the two large units (0.44 to 0.54, 0.52 to 0.69) and leaves the
+  5 MAD unit at 0.28; most of what it still misses there fails the snr
+  or relative floor.
+- The silent units' best units take fewer spikes in pulses with peel
+  (0.43 to 0.63 Hz against 1.04).
+- The real unit with the largest in/out rate, on TT4 (18.9 in
+  production), has 14.5 with peel and 20.4 with the pulse rule.
 
 ## Against the SD1 hybrid
 
