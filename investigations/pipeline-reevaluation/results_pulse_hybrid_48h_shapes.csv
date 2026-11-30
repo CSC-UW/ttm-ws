@@ -1,0 +1,28 @@
+donor,bin,shape_from,windows,events
+7,0-15 ms,in-pulse from 15 ms,7,1853
+7,0-15 ms,this bin,17,5821
+7,100 ms-offset,this bin,24,26531
+7,15-50 ms,this bin,24,14562
+7,50-100 ms,this bin,24,14396
+7,outside,R,2,91
+7,outside,outside events,22,4005
+16,0-15 ms,R,8,145
+16,0-15 ms,in-pulse,2,164
+16,0-15 ms,in-pulse from 15 ms,6,1136
+16,0-15 ms,"in-pulse, under 300",8,267
+16,100 ms-offset,R,8,43
+16,100 ms-offset,in-pulse,2,160
+16,100 ms-offset,in-pulse from 15 ms,2,285
+16,100 ms-offset,"in-pulse, under 300",8,171
+16,100 ms-offset,this bin,4,2657
+16,15-50 ms,R,8,33
+16,15-50 ms,in-pulse,2,186
+16,15-50 ms,in-pulse from 15 ms,2,299
+16,15-50 ms,"in-pulse, under 300",8,206
+16,15-50 ms,this bin,4,1695
+16,50-100 ms,R,7,19
+16,50-100 ms,in-pulse,2,104
+16,50-100 ms,in-pulse from 15 ms,3,455
+16,50-100 ms,"in-pulse, under 300",8,106
+16,50-100 ms,this bin,3,1346
+16,outside,outside events,24,20387

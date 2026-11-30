@@ -420,14 +420,16 @@ TTM-003-48H", whose method the session that developed peel reviewed.
   units' fits, and for unit 16 they add less than twice as much inside
   the pulses as between them, for unit 28 less.
 - A hybrid that plants units 7 and 16 on other tetrodes in the same pulses
-  measures the trade: with in-pulse templates for the donor and the
-  host's own driven units at their in-pulse rates, peel finds 0.45 to
-  0.91 of the planted in-pulse spikes at theta offset 10 against 0.15 to
-  0.62 with the bank, with 0.55 to 7.3 false fits per second where nothing
-  is planted, 0.4 to 31 % of the found rate (more against the slower
-  cell and on busier tetrodes); theta offset 15 gives 0.33 to 0.87 with
-  0.19 to 4.0. Without the host's own in-pulse templates the false fits
-  rise up to ninefold.
+  shows the direction of the trade for a fast cell, not an operating
+  point: for unit 7, at theta offset 10 with in-pulse templates for the
+  donor and the hosts' driven units, peel finds 0.81 to 0.91 of the planted
+  in-pulse spikes against 0.43 to 0.65 with the bank (0.95 and 0.51 on its
+  own tetrode), with 0.7 to 7.3 false fits per second where nothing is
+  planted, a floor for a real unit. The hosts' in-pulse templates add 76
+  to 162 fits per second that cannot be scored, and without them the
+  donor's false fits rise up to ninefold, so a lowered-cost in-pulse
+  template must not be added for one unit alone. For unit 16 the hybrid
+  is easier than its own tetrode at low cost.
 
 ## Where the stages stand
 

@@ -285,51 +285,90 @@ windows, so the plants keep the cells' timing against the light and sit
 in real in-pulse background. Truth is each donor's events joined without
 chaining with a 4 sd peak (inside pulses any admission reason, outside
 only accepted ones), at most about 4 % of unit 7's in-pulse events not
-the cell's. Plants are in units of each tetrode's noise sd per wire:
-"sized", each event's scale times its time bin's mean in-pulse shape in
-that window (R outside pulses), so the in-pulse template meets nearly its
-own shape; "real", the donor's traces less its other units' accepted fits
-over the events' windows, which brings their surroundings; and "none",
-nothing planted, where every fit of the donor's templates is false. Peel
-matches each host's block with the host's bank plus the donor's R; the
-variants add, inside the pulses, an in-pulse template from the other
-windows for the donor and for each of the host's driven units, at each
-unit's in-pulse rate and theta offsets 20 to 0. Hosts are TT9 (4 accepted
-fits per second inside pulses in window 24), TT10, TT11 and TT4 (72 to
-216); TT15 has three wires and is left out.
+the cell's. Plants are in units of each tetrode's noise sd per wire, on a
+support of -50 to +100 samples whose ends outside the template's -30 to
++60 are ramps: "sized", each event's scale times a mean shape of that
+window's events (its time bin inside pulses when the bin has 300 events
+or more, else a pooled in-pulse mean; for unit 16 most windows fall back,
+`results_pulse_hybrid_48h_shapes.csv`); "real", the donor's traces less
+its other units' accepted fits over the events' windows, which brings
+their surroundings; and "none", nothing planted, where every fit of the
+donor's templates is false. Each tetrode is matched with its bank plus
+the donor's reference from the other pulse windows; the variants add,
+inside the pulses, an in-pulse template from the other windows for the
+donor and for each of the tetrode's driven units, at each unit's
+in-pulse rate and theta offsets 20 to 0. The donor is also matched on its
+own tetrode with the same templates ("native"). Hosts are TT9 (4
+accepted fits per second inside pulses in window 24), TT10, TT11 and TT4
+(72 to 216); TT15 has three wires and is left out. Planted events are
+matched one to one (closest first) by a fit of the donor within 10
+samples. The noise fit is the window's average, inside and outside
+pulses.
 
 Inside the pulses from 15 ms after onset, the share of planted events
-found (a fit of the donor's R or in-pulse template within 10 samples,
-sized plants) and the donor's false fits per second with nothing planted
+found (sized plants; native: the donor's own events) and the donor's
+false fits per second with nothing planted
 (`results_pulse_hybrid_48h_scores.csv`):
 
-| Donor, in-pulse rate | Host | Bank | In-pulse rate, theta offset 20 | 15 | 10 | 5 | 0 | 10, no host in-pulse templates |
+| Donor, in-pulse rate | Tetrode | Bank | In-pulse rate, theta offset 20 | 15 | 10 | 5 | 0 | 10, no host in-pulse templates |
 |---|---|---|---|---|---|---|---|---|
-| 7, 207 Hz | TT9 | 0.62, 0.01 | 0.82, 0.07 | 0.87, 0.25 | 0.91, 0.68 | 0.94, 1.7 | 0.96, 4.1 | 0.91, 0.68 |
-| 7 | TT10 | 0.47, 0.39 | 0.72, 0.51 | 0.79, 0.98 | 0.85, 2.1 | 0.90, 4.4 | 0.94, 9.7 | 0.85, 4.5 |
-| 7 | TT11 | 0.40, 1.1 | 0.65, 2.2 | 0.73, 4.0 | 0.79, 7.3 | 0.85, 13 | 0.90, 22 | 0.81, 19 |
-| 16, 32 Hz | TT9 | 0.34, 0.02 | 0.59, 0.07 | 0.69, 0.19 | 0.77, 0.55 | 0.85, 1.6 | 0.91, 4.8 | 0.77, 0.55 |
-| 16 | TT11 | 0.15, 0.13 | 0.27, 0.21 | 0.39, 0.62 | 0.52, 2.0 | 0.65, 5.6 | 0.77, 15 | 0.52, 2.4 |
-| 16 | TT4 | 0.15, 2.8 | 0.22, 1.9 | 0.33, 2.6 | 0.45, 4.0 | 0.59, 6.7 | 0.72, 13 | 0.48, 36 |
+| 7, 207 Hz | native | 0.51 | 0.83 | 0.91 | 0.95 | 0.98 | 0.99 | 0.96 |
+| 7 | TT9 | 0.65, 0.02 | 0.83, 0.07 | 0.88, 0.25 | 0.91, 0.68 | 0.94, 1.7 | 0.96, 4.1 | 0.91, 0.68 |
+| 7 | TT10 | 0.51, 0.39 | 0.73, 0.51 | 0.80, 0.98 | 0.86, 2.1 | 0.91, 4.4 | 0.94, 9.7 | 0.86, 4.5 |
+| 7 | TT11 | 0.43, 1.1 | 0.67, 2.2 | 0.74, 3.9 | 0.81, 7.3 | 0.86, 13 | 0.91, 22 | 0.82, 19 |
+| 16, 32 Hz | native | 0.06 | 0.24 | 0.42 | 0.65 | 0.84 | 0.96 | 0.65 |
+| 16 | TT9 | 0.33, 0.03 | 0.59, 0.06 | 0.69, 0.19 | 0.77, 0.55 | 0.85, 1.6 | 0.91, 4.8 | 0.77, 0.55 |
+| 16 | TT11 | 0.15, 0.17 | 0.27, 0.21 | 0.39, 0.62 | 0.52, 2.0 | 0.65, 5.6 | 0.77, 15 | 0.52, 2.3 |
+| 16 | TT4 | 0.15, 2.5 | 0.23, 1.8 | 0.33, 2.6 | 0.45, 4.0 | 0.59, 6.7 | 0.71, 13 | 0.47, 36 |
 
-- Each step down in theta offset buys found at a false rate that grows
-  faster the busier the host. At theta offset 10 the false fits are 0.4
-  to 4.6 % of the rate of the donor's found spikes for unit 7 (202 planted
-  per second from 15 ms after onset) and 2.5 to 31 % for unit 16 (28 per
-  second); the same false rate weighs more against a cell that fires
-  less.
-- The host's own driven units need their in-pulse templates: without
-  them, the donor's in-pulse template takes their in-pulse spikes (unit
-  16 on TT4, where unit 7 fires at about 200 Hz in pulses: 36 false fits
-  per second against 4.0).
-- Real and sized plants give found within 0.04 of each other, real
-  slightly higher in most cells, so the sized copies do not flatter found
-  here. Real plants bring more false fits (unit 7 on TT9 at theta offset
-  10: 14 per second against 0.64 for sized and 0.68 with nothing
-  planted), the spikes and noise they import, which is why false fits are
-  read from the runs with nothing planted.
-- Outside the pulses, where only the bank and R match, the donors' spikes
-  are found at 0.70 to 0.90 (sized) with 0.03 to 2.1 false fits per
-  second.
-- Found against random in-pulse times stays far above chance (unit 7:
-  0.12 at theta offset 10; unit 16: 0.01 to 0.02).
+The hosts' own driven units, whose in-pulse templates the variants add,
+fit this many times per second there with nothing planted
+(`results_pulse_hybrid_48h_host.csv`); none of these fits can be scored:
+
+| Host | Bank | In-pulse rate, theta offset 20 | 15 | 10 | 5 | 0 |
+|---|---|---|---|---|---|---|
+| TT10 (units 26, 28) | 46 | 82 | 100 | 122 | 149 | 188 |
+| TT11 (units 29, 30) | 46 | 80 | 106 | 140 | 185 | 246 |
+| TT4 (units 7, 2004) | 104 | 198 | 232 | 266 | 303 | 349 |
+
+- What the hybrid shows is the direction and rough size of the trade
+  for a fast cell: for unit 7 each step down in theta offset buys found
+  at a donor false rate that rises faster on busier hosts (at theta
+  offset 10, 0.4 to 4.5 % of the rate of found spikes, 202 planted per
+  second). It does not give an operating point.
+- A lowered-cost in-pulse template must not be added for one unit alone:
+  without the host's own in-pulse templates, the donor's takes their
+  in-pulse spikes (unit 16 on TT4: 36 false fits per second against 4.0).
+  With them, the donor's false rate is what is left after the hosts'
+  templates have absorbed the background, and the hosts' templates add
+  76 to 162 fits per second at theta offset 10. Those match the rates of
+  the hosts' event lists inside pulses (pulse_shapes.py: 133, 121 and 247
+  per second), but for units 26, 28, 30 and 2004 those lists may be
+  several cells', so how many of the added fits are true is not known.
+- The donor's template on a host is another tetrode's shape, with no
+  neighbour like it; a unit's in-pulse template among neighbours of
+  similar shape probably makes more false fits, so the rates with
+  nothing planted are a floor for a real unit, not an estimate.
+- For unit 7 the hybrid is about as hard as the native problem (found
+  with the bank 0.43 to 0.65 against 0.51 native). For unit 16 it is
+  easier at the low end: 0.15 to 0.33 against 0.06 native with the bank,
+  while at theta offset 10 native (0.65) falls within the hosts' range.
+  The template is not the cause (native with the carried bank template
+  gives 0.054, with the reference used here 0.06). Under TT10, TT11 and
+  TT4's noise fits the donors' templates have energy within 9 % of their
+  own tetrode's (`results_pulse_hybrid_48h_energy.csv`), under TT9's 28
+  to 38 % more, so TT9 is the easiest host. Conjecture: on its own
+  tetrode unit 16's shrunken in-pulse spikes are taken by a neighbour of
+  similar shape, which no host has.
+- With lower theta offsets unit 7 gets a second fit on a planted spike
+  more often (duplicates 4.3 to 5.2 per second at theta offset 10, sized);
+  unit 16 almost never.
+- Real and sized plants give found within 0.04 of each other. That does
+  not show the sized copies are fair: real windows add the donor's
+  background to the host's, which should lower found, and import spikes
+  near planted events, which should raise it. Real plants bring more false
+  fits on a quiet host (unit 7 on TT9 at theta offset 10: 22 per second
+  against 1.2 sized and 0.68 with nothing planted), which is why false
+  fits are read from the runs with nothing planted.
+- Found against random in-pulse times stays above chance (unit 7: chance
+  0.12 to 0.13 at theta offset 10; unit 16: 0.01 to 0.02).
