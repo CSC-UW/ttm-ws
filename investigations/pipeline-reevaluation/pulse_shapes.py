@@ -12,29 +12,38 @@ per wire:
 - the reference R in that window: the mean snippet of the unit's accepted lead events outside the pulses (onset to
   offset plus 100 ms) and bad periods. Every snippet is shifted within 2 samples to its largest projection on R.
 Sets: events inside pulses, by position in the pulse's train and by time from onset, and the same for those whose
-largest fit was accepted; by time from onset, all events inside pulses, with or without the peak; accepted burst-tail events outside pulses (an accepted fit of the unit within 10 ms
-before), by that interval; lead events. Per set and bin, pooled over windows (each event against its own window's R):
+largest fit was accepted; by time from onset, all events inside pulses, with or without the peak; accepted burst-tail
+events outside pulses (an accepted fit of the unit within 10 ms before), by that interval; lead events; and events
+defined as inside pulses (any reason, with the peak) in control spans as long as the pulse less 15 ms from 500 ms
+after onset ("ctrl"), and anywhere outside the exclusion ("out_any"). Per set and bin, pooled over windows (each
+event against its own window's R):
 - scale: the least-squares scale of R in each snippet (median, quartiles, share under 0.6, peel's default floor);
 - cos: cosine of the bin's mean snippet with R (whitened, and in the recording's units), next to the cosine between
-  the means of odd and even pulses (alternate events outside pulses) and the same cosine for synthetic spikes, each
-  the real event's scale times R plus a stretch of the tetrode's traces with no fit within 92 samples, aligned the
-  same way; and the same cosine for the events with no accepted fit of another unit within 90 samples, and for
-  those with no other event of the unit within 90 samples (none of its own spikes overlaps the snippet);
-- troughs of the bin's mean on each wire over R's, wires in the order of R's troughs, and the trough-to-peak time and
-  the trough's width at half depth on R's largest wire (recording units, cubic spline at 0.1 sample);
+  the means of odd and even pulses (alternate events outside pulses) and the same cosine for synthetic events, each
+  the real event's scale times R plus a stretch of the same traces (less the other units' accepted fits) at a random
+  time of the same kind (inside pulses for the sets inside pulses, outside the exclusion for the others) with no fit
+  of the unit within 45 samples, aligned the same way; and the same cosine for the events with no accepted fit of
+  another unit within 90 samples, for those with no other 4 sd peak within 90 samples beyond those within 10, and
+  for those with no other event of the unit within 90 samples (none of its own spikes overlaps the snippet);
+- troughs of the bin's mean on each wire over R's, wires in the order of R's troughs, the same for the synthetic
+  events' mean, and the trough-to-peak time and the trough's width at half depth on R's largest wire (recording
+  units, cubic spline at 0.1 sample);
 - delta: cross-validated over odd and even pulses, the mean energy (noise variance) the bin's own mean explains in an
   event beyond what R scaled explains, both pooled over windows; next to the energy R explains and the same for the
-  synthetic spikes;
+  synthetic events;
 - along (inside pulses): per event, its projection on the unit vector of the bin mean's part orthogonal to R over its
   projection on R (median, and spread as interquartile range over 1.349), next to the same for synthetic events of the
-  bin mean's shape at the same projection on R (one shape gives the same spread) and for the synthetic events of R's.
+  bin mean's shape at the same projection on R, on in-pulse backgrounds (one shape gives the same spread), and for
+  the synthetic events of R's.
+Intervals: pairs of a unit's events inside one pulse from 15 ms after onset, by lag from 1.5 to 10 ms, per pulse,
+against the shift predictor, pairs between pulse k and pulse k + 1 of the same train, per pair of pulses.
 A check recomputes the carry's snr of the units' fits from the residual of every fit.
 Coverage: on each tetrode, negative peaks of 4 and of 5 noise sd or more on any wire, at least 0.5 ms apart, from
 onset to 15 ms after it, from 15 ms after onset to offset, and in a control span as long starting 500 ms after onset,
 by whether a fit of a sustained responder of that tetrode, of another unit, or none lies within 10 samples.
-Writes OUT_PREFIX_shape.csv, _windows.csv, _counts.csv, _detect.csv and _check.csv, and to --bulk the per-event
-features, the bin means, and per unit and window R, the noise sd and the mean of the events inside pulses from 15 ms
-after onset (unit_window_means.npz, noise units).
+Writes OUT_PREFIX_shape.csv, _windows.csv, _intervals.csv, _counts.csv, _detect.csv and _check.csv, and to --bulk
+the per-event features, the bin means, and per unit and window R, the noise sd and the mean of the events inside
+pulses from 15 ms after onset (unit_window_means.npz, noise units).
 NUMBA_CACHE_DIR=... ~/projects/ttm-ws/.venv/bin/python pulse_shapes.py RUN_DIR OUT_PREFIX --bulk DIR
     [--units 7,29] [--windows 0,3] [--jobs 6]"""
 import argparse
@@ -64,6 +73,7 @@ CAP, MIN_LEAD, MIN_BIN = 2000, 50, 30
 POS = [("pos 1", 1, 1), ("pos 2", 2, 2), ("pos 3", 3, 3), ("pos 4-10", 4, 10), ("pos 11+", 11, 10**6)]
 TMS = [("0-5 ms", 0, 5), ("5-15 ms", 5, 15), ("15-50 ms", 15, 50), ("50-100 ms", 50, 100), ("100 ms-offset", 100, 1e9)]
 ISI = [("tail <3 ms", 0, 3), ("tail 3-5 ms", 3, 5), ("tail 5-10 ms", 5, 10)]
+IVL = [(1.5, 2.0), (2.0, 3.0), (3.0, 4.0), (4.0, 6.0), (6.0, 10.0)]
 
 
 def realign(S, R):
@@ -127,10 +137,6 @@ def window_job(run, inp, params, w, units, unit_group, on, off, bad, seed):
         def in_bad(f):
             return cr.in_intervals(f, bg[:, 0], bg[:, 1]) if len(bg) else np.zeros(len(f), bool)
 
-        # noise stretches for the synthetic spikes: outside the pulse exclusion, no fit of the tetrode within 92 samples
-        cand = rng.integers(NB + PAD + s0, s1 - NA - PAD, 200_000)
-        cand = cand[(count_within(f_g, cand, L + PAD) == 0) & ~cr.in_intervals(cand, pon, poff + post) & ~in_bad(cand)]
-        Nz = cp.snippets(x, cand - s0, nbefore=NB + PAD, nafter=NA + PAD) / noise
         dist = max(1, int(DET_GAP_MS * 1e-3 * fs))
         y = (x / noise).min(axis=1)
         peaks = {th: find_peaks(-y, height=th, distance=dist)[0] + s0 for th in DET_SDS}
@@ -165,8 +171,22 @@ def window_job(run, inp, params, w, units, unit_group, on, off, bad, seed):
             oth = ~mu & oth_acc
             mo = np.zeros_like(x)
             cr.add_spikes(mo, f_g[oth] - s0, k_g[oth], a_g[oth].astype(np.float32), Tg, NB)
-            S = cp.snippets(x - mo, f - s0, nbefore=NB + PAD, nafter=NA + PAD) / noise
+            xo = x - mo
+            S = cp.snippets(xo, f - s0, nbefore=NB + PAD, nafter=NA + PAD) / noise
             confirmed = nearest_dist(peaks[EVENT_SD], f) <= NEAR
+            # backgrounds for the synthetic events, from the same traces: random times inside the pulses, and outside
+            # the pulse exclusion, with no fit of the unit within REFR samples
+            fu_all = f_g[mu]
+            cand = rng.integers(NB + PAD + s0, s1 - NA - PAD, 400_000)
+            cand = cand[(count_within(fu_all, cand, REFR) == 0) & ~in_bad(cand)]
+            c_in = cand[cr.in_intervals(cand, pon, poff)]
+            c_out = cand[~cr.in_intervals(cand, pon, poff + post)]
+            Nz = {"in": cp.snippets(xo, c_in - s0, nbefore=NB + PAD, nafter=NA + PAD) / noise,
+                  "out": cp.snippets(xo, c_out - s0, nbefore=NB + PAD, nafter=NA + PAD) / noise}
+            pk4 = peaks[EVENT_SD]
+            peak_iso = (count_within(pk4, f, ISO) - count_within(pk4, f, NEAR)) == 0
+            o15, c0 = int(ONSET_MS * 1e-3 * fs), int(CONTROL_MS * 1e-3 * fs)
+            in_ctrl = cr.in_intervals(f, pon + c0, pon + c0 + (poff - pon - o15))
             fa = fr[(un == u) & (rs == 0)]
             j = np.searchsorted(fa, gstart, side="left") - 1
             isi = np.where(j >= 0, f - fa[np.clip(j, 0, None)], np.inf)
@@ -182,6 +202,8 @@ def window_job(run, inp, params, w, units, unit_group, on, off, bad, seed):
             s_tail = acc & ~lead & ~excl & ~badm & confirmed
             s_in = inside_p & ~badm & confirmed
             s_in_all = inside_p & ~badm
+            s_ctrl = in_ctrl & ~badm & confirmed
+            s_out = ~excl & ~badm & confirmed
             fin_p = cr.in_intervals(f_g[mu & (r_g != 5)], pon, poff)
             res["counts"].append(dict(window=w, unit=u, fits_in=int(fin_p.sum()), events_in=int((inside_p & ~badm).sum()),
                                       confirmed_in=int(s_in.sum()), pulse_s=float((poff - pon).sum() / fs),
@@ -193,9 +215,10 @@ def window_job(run, inp, params, w, units, unit_group, on, off, bad, seed):
             R = Al.mean(axis=0)
             jp = np.searchsorted(pon, f, side="right") - 1
             rows, snips, synth = [], {}, {}
-            for name, sel in (("in", s_in), ("in_all", s_in_all), ("tail", s_tail), ("lead", s_lead)):
+            for name, sel in (("in", s_in), ("in_all", s_in_all), ("tail", s_tail), ("lead", s_lead), ("ctrl", s_ctrl),
+                              ("out_any", s_out)):
                 idx = np.flatnonzero(sel)
-                if name in ("tail", "lead") and len(idx) > CAP:
+                if name in ("tail", "lead", "out_any") and len(idx) > CAP:
                     idx = np.sort(rng.choice(idx, CAP, replace=False))
                 if len(idx) == 0:
                     continue
@@ -206,7 +229,7 @@ def window_job(run, inp, params, w, units, unit_group, on, off, bad, seed):
                 df = pd.DataFrame(dict(window=w, unit=u, group=g, set=name, frame=f[idx], reason=ru[idx],
                                        fit_a=au[idx], snr=su[idx], scale=scale, cos=cos, shift=sh, n_fits=n_fits[idx],
                                        accepted_any=acc_any[idx], isolated=n_iso[idx] == 0, own_isolated=n_own[idx] == 0,
-                                       near_other=d_oth[idx] <= NEAR,
+                                       peak_isolated=peak_iso[idx], near_other=d_oth[idx] <= NEAR,
                                        isi_ms=isi[idx] / fs * 1e3))
                 if name in ("in", "in_all"):
                     jj = jp[idx]
@@ -217,13 +240,13 @@ def window_job(run, inp, params, w, units, unit_group, on, off, bad, seed):
                     df["pulse"], df["t_ms"], df["pos"] = -1, np.nan, 0
                 rows.append(df)
                 snips[name] = A.astype(np.float32)
-                if name in ("in", "in_all", "tail"):
-                    nz = Nz[rng.integers(0, len(Nz), len(idx))]
-                    Sy, _ = realign(nz + scale[:, None, None].astype(np.float32) * np.pad(R, ((PAD, PAD), (0, 0)))[None], R)
-                    synth[name] = Sy.astype(np.float32)
+                bgk = "in" if name in ("in", "in_all") else "out"
+                nz = Nz[bgk][rng.integers(0, len(Nz[bgk]), len(idx))]
+                Sy, _ = realign(nz + scale[:, None, None].astype(np.float32) * np.pad(R, ((PAD, PAD), (0, 0)))[None], R)
+                synth[name] = Sy.astype(np.float32)
             res["units"][u] = dict(rows=pd.concat(rows, ignore_index=True), snips=snips, synth=synth, R=R.astype(np.float32),
                                    noise=noise, Wg=Wg, group=g,
-                                   noise_snips=Nz[rng.integers(0, len(Nz), min(CAP, len(Nz)))].astype(np.float32))
+                                   noise_snips=Nz["in"][rng.integers(0, len(Nz["in"]), min(CAP, len(Nz["in"])))].astype(np.float32))
         # coverage of the tetrode's negative peaks
         tmask = np.isin(u_g, tu)
         o15, c0 = int(ONSET_MS * 1e-3 * fs), int(CONTROL_MS * 1e-3 * fs)
@@ -240,6 +263,28 @@ def window_job(run, inp, params, w, units, unit_group, on, off, bad, seed):
                     res["detect"].append(dict(window=w, group=g, tetrode=f"TT{g + 1}", threshold_sd=th, span=sname,
                                               cls=c, n=int((inn & (cls == c)).sum()), seconds=float((en - st).sum() / fs)))
     return res
+
+
+def interval_rows(u, d, pulse_window):
+    """Pairs of the unit's events inside one pulse, from ONSET_MS after onset, by lag, per pulse, against the shift
+    predictor: pairs between pulse k and pulse k + 1 of the same train with the second later, per pair of pulses."""
+    d = d[d.t_ms >= ONSET_MS]
+    byp = {int(k): np.sort(g.t_ms.to_numpy()) for k, g in d.groupby("pulse")}
+    pulses = sorted(k for k in range(len(pulse_window)) if pulse_window[k] in set(d.window.unique().tolist()))
+    auto, shift = np.zeros(len(IVL)), np.zeros(len(IVL))
+    n_pairs = 0
+    for k in pulses:
+        t = byp.get(k, np.zeros(0))
+        lag = (t[None, :] - t[:, None])[np.triu_indices(len(t), 1)]
+        auto += [((lag >= lo) & (lag < hi)).sum() for lo, hi in IVL]
+        if k + 1 < len(pulse_window) and pulse_window[k + 1] == pulse_window[k]:
+            t2 = byp.get(k + 1, np.zeros(0))
+            lag = (t2[None, :] - t[:, None]).ravel()
+            shift += [((lag >= lo) & (lag < hi)).sum() for lo, hi in IVL]
+            n_pairs += 1
+    return [dict(unit=u, lag_ms=f"{lo}-{hi}", pulses=len(pulses), auto_per_pulse=auto[i] / len(pulses),
+                 shift_per_pair=shift[i] / n_pairs, ratio=(auto[i] / len(pulses)) / (shift[i] / n_pairs) if shift[i] else np.nan)
+            for i, (lo, hi) in enumerate(IVL)]
 
 
 def to_plain(M, noise, Wg):
@@ -301,6 +346,11 @@ def bin_row(unit, setname, binname, rows, A, Sy, Rs, noises, Wgs, Nzs, fs, rng):
     if iso.sum() >= MIN_BIN:
         uwi, nwi = np.unique(wins[iso], return_counts=True)
         out["cos_isolated"] = cosine(A[iso].mean(0), sum(n * Rs[w_] for w_, n in zip(uwi, nwi)) / iso.sum())
+    piso = rows.peak_isolated.to_numpy()
+    if piso.sum() >= MIN_BIN:
+        uwp, nwp = np.unique(wins[piso], return_counts=True)
+        out["cos_peak_isolated"] = cosine(A[piso].mean(0), sum(n * Rs[w_] for w_, n in zip(uwp, nwp)) / piso.sum())
+        out["share_peak_isolated"] = float(piso.mean())
     own = rows.own_isolated.to_numpy()
     if own.sum() >= MIN_BIN:
         uwo, nwo = np.unique(wins[own], return_counts=True)
@@ -335,6 +385,10 @@ def bin_row(unit, setname, binname, rows, A, Sy, Rs, noises, Wgs, Nzs, fs, rng):
     out["delta"], out["energy_R"] = delta(A)
     if Sy is not None:
         out["cos_synth"] = cosine(Sy.mean(0), Rb)
+        Sp = sum(to_plain(Sy[wins == w_].mean(0), noises[w_], Wgs[w_]) * n for w_, n in zip(uw, nw)) / len(rows)
+        tS = Sp.min(axis=0)
+        for i, c in enumerate(order):
+            out[f"trough_ratio_synth_w{i + 1}"] = float(tS[c] / tR[c])
         out["cos_halves_synth"] = (cosine(Sy[par == 0].mean(0), Sy[par == 1].mean(0))
                                    if min((par == 0).sum(), (par == 1).sum()) >= 5 else np.nan)
         out["delta_synth"], out["energy_R_synth"] = delta(Sy)
@@ -404,7 +458,8 @@ def main():
     dsum = det.groupby(["tetrode", "threshold_sd", "span", "cls"], as_index=False)[["n", "seconds"]].sum()
     dsum["rate_hz"] = dsum.n / dsum.seconds
     dsum.to_csv(f"{args.out_prefix}_detect.csv", index=False)
-    rows_all, means, win_rows, uw_means = [], {}, [], {}
+    rows_all, means, win_rows, uw_means, ivl_rows = [], {}, [], {}, []
+    pulse_window = on // wf
     for u in units:
         parts = [r["units"][u] for r in out if u in r["units"]]
         if not parts:
@@ -414,9 +469,10 @@ def main():
         noises = {int(p["rows"].window.iloc[0]): p["noise"] for p in parts}
         Wgs = {int(p["rows"].window.iloc[0]): p["Wg"] for p in parts}
         Nzs = {int(p["rows"].window.iloc[0]): p["noise_snips"] for p in parts}
-        sn = {k: np.concatenate([p["snips"][k] for p in parts if k in p["snips"]]) for k in ("in", "in_all", "tail", "lead")
+        sets = ("in", "in_all", "tail", "lead", "ctrl", "out_any")
+        sn = {k: np.concatenate([p["snips"][k] for p in parts if k in p["snips"]]) for k in sets
               if any(k in p["snips"] for p in parts)}
-        sy = {k: np.concatenate([p["synth"][k] for p in parts if k in p["synth"]]) for k in ("in", "in_all", "tail")
+        sy = {k: np.concatenate([p["synth"][k] for p in parts if k in p["synth"]]) for k in sets
               if any(k in p["synth"] for p in parts)}
         rng = np.random.default_rng(args.seed + u)
         sp.to_parquet(bulk / f"spikes_u{u}.parquet")
@@ -432,7 +488,7 @@ def main():
             elif k == "tail":
                 specs = [(b, (d.isi_ms >= lo) & (d.isi_ms < hi)) for b, lo, hi in ISI]
             else:
-                specs = [("lead", np.ones(len(d), bool))]
+                specs = [(k, np.ones(len(d), bool))]
             for b, msk in specs:
                 msk = np.asarray(msk)
                 if msk.sum() < MIN_BIN:
@@ -447,6 +503,7 @@ def main():
             uw_means[f"u{u}|w{w_}|R"], uw_means[f"u{u}|w{w_}|noise"] = Rs[w_], noises[w_]
         if "in" in sn:
             d = sp[sp.set == "in"].reset_index(drop=True)
+            ivl_rows += interval_rows(u, d, pulse_window)
             for w_ in sorted(d.window.unique()):
                 late = ((d.window == w_) & (d.t_ms >= 15)).to_numpy()
                 if late.sum():
@@ -462,6 +519,7 @@ def main():
         print(f"unit {u}: {len(sp):,} spikes", flush=True)
     pd.DataFrame(rows_all).to_csv(f"{args.out_prefix}_shape.csv", index=False)
     pd.DataFrame(win_rows).to_csv(f"{args.out_prefix}_windows.csv", index=False)
+    pd.DataFrame(ivl_rows).to_csv(f"{args.out_prefix}_intervals.csv", index=False)
     np.savez(bulk / "bin_means.npz", **means)
     np.savez(bulk / "unit_window_means.npz", **uw_means)
 

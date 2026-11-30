@@ -117,7 +117,7 @@ tetrode.
 | Admission | snr 4.5, cosine 0.5, relative floor 0.5, refractory 1.5 ms per spike | floors re-derived for peel; a refractory test on groups of spikes |
 | Windows | 30 min, re-seed every 12 | later |
 
-Peel as it stands fits 0.05 to 0.58 of the driven cells' spikes inside
+Peel as it stands fits 0.05 to 0.58 of the driven units' events inside
 TTM-003-48H's pulses ("Results: in-pulse spikes on TTM-003-48H");
 SD1 was sorted without the pulse rule (`--no-pulse-relax`), so it is
 unaffected.
@@ -385,26 +385,38 @@ pulses", and `hybrid/README.md`, "A split test on the seed clusters".
 ## Results: in-pulse spikes on TTM-003-48H
 
 `investigations/pipeline-reevaluation/README.md`, "Laser pulses on
-TTM-003-48H".
+TTM-003-48H", reviewed by spikeinterface-e3.
 
-- Seven of the eight units with many spikes inside the pulses change
-  shape there, not only size: cosine 0.928 to 0.976 with their spikes
-  outside pulses where noise allows 0.997 to 1.000, in every window. Some
-  shrink unequally across wires, some broaden. Their spikes are 0.58 to
-  0.81 of full size from 100 ms after onset, not half. Burst tails outside
-  pulses keep shape and size. A scaled copy of the outside template is
-  therefore not an in-pulse template, and the template hybrid's driven
-  units are easier in shape and harder in size than the real ones.
-- Peel with the bank fits 0.05 to 0.58 of the eight units' in-pulse spikes
-  that have a 4 sd peak, against 0.29 to 0.82 for circus-omp's accepted
-  fits. Its evidence threshold stops it more than its amplitude floor: a
-  spike at 0.7 of full size brings less than peel's cost per spike.
+- The events measured are circus-omp's fits of each driven unit with a 4
+  sd peak nearby, so whether they are the unit's spikes has to be shown.
+  By their refractory period they are one cell's for units 7 and 16,
+  mostly one cell's for 26 and 29, and possibly several cells' for 2005,
+  28, 30 and 2004.
+- Units 7, 16, 29 and 26 change shape inside the pulses, not only size:
+  cosine 0.928 to 0.962 with their spikes outside where synthetic events
+  on in-pulse backgrounds reach 0.982 to 0.998, unequal shrinking across
+  wires (7, 16, 29) or broadening (26), while events of the same
+  definition outside the pulses keep the outside shape. A scaled copy of
+  the outside template is therefore not an in-pulse template for these
+  cells.
+- The size of in-pulse events against the accepted spikes (0.58 to 0.81)
+  comes mostly from the event definition: events of the same definition
+  outside are about as small. Inside the pulse they shrink with time
+  (unit 7: 0.92, 0.80, 0.70 of the reference from 5, 15 and 100 ms).
+  The template hybrid's "half size, same shape" is not what these cells
+  do; what they do in size is not settled.
+- Peel with the bank fits 0.05 to 0.58 of the eight units' in-pulse events,
+  against 0.29 to 0.82 for circus-omp's accepted fits. Its cost per spike
+  stops it more than its amplitude floor.
 - With a template of each unit's in-pulse mean from the other windows,
-  matched with the bank inside the pulses with that unit's in-pulse rate
-  as its expected rate and a theta offset of 10, peel fits 0.38 to 0.96,
-  more than circus-omp accepts for every unit, with a share of fits near a
-  4 sd peak like circus-omp's accepted fits. How many of the added fits are
-  false is not known.
+  matched with the bank inside the pulses with the unit's in-pulse rate as
+  its expected rate and a theta offset of 10, peel fits 0.38 to 0.96 of
+  them, more than circus-omp accepts for every unit. How many of those
+  fits are false is not known: left to run between the pulses the
+  in-pulse templates add 4 to 19 fits per second that peel with the bank
+  does not make, inside the pulses they take over 17 to 50 % of the other
+  units' fits, and for unit 16 they add less than twice as much inside
+  the pulses as between them, for unit 28 less.
 
 ## Where the stages stand
 
@@ -432,15 +444,17 @@ Proposals, not yet signed off.
   floor costs circus-omp little and holds its false down on 11 units,
   and peel without it finds a little more with a little more false. A
   look at the fits the floor rejects on real data is still open. Peel as
-  it stands fits 0.05 to 0.58 of the driven cells' spikes inside
+  it stands fits 0.05 to 0.58 of the driven units' events inside
   TTM-003-48H's pulses. Proposed: a second matching of each pulse, from
   onset to 5 ms after offset, with an in-pulse template for each
   sustained responder alongside the bank, with its own expected rate and
   a lower theta offset (peel already takes both per template; the theta
   offset as an array is not documented yet). It needs no change to
   peel's kernel and works for any matcher. Its priors need ground truth
-  with in-pulse spikes of the real shapes and sizes, and the carry needs
-  a way to make the in-pulse templates without circus-omp's fits. Peel
+  with in-pulse spikes of the real shapes and sizes, the carry needs a
+  way to make the in-pulse templates without circus-omp's fits, and an
+  in-pulse template is a cell's only where the unit's in-pulse events are
+  one cell's. Peel
   also fits its noise on each window's first 60 s, where the carry's own
   noise estimate uses six blocks spread over the window. On TTM-003-48H
   that puts template snr within 10 % of a fit spread over the window for

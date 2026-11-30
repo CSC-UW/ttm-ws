@@ -23,6 +23,11 @@ Measures, per variant, tetrode and window:
   10 samples; and the fits there, and those with such a peak within 10 samples;
 - fits of each unit from 15 ms after onset to offset and in the control spans, with those of its in-pulse template,
   and those the in-pulse template makes in the same span when it is not limited to the pulses (summed over windows).
+Chance: the same share for random times, 50 per pulse, uniform in each span, as the level a fit within 10 samples
+reaches by chance. Takeovers: per unit and span, its fits with the bank alone, those with an in-pulse template within
+10 samples, and, for the matching with the in-pulse templates not limited to the pulses, its bank and in-pulse
+template fits and those of the latter within 10 samples of a fit of the unit with the bank alone.
+--check-block W,G compares the block with peel on the whole window for one tetrode and window.
 Writes OUT_PREFIX_events.csv, _peaks.csv and _rates.csv.
 PYTHONPATH=~/projects/peel/src NUMBA_CACHE_DIR=... ~/projects/ttm-ws/.venv/bin/python peel_pulses.py RUN_DIR
     SHAPES_BULK SHAPES_PREFIX OUT_PREFIX [--windows 24,28] [--jobs 12]"""
@@ -49,7 +54,7 @@ from ttm.matching import group_templates
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 NB, PAD_S, POST_MS, ONSET_MS, CONTROL_MS = 30, 2.0, 5.0, 15.0, 500.0
-NEAR, DET_SD, DET_GAP_MS, TWIN = 10, 4.0, 0.5, 100_000
+NEAR, DET_SD, DET_GAP_MS, TWIN, CHANCE_PER_PULSE = 10, 4.0, 0.5, 100_000, 50
 THETA, RATE = 20.0, 5.0
 VARIANTS = [("peel + in-pulse", THETA, "default"), ("peel + in-pulse, in-pulse rate", THETA, "in-pulse"),
             ("peel + in-pulse, in-pulse rate, theta 10", 10.0, "in-pulse"),
@@ -66,11 +71,44 @@ def near(sorted_frames, f, d=NEAR):
     return np.minimum(lo, hi) <= d
 
 
-def peel(blk, tpl, fit, **kw):
+def peel(blk, tpl, fit, n_jobs=1, **kw):
     node = peelmatch.PeelMatch(blk, tpl, noise_fit=fit, edge=8, confidence=False, **kw)
-    return run_node_pipeline(blk, [node], {"n_jobs": 1, "chunk_duration": "1s", "progress_bar": False},
+    return run_node_pipeline(blk, [node], {"n_jobs": n_jobs, "chunk_duration": "1s", "progress_bar": False},
                              job_name="peel", squeeze_output=True, names=["spikes"])
 
+
+def check_block(run, inp, params, w, g, on, off, n_jobs):
+    """Peel with the bank on the whole window against the block job() matches, on the block's frames away from its
+    ends: the same fits, units and sizes, or the differences."""
+    drop = ast.literal_eval(inp["dropped_channels"]) if inp.get("dropped_channels") else []
+    _, rec = cr._open(inp["binary"], np.load(inp["whitening"])["W"], drop)
+    fs = rec.get_sampling_frequency()
+    wf = int(params.window_s * fs)
+    a, b = w * wf, min((w + 1) * wf, rec.get_num_frames())
+    m = (on >= a) & (on < b)
+    pon, poff = on[m], off[m]
+    s0 = a + max(0, int((pon[0] - a) / fs - PAD_S)) * int(fs)
+    s1 = min(b, poff[-1] + int(PAD_S * fs))
+    bank = cr.Bank.load(run / "carry" / f"bankin_w{w:02d}.npz")
+    groups = np.asarray(rec.get_property("group")).astype(int)
+    units = np.flatnonzero(bank.group == g)
+    channels = np.flatnonzero(groups == g)
+    tpl = group_templates(bank.templates(rec, NB), units, channels)
+    sub = rec.frame_slice(a, b).select_channels(np.asarray(rec.channel_ids)[channels])
+    fit = peelmatch.fit_noise(sub, ar_pieces=60)
+    whole = peel(sub, tpl, fit, n_jobs=n_jobs)
+    blk = peel(sub.frame_slice(s0 - a, s1 - a), tpl, fit)
+    fw = whole["sample_index"].astype(np.int64) + a
+    fb = blk["sample_index"].astype(np.int64) + s0
+    lo, hi = s0 + int(fs), s1 - int(fs)
+    mw, mb = (fw >= lo) & (fw < hi), (fb >= lo) & (fb < hi)
+    kw_ = np.lexsort((whole["cluster_index"][mw], fw[mw]))
+    kb_ = np.lexsort((blk["cluster_index"][mb], fb[mb]))
+    same = mw.sum() == mb.sum()
+    print(f"window {w} TT{g + 1}, frames {lo} to {hi}: whole window {mw.sum():,} fits, block {mb.sum():,}; "
+          f"frames equal {same and np.array_equal(fw[mw][kw_], fb[mb][kb_])}, units equal "
+          f"{same and np.array_equal(whole['cluster_index'][mw][kw_], blk['cluster_index'][mb][kb_])}, sizes equal "
+          f"{same and np.array_equal(whole['amplitude'][mw][kw_], blk['amplitude'][mb][kb_])}", flush=True)
 
 
 def job(run, inp, params, w, g, driven, on, off, means, events, in_rates):
@@ -135,12 +173,16 @@ def job(run, inp, params, w, g, driven, on, off, means, events, in_rates):
     ma = mz & (z["reason"] == 0)
     fits["circus-omp, accepted"] = (z["frame"][ma], z["unit"][ma])
 
+    rng = np.random.default_rng(1000 + 100 * w + g)
+    o15, c0 = int(ONSET_MS * 1e-3 * fs), int(CONTROL_MS * 1e-3 * fs)
+    tbins = {"0-15 ms": (pon, pon + o15), "15 ms-offset": (pon + o15, poff)}
+    rand = {tb: np.sort((st[:, None] + rng.random((len(st), CHANCE_PER_PULSE)) * (en - st)[:, None]).astype(np.int64).ravel())
+            for tb, (st, en) in tbins.items()}
     x = blk.get_traces().astype(np.float32)
     known = [means[k][2] for k in means if k[0] in dr and k[1] == w]
     noise = known[0] if known else np.median(np.abs(x), axis=0) / 0.6745
     y = (x / noise).min(axis=1)
     pk = find_peaks(-y, height=DET_SD, distance=max(1, int(DET_GAP_MS * 1e-3 * fs)))[0] + s0
-    o15, c0 = int(ONSET_MS * 1e-3 * fs), int(CONTROL_MS * 1e-3 * fs)
     spans = {"pulse 15 ms-offset": (pon + o15, poff), "control": (pon + c0, pon + c0 + (poff - pon - o15))}
     ev = events[(events.window == w) & events.unit.isin(dr)]
     rows_e, rows_p, rows_r = [], [], []
@@ -157,11 +199,13 @@ def job(run, inp, params, w, g, driven, on, off, means, events, in_rates):
             hit_o = ~hit & near(other, fe)
             for tb, msk in (("0-15 ms", e.t_ms.to_numpy() < 15), ("15 ms-offset", e.t_ms.to_numpy() >= 15)):
                 rows_e.append(dict(variant=variant, window=w, tetrode=f"TT{g + 1}", unit=uu, tbin=tb, n=int(msk.sum()),
-                                   found=int((hit & msk).sum()), found_other=int((hit_o & msk).sum())))
+                                   found=int((hit & msk).sum()), found_other=int((hit_o & msk).sum()),
+                                   chance_n=len(rand[tb]), chance_found=int(near(mine, rand[tb]).sum())))
         drv = np.sort(f[np.isin(base, dr)])
         allf = np.sort(f)
         pks = np.sort(pk)
         fr2, ur2 = raw2.get(variant, (np.zeros(0, np.int64), np.zeros(0, np.int64)))
+        twin_f = np.sort(f[tw])
         for sname, (st, en) in spans.items():
             inn = cr.in_intervals(pk, st, en)
             infit = cr.in_intervals(f, st, en)
@@ -170,11 +214,17 @@ def job(run, inp, params, w, g, driven, on, off, means, events, in_rates):
                                fits=int(infit.sum()), fits_with_peak=int((infit & near(pks, f)).sum())))
             secs = float((en - st).sum() / fs)
             inraw = cr.in_intervals(fr2, st, en)
+            in1 = cr.in_intervals(f1, st, en)
             for uu in ids:
+                p1 = np.sort(f1[u1 == uu])
+                twr = fr2[inraw & (ur2 == TWIN + uu)]
                 rows_r.append(dict(variant=variant, window=w, tetrode=f"TT{g + 1}", unit=int(uu), driven=uu in dr,
                                    span=sname, n=int((infit & (base == uu)).sum()),
                                    n_twin=int((infit & (base == uu) & tw).sum()),
-                                   n_twin_unrestricted=int((inraw & (ur2 == TWIN + uu)).sum()), seconds=secs))
+                                   n_bank_unrestricted=int((inraw & (ur2 == uu)).sum()),
+                                   n_twin_unrestricted=len(twr), n_twin_unrestricted_near_peel=int(near(p1, twr).sum()),
+                                   n_peel=int((in1 & (u1 == uu)).sum()),
+                                   n_peel_near_twin=int(near(twin_f, f1[in1 & (u1 == uu)]).sum()), seconds=secs))
     return rows_e, rows_p, rows_r
 
 
@@ -186,6 +236,7 @@ def main():
     ap.add_argument("out_prefix")
     ap.add_argument("--windows", default=None)
     ap.add_argument("--jobs", type=int, default=12)
+    ap.add_argument("--check-block", default=None, help="W,G: compare the block with a whole-window matching, then stop")
     args = ap.parse_args()
     run, bulk = pathlib.Path(args.run), pathlib.Path(args.shapes_bulk)
     cpj = json.load(open(run / "carry_params.json"))
@@ -196,6 +247,10 @@ def main():
     assert fs == int(fs)
     pulses = pathlib.Path(inp["pulses"])
     on, off = cr.read_pulses(pulses if pulses.is_absolute() else ROOT / pulses, fs)
+    if args.check_block:
+        w, g = (int(v) for v in args.check_block.split(","))
+        check_block(run, inp, params, w, g, on, off, args.jobs)
+        return
     sus, unit_group = {}, {}
     for f in sorted((run / "carry").glob("bank_w*.npz")):
         bk = np.load(f)
@@ -233,7 +288,8 @@ def main():
         pd.DataFrame([r for o in out for r in o[i]]).to_csv(f"{args.out_prefix}_{name}.csv", index=False)
     rates = pd.DataFrame([r for o in out for r in o[2]])
     rates.groupby(["variant", "tetrode", "unit", "driven", "span"], as_index=False)[
-        ["n", "n_twin", "n_twin_unrestricted", "seconds"]].sum().to_csv(f"{args.out_prefix}_rates.csv", index=False)
+        ["n", "n_twin", "n_bank_unrestricted", "n_twin_unrestricted", "n_twin_unrestricted_near_peel", "n_peel",
+         "n_peel_near_twin", "seconds"]].sum().to_csv(f"{args.out_prefix}_rates.csv", index=False)
 
 
 if __name__ == "__main__":
