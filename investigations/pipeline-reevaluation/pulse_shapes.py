@@ -35,8 +35,11 @@ event against its own window's R):
   projection on R (median, and spread as interquartile range over 1.349), next to the same for synthetic events of the
   bin mean's shape at the same projection on R, on in-pulse backgrounds (one shape gives the same spread), and for
   the synthetic events of R's.
-Intervals: pairs of a unit's events inside one pulse from 15 ms after onset, by lag from 1.5 to 10 ms, per pulse,
-against the shift predictor, pairs between pulse k and pulse k + 1 of the same train, per pair of pulses.
+Intervals: pairs of a unit's events inside one pulse from 15 ms after onset, by lag from 1.5 to 10 ms, with the
+first event in each time bin, per pulse, against the shift predictor, pairs between pulse k and pulse k + 1 of the
+same train, per pair of pulses; for the events above, whose joining chains fits (share whose fits span more than 45
+samples per bin), and for events joined without chaining (largest fit first, every fit within 45 samples of it
+joined), inside pulses and in the control spans.
 A check recomputes the carry's snr of the units' fits from the residual of every fit.
 Coverage: on each tetrode, negative peaks of 4 and of 5 noise sd or more on any wire, at least 0.5 ms apart, from
 onset to 15 ms after it, from 15 ms after onset to offset, and in a control span as long starting 500 ms after onset,
@@ -74,6 +77,7 @@ POS = [("pos 1", 1, 1), ("pos 2", 2, 2), ("pos 3", 3, 3), ("pos 4-10", 4, 10), (
 TMS = [("0-5 ms", 0, 5), ("5-15 ms", 5, 15), ("15-50 ms", 15, 50), ("50-100 ms", 50, 100), ("100 ms-offset", 100, 1e9)]
 ISI = [("tail <3 ms", 0, 3), ("tail 3-5 ms", 3, 5), ("tail 5-10 ms", 5, 10)]
 IVL = [(1.5, 2.0), (2.0, 3.0), (3.0, 4.0), (4.0, 6.0), (6.0, 10.0)]
+IVL_BINS = [("15 ms-offset", 15, 1e9), ("15-50 ms", 15, 50), ("50-100 ms", 50, 100), ("100 ms-offset", 100, 1e9)]
 
 
 def realign(S, R):
@@ -81,6 +85,18 @@ def realign(S, R):
     sc = np.stack([np.einsum("ntc,tc->n", S[:, k:k + L], R) for k in range(2 * PAD + 1)], axis=1)
     k = sc.argmax(axis=1)
     return S[np.arange(len(S))[:, None], k[:, None] + np.arange(L)[None, :]], k - PAD
+
+
+def nms(frames, amps, d):
+    """Indices (sorted) of the fits kept when, largest first, each kept fit removes every other within d samples."""
+    taken = np.zeros(len(frames), bool)
+    keep = []
+    for i in np.argsort(-amps, kind="stable"):
+        if taken[i]:
+            continue
+        keep.append(i)
+        taken[np.searchsorted(frames, frames[i] - d, side="left"):np.searchsorted(frames, frames[i] + d, side="right")] = True
+    return np.sort(np.array(keep, np.int64))
 
 
 def count_within(sorted_frames, f, d):
@@ -117,7 +133,7 @@ def window_job(run, inp, params, w, units, unit_group, on, off, bad, seed):
     raw = rec.get_traces(start_frame=s0, end_frame=s1)
     post, lead_fr = int(EXCL_MS * 1e-3 * fs), int(LEAD_MS * 1e-3 * fs)
     rng = np.random.default_rng(seed + w)
-    res = {"units": {}, "detect": [], "check": [], "counts": []}
+    res = {"units": {}, "detect": [], "check": [], "counts": [], "nms": []}
     present = [u for u in units if u in set(ids.tolist())]
     for g in sorted({unit_group[u] for u in present}):
         tu = [u for u in present if unit_group[u] == g]
@@ -162,11 +178,12 @@ def window_job(run, inp, params, w, units, unit_group, on, off, bad, seed):
             _, first = np.unique(gid[order], return_index=True)
             kept = np.sort(order[first])
             gstart = fe[np.searchsorted(gid, gid[kept])]
+            gspan = fe[np.searchsorted(gid, gid[kept], side="right") - 1] - gstart
             n_fits = np.bincount(gid)[gid[kept]]
             acc_any = np.bincount(gid, weights=(re_ == 0).astype(float))[gid[kept]] > 0
             f, au, ru, su = fe[kept], ae[kept], re_[kept], su_g[e][kept]
             ok = (f - s0 >= NB + PAD) & (f - s0 + NA + PAD <= x.shape[0])
-            f, au, ru, su, n_fits, acc_any, gstart = (v[ok] for v in (f, au, ru, su, n_fits, acc_any, gstart))
+            f, au, ru, su, n_fits, acc_any, gstart, gspan = (v[ok] for v in (f, au, ru, su, n_fits, acc_any, gstart, gspan))
             # snippets: the traces less the other units' accepted fits
             oth = ~mu & oth_acc
             mo = np.zeros_like(x)
@@ -208,6 +225,15 @@ def window_job(run, inp, params, w, units, unit_group, on, off, bad, seed):
             res["counts"].append(dict(window=w, unit=u, fits_in=int(fin_p.sum()), events_in=int((inside_p & ~badm).sum()),
                                       confirmed_in=int(s_in.sum()), pulse_s=float((poff - pon).sum() / fs),
                                       lead=int(s_lead.sum()), lead_unconfirmed=int((lead & ~excl & ~badm & ~confirmed).sum())))
+            # events without chaining, for the interval test: the largest fit first, every fit within REFR samples of
+            # it joined, repeated; kept with a 4 sd peak within NEAR samples, outside bad periods
+            fn = fe[nms(fe, ae, REFR)]
+            fn = fn[(nearest_dist(pk4, fn) <= NEAR) & ~in_bad(fn)]
+            for sname, (st, en) in (("in", (pon, poff)), ("ctrl", (pon + c0, pon + c0 + (poff - pon - o15)))):
+                j = np.searchsorted(st, fn, side="right") - 1
+                mm = (j >= 0) & (fn < en[np.clip(j, 0, None)])
+                res["nms"].append(pd.DataFrame(dict(window=w, unit=u, set=sname, pulse=pid[j[mm]],
+                                                    t_ms=(fn[mm] - st[j[mm]]) / fs * 1e3)))
             if s_lead.sum() < MIN_LEAD:
                 continue
             R0 = S[s_lead, PAD:PAD + L].mean(axis=0)
@@ -229,7 +255,7 @@ def window_job(run, inp, params, w, units, unit_group, on, off, bad, seed):
                 df = pd.DataFrame(dict(window=w, unit=u, group=g, set=name, frame=f[idx], reason=ru[idx],
                                        fit_a=au[idx], snr=su[idx], scale=scale, cos=cos, shift=sh, n_fits=n_fits[idx],
                                        accepted_any=acc_any[idx], isolated=n_iso[idx] == 0, own_isolated=n_own[idx] == 0,
-                                       peak_isolated=peak_iso[idx], near_other=d_oth[idx] <= NEAR,
+                                       peak_isolated=peak_iso[idx], near_other=d_oth[idx] <= NEAR, span=gspan[idx],
                                        isi_ms=isi[idx] / fs * 1e3))
                 if name in ("in", "in_all"):
                     jj = jp[idx]
@@ -265,26 +291,33 @@ def window_job(run, inp, params, w, units, unit_group, on, off, bad, seed):
     return res
 
 
-def interval_rows(u, d, pulse_window):
-    """Pairs of the unit's events inside one pulse, from ONSET_MS after onset, by lag, per pulse, against the shift
-    predictor: pairs between pulse k and pulse k + 1 of the same train with the second later, per pair of pulses."""
-    d = d[d.t_ms >= ONSET_MS]
+def interval_rows(u, d, pulse_window, t_min, tbins, **label):
+    """Pairs of the unit's events inside one span (pulse or control span), both from t_min ms into it, by lag, with
+    the first event in each time bin, per span, against the shift predictor: pairs between span k and span k + 1 of
+    the same train with the second later, per pair of spans."""
+    d = d[d.t_ms >= t_min]
     byp = {int(k): np.sort(g.t_ms.to_numpy()) for k, g in d.groupby("pulse")}
     pulses = sorted(k for k in range(len(pulse_window)) if pulse_window[k] in set(d.window.unique().tolist()))
-    auto, shift = np.zeros(len(IVL)), np.zeros(len(IVL))
-    n_pairs = 0
-    for k in pulses:
-        t = byp.get(k, np.zeros(0))
-        lag = (t[None, :] - t[:, None])[np.triu_indices(len(t), 1)]
-        auto += [((lag >= lo) & (lag < hi)).sum() for lo, hi in IVL]
-        if k + 1 < len(pulse_window) and pulse_window[k + 1] == pulse_window[k]:
-            t2 = byp.get(k + 1, np.zeros(0))
-            lag = (t2[None, :] - t[:, None]).ravel()
-            shift += [((lag >= lo) & (lag < hi)).sum() for lo, hi in IVL]
-            n_pairs += 1
-    return [dict(unit=u, lag_ms=f"{lo}-{hi}", pulses=len(pulses), auto_per_pulse=auto[i] / len(pulses),
-                 shift_per_pair=shift[i] / n_pairs, ratio=(auto[i] / len(pulses)) / (shift[i] / n_pairs) if shift[i] else np.nan)
-            for i, (lo, hi) in enumerate(IVL)]
+    out = []
+    for tb, t0, t1 in tbins:
+        auto, shift = np.zeros(len(IVL)), np.zeros(len(IVL))
+        n_pairs, n_ev = 0, 0
+        for k in pulses:
+            t = byp.get(k, np.zeros(0))
+            first = (t >= t0) & (t < t1)
+            n_ev += int(first.sum())
+            lag = (t[None, :] - t[first][:, None]).ravel()
+            auto += [((lag >= lo) & (lag < hi)).sum() for lo, hi in IVL]
+            if k + 1 < len(pulse_window) and pulse_window[k + 1] == pulse_window[k]:
+                t2 = byp.get(k + 1, np.zeros(0))
+                lag = (t2[None, :] - t[first][:, None]).ravel()
+                shift += [((lag >= lo) & (lag < hi)).sum() for lo, hi in IVL]
+                n_pairs += 1
+        out += [dict(unit=u, **label, tbin=tb, n_events=n_ev, lag_ms=f"{lo}-{hi}", spans=len(pulses),
+                     auto_per_span=auto[i] / len(pulses), shift_per_pair=shift[i] / max(n_pairs, 1),
+                     ratio=(auto[i] / len(pulses)) / (shift[i] / n_pairs) if shift[i] else np.nan)
+                for i, (lo, hi) in enumerate(IVL)]
+    return out
 
 
 def to_plain(M, noise, Wg):
@@ -325,6 +358,7 @@ def bin_row(unit, setname, binname, rows, A, Sy, Rs, noises, Wgs, Nzs, fs, rng):
     out = dict(unit=unit, set=setname, bin=binname, n=len(rows))
     out.update(scale_median=float(np.median(rows.scale)), scale_q25=float(np.quantile(rows.scale, 0.25)),
                share_scale_below_06=float((rows.scale < 0.6).mean()), share_own_isolated=float(rows.own_isolated.mean()),
+               share_span_over_refr=float((rows.span > REFR).mean()),
                scale_q75=float(np.quantile(rows.scale, 0.75)), share_isolated=float(rows.isolated.mean()),
                share_multi_fit=float((rows.n_fits > 1).mean()), share_accepted_any=float(rows.accepted_any.mean()),
                share_near_other=float(rows.near_other.mean()),
@@ -503,7 +537,7 @@ def main():
             uw_means[f"u{u}|w{w_}|R"], uw_means[f"u{u}|w{w_}|noise"] = Rs[w_], noises[w_]
         if "in" in sn:
             d = sp[sp.set == "in"].reset_index(drop=True)
-            ivl_rows += interval_rows(u, d, pulse_window)
+            ivl_rows += interval_rows(u, d, pulse_window, ONSET_MS, IVL_BINS, events="chained", set="in")
             for w_ in sorted(d.window.unique()):
                 late = ((d.window == w_) & (d.t_ms >= 15)).to_numpy()
                 if late.sum():
@@ -519,6 +553,13 @@ def main():
         print(f"unit {u}: {len(sp):,} spikes", flush=True)
     pd.DataFrame(rows_all).to_csv(f"{args.out_prefix}_shape.csv", index=False)
     pd.DataFrame(win_rows).to_csv(f"{args.out_prefix}_windows.csv", index=False)
+    nmsd = pd.concat([d for r in out for d in r["nms"]], ignore_index=True)
+    for u in units:
+        for st in ("in", "ctrl"):
+            d = nmsd[(nmsd.unit == u) & (nmsd.set == st)]
+            if len(d):
+                ivl_rows += interval_rows(u, d, pulse_window, ONSET_MS if st == "in" else 0.0,
+                                          IVL_BINS if st == "in" else [("control span", 0, 1e9)], events="nms", set=st)
     pd.DataFrame(ivl_rows).to_csv(f"{args.out_prefix}_intervals.csv", index=False)
     np.savez(bulk / "bin_means.npz", **means)
     np.savez(bulk / "unit_window_means.npz", **uw_means)

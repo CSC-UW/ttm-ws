@@ -385,26 +385,28 @@ pulses", and `hybrid/README.md`, "A split test on the seed clusters".
 ## Results: in-pulse spikes on TTM-003-48H
 
 `investigations/pipeline-reevaluation/README.md`, "Laser pulses on
-TTM-003-48H", reviewed by spikeinterface-e3.
+TTM-003-48H", whose method the session that developed peel reviewed.
 
 - The events measured are circus-omp's fits of each driven unit with a 4
   sd peak nearby, so whether they are the unit's spikes has to be shown.
-  By their refractory period they are one cell's for units 7 and 16,
-  mostly one cell's for 26 and 29, and possibly several cells' for 2005,
-  28, 30 and 2004.
-- Units 7, 16, 29 and 26 change shape inside the pulses, not only size:
-  cosine 0.928 to 0.962 with their spikes outside where synthetic events
-  on in-pulse backgrounds reach 0.982 to 0.998, unequal shrinking across
-  wires (7, 16, 29) or broadening (26), while events of the same
-  definition outside the pulses keep the outside shape. A scaled copy of
-  the outside template is therefore not an in-pulse template for these
-  cells.
+  By their intervals within a pulse they are one cell's for units 7 and
+  16, mostly one cell's for 29, and possibly several cells' for 26, 2005,
+  30, 2004 and 28.
+- Units 7, 16 and 29 change shape inside the pulses, not only size:
+  cosine 0.954 to 0.962 with their spikes outside where synthetic events
+  on in-pulse backgrounds reach 0.982 to 0.998, with unequal shrinking
+  across wires, while events of the same definition outside the pulses
+  keep the outside shape. The change is small in energy (net of the
+  synthetic level, about 7 of 203 for unit 7 and 8 of 138 for unit 16). A
+  scaled copy of the outside template is not quite an in-pulse template
+  for these cells.
 - The size of in-pulse events against the accepted spikes (0.58 to 0.81)
-  comes mostly from the event definition: events of the same definition
-  outside are about as small. Inside the pulse they shrink with time
-  (unit 7: 0.92, 0.80, 0.70 of the reference from 5, 15 and 100 ms).
-  The template hybrid's "half size, same shape" is not what these cells
-  do; what they do in size is not settled.
+  cannot be attributed to the pulse: events of the same definition
+  outside are about as small, though they are not shown to be one cell's.
+  From 15 ms after onset unit 7's events shrink with time (0.80, 0.72 and
+  0.70 of the reference from 15, 50 and 100 ms). The template hybrid's
+  "half size, same shape" is not what these cells do; what they do in
+  size is not settled.
 - Peel with the bank fits 0.05 to 0.58 of the eight units' in-pulse events,
   against 0.29 to 0.82 for circus-omp's accepted fits. Its cost per spike
   stops it more than its amplitude floor.

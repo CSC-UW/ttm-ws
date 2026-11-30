@@ -83,9 +83,9 @@ TTM-003-48H has 1,432 pulses of 207 ms at 9.8 mW, one per second in
 trains of 58 to 60, in 24 of its 96 windows. The template hybrid's driven
 units answer each pulse with three spikes near full size and then a train
 at half size with the shape unchanged. What the real driven cells do was
-measured on the carry's own fits, with the limits below. The method was
-reviewed by spikeinterface-e3, the session that developed peel, and the
-controls it asked for are included.
+measured on the carry's own fits, with the limits below. The session that
+developed peel reviewed the method, reading the scripts and tables
+without rerunning them, and the controls it asked for are included.
 
 `pulse_shapes.py` takes each unit the carry called a sustained responder
 in any window and its fits in every pulse window. The matcher fits these
@@ -96,12 +96,15 @@ so an event is a fit of the unit, of any admission reason, with such a
 peak. That says something spiked, not that the unit did. Each event's
 snippet is the whitened traces less the other units' accepted fits; the
 reference is the unit's mean accepted lead spike outside pulses in the
-same window. The same measures are taken for events of the same
-definition outside the pulses, and for synthetic events (each real
-event's scale times the reference, plus a stretch of the same traces at a
-random time of the same kind, inside pulses for in-pulse sets, with no fit
-of the unit within 1.5 ms). Recomputed from the rebuilt residual, the
-carry's snr of these fits comes out exactly as saved
+same window. The same measures are taken for events of the same definition
+outside the pulses, and for synthetic events (each real event's scale
+times the reference, plus a stretch of the same traces at a random time of
+the same kind, inside pulses for in-pulse sets, with no fit of the unit
+within 1.5 ms). Those backgrounds hold more of the unit's own neighbouring
+spikes 1.5 to 3 ms away than real events do, since a real event's
+neighbours keep a refractory gap, so their mean is not zero at the event
+and the synthetic control is conservative. Recomputed from the rebuilt
+residual, the carry's snr of these fits comes out exactly as saved
 (`results_pulse_shapes_48h_check.csv`). Figures are in
 `/Volumes/scratch/gfindlay/ttm_pipeline_reeval/pulse_shapes/`.
 
@@ -109,28 +112,39 @@ Eight units fire many events inside the pulses: 7 and 2004 on TT4, 16 on
 TT6, 26 and 28 on TT10, 29 and 30 on TT11, and 2005 on TT5. Whether a
 unit's in-pulse events are one cell's comes from their pairs within a
 pulse against pairs between consecutive pulses of the same train
-(`results_pulse_shapes_48h_intervals.csv`): at 1.5 to 2 ms the ratio is
-0.06 for unit 7 and 0.01 for unit 16 (one cell's refractory period),
-0.22 and 0.25 for units 26 and 29, 0.44 to 0.59 for units 2005, 28 and
-30, and 0.80 for unit 2004. The four other units the carry called
-sustained in 2 or 3 windows (0, 1, 43 and 44) have ratios above 1 and 3
-to 6 events with a peak per second inside pulses; they are left out.
+(`results_pulse_shapes_48h_intervals.csv`), with events joined without
+chaining (the largest fit first, every fit within 1.5 ms of it joined), so
+that a surplus fit between two spikes cannot merge them. From 15 ms after
+onset, at 1.5 to 2 ms, the ratio is 0.07 for unit 7, 0.01 for unit 16,
+0.28 for unit 29, 0.36 for unit 26, and 0.46 to 0.85 for units 2005, 30,
+2004 and 28. Unit 7's curve dips at 1.5 to 3 ms, peaks at 3 to 4 ms (2.00)
+and dips after it, as one regular fast cell does and a sum of cells does
+not, and it does so in each time bin from 15 ms on (from 15 to 50 ms,
+where it fires fastest, the peak is at 2 to 3 ms); unit 16's dip is near
+complete in every bin. Unit 29 dips (0.16 to 0.37 by time bin) and peaks
+after it (1.20 to 1.91). Unit 26 dips (0.32 to 0.45)
+with no peak after it. Events of the in-pulse definition in the control
+spans have more pairs than the shift predictor at every lag (1.5 to 4.8
+times). The four other units the carry called sustained in 2 or 3
+windows (0, 1, 43 and 44) have ratios above 1 inside pulses and 3 to 6
+events with a peak per second there; they are left out.
 
 From 100 ms after onset to the offset (`results_pulse_shapes_48h_shape.csv`,
 sets `in`, bin `100 ms-offset`, and `out_any`):
 
 | Unit | Tetrode | Events | Pairs at 1.5 to 2 ms | Cosine (synthetic) | Cosine outside, same definition | Troughs, largest wire first | Troughs outside, same definition | Width at half depth, ms (outside) | Energy added (synthetic) |
 |---|---|---|---|---|---|---|---|---|---|
-| 7 | TT4 | 26,426 | 0.06 | 0.954 (0.982) | 0.997 | 0.71, 0.69, 0.51, 0.55 | 0.75, 0.74, 0.74, 0.74 | 0.22 (0.20) | 17.6 (10.6) of 203 |
+| 7 | TT4 | 26,426 | 0.07 | 0.954 (0.982) | 0.997 | 0.71, 0.69, 0.51, 0.55 | 0.75, 0.74, 0.74, 0.74 | 0.22 (0.20) | 17.6 (10.6) of 203 |
 | 16 | TT6 | 3,316 | 0.01 | 0.961 (0.992) | 0.999 | 0.59, 0.44, 0.44, 0.55 | 0.84, 0.82, 0.82, 0.81 | 0.27 (0.27) | 11.0 (3.1) of 138 |
-| 26 | TT10 | 7,655 | 0.22 | 0.928 (0.998) | 0.997 | 0.67, 0.68, 0.63, 0.65 | 0.77, 0.74, 0.76, 0.78 | 0.27 (0.20) | 26.1 (0.4) of 146 |
-| 29 | TT11 | 9,620 | 0.25 | 0.962 (0.998) | 0.996 | 0.72, 0.77, 0.55, 0.71 | 0.77, 0.74, 0.85, 0.79 | 0.25 (0.24) | 14.6 (1.0) of 188 |
-| 2005 | TT5 | 1,817 | 0.44 | 0.976 (0.998) | 0.998 | 0.63, 0.50, 0.58, 0.58 | 0.75, 0.75, 0.75, 0.78 | 0.26 (0.22) | 6.1 (0.1) of 125 |
-| 28 | TT10 | 7,120 | 0.52 | 0.995 (1.000) | 0.999 | 0.80, 0.77, 0.76, 0.74 | 0.82, 0.80, 0.81, 0.82 | 0.13 (0.14) | 1.1 (-0.1) of 161 |
-| 30 | TT11 | 4,218 | 0.59 | 0.962 (0.999) | 0.997 | 0.68, 0.88, 0.67, 1.11 | 0.77, 0.79, 0.78, 0.88 | 0.27 (0.26) | 12.9 (0.2) of 138 |
-| 2004 | TT4 | 1,781 | 0.80 | 0.969 (0.998) | 0.998 | 0.63, 0.59, 0.57, 0.53 | 0.78, 0.80, 0.77, 0.76 | 0.30 (0.25) | 8.3 (-0.1) of 139 |
+| 26 | TT10 | 7,655 | 0.36 | 0.928 (0.998) | 0.997 | 0.67, 0.68, 0.63, 0.65 | 0.77, 0.74, 0.76, 0.78 | 0.27 (0.20) | 26.1 (0.4) of 146 |
+| 29 | TT11 | 9,620 | 0.28 | 0.962 (0.998) | 0.996 | 0.72, 0.77, 0.55, 0.71 | 0.77, 0.74, 0.85, 0.79 | 0.25 (0.24) | 14.6 (1.0) of 188 |
+| 2005 | TT5 | 1,817 | 0.46 | 0.976 (0.998) | 0.998 | 0.63, 0.50, 0.58, 0.58 | 0.75, 0.75, 0.75, 0.78 | 0.26 (0.22) | 6.1 (0.1) of 125 |
+| 28 | TT10 | 7,120 | 0.85 | 0.995 (1.000) | 0.999 | 0.80, 0.77, 0.76, 0.74 | 0.82, 0.80, 0.81, 0.82 | 0.13 (0.14) | 1.1 (-0.1) of 161 |
+| 30 | TT11 | 4,218 | 0.68 | 0.962 (0.999) | 0.997 | 0.68, 0.88, 0.67, 1.11 | 0.77, 0.79, 0.78, 0.88 | 0.27 (0.26) | 12.9 (0.2) of 138 |
+| 2004 | TT4 | 1,781 | 0.81 | 0.969 (0.998) | 0.998 | 0.63, 0.59, 0.57, 0.53 | 0.78, 0.80, 0.77, 0.76 | 0.30 (0.25) | 8.3 (-0.1) of 139 |
 
-Cosine is between the events' mean and the reference. Troughs are the
+Pairs are the ratio above, from 15 ms after onset. Cosine is between the
+events' mean and the reference. Troughs are the
 events' mean over the reference on each wire, in the recording's units.
 Energy added is what a template of the events' mean explains in an event
 beyond the scaled reference, in noise variance, cross-validated over odd
@@ -147,19 +161,27 @@ and even pulses, out of what the scaled reference explains.
   for those with no other event of the unit there, and the highest
   cosine in any window is 0.967 and 0.965
   (`results_pulse_shapes_48h_windows.csv`).
-- Unit 29 shrinks unequally across wires and unit 26 broadens (width at
-  half depth 0.27 against 0.20 ms); their in-pulse events are mostly but
-  not only one cell's. For
-  units 2005, 30 and 2004 the events may be several cells', so their
-  shape change cannot be given to the unit. Unit 28 keeps its shape from
-  50 ms after onset.
+- Unit 29's events, mostly one cell's by their intervals, shrink
+  unequally across wires in the same way. Unit 26's events broaden (width
+  at half depth 0.27 against 0.20 ms), but whether they are one cell's is
+  open: their dip has no peak after it, and 37 to 50 % of them are made of
+  more than one fit. For units 2005, 30, 2004 and 28 the events may be
+  several cells', so a shape change cannot be given to the unit; unit 28's
+  events keep the reference's shape from 50 ms after onset.
+- Net of the synthetic events' level, the energy a template of the
+  events' mean adds is about 7 of 203 for unit 7 and 8 of 138 for unit 16:
+  a real but small change of shape. In the peel results below, what an
+  in-pulse template buys is mostly its size and its lower cost, not its
+  shape.
 - Size: events of the same definition outside the pulses are about as
   small as those inside (scale 0.67 to 0.78 against 0.58 to 0.81; smaller
-  inside by more than 0.05 only for units 16, 2004 and 30), so their size
-  against the accepted spikes comes from the event definition, not from
-  the pulse. What the pulse does is shown within it: unit 7's events go
-  from 0.92 of the reference 5 to 15 ms after onset to 0.80 from 15 ms
-  and 0.70 from 100 ms.
+  inside by more than 0.05 only for units 16, 2004 and 30), so the size of
+  in-pulse events against the accepted spikes cannot be attributed to the
+  pulse. Those outside events are not shown to be one cell's, so the
+  control does not show the size comes from the definition either. From
+  15 ms after onset, where the intervals show one cell in each time bin,
+  unit 7's events go from 0.80 of the reference (15 to 50 ms) to 0.72 (50
+  to 100 ms) and 0.70 (100 ms to offset).
 - Burst-tail spikes outside pulses, under 3 ms after the spike before,
   keep their shape and size (cosine 0.979 to 0.999, scale 0.96 to 1.01).
 - Along the direction in which the events' mean differs from the
