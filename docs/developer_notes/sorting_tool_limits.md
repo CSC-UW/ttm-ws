@@ -1,6 +1,6 @@
 ---
 title: Limits of the sorting tools on tetrode data
-updated: 2026-11-09
+updated: 2026-11-30
 ---
 
 Facts about the sorters and SpikeInterface that shaped the pipeline, each
@@ -20,11 +20,13 @@ with the record that established it. They hold on any machine.
   the whitened signal; the SpikeInterface wrapper keeps it. Burst-attenuated
   and small spikes at 4 to 5 MAD are below it. `ms5_parameter_comparison.md`;
   `subjects/ttm-003/optogenetic_sessions_findings.md` sections 5a to 5c.
-- `BinaryFolderRecording` loads its full float64 time vector into memory
-  on every reconstruction (no `mmap_mode`), so `run_sorter_by_property` on
-  a frame slice of a long recording multiplies that vector by the number
-  of workers. Crop to a real recording and `reset_times()` before sorting;
-  the drivers do. `investigations/si-frame-slice-memory/`.
+- Up to SpikeInterface 0.104.x, `BinaryFolderRecording` loaded its full
+  float64 time vector into memory on every reconstruction (no
+  `mmap_mode`), so `run_sorter_by_property` on a frame slice of a long
+  recording multiplied that vector by the number of workers. Since 0.105.0
+  (PR 4608) the vector is memory-mapped, so the pinned 0.105.4 does not
+  have the problem. The drivers still crop to a real recording and call
+  `reset_times()` before sorting. `investigations/si-frame-slice-memory/`.
 - With a time vector set in memory, `to_dict` carries `times_kwargs` (the
   whole vector) at every nesting level; the Zarr writer dumped it into
   `.zattrs` (4.9 GB). `ttm.spikeinterface.convert_recording` strips it

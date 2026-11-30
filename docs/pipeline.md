@@ -1,6 +1,6 @@
 ---
 title: Per-subject pipeline and command-line tools
-updated: 2026-11-11
+updated: 2026-11-30
 ---
 
 # Per-subject pipeline
@@ -47,8 +47,13 @@ real per-sample sync clock, reorders channels to tetrode order, attaches the
 tetrode `ProbeGroup`, and annotates provenance; `convert_recording` writes a
 Zarr store chunked one tetrode per chunk. The chunking and compressor choice
 is the result of `investigations/zarr-compression/`
-(blosc-zstd lossless at 1.73x, WavPack bps 2.25 lossy at 7.1x; sorting was
-validated on both). Pass `--compressor` twice to write both stores.
+(blosc-zstd lossless at 1.73x, WavPack bps 2.25 lossy at 7.1x). Both
+stores of TTM-001's 48 h were sorted with MountainSort5: on well-isolated
+units the WavPack store's sort agreed with the lossless store's at 0.71
+to 0.77, against 0.82 to 0.88 for near-lossless and integer inputs
+(`investigations/spike-sorting/SORTING_COMPARISON_FINDINGS.md`), and the
+sorting pipeline reads the lossless store (`docs/sorting_pipeline.md`,
+step 0). Pass `--compressor` twice to write both stores.
 
 The 48 h TTM-001 conversion took about 2 h per store with 32 jobs. Check
 `df -h` on the data volume first: the blosc store is ~352 GB.
