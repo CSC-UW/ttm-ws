@@ -374,13 +374,32 @@ fit this many times per second there with nothing planted
   factor of 0 to 0.83; `results_pulse_hybrid_48h_shapes.csv`) move unit 7
   at theta offset 10 toward its native share (0.87 to 0.97 against 0.81
   to 0.91 sized and 0.95 native) but leave unit 16 with the bank where it
-  was (0.14 on TT11 and TT4 against 0.15 sized and 0.06 native). Unit
-  16's reference on random in-pulse stretches has variance 0.019 on its
-  own tetrode, whose other units fall silent in pulses, against 0.030 on
-  TT11 and 0.047 on TT4 (`pulse_background.py`,
-  `results_pulse_background_48h.csv`). Conjecture: for unit 16 it is the
-  hosts' busier in-pulse background that makes the hybrid easier at low
-  cost.
+  was (0.14 on TT11 and TT4 against 0.15 sized and 0.06 native).
+- Peel's own size of each event (`pulse_hybrid.py --sizes-only`: the
+  donor's reference placed at the event and refitted with a flat
+  amplitude prior and no floor, as evidence over energy;
+  `results_pulse_hybrid_48h_sizes.csv`) shows where the planted events
+  differ. For unit 16 from 15 ms after onset the mean is 0.573 natively
+  and 0.59 to 0.61 planted, but the spread is 0.104 natively against 0.14
+  to 0.27 planted, shrunk or not (the shrink takes little of it, 0.211 to
+  0.194 on TT11), and the share at 0.75 or more is 0.05 natively against
+  0.13 to 0.27 planted, which rises with found with the bank (0.06 against
+  0.14 to 0.15 on TT11 and TT4; on TT9, where the higher energy lowers the
+  bar, the share at 0.65 or more is 0.33 to 0.36 and found 0.33 to 0.35).
+  Natively the spread is under what noise alone would give in peel's
+  units (1 over the root of the energy, 0.115), and unit 16's reference on
+  random in-pulse stretches has variance 0.019 on its own tetrode, whose
+  other units fall silent in pulses, against 0.030 on TT11 and 0.047 on
+  TT4 (`pulse_background.py`, `results_pulse_background_48h.csv`).
+  Conjecture: peel's noise fit is the window's average, its own tetrode is
+  quieter than that inside the pulses and the busy hosts louder, so the
+  planted events' evidence spreads more, and for a cell under the bar
+  that raises found. For unit 7 the means agree within 0.03 (0.765
+  natively) and the planted spread is again larger (0.19 to 0.29 against
+  0.185).
+- For a cell near the bar, then, found in the hybrid is not found on the
+  cell's own tetrode, by an amount the hybrid cannot give without a native
+  arm.
 - With lower theta offsets unit 7 gets a second fit on a planted spike
   more often (duplicates 4.3 to 5.2 per second at theta offset 10, sized);
   unit 16 almost never.

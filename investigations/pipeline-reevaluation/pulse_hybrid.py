@@ -37,7 +37,10 @@ templates' energy in peel's units under each tetrode's noise fit, the shapes the
 variance of the scales, the noise variance, the same for white noise (1 over R's energy in noise units) and the
 factor (medians over windows).
 Tetrodes whose wire count differs from the donor's are skipped.
-Writes OUT_PREFIX_scores.csv, _host.csv, _energy.csv and _shapes.csv.
+Writes OUT_PREFIX_scores.csv, _host.csv, _energy.csv and _shapes.csv. With --sizes-only, instead, peel's own size of
+each event (the donor's R alone placed at the event's start and refitted, with a flat amplitude prior and no floor,
+as evidence over energy), natively and for each plant kind, from 15 ms after onset to offset and outside pulses, to
+OUT_PREFIX_sizes.csv (mean, sd, shares at 0.65 and 0.75 or more, and the mean measured scale of the same events).
 PYTHONPATH=~/projects/peel/src NUMBA_CACHE_DIR=... ~/projects/ttm-ws/.venv/bin/python pulse_hybrid.py RUN_DIR
     SHAPES_BULK SHAPES_PREFIX OUT_PREFIX [--windows 24,28] [--jobs 12]"""
 import argparse
@@ -133,7 +136,7 @@ def match_one_to_one(fits, truth, d=NEAR):
     return len(used_t), within, len(used_f)
 
 
-def job(run, inp, params, u, w, hosts, on, off, means, in_rates):
+def job(run, inp, params, u, w, hosts, on, off, means, in_rates, sizes_only=False):
     in_rate = in_rates[u]
     drop = ast.literal_eval(inp["dropped_channels"]) if inp.get("dropped_channels") else []
     _, rec = cr._open(inp["binary"], np.load(inp["whitening"])["W"], drop)
@@ -268,7 +271,7 @@ def job(run, inp, params, u, w, hosts, on, off, means, in_rates):
     fit_d = peelmatch.fit_noise(sub_d, ar_pieces=60)
     md = peelmatch.PeelMatch(sub_d, tpl(np.stack([R_lowo * nd, twin_sigma * nd]), [0, 1], np.asarray(sub_d.channel_ids)),
                              noise_fit=fit_d, confidence=False).model
-    rows_s, rows_h, rows_e = [], [], []
+    rows_s, rows_h, rows_e, rows_z = [], [], [], []
     for g_h in [g_d] + list(hosts):
         native = g_h == g_d
         ch = np.flatnonzero(groups == g_h)
@@ -299,6 +302,35 @@ def job(run, inp, params, u, w, hosts, on, off, means, in_rates):
         plants = {"native": xh} if native else {"none": xh, "sized": xh + place(n, tf - s0, sized_sigma * nh),
                                                  "shrunk": xh + place(n, tf - s0, shrunk_sigma * nh),
                                                  "real": xh + mask[:, None] * xo * nh}
+        if sizes_only:
+            # peel's own size of each planted or native event: the donor's R alone, placed at each event's start and
+            # refitted, with a flat amplitude prior and no floor, as evidence over energy c / nu
+            node = peelmatch.PeelMatch(sub, tpl((R_lowo * nh)[None], [0], chan), noise_fit=fit, confidence=False,
+                                       amp_sd=10.0, amp_floor_z=0.0999)
+            mod = node.model
+            nu, rho = float(mod.nu[0, mod.J0]), float(mod.rho[0])
+            ins = inside & (t_ms >= ONSET_MS)
+            for kind, tr in plants.items():
+                if kind == "none":
+                    continue
+                o = node.peeler.match(np.ascontiguousarray(tr, dtype=np.float32),
+                                      given=(np.zeros(len(tf), np.int32), (tf - s0 - NB).astype(np.int64)))
+                st = o["start"] + NB + s0
+                c = o["amp"] * (nu + rho) - rho * o["mu"]
+                oo = np.argsort(st)
+                st, c = st[oo], c[oo]
+                ii = np.clip(np.searchsorted(st, tf), 1, max(len(st) - 1, 1))
+                jj = np.where(np.abs(st[ii - 1] - tf) <= np.abs(st[np.minimum(ii, len(st) - 1)] - tf), ii - 1,
+                              np.minimum(ii, len(st) - 1))
+                size = np.where(np.abs(st[jj] - tf) <= NEAR, c[jj] / nu, np.nan)
+                for sname, msk in (("15 ms-offset", ins), ("outside", ~inside)):
+                    v = size[msk]
+                    v = v[np.isfinite(v)]
+                    rows_z.append(dict(donor=u, host=host, window=w, kind=kind, span=sname, n=len(v),
+                                       sum=float(v.sum()), sum2=float((v ** 2).sum()), placed=len(st), given=len(tf),
+                                       above_075=int((v >= 0.75).sum()), above_065=int((v >= 0.65).sum()),
+                                       measured_scale_sum=float(scale[msk][np.isfinite(size[msk])].sum())))
+            continue
         for kind, tr in plants.items():
             r = NumpyRecording([np.ascontiguousarray(tr, dtype=np.float32)], sampling_frequency=fs, channel_ids=chan)
             s1p = peel(r, tpl(T1, id1, chan), fit)
@@ -335,7 +367,7 @@ def job(run, inp, params, u, w, hosts, on, off, means, in_rates):
                                            unit=int(hu), driven=int(hu) in in_rates,
                                            fits=int((inf & ((uu == hu) | (uu == TWIN + hu))).sum()),
                                            fits_in_pulse_template=int((inf & (uu == TWIN + hu)).sum())))
-    return rows_s, rows_h, rows_e, rows_shape
+    return rows_s, rows_h, (rows_z if sizes_only else rows_e), rows_shape
 
 
 def main():
@@ -346,6 +378,7 @@ def main():
     ap.add_argument("out_prefix")
     ap.add_argument("--windows", default=None)
     ap.add_argument("--jobs", type=int, default=12)
+    ap.add_argument("--sizes-only", action="store_true", help="only peel's sizes of the events, to OUT_PREFIX_sizes.csv")
     args = ap.parse_args()
     run, bulk = pathlib.Path(args.run), pathlib.Path(args.shapes_bulk)
     cpj = json.load(open(run / "carry_params.json"))
@@ -372,7 +405,16 @@ def main():
           flush=True)
     jobs = [(u, w) for u in DONORS for w in pwins]
     out = Parallel(n_jobs=args.jobs, verbose=5)(
-        delayed(job)(run, inp, params, u, w, DONORS[u], on, off, means, in_rates) for u, w in jobs)
+        delayed(job)(run, inp, params, u, w, DONORS[u], on, off, means, in_rates, args.sizes_only) for u, w in jobs)
+    if args.sizes_only:
+        sz = pd.DataFrame([r for o in out for r in o[2]]).groupby(["donor", "host", "kind", "span"], as_index=False)[
+            ["n", "sum", "sum2", "placed", "given", "above_075", "above_065", "measured_scale_sum"]].sum()
+        sz["mean"] = sz["sum"] / sz.n
+        sz["sd"] = np.sqrt(sz.sum2 / sz.n - sz["mean"] ** 2)
+        sz["measured_scale_mean"] = sz.measured_scale_sum / sz.n
+        sz["share_above_075"], sz["share_above_065"] = sz.above_075 / sz.n, sz.above_065 / sz.n
+        sz.drop(columns=["sum", "sum2", "measured_scale_sum"]).to_csv(f"{args.out_prefix}_sizes.csv", index=False)
+        return
     keys = ["donor", "host", "kind", "variant", "span"]
     sc = pd.DataFrame([r for o in out for r in o[0]])
     sc.groupby(keys, as_index=False)[["truth", "found", "donor_fits", "donor_fits_near", "donor_fits_matched", "chance_n",
