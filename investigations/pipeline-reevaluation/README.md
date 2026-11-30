@@ -67,7 +67,9 @@ holds the questions, the order of work and the results so far.
   outside them, and `plot_pulse_shapes.py` draws its bin means;
   `peel_pulses.py` runs the `peelmatch` package on the same pulses, with
   the bank as it stands and with an in-pulse template for each driven
-  unit ("Laser pulses on TTM-003-48H" below).
+  unit; `pulse_hybrid.py` plants two driven cells' spikes on other
+  tetrodes in the same pulses to measure peel's found and false fits
+  there ("Laser pulses on TTM-003-48H" below).
 
 SD1's real sorts are in
 `/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59/sortings_carry/`:
@@ -274,3 +276,60 @@ responder.
 - Choosing the in-pulse templates' priors needs ground truth with in-pulse
   spikes of the real shapes and sizes, and the in-pulse template is only
   a cell's where its events are one cell's.
+
+### An in-pulse hybrid
+
+`pulse_hybrid.py` plants the spikes of units 7 (TT4) and 16 (TT6), whose
+in-pulse events are one cell's, on other tetrodes in the same pulse
+windows, so the plants keep the cells' timing against the light and sit
+in real in-pulse background. Truth is each donor's events joined without
+chaining with a 4 sd peak (inside pulses any admission reason, outside
+only accepted ones), at most about 4 % of unit 7's in-pulse events not
+the cell's. Plants are in units of each tetrode's noise sd per wire:
+"sized", each event's scale times its time bin's mean in-pulse shape in
+that window (R outside pulses), so the in-pulse template meets nearly its
+own shape; "real", the donor's traces less its other units' accepted fits
+over the events' windows, which brings their surroundings; and "none",
+nothing planted, where every fit of the donor's templates is false. Peel
+matches each host's block with the host's bank plus the donor's R; the
+variants add, inside the pulses, an in-pulse template from the other
+windows for the donor and for each of the host's driven units, at each
+unit's in-pulse rate and theta offsets 20 to 0. Hosts are TT9 (4 accepted
+fits per second inside pulses in window 24), TT10, TT11 and TT4 (72 to
+216); TT15 has three wires and is left out.
+
+Inside the pulses from 15 ms after onset, the share of planted events
+found (a fit of the donor's R or in-pulse template within 10 samples,
+sized plants) and the donor's false fits per second with nothing planted
+(`results_pulse_hybrid_48h_scores.csv`):
+
+| Donor, in-pulse rate | Host | Bank | In-pulse rate, theta offset 20 | 15 | 10 | 5 | 0 | 10, no host in-pulse templates |
+|---|---|---|---|---|---|---|---|---|
+| 7, 207 Hz | TT9 | 0.62, 0.01 | 0.82, 0.07 | 0.87, 0.25 | 0.91, 0.68 | 0.94, 1.7 | 0.96, 4.1 | 0.91, 0.68 |
+| 7 | TT10 | 0.47, 0.39 | 0.72, 0.51 | 0.79, 0.98 | 0.85, 2.1 | 0.90, 4.4 | 0.94, 9.7 | 0.85, 4.5 |
+| 7 | TT11 | 0.40, 1.1 | 0.65, 2.2 | 0.73, 4.0 | 0.79, 7.3 | 0.85, 13 | 0.90, 22 | 0.81, 19 |
+| 16, 32 Hz | TT9 | 0.34, 0.02 | 0.59, 0.07 | 0.69, 0.19 | 0.77, 0.55 | 0.85, 1.6 | 0.91, 4.8 | 0.77, 0.55 |
+| 16 | TT11 | 0.15, 0.13 | 0.27, 0.21 | 0.39, 0.62 | 0.52, 2.0 | 0.65, 5.6 | 0.77, 15 | 0.52, 2.4 |
+| 16 | TT4 | 0.15, 2.8 | 0.22, 1.9 | 0.33, 2.6 | 0.45, 4.0 | 0.59, 6.7 | 0.72, 13 | 0.48, 36 |
+
+- Each step down in theta offset buys found at a false rate that grows
+  faster the busier the host. At theta offset 10 the false fits are 0.4
+  to 4.6 % of the rate of the donor's found spikes for unit 7 (202 planted
+  per second from 15 ms after onset) and 2.5 to 31 % for unit 16 (28 per
+  second); the same false rate weighs more against a cell that fires
+  less.
+- The host's own driven units need their in-pulse templates: without
+  them, the donor's in-pulse template takes their in-pulse spikes (unit
+  16 on TT4, where unit 7 fires at about 200 Hz in pulses: 36 false fits
+  per second against 4.0).
+- Real and sized plants give found within 0.04 of each other, real
+  slightly higher in most cells, so the sized copies do not flatter found
+  here. Real plants bring more false fits (unit 7 on TT9 at theta offset
+  10: 14 per second against 0.64 for sized and 0.68 with nothing
+  planted), the spikes and noise they import, which is why false fits are
+  read from the runs with nothing planted.
+- Outside the pulses, where only the bank and R match, the donors' spikes
+  are found at 0.70 to 0.90 (sized) with 0.03 to 2.1 false fits per
+  second.
+- Found against random in-pulse times stays far above chance (unit 7:
+  0.12 at theta offset 10; unit 16: 0.01 to 0.02).
