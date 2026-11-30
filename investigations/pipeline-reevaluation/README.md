@@ -122,12 +122,16 @@ and dips after it, as one regular fast cell does and a sum of cells does
 not, and it does so in each time bin from 15 ms on (from 15 to 50 ms,
 where it fires fastest, the peak is at 2 to 3 ms); unit 16's dip is near
 complete in every bin. Unit 29 dips (0.16 to 0.37 by time bin) and peaks
-after it (1.20 to 1.91). Unit 26 dips (0.32 to 0.45)
-with no peak after it. Events of the in-pulse definition in the control
-spans have more pairs than the shift predictor at every lag (1.5 to 4.8
-times). The four other units the carry called sustained in 2 or 3
-windows (0, 1, 43 and 44) have ratios above 1 inside pulses and 3 to 6
-events with a peak per second there; they are left out.
+after it (1.20 to 1.91). If the events that are not the cell's were
+independent of it, a ratio r at 1.5 to 2 ms would mean a share p of them
+with r between 2p(1 - p) and 1 - (1 - p)^2, at most about 4 % for unit 7
+and 15 to 17 % for unit 29; that is an assumption, not a measurement, and
+a cell that fires a few spikes 1.5 to 2 ms apart makes it an upper bound.
+Unit 26 dips (0.32 to 0.45) with no peak after it. Events of the in-pulse
+definition in the control spans have more pairs than the shift predictor
+at every lag (1.5 to 4.8 times). The four other units the carry called
+sustained in 2 or 3 windows (0, 1, 43 and 44) have ratios above 1 inside
+pulses and 3 to 6 events with a peak per second there; they are left out.
 
 From 100 ms after onset to the offset (`results_pulse_shapes_48h_shape.csv`,
 sets `in`, bin `100 ms-offset`, and `out_any`):
