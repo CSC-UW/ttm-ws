@@ -429,7 +429,9 @@ TTM-003-48H", whose method the session that developed peel reviewed.
   to 162 fits per second that cannot be scored, and without them the
   donor's false fits rise up to ninefold, so a lowered-cost in-pulse
   template must not be added for one unit alone. For unit 16 the hybrid
-  is easier than its own tetrode at low cost.
+  is easier than its own tetrode at low cost; neighbours and the donor's
+  noise in the planted sizes do not explain it, and the hosts' in-pulse
+  background, busier than unit 16's own tetrode's, may (conjecture).
 
 ## Where the stages stand
 

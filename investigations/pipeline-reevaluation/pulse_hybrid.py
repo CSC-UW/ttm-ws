@@ -14,7 +14,12 @@ Donors are units whose in-pulse events are one cell's by their intervals (pulse_
   shape from this window over the same support, of its time bin inside pulses (0 to 15, 15 to 50, 50 to 100, 100 ms
   to offset) when the bin has 300 events or more, else of all in-pulse events from 15 ms, else of all in-pulse
   events, and of the outside events outside pulses; "real", the donor's traces less its other units' accepted fits
-  over the union of the events' -30 to +60, with ramps of 20 samples before and 40 after each stretch;
+  over the union of the events' -30 to +60, with ramps of 20 samples before and 40 after each stretch; "shrunk", as
+  sized but with each event's scale moved toward its group's mean (time bin inside pulses when every bin has 300
+  events, else all in-pulse events; outside events) by sqrt(1 - noise variance / scale variance), the noise variance
+  being that of the scale measured the same way on background stretches of the same traces (random times of the same
+  kind, no fit of the donor within 45 samples), since a measured scale already holds the donor tetrode's noise and a
+  sized plant then meets the host's too;
 - the donor's own tetrode, unplanted ("native"), with the donor's bank template replaced by the same template the
   hosts get, so that found on hosts can be held against found where the cell is;
 - matching: peel (peelmatch, edge 8, noise fit on 60 pieces of 1 s spread over the tetrode's window, which averages
@@ -28,7 +33,9 @@ from 500 ms after onset): planted events and those matched one to one (closest f
 donor (R or its in-pulse template) within 10 samples, the donor's fits, those within 10 samples of a planted event
 and those matched, the same share for random times in the span (chance), and each tetrode unit's fits with its
 in-pulse template's, summed over windows. In "none" every fit of the donor's templates is false. Also the donor's
-templates' energy in peel's units under each tetrode's noise fit, and the shapes the plants used.
+templates' energy in peel's units under each tetrode's noise fit, the shapes the plants used, and for the shrink the
+variance of the scales, the noise variance, the same for white noise (1 over R's energy in noise units) and the
+factor (medians over windows).
 Tetrodes whose wire count differs from the donor's are skipped.
 Writes OUT_PREFIX_scores.csv, _host.csv, _energy.csv and _shapes.csv.
 PYTHONPATH=~/projects/peel/src NUMBA_CACHE_DIR=... ~/projects/ttm-ws/.venv/bin/python pulse_hybrid.py RUN_DIR
@@ -211,6 +218,32 @@ def job(run, inp, params, u, w, hosts, on, off, means, in_rates):
                 np.pad(R, ((EB - NB, EA - NA), (0, 0))) * TAPER[:, None]
         rows_shape.append(dict(donor=u, window=w, bin=name, events=int(bm.sum()), shape_from=src))
     sized_sigma = shapes * scale[:, None, None]
+    # scales with the noise part of their spread taken out: the noise variance of a scale is that of background
+    # stretches of the same traces (random times of the same kind, no fit of the unit within REFR samples) measured
+    # the same way
+    rngb = np.random.default_rng(20_000 + 100 * w + u)
+    cand = np.sort(rngb.integers(s0 + NB + PAD, s1 - NA - PAD, 200_000))
+    cand = cand[np.searchsorted(fe, cand + REFR, side="right") - np.searchsorted(fe, cand - REFR, side="left") == 0]
+    bg_scale = {}
+    for kind_, msk in (("in", cr.in_intervals(cand, pon, poff)), ("out", ~cr.in_intervals(cand, pon, poff + excl))):
+        Nb, _ = realign(cp.snippets(xo, cand[msk][:20_000] - s0, nbefore=NB + PAD, nafter=NA + PAD), R)
+        bg_scale[kind_] = np.einsum("ntc,tc->n", Nb, R) / (R ** 2).sum()
+    shrunk = scale.copy()
+    groups_s = [("outside", ~inside, "out")]
+    big = [(name, inside & (t_ms >= lo) & (t_ms < hi)) for name, lo, hi in TBINS]
+    if all(bm.sum() >= MIN_SHAPE for _, bm in big if bm.any()):
+        groups_s += [(name, bm, "in") for name, bm in big if bm.any()]
+    else:
+        groups_s += [("in-pulse, pooled", inside, "in")]
+    for name, msk, bk in groups_s:
+        if msk.sum() < 2:
+            continue
+        sv, vn = float(np.var(scale[msk])), float(np.var(bg_scale[bk]))
+        fac = float(np.sqrt(max(sv - vn, 0.0) / sv)) if sv > 0 else 0.0
+        shrunk[msk] = scale[msk].mean() + (scale[msk] - scale[msk].mean()) * fac
+        rows_shape.append(dict(donor=u, window=w, bin=f"scale, {name}", events=int(msk.sum()), shape_from="shrink",
+                               var_scale=sv, var_noise=vn, var_noise_white=float(1.0 / (R ** 2).sum()), factor=fac))
+    shrunk_sigma = shapes * shrunk[:, None, None]
     mask = union_mask(n, tf - s0)
 
     def lowo(unit):
@@ -264,6 +297,7 @@ def job(run, inp, params, u, w, hosts, on, off, means, in_rates):
         id2d = np.r_[id1, TWIN + DONOR].astype(np.int64)
         host_rates = np.array([in_rates[int(hu)] for hu, _ in hosted])
         plants = {"native": xh} if native else {"none": xh, "sized": xh + place(n, tf - s0, sized_sigma * nh),
+                                                 "shrunk": xh + place(n, tf - s0, shrunk_sigma * nh),
                                                  "real": xh + mask[:, None] * xo * nh}
         for kind, tr in plants.items():
             r = NumpyRecording([np.ascontiguousarray(tr, dtype=np.float32)], sampling_frequency=fs, channel_ids=chan)
@@ -351,8 +385,10 @@ def main():
                                                     "energy_in_pulse_donor_tetrode"]].median().to_csv(
         f"{args.out_prefix}_energy.csv", index=False)
     shp = pd.DataFrame([r for o in out for r in o[3]])
-    shp.groupby(["donor", "bin", "shape_from"], as_index=False).agg(windows=("window", "size"), events=("events", "sum")).to_csv(
-        f"{args.out_prefix}_shapes.csv", index=False)
+    shp.groupby(["donor", "bin", "shape_from"], as_index=False).agg(
+        windows=("window", "size"), events=("events", "sum"), var_scale=("var_scale", "median"),
+        var_noise=("var_noise", "median"), var_noise_white=("var_noise_white", "median"),
+        factor=("factor", "median")).to_csv(f"{args.out_prefix}_shapes.csv", index=False)
 
 
 if __name__ == "__main__":

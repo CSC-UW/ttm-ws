@@ -69,7 +69,8 @@ holds the questions, the order of work and the results so far.
   the bank as it stands and with an in-pulse template for each driven
   unit; `pulse_hybrid.py` plants two driven cells' spikes on other
   tetrodes in the same pulses to measure peel's found and false fits
-  there ("Laser pulses on TTM-003-48H" below).
+  there, and `pulse_background.py` compares the tetrodes' in-pulse
+  backgrounds ("Laser pulses on TTM-003-48H" below).
 
 SD1's real sorts are in
 `/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59/sortings_carry/`:
@@ -290,7 +291,9 @@ support of -50 to +100 samples whose ends outside the template's -30 to
 +60 are ramps: "sized", each event's scale times a mean shape of that
 window's events (its time bin inside pulses when the bin has 300 events
 or more, else a pooled in-pulse mean; for unit 16 most windows fall back,
-`results_pulse_hybrid_48h_shapes.csv`); "real", the donor's traces less
+`results_pulse_hybrid_48h_shapes.csv`); "shrunk", the same with each
+scale moved toward its group's mean so that the scales' spread loses its
+noise part (below); "real", the donor's traces less
 its other units' accepted fits over the events' windows, which brings
 their surroundings; and "none", nothing planted, where every fit of the
 donor's templates is false. Each tetrode is matched with its bank plus
@@ -354,12 +357,30 @@ fit this many times per second there with nothing planted
   easier at the low end: 0.15 to 0.33 against 0.06 native with the bank,
   while at theta offset 10 native (0.65) falls within the hosts' range.
   The template is not the cause (native with the carried bank template
-  gives 0.054, with the reference used here 0.06). Under TT10, TT11 and
-  TT4's noise fits the donors' templates have energy within 9 % of their
-  own tetrode's (`results_pulse_hybrid_48h_energy.csv`), under TT9's 28
-  to 38 % more, so TT9 is the easiest host. Conjecture: on its own
-  tetrode unit 16's shrunken in-pulse spikes are taken by a neighbour of
-  similar shape, which no host has.
+  gives 0.054, with the reference used here 0.06), nor are neighbours (on
+  its own tetrode 95 % of unit 16's in-pulse events get no fit at all and
+  none goes to another unit, `results_peel_pulses_48h_events.csv`). Under
+  TT10, TT11 and TT4's noise fits the donors' templates have energy within
+  9 % of their own tetrode's (`results_pulse_hybrid_48h_energy.csv`),
+  under TT9's 28 to 38 % more, so TT9 is the easiest host.
+- Two things widen the spread of a planted spike's evidence, which raises
+  found for a cell found well under half the time and lowers it for one
+  found most of the time: a planted scale already holds the donor
+  tetrode's noise, and the host's in-pulse background may be busier than
+  the donor's. Sized plants whose scales have the noise variance taken out
+  ("shrunk": the noise variance of a scale, from background stretches of
+  the same traces, is 0.015 to 0.024 against scale variances of 0.024 to
+  0.083 inside pulses, so each scale moves toward its group's mean by a
+  factor of 0 to 0.83; `results_pulse_hybrid_48h_shapes.csv`) move unit 7
+  at theta offset 10 toward its native share (0.87 to 0.97 against 0.81
+  to 0.91 sized and 0.95 native) but leave unit 16 with the bank where it
+  was (0.14 on TT11 and TT4 against 0.15 sized and 0.06 native). Unit
+  16's reference on random in-pulse stretches has variance 0.019 on its
+  own tetrode, whose other units fall silent in pulses, against 0.030 on
+  TT11 and 0.047 on TT4 (`pulse_background.py`,
+  `results_pulse_background_48h.csv`). Conjecture: for unit 16 it is the
+  hosts' busier in-pulse background that makes the hybrid easier at low
+  cost.
 - With lower theta offsets unit 7 gets a second fit on a planted spike
   more often (duplicates 4.3 to 5.2 per second at theta offset 10, sized);
   unit 16 almost never.
