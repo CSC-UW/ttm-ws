@@ -36,6 +36,19 @@ holds the questions, the order of work and the results so far.
   rebuild saw only k 1-minute blocks of each window. On 48H-2 the replay
   matches the saved spike counts in all 4,605 unit-windows, and 4,558 of
   the 4,593 rebuilds hit the 500-spike cap.
+- `peel_noise_windows.py` compares peel's noise fit on each window's first
+  60 s, as the carry's per-tetrode matching makes it, with a fit on 60
+  one-second pieces spread over the window, and the bank templates' snr in
+  peel's units under each. On TTM-003-48H's `main` (96 windows, 60
+  templates; per tetrode-window in `results_peel_noise_48h.csv`) the
+  first-minute fit puts a template's snr at a median 1.00 of the spread
+  fit's, 0.91 to 1.10 for 90 % of template-windows, beyond 20 % in 10 of
+  1,342 tetrode-windows; the shift is common to a tetrode's templates
+  (median range 0.014 within a tetrode-window). In window 54 the first
+  minute holds an event on several tetrodes and puts snr at 0.20 to 0.79
+  of the spread fit's on five of them. From one window to the next a
+  template's snr moves by a median 5.7 % under first-minute fits (95th
+  percentile 17.8 %) and 3.2 % under spread fits (10.9 %).
 - `split_test.py` clusters each MountainSort5 seed cluster again on its own
   spikes (principal components and isosplit6) and reports the subclusters,
   with the planted units each holds on the two hybrids (`hybrid/README.md`,

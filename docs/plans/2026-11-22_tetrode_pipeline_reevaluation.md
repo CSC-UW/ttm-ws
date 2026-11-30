@@ -410,7 +410,13 @@ Proposals, not yet signed off.
   look at the fits the floor rejects on real data is still open. Peel as
   it stands misses most of a sustained responder's half-size spikes in
   pulses (above); it needs a way to fit them before it can sort
-  TTM-003-48H.
+  TTM-003-48H. Peel also fits its noise on each window's first 60 s,
+  where the carry's own noise estimate uses six blocks spread over the
+  window. On TTM-003-48H that puts template snr within 10 % of a fit
+  spread over the window for 90 % of template-windows, but in one window
+  an event in the first minute puts it at 0.20 to 0.79 on five tetrodes
+  (`peel_noise_windows.py`); a fit spread over the window would avoid
+  that.
 - Template update: no measurable effect over 2 h; one donor's decline
   over 5 h is the case to study, with the 48 h hybrid.
 - Coincident spikes of two units: in excess on SD1 and the hybrid; a rule
