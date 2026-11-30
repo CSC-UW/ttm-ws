@@ -1,0 +1,393 @@
+variant,tetrode,unit,driven,span,n,n_twin,n_twin_unrestricted,seconds
+"circus-omp, accepted",TT10,25,False,control,2903,0,0,275.22593333333333
+"circus-omp, accepted",TT10,25,False,pulse 15 ms-offset,381,0,0,275.22593333333333
+"circus-omp, accepted",TT10,26,True,control,2712,0,0,275.22593333333333
+"circus-omp, accepted",TT10,26,True,pulse 15 ms-offset,9982,0,0,275.22593333333333
+"circus-omp, accepted",TT10,27,False,control,3482,0,0,275.22593333333333
+"circus-omp, accepted",TT10,27,False,pulse 15 ms-offset,647,0,0,275.22593333333333
+"circus-omp, accepted",TT10,28,True,control,5693,0,0,275.22593333333333
+"circus-omp, accepted",TT10,28,True,pulse 15 ms-offset,8236,0,0,275.22593333333333
+"circus-omp, accepted",TT10,2001,False,control,1920,0,0,230.56173333333334
+"circus-omp, accepted",TT10,2001,False,pulse 15 ms-offset,389,0,0,230.56173333333334
+"circus-omp, accepted",TT11,29,True,control,1437,0,0,275.22593333333333
+"circus-omp, accepted",TT11,29,True,pulse 15 ms-offset,23513,0,0,275.22593333333333
+"circus-omp, accepted",TT11,30,True,control,1844,0,0,275.22593333333333
+"circus-omp, accepted",TT11,30,True,pulse 15 ms-offset,4298,0,0,275.22593333333333
+"circus-omp, accepted",TT11,31,False,control,1371,0,0,275.22593333333333
+"circus-omp, accepted",TT11,31,False,pulse 15 ms-offset,1094,0,0,275.22593333333333
+"circus-omp, accepted",TT11,32,False,control,1355,0,0,275.22593333333333
+"circus-omp, accepted",TT11,32,False,pulse 15 ms-offset,1647,0,0,275.22593333333333
+"circus-omp, accepted",TT11,33,False,control,1651,0,0,275.22593333333333
+"circus-omp, accepted",TT11,33,False,pulse 15 ms-offset,165,0,0,275.22593333333333
+"circus-omp, accepted",TT11,34,False,control,1991,0,0,275.22593333333333
+"circus-omp, accepted",TT11,34,False,pulse 15 ms-offset,1035,0,0,275.22593333333333
+"circus-omp, accepted",TT4,4,False,control,1431,0,0,275.22593333333333
+"circus-omp, accepted",TT4,4,False,pulse 15 ms-offset,130,0,0,275.22593333333333
+"circus-omp, accepted",TT4,5,False,control,4868,0,0,275.22593333333333
+"circus-omp, accepted",TT4,5,False,pulse 15 ms-offset,4198,0,0,275.22593333333333
+"circus-omp, accepted",TT4,6,False,control,1902,0,0,275.22593333333333
+"circus-omp, accepted",TT4,6,False,pulse 15 ms-offset,1962,0,0,275.22593333333333
+"circus-omp, accepted",TT4,7,True,control,1246,0,0,275.22593333333333
+"circus-omp, accepted",TT4,7,True,pulse 15 ms-offset,51296,0,0,275.22593333333333
+"circus-omp, accepted",TT4,2004,True,control,847,0,0,161.4147
+"circus-omp, accepted",TT4,2004,True,pulse 15 ms-offset,2239,0,0,161.4147
+"circus-omp, accepted",TT5,8,False,control,1119,0,0,275.22593333333333
+"circus-omp, accepted",TT5,8,False,pulse 15 ms-offset,1080,0,0,275.22593333333333
+"circus-omp, accepted",TT5,9,False,control,2373,0,0,275.22593333333333
+"circus-omp, accepted",TT5,9,False,pulse 15 ms-offset,363,0,0,275.22593333333333
+"circus-omp, accepted",TT5,10,False,control,1328,0,0,275.22593333333333
+"circus-omp, accepted",TT5,10,False,pulse 15 ms-offset,1072,0,0,275.22593333333333
+"circus-omp, accepted",TT5,11,False,control,1193,0,0,275.22593333333333
+"circus-omp, accepted",TT5,11,False,pulse 15 ms-offset,280,0,0,275.22593333333333
+"circus-omp, accepted",TT5,2003,False,control,574,0,0,195.99243333333334
+"circus-omp, accepted",TT5,2003,False,pulse 15 ms-offset,402,0,0,195.99243333333334
+"circus-omp, accepted",TT5,2005,True,control,745,0,0,161.4147
+"circus-omp, accepted",TT5,2005,True,pulse 15 ms-offset,1904,0,0,161.4147
+"circus-omp, accepted",TT5,2014,False,control,94,0,0,57.65593333333334
+"circus-omp, accepted",TT5,2014,False,pulse 15 ms-offset,44,0,0,57.65593333333334
+"circus-omp, accepted",TT6,12,False,control,4725,0,0,275.22593333333333
+"circus-omp, accepted",TT6,12,False,pulse 15 ms-offset,2,0,0,275.22593333333333
+"circus-omp, accepted",TT6,13,False,control,6256,0,0,275.22593333333333
+"circus-omp, accepted",TT6,13,False,pulse 15 ms-offset,17,0,0,275.22593333333333
+"circus-omp, accepted",TT6,14,False,control,3296,0,0,275.22593333333333
+"circus-omp, accepted",TT6,14,False,pulse 15 ms-offset,26,0,0,275.22593333333333
+"circus-omp, accepted",TT6,15,False,control,2689,0,0,275.22593333333333
+"circus-omp, accepted",TT6,15,False,pulse 15 ms-offset,94,0,0,275.22593333333333
+"circus-omp, accepted",TT6,16,True,control,6033,0,0,275.22593333333333
+"circus-omp, accepted",TT6,16,True,pulse 15 ms-offset,6006,0,0,275.22593333333333
+"circus-omp, every fit",TT10,25,False,control,22605,0,0,275.22593333333333
+"circus-omp, every fit",TT10,25,False,pulse 15 ms-offset,19529,0,0,275.22593333333333
+"circus-omp, every fit",TT10,26,True,control,30324,0,0,275.22593333333333
+"circus-omp, every fit",TT10,26,True,pulse 15 ms-offset,67437,0,0,275.22593333333333
+"circus-omp, every fit",TT10,27,False,control,26966,0,0,275.22593333333333
+"circus-omp, every fit",TT10,27,False,pulse 15 ms-offset,25617,0,0,275.22593333333333
+"circus-omp, every fit",TT10,28,True,control,32672,0,0,275.22593333333333
+"circus-omp, every fit",TT10,28,True,pulse 15 ms-offset,34717,0,0,275.22593333333333
+"circus-omp, every fit",TT10,2001,False,control,27297,0,0,230.56173333333334
+"circus-omp, every fit",TT10,2001,False,pulse 15 ms-offset,15233,0,0,230.56173333333334
+"circus-omp, every fit",TT11,29,True,control,9414,0,0,275.22593333333333
+"circus-omp, every fit",TT11,29,True,pulse 15 ms-offset,64957,0,0,275.22593333333333
+"circus-omp, every fit",TT11,30,True,control,11840,0,0,275.22593333333333
+"circus-omp, every fit",TT11,30,True,pulse 15 ms-offset,39092,0,0,275.22593333333333
+"circus-omp, every fit",TT11,31,False,control,8337,0,0,275.22593333333333
+"circus-omp, every fit",TT11,31,False,pulse 15 ms-offset,16656,0,0,275.22593333333333
+"circus-omp, every fit",TT11,32,False,control,11091,0,0,275.22593333333333
+"circus-omp, every fit",TT11,32,False,pulse 15 ms-offset,32451,0,0,275.22593333333333
+"circus-omp, every fit",TT11,33,False,control,10631,0,0,275.22593333333333
+"circus-omp, every fit",TT11,33,False,pulse 15 ms-offset,11409,0,0,275.22593333333333
+"circus-omp, every fit",TT11,34,False,control,10171,0,0,275.22593333333333
+"circus-omp, every fit",TT11,34,False,pulse 15 ms-offset,15627,0,0,275.22593333333333
+"circus-omp, every fit",TT4,4,False,control,3261,0,0,275.22593333333333
+"circus-omp, every fit",TT4,4,False,pulse 15 ms-offset,4787,0,0,275.22593333333333
+"circus-omp, every fit",TT4,5,False,control,26965,0,0,275.22593333333333
+"circus-omp, every fit",TT4,5,False,pulse 15 ms-offset,23336,0,0,275.22593333333333
+"circus-omp, every fit",TT4,6,False,control,10703,0,0,275.22593333333333
+"circus-omp, every fit",TT4,6,False,pulse 15 ms-offset,17921,0,0,275.22593333333333
+"circus-omp, every fit",TT4,7,True,control,7938,0,0,275.22593333333333
+"circus-omp, every fit",TT4,7,True,pulse 15 ms-offset,84906,0,0,275.22593333333333
+"circus-omp, every fit",TT4,2004,True,control,6593,0,0,161.4147
+"circus-omp, every fit",TT4,2004,True,pulse 15 ms-offset,20762,0,0,161.4147
+"circus-omp, every fit",TT5,8,False,control,10902,0,0,275.22593333333333
+"circus-omp, every fit",TT5,8,False,pulse 15 ms-offset,20592,0,0,275.22593333333333
+"circus-omp, every fit",TT5,9,False,control,12657,0,0,275.22593333333333
+"circus-omp, every fit",TT5,9,False,pulse 15 ms-offset,18479,0,0,275.22593333333333
+"circus-omp, every fit",TT5,10,False,control,10461,0,0,275.22593333333333
+"circus-omp, every fit",TT5,10,False,pulse 15 ms-offset,18689,0,0,275.22593333333333
+"circus-omp, every fit",TT5,11,False,control,8722,0,0,275.22593333333333
+"circus-omp, every fit",TT5,11,False,pulse 15 ms-offset,12817,0,0,275.22593333333333
+"circus-omp, every fit",TT5,2003,False,control,5029,0,0,195.99243333333334
+"circus-omp, every fit",TT5,2003,False,pulse 15 ms-offset,11701,0,0,195.99243333333334
+"circus-omp, every fit",TT5,2005,True,control,5460,0,0,161.4147
+"circus-omp, every fit",TT5,2005,True,pulse 15 ms-offset,17585,0,0,161.4147
+"circus-omp, every fit",TT5,2014,False,control,1943,0,0,57.65593333333334
+"circus-omp, every fit",TT5,2014,False,pulse 15 ms-offset,3656,0,0,57.65593333333334
+"circus-omp, every fit",TT6,12,False,control,17472,0,0,275.22593333333333
+"circus-omp, every fit",TT6,12,False,pulse 15 ms-offset,814,0,0,275.22593333333333
+"circus-omp, every fit",TT6,13,False,control,16260,0,0,275.22593333333333
+"circus-omp, every fit",TT6,13,False,pulse 15 ms-offset,2464,0,0,275.22593333333333
+"circus-omp, every fit",TT6,14,False,control,12059,0,0,275.22593333333333
+"circus-omp, every fit",TT6,14,False,pulse 15 ms-offset,3241,0,0,275.22593333333333
+"circus-omp, every fit",TT6,15,False,control,10590,0,0,275.22593333333333
+"circus-omp, every fit",TT6,15,False,pulse 15 ms-offset,4578,0,0,275.22593333333333
+"circus-omp, every fit",TT6,16,True,control,17024,0,0,275.22593333333333
+"circus-omp, every fit",TT6,16,True,pulse 15 ms-offset,18699,0,0,275.22593333333333
+peel,TT10,25,False,control,2592,0,0,275.22593333333333
+peel,TT10,25,False,pulse 15 ms-offset,253,0,0,275.22593333333333
+peel,TT10,26,True,control,2261,0,0,275.22593333333333
+peel,TT10,26,True,pulse 15 ms-offset,4183,0,0,275.22593333333333
+peel,TT10,27,False,control,2907,0,0,275.22593333333333
+peel,TT10,27,False,pulse 15 ms-offset,267,0,0,275.22593333333333
+peel,TT10,28,True,control,7195,0,0,275.22593333333333
+peel,TT10,28,True,pulse 15 ms-offset,8489,0,0,275.22593333333333
+peel,TT10,2001,False,control,3956,0,0,230.56173333333334
+peel,TT10,2001,False,pulse 15 ms-offset,799,0,0,230.56173333333334
+peel,TT11,29,True,control,1348,0,0,275.22593333333333
+peel,TT11,29,True,pulse 15 ms-offset,10888,0,0,275.22593333333333
+peel,TT11,30,True,control,1535,0,0,275.22593333333333
+peel,TT11,30,True,pulse 15 ms-offset,1892,0,0,275.22593333333333
+peel,TT11,31,False,control,1747,0,0,275.22593333333333
+peel,TT11,31,False,pulse 15 ms-offset,1413,0,0,275.22593333333333
+peel,TT11,32,False,control,1083,0,0,275.22593333333333
+peel,TT11,32,False,pulse 15 ms-offset,453,0,0,275.22593333333333
+peel,TT11,33,False,control,1359,0,0,275.22593333333333
+peel,TT11,33,False,pulse 15 ms-offset,26,0,0,275.22593333333333
+peel,TT11,34,False,control,1377,0,0,275.22593333333333
+peel,TT11,34,False,pulse 15 ms-offset,292,0,0,275.22593333333333
+peel,TT4,4,False,control,1453,0,0,275.22593333333333
+peel,TT4,4,False,pulse 15 ms-offset,45,0,0,275.22593333333333
+peel,TT4,5,False,control,5737,0,0,275.22593333333333
+peel,TT4,5,False,pulse 15 ms-offset,5614,0,0,275.22593333333333
+peel,TT4,6,False,control,1768,0,0,275.22593333333333
+peel,TT4,6,False,pulse 15 ms-offset,1041,0,0,275.22593333333333
+peel,TT4,7,True,control,980,0,0,275.22593333333333
+peel,TT4,7,True,pulse 15 ms-offset,27900,0,0,275.22593333333333
+peel,TT4,2004,True,control,689,0,0,161.4147
+peel,TT4,2004,True,pulse 15 ms-offset,1180,0,0,161.4147
+peel,TT5,8,False,control,1715,0,0,275.22593333333333
+peel,TT5,8,False,pulse 15 ms-offset,741,0,0,275.22593333333333
+peel,TT5,9,False,control,2588,0,0,275.22593333333333
+peel,TT5,9,False,pulse 15 ms-offset,107,0,0,275.22593333333333
+peel,TT5,10,False,control,1510,0,0,275.22593333333333
+peel,TT5,10,False,pulse 15 ms-offset,599,0,0,275.22593333333333
+peel,TT5,11,False,control,1198,0,0,275.22593333333333
+peel,TT5,11,False,pulse 15 ms-offset,111,0,0,275.22593333333333
+peel,TT5,2003,False,control,693,0,0,195.99243333333334
+peel,TT5,2003,False,pulse 15 ms-offset,106,0,0,195.99243333333334
+peel,TT5,2005,True,control,610,0,0,161.4147
+peel,TT5,2005,True,pulse 15 ms-offset,523,0,0,161.4147
+peel,TT5,2014,False,control,70,0,0,57.65593333333334
+peel,TT5,2014,False,pulse 15 ms-offset,0,0,0,57.65593333333334
+peel,TT6,12,False,control,3863,0,0,275.22593333333333
+peel,TT6,12,False,pulse 15 ms-offset,1,0,0,275.22593333333333
+peel,TT6,13,False,control,6133,0,0,275.22593333333333
+peel,TT6,13,False,pulse 15 ms-offset,3,0,0,275.22593333333333
+peel,TT6,14,False,control,2972,0,0,275.22593333333333
+peel,TT6,14,False,pulse 15 ms-offset,8,0,0,275.22593333333333
+peel,TT6,15,False,control,2363,0,0,275.22593333333333
+peel,TT6,15,False,pulse 15 ms-offset,26,0,0,275.22593333333333
+peel,TT6,16,True,control,5593,0,0,275.22593333333333
+peel,TT6,16,True,pulse 15 ms-offset,425,0,0,275.22593333333333
+peel + in-pulse,TT10,25,False,control,2592,0,0,275.22593333333333
+peel + in-pulse,TT10,25,False,pulse 15 ms-offset,168,0,0,275.22593333333333
+peel + in-pulse,TT10,26,True,control,2261,0,655,275.22593333333333
+peel + in-pulse,TT10,26,True,pulse 15 ms-offset,8922,8090,8090,275.22593333333333
+peel + in-pulse,TT10,27,False,control,2907,0,0,275.22593333333333
+peel + in-pulse,TT10,27,False,pulse 15 ms-offset,232,0,0,275.22593333333333
+peel + in-pulse,TT10,28,True,control,7195,0,2749,275.22593333333333
+peel + in-pulse,TT10,28,True,pulse 15 ms-offset,9203,4466,4466,275.22593333333333
+peel + in-pulse,TT10,2001,False,control,3956,0,0,230.56173333333334
+peel + in-pulse,TT10,2001,False,pulse 15 ms-offset,801,0,0,230.56173333333334
+peel + in-pulse,TT11,29,True,control,1348,0,391,275.22593333333333
+peel + in-pulse,TT11,29,True,pulse 15 ms-offset,14114,10804,10804,275.22593333333333
+peel + in-pulse,TT11,30,True,control,1535,0,237,275.22593333333333
+peel + in-pulse,TT11,30,True,pulse 15 ms-offset,2741,2318,2318,275.22593333333333
+peel + in-pulse,TT11,31,False,control,1747,0,0,275.22593333333333
+peel + in-pulse,TT11,31,False,pulse 15 ms-offset,1293,0,0,275.22593333333333
+peel + in-pulse,TT11,32,False,control,1083,0,0,275.22593333333333
+peel + in-pulse,TT11,32,False,pulse 15 ms-offset,436,0,0,275.22593333333333
+peel + in-pulse,TT11,33,False,control,1359,0,0,275.22593333333333
+peel + in-pulse,TT11,33,False,pulse 15 ms-offset,24,0,0,275.22593333333333
+peel + in-pulse,TT11,34,False,control,1377,0,0,275.22593333333333
+peel + in-pulse,TT11,34,False,pulse 15 ms-offset,279,0,0,275.22593333333333
+peel + in-pulse,TT4,4,False,control,1453,0,0,275.22593333333333
+peel + in-pulse,TT4,4,False,pulse 15 ms-offset,45,0,0,275.22593333333333
+peel + in-pulse,TT4,5,False,control,5737,0,0,275.22593333333333
+peel + in-pulse,TT4,5,False,pulse 15 ms-offset,5618,0,0,275.22593333333333
+peel + in-pulse,TT4,6,False,control,1768,0,0,275.22593333333333
+peel + in-pulse,TT4,6,False,pulse 15 ms-offset,371,0,0,275.22593333333333
+peel + in-pulse,TT4,7,True,control,980,0,334,275.22593333333333
+peel + in-pulse,TT4,7,True,pulse 15 ms-offset,40306,31966,31966,275.22593333333333
+peel + in-pulse,TT4,2004,True,control,689,0,234,161.4147
+peel + in-pulse,TT4,2004,True,pulse 15 ms-offset,1652,1150,1150,161.4147
+peel + in-pulse,TT5,8,False,control,1715,0,0,275.22593333333333
+peel + in-pulse,TT5,8,False,pulse 15 ms-offset,723,0,0,275.22593333333333
+peel + in-pulse,TT5,9,False,control,2588,0,0,275.22593333333333
+peel + in-pulse,TT5,9,False,pulse 15 ms-offset,100,0,0,275.22593333333333
+peel + in-pulse,TT5,10,False,control,1510,0,0,275.22593333333333
+peel + in-pulse,TT5,10,False,pulse 15 ms-offset,571,0,0,275.22593333333333
+peel + in-pulse,TT5,11,False,control,1198,0,0,275.22593333333333
+peel + in-pulse,TT5,11,False,pulse 15 ms-offset,110,0,0,275.22593333333333
+peel + in-pulse,TT5,2003,False,control,693,0,0,195.99243333333334
+peel + in-pulse,TT5,2003,False,pulse 15 ms-offset,104,0,0,195.99243333333334
+peel + in-pulse,TT5,2005,True,control,610,0,176,161.4147
+peel + in-pulse,TT5,2005,True,pulse 15 ms-offset,924,701,701,161.4147
+peel + in-pulse,TT5,2014,False,control,70,0,0,57.65593333333334
+peel + in-pulse,TT5,2014,False,pulse 15 ms-offset,0,0,0,57.65593333333334
+peel + in-pulse,TT6,12,False,control,3863,0,0,275.22593333333333
+peel + in-pulse,TT6,12,False,pulse 15 ms-offset,1,0,0,275.22593333333333
+peel + in-pulse,TT6,13,False,control,6133,0,0,275.22593333333333
+peel + in-pulse,TT6,13,False,pulse 15 ms-offset,3,0,0,275.22593333333333
+peel + in-pulse,TT6,14,False,control,2972,0,0,275.22593333333333
+peel + in-pulse,TT6,14,False,pulse 15 ms-offset,8,0,0,275.22593333333333
+peel + in-pulse,TT6,15,False,control,2363,0,0,275.22593333333333
+peel + in-pulse,TT6,15,False,pulse 15 ms-offset,26,0,0,275.22593333333333
+peel + in-pulse,TT6,16,True,control,5593,0,499,275.22593333333333
+peel + in-pulse,TT6,16,True,pulse 15 ms-offset,1154,1044,1044,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT10,25,False,control,2592,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT10,25,False,pulse 15 ms-offset,143,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT10,26,True,control,2261,0,1330,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT10,26,True,pulse 15 ms-offset,12622,12236,12236,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT10,27,False,control,2907,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT10,27,False,pulse 15 ms-offset,208,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT10,28,True,control,7195,0,6359,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT10,28,True,pulse 15 ms-offset,9904,8285,8285,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT10,2001,False,control,3956,0,0,230.56173333333334
+"peel + in-pulse, in-pulse rate",TT10,2001,False,pulse 15 ms-offset,803,0,0,230.56173333333334
+"peel + in-pulse, in-pulse rate",TT11,29,True,control,1348,0,993,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT11,29,True,pulse 15 ms-offset,19052,18257,18257,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT11,30,True,control,1535,0,540,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT11,30,True,pulse 15 ms-offset,3094,2997,2997,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT11,31,False,control,1747,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT11,31,False,pulse 15 ms-offset,1153,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT11,32,False,control,1083,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT11,32,False,pulse 15 ms-offset,415,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT11,33,False,control,1359,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT11,33,False,pulse 15 ms-offset,23,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT11,34,False,control,1377,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT11,34,False,pulse 15 ms-offset,254,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT4,4,False,control,1453,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT4,4,False,pulse 15 ms-offset,45,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT4,5,False,control,5737,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT4,5,False,pulse 15 ms-offset,5618,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT4,6,False,control,1768,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT4,6,False,pulse 15 ms-offset,124,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT4,7,True,control,980,0,878,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT4,7,True,pulse 15 ms-offset,51709,49140,49140,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT4,2004,True,control,689,0,507,161.4147
+"peel + in-pulse, in-pulse rate",TT4,2004,True,pulse 15 ms-offset,2258,2053,2053,161.4147
+"peel + in-pulse, in-pulse rate",TT5,8,False,control,1715,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT5,8,False,pulse 15 ms-offset,706,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT5,9,False,control,2588,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT5,9,False,pulse 15 ms-offset,100,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT5,10,False,control,1510,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT5,10,False,pulse 15 ms-offset,552,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT5,11,False,control,1198,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT5,11,False,pulse 15 ms-offset,110,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT5,2003,False,control,693,0,0,195.99243333333334
+"peel + in-pulse, in-pulse rate",TT5,2003,False,pulse 15 ms-offset,101,0,0,195.99243333333334
+"peel + in-pulse, in-pulse rate",TT5,2005,True,control,610,0,368,161.4147
+"peel + in-pulse, in-pulse rate",TT5,2005,True,pulse 15 ms-offset,1335,1253,1253,161.4147
+"peel + in-pulse, in-pulse rate",TT5,2014,False,control,70,0,0,57.65593333333334
+"peel + in-pulse, in-pulse rate",TT5,2014,False,pulse 15 ms-offset,0,0,0,57.65593333333334
+"peel + in-pulse, in-pulse rate",TT6,12,False,control,3863,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT6,12,False,pulse 15 ms-offset,1,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT6,13,False,control,6133,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT6,13,False,pulse 15 ms-offset,3,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT6,14,False,control,2972,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT6,14,False,pulse 15 ms-offset,8,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT6,15,False,control,2363,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT6,15,False,pulse 15 ms-offset,24,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT6,16,True,control,5593,0,1175,275.22593333333333
+"peel + in-pulse, in-pulse rate",TT6,16,True,pulse 15 ms-offset,1880,1829,1829,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT10,25,False,control,2592,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT10,25,False,pulse 15 ms-offset,43,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT10,26,True,control,2261,0,11671,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT10,26,True,pulse 15 ms-offset,37122,37029,37029,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT10,27,False,control,2907,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT10,27,False,pulse 15 ms-offset,94,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT10,28,True,control,7195,0,19282,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT10,28,True,pulse 15 ms-offset,14086,14074,14074,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT10,2001,False,control,3956,0,0,230.56173333333334
+"peel + in-pulse, in-pulse rate, theta 0",TT10,2001,False,pulse 15 ms-offset,789,0,0,230.56173333333334
+"peel + in-pulse, in-pulse rate, theta 0",TT11,29,True,control,1348,0,5206,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT11,29,True,pulse 15 ms-offset,45587,45586,45586,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT11,30,True,control,1535,0,5501,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT11,30,True,pulse 15 ms-offset,22609,22609,22609,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT11,31,False,control,1747,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT11,31,False,pulse 15 ms-offset,404,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT11,32,False,control,1083,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT11,32,False,pulse 15 ms-offset,278,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT11,33,False,control,1359,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT11,33,False,pulse 15 ms-offset,15,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT11,34,False,control,1377,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT11,34,False,pulse 15 ms-offset,114,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT4,4,False,control,1453,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT4,4,False,pulse 15 ms-offset,45,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT4,5,False,control,5737,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT4,5,False,pulse 15 ms-offset,5614,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT4,6,False,control,1768,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT4,6,False,pulse 15 ms-offset,24,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT4,7,True,control,980,0,5428,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT4,7,True,pulse 15 ms-offset,79333,79310,79310,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT4,2004,True,control,689,0,4670,161.4147
+"peel + in-pulse, in-pulse rate, theta 0",TT4,2004,True,pulse 15 ms-offset,15096,15093,15093,161.4147
+"peel + in-pulse, in-pulse rate, theta 0",TT5,8,False,control,1715,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT5,8,False,pulse 15 ms-offset,555,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT5,9,False,control,2588,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT5,9,False,pulse 15 ms-offset,94,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT5,10,False,control,1510,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT5,10,False,pulse 15 ms-offset,355,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT5,11,False,control,1198,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT5,11,False,pulse 15 ms-offset,107,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT5,2003,False,control,693,0,0,195.99243333333334
+"peel + in-pulse, in-pulse rate, theta 0",TT5,2003,False,pulse 15 ms-offset,86,0,0,195.99243333333334
+"peel + in-pulse, in-pulse rate, theta 0",TT5,2005,True,control,610,0,4805,161.4147
+"peel + in-pulse, in-pulse rate, theta 0",TT5,2005,True,pulse 15 ms-offset,12359,12358,12358,161.4147
+"peel + in-pulse, in-pulse rate, theta 0",TT5,2014,False,control,70,0,0,57.65593333333334
+"peel + in-pulse, in-pulse rate, theta 0",TT5,2014,False,pulse 15 ms-offset,0,0,0,57.65593333333334
+"peel + in-pulse, in-pulse rate, theta 0",TT6,12,False,control,3863,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT6,12,False,pulse 15 ms-offset,1,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT6,13,False,control,6133,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT6,13,False,pulse 15 ms-offset,3,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT6,14,False,control,2972,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT6,14,False,pulse 15 ms-offset,7,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT6,15,False,control,2363,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT6,15,False,pulse 15 ms-offset,10,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT6,16,True,control,5593,0,13851,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 0",TT6,16,True,pulse 15 ms-offset,13082,13081,13081,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT10,25,False,control,2592,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT10,25,False,pulse 15 ms-offset,81,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT10,26,True,control,2261,0,4161,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT10,26,True,pulse 15 ms-offset,22251,22073,22073,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT10,27,False,control,2907,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT10,27,False,pulse 15 ms-offset,148,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT10,28,True,control,7195,0,12349,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT10,28,True,pulse 15 ms-offset,11205,11113,11113,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT10,2001,False,control,3956,0,0,230.56173333333334
+"peel + in-pulse, in-pulse rate, theta 10",TT10,2001,False,pulse 15 ms-offset,792,0,0,230.56173333333334
+"peel + in-pulse, in-pulse rate, theta 10",TT11,29,True,control,1348,0,2558,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT11,29,True,pulse 15 ms-offset,30093,30057,30057,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT11,30,True,control,1535,0,2086,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT11,30,True,pulse 15 ms-offset,8509,8507,8507,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT11,31,False,control,1747,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT11,31,False,pulse 15 ms-offset,767,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT11,32,False,control,1083,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT11,32,False,pulse 15 ms-offset,373,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT11,33,False,control,1359,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT11,33,False,pulse 15 ms-offset,21,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT11,34,False,control,1377,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT11,34,False,pulse 15 ms-offset,175,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT4,4,False,control,1453,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT4,4,False,pulse 15 ms-offset,45,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT4,5,False,control,5737,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT4,5,False,pulse 15 ms-offset,5618,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT4,6,False,control,1768,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT4,6,False,pulse 15 ms-offset,40,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT4,7,True,control,980,0,2250,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT4,7,True,pulse 15 ms-offset,66429,66068,66068,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT4,2004,True,control,689,0,1830,161.4147
+"peel + in-pulse, in-pulse rate, theta 10",TT4,2004,True,pulse 15 ms-offset,6050,6032,6032,161.4147
+"peel + in-pulse, in-pulse rate, theta 10",TT5,8,False,control,1715,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT5,8,False,pulse 15 ms-offset,629,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT5,9,False,control,2588,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT5,9,False,pulse 15 ms-offset,97,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT5,10,False,control,1510,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT5,10,False,pulse 15 ms-offset,472,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT5,11,False,control,1198,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT5,11,False,pulse 15 ms-offset,108,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT5,2003,False,control,693,0,0,195.99243333333334
+"peel + in-pulse, in-pulse rate, theta 10",TT5,2003,False,pulse 15 ms-offset,100,0,0,195.99243333333334
+"peel + in-pulse, in-pulse rate, theta 10",TT5,2005,True,control,610,0,1607,161.4147
+"peel + in-pulse, in-pulse rate, theta 10",TT5,2005,True,pulse 15 ms-offset,4262,4261,4261,161.4147
+"peel + in-pulse, in-pulse rate, theta 10",TT5,2014,False,control,70,0,0,57.65593333333334
+"peel + in-pulse, in-pulse rate, theta 10",TT5,2014,False,pulse 15 ms-offset,0,0,0,57.65593333333334
+"peel + in-pulse, in-pulse rate, theta 10",TT6,12,False,control,3863,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT6,12,False,pulse 15 ms-offset,1,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT6,13,False,control,6133,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT6,13,False,pulse 15 ms-offset,3,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT6,14,False,control,2972,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT6,14,False,pulse 15 ms-offset,7,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT6,15,False,control,2363,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT6,15,False,pulse 15 ms-offset,17,0,0,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT6,16,True,control,5593,0,5415,275.22593333333333
+"peel + in-pulse, in-pulse rate, theta 10",TT6,16,True,pulse 15 ms-offset,5696,5695,5695,275.22593333333333
