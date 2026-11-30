@@ -27,11 +27,12 @@ with the record that established it. They hold on any machine.
   (PR 4608) the vector is memory-mapped, so the pinned 0.105.4 does not
   have the problem. The drivers still crop to a real recording and call
   `reset_times()` before sorting. `investigations/si-frame-slice-memory/`.
-- With a time vector set in memory, `to_dict` carries `times_kwargs` (the
-  whole vector) at every nesting level; the Zarr writer dumped it into
-  `.zattrs` (4.9 GB). `ttm.spikeinterface.convert_recording` strips it
-  (`packages/ttm/tests/test_convert_provenance.py`); upstream #4885 strips
-  the top level only.
+- With a time vector set in memory, `to_dict(recursive=True)` carries the
+  whole vector in `times_kwargs` at the level that set it, and the Zarr
+  writer of 0.105.x dumped it into `.zattrs` (4.9 GB).
+  `ttm.spikeinterface.convert_recording` strips it
+  (`packages/ttm/tests/test_convert_provenance.py`). SpikeInterface 0.106.0
+  (PR 4885) no longer writes it.
 - A SortingAnalyzer saved as Zarr stores its recording as a path relative
   to the analyzer folder (the `recording` array, `relative_paths` true).
   Moving the analyzer without its recording breaks the link:
