@@ -15,6 +15,15 @@ holds the questions, the order of work and the results so far.
   their md5s.
 - `peel_sort.py` runs `ttm-sort` with peel registered; the environment it
   needs is in its docstring.
+- `peel_package_check.py` compares the `peelmatch` package
+  (`~/projects/peel`, commit fbdf055, its kernel byte for byte the design
+  folder's `peel_fast2.py`) with the design folder's `peel_si` on windows
+  of finished peel carries, through `ttm.carry.match_window`, and both
+  with the fits each carry saved. Equal field by field on SD1 windows 0,
+  5 and 10 of `t45s45_peel_cos0` (`peel-e8`) and window 0 of `hp_peel`
+  (`peel-e0`), and on windows 0 and 6 of the template hybrid's `peel`
+  (`peel-e8`): 6.6 M spikes. Logs are in
+  `/Volumes/scratch/gfindlay/ttm_pipeline_reeval/peel_package_check/`.
 - `hybrid/` builds and scores a hybrid of the whole pipeline on
   TTM-003-SD1 (its README).
 - `template_hybrid/` runs the SD1 hybrid's variants on the carry
