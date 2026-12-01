@@ -499,18 +499,29 @@ Proposals, not yet signed off, apart from the three marked signed off.
   The default estimator failed on none of 120 such fits on TTM-003-48H's
   pulse windows; Burg's method (peelmatch 0.4.0) cannot fail. Its levels
   are about 10 % lower, but on 60 pieces spread over the window the
-  difference lies above 7 kHz, where templates hold little energy:
-  template energies under the two agree within 1.5 % for every template
-  but one, and on the pulse hybrid found and false fits barely move
-  (`noise_fit_energy.py`). On the first minute of a window, as the
-  earlier carries with peel fitted, the default can fit a wire badly
-  without failing: on the 48 h template hybrid one template had up to
-  1.76 times its Burg energy, and templates with power between 3 and
-  7 kHz 0.82 to 0.95 times it (`noise_fit_energy_runs.py`), so those
-  carries' comparisons carry that error. Signed off 2026-12-01: a peel
-  carry fits with Burg's method (`ar_method="burg"`, peelmatch 0.4.0),
-  set in the carry's own call rather than taken from peelmatch's
-  default, and its theta offset is chosen under that fit.
+  difference lies mostly above 7 kHz, where templates hold little energy:
+  on 48 h's pulse windows template energies under the two agree within 1.5
+  % for every template but one, and on the pulse hybrid found and false
+  fits barely move (`noise_fit_energy.py`). On the 48 h template hybrid,
+  also on spread pieces, Burg's spectrum is 2 to 9 % lower between 5 and 7
+  kHz on two tetrodes, and three large units there have 1.07 to 1.32 times
+  the energy under Burg; Burg's model fits held-out noise better on every
+  wire tested. On the first minute of a window, as the earlier carries
+  with peel fitted, the default can also fit a wire badly without failing:
+  on the template hybrid one template had up to 1.76 times its Burg energy
+  (`noise_fit_energy_runs.py`). Signed off 2026-12-01: a peel carry fits
+  with Burg's method (`ar_method="burg"`, peelmatch 0.4.0), set in the
+  carry's own call rather than taken from peelmatch's default, and its
+  theta offset is chosen under that fit. The four carries with peel on the
+  template hybrid were run again with it (`template_hybrid/README.md`).
+  The spread pieces alone, with the default estimator, take away most of
+  the false fits that the bad first-minute fits gave two units (GT20's
+  false 0.52 to 0.23, GT4's 0.14 to 0.07); Burg on the same pieces then
+  finds 0.076 more of the unit whose template gains energy, with no false,
+  and adds 0.02 to 0.06 of false to three units, two of them mixed with
+  real units. No unit loses more than 0.008 of found. The 4.5 seed with
+  floor 4.5, peel and no shape floor stays ahead, with 14 units at found
+  0.8 and false 0.1 against production's 10.
 - Template update: no measurable effect over 2 h; one donor's decline
   over 5 h is the case to study, with the 48 h hybrid.
 - Coincident spikes of two units: in excess on SD1 and the hybrid; a rule
