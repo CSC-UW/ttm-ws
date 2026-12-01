@@ -446,7 +446,7 @@ TTM-003-48H", whose method the session that developed peel reviewed.
 
 ## Where the stages stand
 
-Proposals, not yet signed off, apart from the two marked signed off.
+Proposals, not yet signed off, apart from the three marked signed off.
 
 - Filter: 300 to 6000 Hz stays, with peel's template ends ramped (signed
   off 2026-11-29). The high-pass band gave no gain on the hybrid for
@@ -502,8 +502,10 @@ Proposals, not yet signed off, apart from the two marked signed off.
   templates hold little energy: template energies under the two agree
   within 1.5 % for every template but one, and on the pulse hybrid found
   and false fits barely move (`noise_fit_energy.py`), so a theta offset
-  carries over between them. Which estimator a peel carry should use is
-  open.
+  carries over between them. Signed off 2026-12-01: a peel carry fits
+  with Burg's method (`ar_method="burg"`, peelmatch 0.4.0), set in the
+  carry's own call rather than taken from peelmatch's default, and its
+  theta offset is chosen under that fit.
 - Template update: no measurable effect over 2 h; one donor's decline
   over 5 h is the case to study, with the 48 h hybrid.
 - Coincident spikes of two units: in excess on SD1 and the hybrid; a rule
