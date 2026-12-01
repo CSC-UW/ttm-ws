@@ -61,7 +61,18 @@ holds the questions, the order of work and the results so far.
 - `blend_drift.py` recovers each window's raw template estimate from a
   carry's banks (before and after the 0.2 blend) and fits, per unit,
   estimate noise and drift per window, the Kalman gain they imply, and the
-  window-to-window change over the recording.
+  window-to-window change over the recording. On the `main` carries of
+  TTM-003-48H and TTM-003-48H-2 (55 and 48 units with 36 or more rebuilt
+  windows), a unit's estimate changes from one window to the next by a
+  median 0.83 to 1.12 and 0.64 to 1.44 times the change its estimate
+  noise alone gives, by 3 h block, and by more than three times that in
+  4.5 and 6.9 % of unit-windows. The estimate noise is a median 2.15 and
+  3.96 times what averaging the spikes in white noise would give. Fitted
+  as a random walk plus estimate noise, the changes imply a blend of a
+  median 0.44 and 0.41 (10th to 90th percentile 0.31 to 0.59 and 0.33 to
+  0.65) against the 0.2 used, but they partly revert (linearity a median
+  0.46 and 0.36, where a random walk gives 1), so the model does not fit
+  them well, and nothing here tests a blend on ground truth.
 - `pulse_shapes.py` measures on TTM-003-48H's `main` whether a sustained
   responder's spikes inside the laser pulses keep the shape of its spikes
   outside them, and `plot_pulse_shapes.py` draws its bin means;
