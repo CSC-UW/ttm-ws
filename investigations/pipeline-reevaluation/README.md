@@ -98,6 +98,31 @@ holds the questions, the order of work and the results so far.
   error, and a default fit can fail silently: in peelmatch 0.3.0 the two
   failures with a level near 0 made peel take 510,706 and 555,413 fits in
   one pass where other windows give 3,300 to 3,800.
+- `noise_fit_energy.py` asks what the choice of estimator changes for the
+  matcher. On the same fits it computes each bank template's energy in
+  peel's units and the noise spectrum each fit implies
+  (`results_noise_fit_energy_48h_templates.csv`, `_spectra.csv`). On the
+  window fits a wire's level under Burg is 0.90 of the default's at the
+  median (5 to 95 %: 0.81 to 1.01), but between 300 and 3,000 Hz the two
+  spectra agree within 2 % (Burg's is 1.00 to 1.02 times the default's).
+  They differ above 7 kHz, where the noise is about 2,400 times weaker
+  than in the spike band and Burg's spectrum is 0.69 of the default's at
+  the median (0.46 to 1.02). The squared level of a stable autoregression
+  is the geometric mean of its spectrum up to Nyquist, and above 7 kHz is
+  53 % of that range at 30 kHz, so the band above the 6 kHz filter sets
+  the difference in level (0.69 to the power 0.53 is 0.82 in variance,
+  0.91 in level, against 0.90 measured). A template's energy depends on
+  the spectrum where the template has power. Its ratio under the two
+  estimators is 0.982 to 1.015 for every template but one, in every
+  window (528 template-windows). The exception, TT4 unit 5, holds 1 % of
+  its power above 7 kHz against 0.01 to 0.1 % for the others, and has
+  1.05 to 1.27 times the energy under Burg. The in-pulse fits agree as
+  closely (0.989 to 1.025 without unit 5), although the default's levels
+  there wander. On the pulse hybrid with the window fit, Burg against the
+  default found between 0.002 less and 0.012 more at the same theta and
+  fitted 0.96 to 1.21 times as many false spikes (median 1.03); read at
+  equal false rates, Burg found 0.018 less to 0.002 more (unit 16 on TT4
+  0.010 to 0.018 less, elsewhere within 0.006).
 
 SD1's real sorts are in
 `/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59/sortings_carry/`:

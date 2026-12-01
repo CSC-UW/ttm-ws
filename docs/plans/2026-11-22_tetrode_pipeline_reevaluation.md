@@ -1,6 +1,6 @@
 ---
 title: Re-evaluating the tetrode sorting pipeline
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Re-evaluating the tetrode sorting pipeline
@@ -497,9 +497,13 @@ Proposals, not yet signed off, apart from the two marked signed off.
   0.3.0, `ar_pieces=60`), which on TTM-003-48H matches the spread fit
   above within 0.1 % and puts window 54's snr back at 1.00.
   The default estimator failed on none of 120 such fits on TTM-003-48H's
-  pulse windows; Burg's method (peelmatch 0.4.0) cannot fail and gives
-  levels about 14 % lower, so thresholds tuned with the default would
-  need retuning. Which estimator a peel carry should use is open.
+  pulse windows; Burg's method (peelmatch 0.4.0) cannot fail. Its levels
+  are about 10 % lower, but the difference lies above 7 kHz, where
+  templates hold little energy: template energies under the two agree
+  within 1.5 % for every template but one, and on the pulse hybrid found
+  and false fits barely move (`noise_fit_energy.py`), so a theta offset
+  carries over between them. Which estimator a peel carry should use is
+  open.
 - Template update: no measurable effect over 2 h; one donor's decline
   over 5 h is the case to study, with the 48 h hybrid.
 - Coincident spikes of two units: in excess on SD1 and the hybrid; a rule
