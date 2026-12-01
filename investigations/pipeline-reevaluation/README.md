@@ -1,6 +1,6 @@
 ---
 title: Re-evaluating the tetrode sorting pipeline
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Re-evaluating the tetrode sorting pipeline
@@ -131,11 +131,14 @@ holds the questions, the order of work and the results so far.
 - `noise_fit_failures.py` and `noise_fit_energy_runs.py` look back at the
   carries that matched with peel (`peel_matcher.py`), which fitted each
   tetrode's noise on the first 60 s of each window with the default
-  estimator and no check. Over the 13 binaries and whitenings of the SD1
-  runs, the SD1 hybrids and the 48 h template hybrid (125 windows, 2,000
-  fits; `results_noise_fit_failures_peel_runs.csv`) none of those fits
-  fails. On SD1 and one of its hybrids, template energies under Burg are
-  0.994 to 1.014 of the default's for 95 % of template-windows, one
+  estimator and no check. Over the binaries of the SD1 runs, the SD1
+  hybrids and the 48 h template hybrid (7 binaries, 64 windows, 1,024
+  fits) none of those fits fails.
+  `results_noise_fit_failures_peel_runs.csv` lists each fit once for
+  every whitening file, and a binary's whitening files are the same
+  whatever the seed. On SD1 and one of its hybrids, template energies
+  under Burg are 0.994 to 1.014 of the default's for 95 % of
+  template-windows, one
   template reaching 1.17 (`results_noise_fit_energy_runs_sd1_*.csv`). On
   the template hybrid they spread wider
   (`results_noise_fit_energy_runs_template_hybrid_*.csv`): 51 of 780 and
@@ -153,9 +156,40 @@ holds the questions, the order of work and the results so far.
   power above 7 kHz, and two large TT12 units) have 1.05 to 1.22 times
   the energy under Burg. So the comparisons of carries with peel on the
   template hybrid rest on noise fits that are off by several percent for
-  some templates and by up to 1.76 times for one, differently in each
-  run, since each run has its own whitening. The pulse-window check above
+  some templates and by up to 1.76 times for one; the runs share their
+  noise fits and differ in their banks. The pulse-window check above
   used spread pieces and does not show how far a first-minute fit can go.
+  Carried again with Burg on spread pieces, and with the default on
+  spread pieces as a control, the spread pieces lower GT20's and GT4's
+  false fits, most in the bad windows, and Burg adds found to GT18
+  (`template_hybrid/README.md`, "Peel's noise fit as signed off").
+- On that hybrid, with spread pieces, the two estimators still differ in
+  some templates' energies (`noise_fit_energy.py` on the four windows
+  with pulses and TT4, TT8, TT9, TT11 and TT12, under the banks of
+  `peel_cos0_burg` and `t45s45_peel_cos0_burg`;
+  `results_noise_fit_energy_template_hybrid_*.csv`). Between 300 and
+  3,000 Hz the spectra agree within 2 %, but between 5 and 7 kHz, inside
+  the filter's roll-off, Burg's is 0.91 to 0.98 of the default's on TT4
+  and TT12 (median 0.95 and 0.94) and 0.96 to 1.00 on TT9. 13 of 96 and
+  18 of 108 template-windows have 1.03 to 1.32 times the energy under
+  Burg: two large TT12 units (1.07 to 1.15, one of them GT18's template),
+  a TT4 unit (1.11 to 1.32), a third TT12 unit in one bank, and another
+  TT4 unit and a TT8 unit in the other (1.03 to 1.09). The rest lie at
+  0.986 to 1.03. These are the units the first-minute fits flagged on
+  TT4 and TT12, so there the difference comes from the estimator, not
+  from fitting on the first minute. The agreement on 48 h's pulse windows
+  above (within 2 % for all but one template) does not carry over to
+  this hybrid of the same session's first 6 h, with its own binary,
+  whitening and banks.
+  `noise_fit_heldout.py` tests both fits on the same spread pieces moved
+  15 s later (`results_noise_fit_heldout_template_hybrid.csv`; one file,
+  since the banks share the whitening). Burg's filter leaves less power
+  than the default's on all 80 wire-windows, by 1 to 15 % on TT4 (median
+  3 %), 1 to 7 % on TT12 (median 4 %), up to 5 % on TT8 and TT11 (median
+  1 %) and up to 1 % on TT9, and its squared level is 1.00 to 1.03 of
+  what it leaves; the default's is 1.18 to 1.56 of it
+  on TT4 and TT12 and 1.02 to 1.17 on TT9. Where the two differ, Burg's
+  model fits held-out noise better.
 
 SD1's real sorts are in
 `/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59/sortings_carry/`:

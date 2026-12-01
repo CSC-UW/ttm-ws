@@ -6,7 +6,7 @@ under each fit:
 - the energy in peel's units (model.nu at the central shift) of each of the tetrode's bank templates for that window,
   scaled to trace units by each wire's MAD over the window fit's pieces, in total and wire by wire;
 - the noise spectrum each fit implies, level^2 / |1 - sum ar_k exp(-i w k)|^2, as its geometric mean over
-  300-3,000 Hz and over 7,000 Hz to Nyquist, wire by wire.
+  300-3,000 Hz, over 5,000-7,000 Hz and over 7,000 Hz to Nyquist, wire by wire.
 One row per window, tetrode, fit, estimator and template (energies), and one per window, tetrode, fit, estimator and
 wire (spectra). A fit that fails gives no rows.
 ~/projects/ttm-ws/.venv/bin/python noise_fit_energy.py RUN OUT_PREFIX [--tetrodes 4 6 9 10 11] [--jobs 8]
@@ -27,7 +27,7 @@ from ttm import carry as cr
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PIECE, ONSET_MS, JITTER, EDGE = 4096, 15.0, 8, 8
-BANDS = {"300-3000 Hz": (300.0, 3000.0), "7000 Hz-Nyquist": (7000.0, None)}
+BANDS = {"300-3000 Hz": (300.0, 3000.0), "5000-7000 Hz": (5000.0, 7000.0), "7000 Hz-Nyquist": (7000.0, None)}
 
 
 def one(run, w, tetrodes):
@@ -96,7 +96,7 @@ def main():
     pulses = pathlib.Path(inp["pulses"])
     on, _ = cr.read_pulses(pulses if pulses.is_absolute() else ROOT / pulses, fs)
     wf = int(params.window_s * fs)
-    wins = sorted({int(t // wf) for t in on})
+    wins = sorted({int(t // wf) for t in on if t < rec.get_num_frames()})
     print(f"peelmatch {peelmatch.__version__}; fs {fs}; windows {wins}; tetrodes {args.tetrodes}")
     out = Parallel(n_jobs=args.jobs)(delayed(one)(run, w, args.tetrodes) for w in wins)
     pd.DataFrame([r for o in out for r in o[0]]).to_csv(f"{args.out_prefix}_templates.csv", index=False)
