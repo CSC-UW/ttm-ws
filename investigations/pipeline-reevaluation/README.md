@@ -118,11 +118,16 @@ holds the questions, the order of work and the results so far.
   its power above 7 kHz against 0.01 to 0.1 % for the others, and has
   1.05 to 1.27 times the energy under Burg. The in-pulse fits agree as
   closely (0.989 to 1.025 without unit 5), although the default's levels
-  there wander. On the pulse hybrid with the window fit, Burg against the
-  default found between 0.002 less and 0.012 more at the same theta and
-  fitted 0.96 to 1.21 times as many false spikes (median 1.03); read at
-  equal false rates, Burg found 0.018 less to 0.002 more (unit 16 on TT4
-  0.010 to 0.018 less, elsewhere within 0.006).
+  there wander. On the pulse hybrid with the window fit (the seven
+  variants without the in-pulse fit, 15 ms after onset to offset), Burg
+  against the default found 0.002 less to 0.008 more of the sized plants
+  at the same theta (natively up to 0.012 more, and of the real plants up
+  to 0.037 more) and fitted 0.96 to 1.21 times as many false spikes
+  (median 1.03). Read at equal false rates, Burg found 0.018 less to
+  0.002 more of the sized plants (unit 16 on TT4 0.010 to 0.018 less,
+  elsewhere within 0.006) and 0.002 less to 0.017 more of the real ones
+  (unit 16 on TT4 0.012 to 0.017 more, elsewhere within 0.009), so on
+  that pair the sign depends on how the spikes were planted.
 
 SD1's real sorts are in
 `/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59/sortings_carry/`:
