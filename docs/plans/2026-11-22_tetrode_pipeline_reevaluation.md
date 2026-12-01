@@ -466,7 +466,11 @@ Proposals, not yet signed off, apart from the two marked signed off.
   evidence for it yet.
 - Matcher and admission: on the hybrid, peel without the shape floor, or
   with a floor of 0.3, does best and circus-omp needs its floor of 0.5 to
-  hold false down. The hybrid is biased against the floor (the planted
+  hold false down. A planted-cell study on six paired cells of a 32-site
+  probe (matcher design notes, planted) found planted and native scores
+  agreeing on found but not on false spikes, with a rank correlation of
+  0.49 to 0.62 between planted and native D, so a ranking of variants on
+  this hybrid by false spikes may not hold for native spikes. The hybrid is biased against the floor (the planted
   noise above). On the template hybrid, which adds no donor noise, the
   floor costs circus-omp little and holds its false down on 11 units,
   and peel without it finds a little more with a little more false. A
