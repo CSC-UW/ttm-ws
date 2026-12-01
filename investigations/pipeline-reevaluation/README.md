@@ -128,6 +128,34 @@ holds the questions, the order of work and the results so far.
   elsewhere within 0.006) and 0.002 less to 0.017 more of the real ones
   (unit 16 on TT4 0.012 to 0.017 more, elsewhere within 0.009), so on
   that pair the sign depends on how the spikes were planted.
+- `noise_fit_failures.py` and `noise_fit_energy_runs.py` look back at the
+  carries that matched with peel (`peel_matcher.py`), which fitted each
+  tetrode's noise on the first 60 s of each window with the default
+  estimator and no check. Over the 13 binaries and whitenings of the SD1
+  runs, the SD1 hybrids and the 48 h template hybrid (125 windows, 2,000
+  fits; `results_noise_fit_failures_peel_runs.csv`) none of those fits
+  fails. On SD1 and one of its hybrids, template energies under Burg are
+  0.994 to 1.014 of the default's for 95 % of template-windows, one
+  template reaching 1.17 (`results_noise_fit_energy_runs_sd1_*.csv`). On
+  the template hybrid they spread wider
+  (`results_noise_fit_energy_runs_template_hybrid_*.csv`): 51 of 780 and
+  72 of 936 template-windows lie outside 0.97 to 1.05, for two reasons.
+  On TT8 wire 1 the default's fit on the first minute of windows 2 and 4
+  states a variance 0.15 to 0.20 of what its filter leaves in quiet
+  windows of the next two minutes, and that filter leaves 1.7 to 2.0
+  times the power Burg's leaves; in `t45s45_peel_cos0` unit 34, largest
+  on that wire, had 1.16 to 1.76 times its Burg energy in six windows.
+  Fitted on 60 pieces spread over the same windows, the default behaves
+  there as on the other wires (stated over left 1.15 to 1.25). And the
+  default's spectrum between 3 and 7 kHz is 2 to 6 % above Burg's on TT4
+  and TT12 (stated over left 1.2 to 1.5, Burg's 1.03 to 1.06), so the
+  templates with power there (TT4 unit 9 or 10, with 0.2 to 0.6 % of its
+  power above 7 kHz, and two large TT12 units) have 1.05 to 1.22 times
+  the energy under Burg. So the comparisons of carries with peel on the
+  template hybrid rest on noise fits that are off by several percent for
+  some templates and by up to 1.76 times for one, differently in each
+  run, since each run has its own whitening. The pulse-window check above
+  used spread pieces and does not show how far a first-minute fit can go.
 
 SD1's real sorts are in
 `/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59/sortings_carry/`:

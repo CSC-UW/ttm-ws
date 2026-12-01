@@ -498,14 +498,19 @@ Proposals, not yet signed off, apart from the three marked signed off.
   above within 0.1 % and puts window 54's snr back at 1.00.
   The default estimator failed on none of 120 such fits on TTM-003-48H's
   pulse windows; Burg's method (peelmatch 0.4.0) cannot fail. Its levels
-  are about 10 % lower, but the difference lies above 7 kHz, where
-  templates hold little energy: template energies under the two agree
-  within 1.5 % for every template but one, and on the pulse hybrid found
-  and false fits barely move (`noise_fit_energy.py`), so a theta offset
-  carries over between them. Signed off 2026-12-01: a peel carry fits
-  with Burg's method (`ar_method="burg"`, peelmatch 0.4.0), set in the
-  carry's own call rather than taken from peelmatch's default, and its
-  theta offset is chosen under that fit.
+  are about 10 % lower, but on 60 pieces spread over the window the
+  difference lies above 7 kHz, where templates hold little energy:
+  template energies under the two agree within 1.5 % for every template
+  but one, and on the pulse hybrid found and false fits barely move
+  (`noise_fit_energy.py`). On the first minute of a window, as the
+  earlier carries with peel fitted, the default can fit a wire badly
+  without failing: on the 48 h template hybrid one template had up to
+  1.76 times its Burg energy, and templates with power between 3 and
+  7 kHz 0.82 to 0.95 times it (`noise_fit_energy_runs.py`), so those
+  carries' comparisons carry that error. Signed off 2026-12-01: a peel
+  carry fits with Burg's method (`ar_method="burg"`, peelmatch 0.4.0),
+  set in the carry's own call rather than taken from peelmatch's
+  default, and its theta offset is chosen under that fit.
 - Template update: no measurable effect over 2 h; one donor's decline
   over 5 h is the case to study, with the 48 h hybrid.
 - Coincident spikes of two units: in excess on SD1 and the hybrid; a rule
