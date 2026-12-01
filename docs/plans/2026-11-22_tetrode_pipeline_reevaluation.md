@@ -436,10 +436,11 @@ TTM-003-48H", whose method the session that developed peel reviewed.
 
 ## Where the stages stand
 
-Proposals, not yet signed off.
+Proposals, not yet signed off, apart from the two marked signed off.
 
-- Filter: keep 300 to 6000 Hz. The high-pass band gave no gain on the
-  hybrid for either matcher and brings the 7.8 kHz bursts.
+- Filter: 300 to 6000 Hz stays, with peel's template ends ramped (signed
+  off 2026-11-29). The high-pass band gave no gain on the hybrid for
+  either matcher and brings the 7.8 kHz bursts.
 - Seed: the weakest stage. No sorter tried separates the dev look-alike
   pair, and the pair is less separable than first measured: 0.82 with
   labels where MountainSort5 cuts its spikes, 0.96 only where each
