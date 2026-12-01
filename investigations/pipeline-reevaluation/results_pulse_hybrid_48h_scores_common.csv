@@ -1,0 +1,937 @@
+donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_matched,chance_n,chance_found,seconds
+7,TT10,none,"in-pulse noise fit, in-pulse rate",0-15 ms,0,0,335,0,0,71600,794,21.48
+7,TT10,none,"in-pulse noise fit, in-pulse rate",15 ms-offset,0,0,166,0,0,71600,35,275.22593333333333
+7,TT10,none,"in-pulse noise fit, in-pulse rate",control,0,0,364,0,0,71600,73,275.22593333333333
+7,TT10,none,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,0,0,824,0,0,71600,1887,21.48
+7,TT10,none,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,0,0,679,0,0,71600,133,275.22593333333333
+7,TT10,none,"in-pulse noise fit, in-pulse rate, theta 10",control,0,0,364,0,0,71600,73,275.22593333333333
+7,TT10,none,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,0,0,543,0,0,71600,1259,21.48
+7,TT10,none,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,0,0,328,0,0,71600,64,275.22593333333333
+7,TT10,none,"in-pulse noise fit, in-pulse rate, theta 15",control,0,0,364,0,0,71600,73,275.22593333333333
+7,TT10,none,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,0,0,1254,0,0,71600,2810,21.48
+7,TT10,none,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,0,0,1392,0,0,71600,263,275.22593333333333
+7,TT10,none,"in-pulse noise fit, in-pulse rate, theta 5",control,0,0,364,0,0,71600,73,275.22593333333333
+7,TT10,none,peel,0-15 ms,0,0,243,0,0,71600,576,21.48
+7,TT10,none,peel,15 ms-offset,0,0,106,0,0,71600,19,275.22593333333333
+7,TT10,none,peel,control,0,0,364,0,0,71600,73,275.22593333333333
+7,TT10,none,peel + in-pulse,0-15 ms,0,0,215,0,0,71600,498,21.48
+7,TT10,none,peel + in-pulse,15 ms-offset,0,0,75,0,0,71600,14,275.22593333333333
+7,TT10,none,peel + in-pulse,control,0,0,364,0,0,71600,73,275.22593333333333
+7,TT10,none,"peel + in-pulse, in-pulse rate",0-15 ms,0,0,314,0,0,71600,731,21.48
+7,TT10,none,"peel + in-pulse, in-pulse rate",15 ms-offset,0,0,140,0,0,71600,29,275.22593333333333
+7,TT10,none,"peel + in-pulse, in-pulse rate",control,0,0,364,0,0,71600,73,275.22593333333333
+7,TT10,none,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,0,0,1734,0,0,71600,3788,21.48
+7,TT10,none,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,0,0,2658,0,0,71600,488,275.22593333333333
+7,TT10,none,"peel + in-pulse, in-pulse rate, theta 0",control,0,0,364,0,0,71600,73,275.22593333333333
+7,TT10,none,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,0,0,755,0,0,71600,1733,21.48
+7,TT10,none,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,0,0,566,0,0,71600,108,275.22593333333333
+7,TT10,none,"peel + in-pulse, in-pulse rate, theta 10",control,0,0,364,0,0,71600,73,275.22593333333333
+7,TT10,none,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,0,0,963,0,0,71600,2206,21.48
+7,TT10,none,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,0,0,1236,0,0,71600,235,275.22593333333333
+7,TT10,none,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,0,0,364,0,0,71600,73,275.22593333333333
+7,TT10,none,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,0,0,470,0,0,71600,1074,21.48
+7,TT10,none,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,0,0,270,0,0,71600,49,275.22593333333333
+7,TT10,none,"peel + in-pulse, in-pulse rate, theta 15",control,0,0,364,0,0,71600,73,275.22593333333333
+7,TT10,none,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,0,0,1144,0,0,71600,2594,21.48
+7,TT10,none,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,0,0,1203,0,0,71600,230,275.22593333333333
+7,TT10,none,"peel + in-pulse, in-pulse rate, theta 5",control,0,0,364,0,0,71600,73,275.22593333333333
+7,TT10,real,"in-pulse noise fit, in-pulse rate",0-15 ms,7676,6778,9523,7331,6778,71600,20452,21.48
+7,TT10,real,"in-pulse noise fit, in-pulse rate",15 ms-offset,55489,43168,45722,43635,43168,71600,8117,275.22593333333333
+7,TT10,real,"in-pulse noise fit, in-pulse rate",control,987,662,1113,687,662,71600,205,275.22593333333333
+7,TT10,real,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,7676,7280,11923,8398,7280,71600,24180,21.48
+7,TT10,real,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,55489,49994,57386,51373,49994,71600,10095,275.22593333333333
+7,TT10,real,"in-pulse noise fit, in-pulse rate, theta 10",control,987,662,1113,687,662,71600,205,275.22593333333333
+7,TT10,real,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,7676,7043,10512,7799,7043,71600,22023,21.48
+7,TT10,real,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,55489,46957,51224,47770,46957,71600,9073,275.22593333333333
+7,TT10,real,"in-pulse noise fit, in-pulse rate, theta 15",control,987,662,1113,687,662,71600,205,275.22593333333333
+7,TT10,real,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,7676,7446,13697,9069,7446,71600,26578,21.48
+7,TT10,real,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,55489,52178,64541,54537,52178,71600,11124,275.22593333333333
+7,TT10,real,"in-pulse noise fit, in-pulse rate, theta 5",control,987,662,1113,687,662,71600,205,275.22593333333333
+7,TT10,real,peel,0-15 ms,7676,5296,6878,5567,5296,71600,15148,21.48
+7,TT10,real,peel,15 ms-offset,55489,28176,29241,28363,28176,71600,5234,275.22593333333333
+7,TT10,real,peel,control,987,662,1113,687,662,71600,205,275.22593333333333
+7,TT10,real,peel + in-pulse,0-15 ms,7676,6149,8069,6479,6149,71600,17692,21.48
+7,TT10,real,peel + in-pulse,15 ms-offset,55489,35681,36767,35871,35681,71600,6585,275.22593333333333
+7,TT10,real,peel + in-pulse,control,987,662,1113,687,662,71600,205,275.22593333333333
+7,TT10,real,"peel + in-pulse, in-pulse rate",0-15 ms,7676,6710,9186,7204,6710,71600,19826,21.48
+7,TT10,real,"peel + in-pulse, in-pulse rate",15 ms-offset,55489,42264,44288,42642,42264,71600,7924,275.22593333333333
+7,TT10,real,"peel + in-pulse, in-pulse rate",control,987,662,1113,687,662,71600,205,275.22593333333333
+7,TT10,real,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,7676,7541,15463,9702,7541,71600,28749,21.48
+7,TT10,real,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,55489,53489,72218,56960,53489,71600,12257,275.22593333333333
+7,TT10,real,"peel + in-pulse, in-pulse rate, theta 0",control,987,662,1113,687,662,71600,205,275.22593333333333
+7,TT10,real,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,7676,7215,11498,8243,7215,71600,23512,21.48
+7,TT10,real,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,55489,49496,55800,50695,49496,71600,9815,275.22593333333333
+7,TT10,real,"peel + in-pulse, in-pulse rate, theta 10",control,987,662,1113,687,662,71600,205,275.22593333333333
+7,TT10,real,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,7676,7221,11794,8341,7221,71600,23930,21.48
+7,TT10,real,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,55489,49451,57420,50924,49451,71600,10071,275.22593333333333
+7,TT10,real,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,987,662,1113,687,662,71600,205,275.22593333333333
+7,TT10,real,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,7676,6979,10158,7672,6979,71600,21474,21.48
+7,TT10,real,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,55489,46202,49690,46875,46202,71600,8831,275.22593333333333
+7,TT10,real,"peel + in-pulse, in-pulse rate, theta 15",control,987,662,1113,687,662,71600,205,275.22593333333333
+7,TT10,real,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,7676,7422,13291,8938,7422,71600,26061,21.48
+7,TT10,real,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,55489,51940,62991,54041,51940,71600,10952,275.22593333333333
+7,TT10,real,"peel + in-pulse, in-pulse rate, theta 5",control,987,662,1113,687,662,71600,205,275.22593333333333
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate",0-15 ms,7676,7049,8618,8185,7049,71600,17480,21.48
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate",15 ms-offset,55489,45783,46151,45990,45783,71600,8188,275.22593333333333
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate",control,987,741,1108,746,741,71600,213,275.22593333333333
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,7676,7446,10562,9623,7446,71600,19649,21.48
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,55489,51910,53177,52512,51910,71600,9439,275.22593333333333
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",control,987,741,1108,746,741,71600,213,275.22593333333333
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,7676,7264,9508,8880,7264,71600,18449,21.48
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,55489,49341,50023,49706,49341,71600,8871,275.22593333333333
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",control,987,741,1108,746,741,71600,213,275.22593333333333
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,7676,7528,11569,10227,7528,71600,20710,21.48
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,55489,53623,55859,54574,53623,71600,9853,275.22593333333333
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",control,987,741,1108,746,741,71600,213,275.22593333333333
+7,TT10,shrunk,peel,0-15 ms,7676,6034,6511,6231,6034,71600,14687,21.48
+7,TT10,shrunk,peel,15 ms-offset,55489,29554,29660,29580,29554,71600,5229,275.22593333333333
+7,TT10,shrunk,peel,control,987,741,1108,746,741,71600,213,275.22593333333333
+7,TT10,shrunk,peel + in-pulse,0-15 ms,7676,6596,7546,7247,6596,71600,16045,21.48
+7,TT10,shrunk,peel + in-pulse,15 ms-offset,55489,37863,37993,37924,37863,71600,6751,275.22593333333333
+7,TT10,shrunk,peel + in-pulse,control,987,741,1108,746,741,71600,213,275.22593333333333
+7,TT10,shrunk,"peel + in-pulse, in-pulse rate",0-15 ms,7676,7002,8522,8123,7002,71600,17281,21.48
+7,TT10,shrunk,"peel + in-pulse, in-pulse rate",15 ms-offset,55489,45094,45412,45275,45094,71600,8058,275.22593333333333
+7,TT10,shrunk,"peel + in-pulse, in-pulse rate",control,987,741,1108,746,741,71600,213,275.22593333333333
+7,TT10,shrunk,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,7676,7591,12579,10778,7591,71600,21843,21.48
+7,TT10,shrunk,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,55489,54510,58421,55875,54510,71600,10249,275.22593333333333
+7,TT10,shrunk,"peel + in-pulse, in-pulse rate, theta 0",control,987,741,1108,746,741,71600,213,275.22593333333333
+7,TT10,shrunk,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,7676,7423,10377,9518,7423,71600,19410,21.48
+7,TT10,shrunk,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,55489,51639,52767,52206,51639,71600,9365,275.22593333333333
+7,TT10,shrunk,"peel + in-pulse, in-pulse rate, theta 10",control,987,741,1108,746,741,71600,213,275.22593333333333
+7,TT10,shrunk,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,7676,7393,10542,9584,7393,71600,19575,21.48
+7,TT10,shrunk,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,55489,51493,53323,52209,51493,71600,9445,275.22593333333333
+7,TT10,shrunk,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,987,741,1108,746,741,71600,213,275.22593333333333
+7,TT10,shrunk,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,7676,7252,9403,8835,7252,71600,18323,21.48
+7,TT10,shrunk,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,55489,48889,49482,49222,48889,71600,8778,275.22593333333333
+7,TT10,shrunk,"peel + in-pulse, in-pulse rate, theta 15",control,987,741,1108,746,741,71600,213,275.22593333333333
+7,TT10,shrunk,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,7676,7527,11407,10154,7527,71600,20576,21.48
+7,TT10,shrunk,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,55489,53491,55540,54375,53491,71600,9812,275.22593333333333
+7,TT10,shrunk,"peel + in-pulse, in-pulse rate, theta 5",control,987,741,1108,746,741,71600,213,275.22593333333333
+7,TT10,sized,"in-pulse noise fit, in-pulse rate",0-15 ms,7676,6987,8691,8240,6987,71600,17396,21.48
+7,TT10,sized,"in-pulse noise fit, in-pulse rate",15 ms-offset,55489,41284,41946,41772,41284,71600,7419,275.22593333333333
+7,TT10,sized,"in-pulse noise fit, in-pulse rate",control,987,714,1082,722,714,71600,206,275.22593333333333
+7,TT10,sized,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,7676,7353,10657,9701,7353,71600,19432,21.48
+7,TT10,sized,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,55489,48066,50000,49343,48066,71600,8763,275.22593333333333
+7,TT10,sized,"in-pulse noise fit, in-pulse rate, theta 10",control,987,714,1082,722,714,71600,206,275.22593333333333
+7,TT10,sized,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,7676,7194,9599,8948,7194,71600,18375,21.48
+7,TT10,sized,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,55489,44997,46175,45848,44997,71600,8130,275.22593333333333
+7,TT10,sized,"in-pulse noise fit, in-pulse rate, theta 15",control,987,714,1082,722,714,71600,206,275.22593333333333
+7,TT10,sized,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,7676,7470,11671,10329,7470,71600,20588,21.48
+7,TT10,sized,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,55489,50589,53694,52387,50589,71600,9322,275.22593333333333
+7,TT10,sized,"in-pulse noise fit, in-pulse rate, theta 5",control,987,714,1082,722,714,71600,206,275.22593333333333
+7,TT10,sized,peel,0-15 ms,7676,5991,6534,6246,5991,71600,14600,21.48
+7,TT10,sized,peel,15 ms-offset,55489,28135,28266,28173,28135,71600,5060,275.22593333333333
+7,TT10,sized,peel,control,987,714,1082,722,714,71600,206,275.22593333333333
+7,TT10,sized,peel + in-pulse,0-15 ms,7676,6524,7611,7305,6524,71600,15907,21.48
+7,TT10,sized,peel + in-pulse,15 ms-offset,55489,34496,34777,34697,34496,71600,6153,275.22593333333333
+7,TT10,sized,peel + in-pulse,control,987,714,1082,722,714,71600,206,275.22593333333333
+7,TT10,sized,"peel + in-pulse, in-pulse rate",0-15 ms,7676,6916,8592,8171,6916,71600,17134,21.48
+7,TT10,sized,"peel + in-pulse, in-pulse rate",15 ms-offset,55489,40740,41391,41251,40740,71600,7309,275.22593333333333
+7,TT10,sized,"peel + in-pulse, in-pulse rate",control,987,714,1082,722,714,71600,206,275.22593333333333
+7,TT10,sized,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,7676,7546,12745,10890,7546,71600,21811,21.48
+7,TT10,sized,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,55489,52228,57180,54620,52228,71600,9852,275.22593333333333
+7,TT10,sized,"peel + in-pulse, in-pulse rate, theta 0",control,987,714,1082,722,714,71600,206,275.22593333333333
+7,TT10,sized,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,7676,7342,10493,9627,7342,71600,19265,21.48
+7,TT10,sized,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,55489,47628,49401,48841,47628,71600,8677,275.22593333333333
+7,TT10,sized,"peel + in-pulse, in-pulse rate, theta 10",control,987,714,1082,722,714,71600,206,275.22593333333333
+7,TT10,sized,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,7676,7323,10652,9685,7323,71600,19469,21.48
+7,TT10,sized,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,55489,47653,50115,49028,47653,71600,8769,275.22593333333333
+7,TT10,sized,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,987,714,1082,722,714,71600,206,275.22593333333333
+7,TT10,sized,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,7676,7156,9477,8886,7156,71600,18153,21.48
+7,TT10,sized,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,55489,44502,45598,45325,44502,71600,8034,275.22593333333333
+7,TT10,sized,"peel + in-pulse, in-pulse rate, theta 15",control,987,714,1082,722,714,71600,206,275.22593333333333
+7,TT10,sized,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,7676,7459,11488,10225,7459,71600,20430,21.48
+7,TT10,sized,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,55489,50278,53157,51984,50278,71600,9251,275.22593333333333
+7,TT10,sized,"peel + in-pulse, in-pulse rate, theta 5",control,987,714,1082,722,714,71600,206,275.22593333333333
+7,TT11,none,"in-pulse noise fit, in-pulse rate",0-15 ms,0,0,310,0,0,71600,697,21.48
+7,TT11,none,"in-pulse noise fit, in-pulse rate",15 ms-offset,0,0,306,0,0,71600,41,275.22593333333333
+7,TT11,none,"in-pulse noise fit, in-pulse rate",control,0,0,560,0,0,71600,102,275.22593333333333
+7,TT11,none,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,0,0,878,0,0,71600,1980,21.48
+7,TT11,none,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,0,0,1441,0,0,71600,259,275.22593333333333
+7,TT11,none,"in-pulse noise fit, in-pulse rate, theta 10",control,0,0,560,0,0,71600,102,275.22593333333333
+7,TT11,none,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,0,0,517,0,0,71600,1153,21.48
+7,TT11,none,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,0,0,635,0,0,71600,102,275.22593333333333
+7,TT11,none,"in-pulse noise fit, in-pulse rate, theta 15",control,0,0,560,0,0,71600,102,275.22593333333333
+7,TT11,none,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,0,0,1490,0,0,71600,3233,21.48
+7,TT11,none,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,0,0,3178,0,0,71600,568,275.22593333333333
+7,TT11,none,"in-pulse noise fit, in-pulse rate, theta 5",control,0,0,560,0,0,71600,102,275.22593333333333
+7,TT11,none,peel,0-15 ms,0,0,249,0,0,71600,586,21.48
+7,TT11,none,peel,15 ms-offset,0,0,299,0,0,71600,54,275.22593333333333
+7,TT11,none,peel,control,0,0,560,0,0,71600,102,275.22593333333333
+7,TT11,none,peel + in-pulse,0-15 ms,0,0,269,0,0,71600,614,21.48
+7,TT11,none,peel + in-pulse,15 ms-offset,0,0,324,0,0,71600,57,275.22593333333333
+7,TT11,none,peel + in-pulse,control,0,0,560,0,0,71600,102,275.22593333333333
+7,TT11,none,"peel + in-pulse, in-pulse rate",0-15 ms,0,0,401,0,0,71600,919,21.48
+7,TT11,none,"peel + in-pulse, in-pulse rate",15 ms-offset,0,0,598,0,0,71600,110,275.22593333333333
+7,TT11,none,"peel + in-pulse, in-pulse rate",control,0,0,560,0,0,71600,102,275.22593333333333
+7,TT11,none,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,0,0,2140,0,0,71600,4616,21.48
+7,TT11,none,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,0,0,6180,0,0,71600,1170,275.22593333333333
+7,TT11,none,"peel + in-pulse, in-pulse rate, theta 0",control,0,0,560,0,0,71600,102,275.22593333333333
+7,TT11,none,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,0,0,897,0,0,71600,2040,21.48
+7,TT11,none,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,0,0,2010,0,0,71600,378,275.22593333333333
+7,TT11,none,"peel + in-pulse, in-pulse rate, theta 10",control,0,0,560,0,0,71600,102,275.22593333333333
+7,TT11,none,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,0,0,1461,0,0,71600,3294,21.48
+7,TT11,none,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,0,0,5299,0,0,71600,1009,275.22593333333333
+7,TT11,none,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,0,0,560,0,0,71600,102,275.22593333333333
+7,TT11,none,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,0,0,598,0,0,71600,1404,21.48
+7,TT11,none,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,0,0,1081,0,0,71600,211,275.22593333333333
+7,TT11,none,"peel + in-pulse, in-pulse rate, theta 15",control,0,0,560,0,0,71600,102,275.22593333333333
+7,TT11,none,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,0,0,1351,0,0,71600,3037,21.48
+7,TT11,none,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,0,0,3515,0,0,71600,665,275.22593333333333
+7,TT11,none,"peel + in-pulse, in-pulse rate, theta 5",control,0,0,560,0,0,71600,102,275.22593333333333
+7,TT11,real,"in-pulse noise fit, in-pulse rate",0-15 ms,7676,6149,7946,6433,6149,71600,17554,21.48
+7,TT11,real,"in-pulse noise fit, in-pulse rate",15 ms-offset,55489,32892,34364,33078,32892,71600,6133,275.22593333333333
+7,TT11,real,"in-pulse noise fit, in-pulse rate",control,987,513,1124,524,513,71600,204,275.22593333333333
+7,TT11,real,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,7676,6898,10313,7664,6898,71600,21624,21.48
+7,TT11,real,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,55489,44212,50122,45138,44212,71600,8809,275.22593333333333
+7,TT11,real,"in-pulse noise fit, in-pulse rate, theta 10",control,987,513,1124,524,513,71600,204,275.22593333333333
+7,TT11,real,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,7676,6577,8986,7047,6577,71600,19464,21.48
+7,TT11,real,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,55489,38872,41806,39291,38872,71600,7392,275.22593333333333
+7,TT11,real,"in-pulse noise fit, in-pulse rate, theta 15",control,987,513,1124,524,513,71600,204,275.22593333333333
+7,TT11,real,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,7676,7173,12217,8429,7173,71600,24406,21.48
+7,TT11,real,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,55489,48342,59795,50213,48342,71600,10389,275.22593333333333
+7,TT11,real,"in-pulse noise fit, in-pulse rate, theta 5",control,987,513,1124,524,513,71600,204,275.22593333333333
+7,TT11,real,peel,0-15 ms,7676,4903,6137,5080,4903,71600,13833,21.48
+7,TT11,real,peel,15 ms-offset,55489,22003,22992,22103,22003,71600,4098,275.22593333333333
+7,TT11,real,peel,control,987,513,1124,524,513,71600,204,275.22593333333333
+7,TT11,real,peel + in-pulse,0-15 ms,7676,5821,7450,6072,5821,71600,16605,21.48
+7,TT11,real,peel + in-pulse,15 ms-offset,55489,29542,30765,29684,29542,71600,5515,275.22593333333333
+7,TT11,real,peel + in-pulse,control,987,513,1124,524,513,71600,204,275.22593333333333
+7,TT11,real,"peel + in-pulse, in-pulse rate",0-15 ms,7676,6363,8514,6805,6363,71600,18523,21.48
+7,TT11,real,"peel + in-pulse, in-pulse rate",15 ms-offset,55489,36620,38969,36924,36620,71600,6915,275.22593333333333
+7,TT11,real,"peel + in-pulse, in-pulse rate",control,987,513,1124,524,513,71600,204,275.22593333333333
+7,TT11,real,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,7676,7337,13948,9081,7337,71600,26833,21.48
+7,TT11,real,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,55489,51006,70976,54124,51006,71600,12099,275.22593333333333
+7,TT11,real,"peel + in-pulse, in-pulse rate, theta 0",control,987,513,1124,524,513,71600,204,275.22593333333333
+7,TT11,real,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,7676,6977,10625,7900,6977,71600,21967,21.48
+7,TT11,real,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,55489,45385,52354,46450,45385,71600,9211,275.22593333333333
+7,TT11,real,"peel + in-pulse, in-pulse rate, theta 10",control,987,513,1124,524,513,71600,204,275.22593333333333
+7,TT11,real,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,7676,7038,11582,8285,7038,71600,23283,21.48
+7,TT11,real,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,55489,46108,57928,47745,46108,71600,10130,275.22593333333333
+7,TT11,real,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,987,513,1124,524,513,71600,204,275.22593333333333
+7,TT11,real,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,7676,6693,9481,7345,6693,71600,20188,21.48
+7,TT11,real,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,55489,41204,45191,41754,41204,71600,7984,275.22593333333333
+7,TT11,real,"peel + in-pulse, in-pulse rate, theta 15",control,987,513,1124,524,513,71600,204,275.22593333333333
+7,TT11,real,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,7676,7184,12043,8483,7184,71600,24070,21.48
+7,TT11,real,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,55489,48624,60515,50462,48624,71600,10481,275.22593333333333
+7,TT11,real,"peel + in-pulse, in-pulse rate, theta 5",control,987,513,1124,524,513,71600,204,275.22593333333333
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate",0-15 ms,7676,6613,7846,7475,6613,71600,16341,21.48
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate",15 ms-offset,55489,34521,34852,34616,34521,71600,6219,275.22593333333333
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate",control,987,672,1227,676,672,71600,222,275.22593333333333
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,7676,7220,9907,9007,7220,71600,18964,21.48
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,55489,46292,47899,46760,46292,71600,8533,275.22593333333333
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",control,987,672,1227,676,672,71600,222,275.22593333333333
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,7676,6965,8862,8276,6965,71600,17702,21.48
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,55489,41006,41739,41233,41006,71600,7451,275.22593333333333
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",control,987,672,1227,676,672,71600,222,275.22593333333333
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,7676,7368,11119,9720,7368,71600,20352,21.48
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,55489,50198,53637,51043,50198,71600,9457,275.22593333333333
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",control,987,672,1227,676,672,71600,222,275.22593333333333
+7,TT11,shrunk,peel,0-15 ms,7676,5716,6281,5949,5716,71600,14153,21.48
+7,TT11,shrunk,peel,15 ms-offset,55489,24187,24409,24207,24187,71600,4348,275.22593333333333
+7,TT11,shrunk,peel,control,987,672,1227,676,672,71600,222,275.22593333333333
+7,TT11,shrunk,peel + in-pulse,0-15 ms,7676,6415,7498,7128,6415,71600,15872,21.48
+7,TT11,shrunk,peel + in-pulse,15 ms-offset,55489,32329,32633,32405,32329,71600,5818,275.22593333333333
+7,TT11,shrunk,peel + in-pulse,control,987,672,1227,676,672,71600,222,275.22593333333333
+7,TT11,shrunk,"peel + in-pulse, in-pulse rate",0-15 ms,7676,6847,8581,8066,6847,71600,17273,21.48
+7,TT11,shrunk,"peel + in-pulse, in-pulse rate",15 ms-offset,55489,40086,40710,40270,40086,71600,7275,275.22593333333333
+7,TT11,shrunk,"peel + in-pulse, in-pulse rate",control,987,672,1227,676,672,71600,222,275.22593333333333
+7,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,7676,7495,12555,10573,7495,71600,21987,21.48
+7,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,55489,52943,59726,54436,52943,71600,10464,275.22593333333333
+7,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 0",control,987,672,1227,676,672,71600,222,275.22593333333333
+7,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,7676,7284,10380,9397,7284,71600,19353,21.48
+7,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,55489,48344,50551,48946,48344,71600,8971,275.22593333333333
+7,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 10",control,987,672,1227,676,672,71600,222,275.22593333333333
+7,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,7676,7282,11092,9709,7282,71600,20277,21.48
+7,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,55489,48602,53779,49599,48602,71600,9464,275.22593333333333
+7,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,987,672,1227,676,672,71600,222,275.22593333333333
+7,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,7676,7088,9456,8766,7088,71600,18254,21.48
+7,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,55489,44666,45875,45023,44666,71600,8161,275.22593333333333
+7,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 15",control,987,672,1227,676,672,71600,222,275.22593333333333
+7,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,7676,7410,11402,10010,7410,71600,20599,21.48
+7,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,55489,51022,54957,51988,51022,71600,9726,275.22593333333333
+7,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 5",control,987,672,1227,676,672,71600,222,275.22593333333333
+7,TT11,sized,"in-pulse noise fit, in-pulse rate",0-15 ms,7676,6547,7947,7559,6547,71600,16208,21.48
+7,TT11,sized,"in-pulse noise fit, in-pulse rate",15 ms-offset,55489,32156,32660,32429,32156,71600,5852,275.22593333333333
+7,TT11,sized,"in-pulse noise fit, in-pulse rate",control,987,644,1202,651,644,71600,216,275.22593333333333
+7,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,7676,7125,9998,9080,7125,71600,18790,21.48
+7,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,55489,42439,44554,43415,42439,71600,7874,275.22593333333333
+7,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 10",control,987,644,1202,651,644,71600,216,275.22593333333333
+7,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,7676,6877,8905,8323,6877,71600,17504,21.48
+7,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,55489,37511,38572,38058,37511,71600,6799,275.22593333333333
+7,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 15",control,987,644,1202,651,644,71600,216,275.22593333333333
+7,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,7676,7301,11213,9815,7301,71600,20147,21.48
+7,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,55489,46562,50722,48166,46562,71600,8876,275.22593333333333
+7,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 5",control,987,644,1202,651,644,71600,216,275.22593333333333
+7,TT11,sized,peel,0-15 ms,7676,5693,6351,6001,5693,71600,14153,21.48
+7,TT11,sized,peel,15 ms-offset,55489,23882,24126,23921,23882,71600,4244,275.22593333333333
+7,TT11,sized,peel,control,987,644,1202,651,644,71600,216,275.22593333333333
+7,TT11,sized,peel + in-pulse,0-15 ms,7676,6344,7599,7208,6344,71600,15716,21.48
+7,TT11,sized,peel + in-pulse,15 ms-offset,55489,30393,30819,30581,30393,71600,5505,275.22593333333333
+7,TT11,sized,peel + in-pulse,control,987,644,1202,651,644,71600,216,275.22593333333333
+7,TT11,sized,"peel + in-pulse, in-pulse rate",0-15 ms,7676,6777,8676,8159,6777,71600,17094,21.48
+7,TT11,sized,"peel + in-pulse, in-pulse rate",15 ms-offset,55489,36916,37798,37367,36916,71600,6720,275.22593333333333
+7,TT11,sized,"peel + in-pulse, in-pulse rate",control,987,644,1202,651,644,71600,216,275.22593333333333
+7,TT11,sized,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,7676,7443,12678,10690,7443,71600,21923,21.48
+7,TT11,sized,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,55489,50212,57913,52701,50212,71600,10030,275.22593333333333
+7,TT11,sized,"peel + in-pulse, in-pulse rate, theta 0",control,987,644,1202,651,644,71600,216,275.22593333333333
+7,TT11,sized,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,7676,7201,10449,9446,7201,71600,19236,21.48
+7,TT11,sized,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,55489,44681,47439,45875,44681,71600,8367,275.22593333333333
+7,TT11,sized,"peel + in-pulse, in-pulse rate, theta 10",control,987,644,1202,651,644,71600,216,275.22593333333333
+7,TT11,sized,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,7676,7216,11182,9784,7216,71600,20184,21.48
+7,TT11,sized,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,55489,45282,51083,46990,45282,71600,8897,275.22593333333333
+7,TT11,sized,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,987,644,1202,651,644,71600,216,275.22593333333333
+7,TT11,sized,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,7676,7003,9517,8816,7003,71600,18071,21.48
+7,TT11,sized,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,55489,41061,42666,41829,41061,71600,7536,275.22593333333333
+7,TT11,sized,"peel + in-pulse, in-pulse rate, theta 15",control,987,644,1202,651,644,71600,216,275.22593333333333
+7,TT11,sized,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,7676,7342,11468,10086,7342,71600,20439,21.48
+7,TT11,sized,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,55489,47743,52416,49484,47743,71600,9160,275.22593333333333
+7,TT11,sized,"peel + in-pulse, in-pulse rate, theta 5",control,987,644,1202,651,644,71600,216,275.22593333333333
+7,TT9,none,"in-pulse noise fit, in-pulse rate",0-15 ms,0,0,149,0,0,71600,328,21.48
+7,TT9,none,"in-pulse noise fit, in-pulse rate",15 ms-offset,0,0,32,0,0,71600,10,275.22593333333333
+7,TT9,none,"in-pulse noise fit, in-pulse rate",control,0,0,55,0,0,71600,11,275.22593333333333
+7,TT9,none,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,0,0,388,0,0,71600,834,21.48
+7,TT9,none,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,0,0,237,0,0,71600,32,275.22593333333333
+7,TT9,none,"in-pulse noise fit, in-pulse rate, theta 10",control,0,0,55,0,0,71600,11,275.22593333333333
+7,TT9,none,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,0,0,233,0,0,71600,510,21.48
+7,TT9,none,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,0,0,91,0,0,71600,14,275.22593333333333
+7,TT9,none,"in-pulse noise fit, in-pulse rate, theta 15",control,0,0,55,0,0,71600,11,275.22593333333333
+7,TT9,none,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,0,0,672,0,0,71600,1424,21.48
+7,TT9,none,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,0,0,579,0,0,71600,105,275.22593333333333
+7,TT9,none,"in-pulse noise fit, in-pulse rate, theta 5",control,0,0,55,0,0,71600,11,275.22593333333333
+7,TT9,none,peel,0-15 ms,0,0,97,0,0,71600,205,21.48
+7,TT9,none,peel,15 ms-offset,0,0,5,0,0,71600,1,275.22593333333333
+7,TT9,none,peel,control,0,0,55,0,0,71600,11,275.22593333333333
+7,TT9,none,peel + in-pulse,0-15 ms,0,0,98,0,0,71600,210,21.48
+7,TT9,none,peel + in-pulse,15 ms-offset,0,0,7,0,0,71600,1,275.22593333333333
+7,TT9,none,peel + in-pulse,control,0,0,55,0,0,71600,11,275.22593333333333
+7,TT9,none,"peel + in-pulse, in-pulse rate",0-15 ms,0,0,139,0,0,71600,295,21.48
+7,TT9,none,"peel + in-pulse, in-pulse rate",15 ms-offset,0,0,19,0,0,71600,3,275.22593333333333
+7,TT9,none,"peel + in-pulse, in-pulse rate",control,0,0,55,0,0,71600,11,275.22593333333333
+7,TT9,none,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,0,0,1057,0,0,71600,2159,21.48
+7,TT9,none,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,0,0,1132,0,0,71600,202,275.22593333333333
+7,TT9,none,"peel + in-pulse, in-pulse rate, theta 0",control,0,0,55,0,0,71600,11,275.22593333333333
+7,TT9,none,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,0,0,361,0,0,71600,780,21.48
+7,TT9,none,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,0,0,186,0,0,71600,25,275.22593333333333
+7,TT9,none,"peel + in-pulse, in-pulse rate, theta 10",control,0,0,55,0,0,71600,11,275.22593333333333
+7,TT9,none,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,0,0,361,0,0,71600,780,21.48
+7,TT9,none,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,0,0,186,0,0,71600,25,275.22593333333333
+7,TT9,none,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,0,0,55,0,0,71600,11,275.22593333333333
+7,TT9,none,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,0,0,213,0,0,71600,462,21.48
+7,TT9,none,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,0,0,70,0,0,71600,12,275.22593333333333
+7,TT9,none,"peel + in-pulse, in-pulse rate, theta 15",control,0,0,55,0,0,71600,11,275.22593333333333
+7,TT9,none,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,0,0,611,0,0,71600,1284,21.48
+7,TT9,none,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,0,0,477,0,0,71600,88,275.22593333333333
+7,TT9,none,"peel + in-pulse, in-pulse rate, theta 5",control,0,0,55,0,0,71600,11,275.22593333333333
+7,TT9,real,"in-pulse noise fit, in-pulse rate",0-15 ms,7676,7297,10678,8161,7297,71600,22386,21.48
+7,TT9,real,"in-pulse noise fit, in-pulse rate",15 ms-offset,55489,47778,50745,48316,47778,71600,8939,275.22593333333333
+7,TT9,real,"in-pulse noise fit, in-pulse rate",control,987,738,908,773,738,71600,165,275.22593333333333
+7,TT9,real,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,7676,7482,12572,8906,7482,71600,25047,21.48
+7,TT9,real,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,55489,51889,60171,53288,51889,71600,10492,275.22593333333333
+7,TT9,real,"in-pulse noise fit, in-pulse rate, theta 10",control,987,738,908,773,738,71600,165,275.22593333333333
+7,TT9,real,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,7676,7401,11429,8499,7401,71600,23440,21.48
+7,TT9,real,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,55489,50098,55048,50942,50098,71600,9680,275.22593333333333
+7,TT9,real,"in-pulse noise fit, in-pulse rate, theta 15",control,987,738,908,773,738,71600,165,275.22593333333333
+7,TT9,real,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,7676,7553,13991,9414,7553,71600,26821,21.48
+7,TT9,real,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,55489,53171,66433,55460,53171,71600,11452,275.22593333333333
+7,TT9,real,"in-pulse noise fit, in-pulse rate, theta 5",control,987,738,908,773,738,71600,165,275.22593333333333
+7,TT9,real,peel,0-15 ms,7676,6342,8344,6829,6342,71600,18158,21.48
+7,TT9,real,peel,15 ms-offset,55489,34318,35256,34490,34318,71600,6223,275.22593333333333
+7,TT9,real,peel,control,987,738,908,773,738,71600,165,275.22593333333333
+7,TT9,real,peel + in-pulse,0-15 ms,7676,6972,9546,7615,6972,71600,20479,21.48
+7,TT9,real,peel + in-pulse,15 ms-offset,55489,42223,43531,42465,42223,71600,7702,275.22593333333333
+7,TT9,real,peel + in-pulse,control,987,738,908,773,738,71600,165,275.22593333333333
+7,TT9,real,"peel + in-pulse, in-pulse rate",0-15 ms,7676,7211,10377,8035,7211,71600,21862,21.48
+7,TT9,real,"peel + in-pulse, in-pulse rate",15 ms-offset,55489,46731,49279,47201,46731,71600,8720,275.22593333333333
+7,TT9,real,"peel + in-pulse, in-pulse rate",control,987,738,908,773,738,71600,165,275.22593333333333
+7,TT9,real,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,7676,7591,15658,9923,7591,71600,28942,21.48
+7,TT9,real,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,55489,53982,73612,57432,53982,71600,12506,275.22593333333333
+7,TT9,real,"peel + in-pulse, in-pulse rate, theta 0",control,987,738,908,773,738,71600,165,275.22593333333333
+7,TT9,real,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,7676,7440,12281,8824,7440,71600,24554,21.48
+7,TT9,real,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,55489,51446,58870,52725,51446,71600,10282,275.22593333333333
+7,TT9,real,"peel + in-pulse, in-pulse rate, theta 10",control,987,738,908,773,738,71600,165,275.22593333333333
+7,TT9,real,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,7676,7440,12281,8824,7440,71600,24554,21.48
+7,TT9,real,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,55489,51446,58870,52725,51446,71600,10282,275.22593333333333
+7,TT9,real,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,987,738,908,773,738,71600,165,275.22593333333333
+7,TT9,real,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,7676,7349,11135,8385,7349,71600,22971,21.48
+7,TT9,real,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,55489,49362,53638,50109,49362,71600,9436,275.22593333333333
+7,TT9,real,"peel + in-pulse, in-pulse rate, theta 15",control,987,738,908,773,738,71600,165,275.22593333333333
+7,TT9,real,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,7676,7534,13710,9308,7534,71600,26436,21.48
+7,TT9,real,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,55489,52966,65215,55102,52966,71600,11292,275.22593333333333
+7,TT9,real,"peel + in-pulse, in-pulse rate, theta 5",control,987,738,908,773,738,71600,165,275.22593333333333
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate",0-15 ms,7676,7481,9901,9363,7481,71600,18875,21.48
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate",15 ms-offset,55489,51892,52272,52181,51892,71600,9318,275.22593333333333
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate",control,987,815,878,821,815,71600,167,275.22593333333333
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,7676,7575,11159,10296,7575,71600,19949,21.48
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,55489,54225,55322,54928,54225,71600,9741,275.22593333333333
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",control,987,815,878,821,815,71600,167,275.22593333333333
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,7676,7533,10468,9796,7533,71600,19346,21.48
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,55489,53312,53953,53765,53312,71600,9565,275.22593333333333
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",control,987,815,878,821,815,71600,167,275.22593333333333
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,7676,7597,11996,10807,7597,71600,20694,21.48
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,55489,54801,56659,55825,54801,71600,9933,275.22593333333333
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",control,987,815,878,821,815,71600,167,275.22593333333333
+7,TT9,shrunk,peel,0-15 ms,7676,7067,7859,7549,7067,71600,17276,21.48
+7,TT9,shrunk,peel,15 ms-offset,55489,39676,39711,39693,39676,71600,7091,275.22593333333333
+7,TT9,shrunk,peel,control,987,815,878,821,815,71600,167,275.22593333333333
+7,TT9,shrunk,peel + in-pulse,0-15 ms,7676,7304,8947,8583,7304,71600,18008,21.48
+7,TT9,shrunk,peel + in-pulse,15 ms-offset,55489,47012,47165,47134,47012,71600,8403,275.22593333333333
+7,TT9,shrunk,peel + in-pulse,control,987,815,878,821,815,71600,167,275.22593333333333
+7,TT9,shrunk,"peel + in-pulse, in-pulse rate",0-15 ms,7676,7440,9738,9235,7440,71600,18688,21.48
+7,TT9,shrunk,"peel + in-pulse, in-pulse rate",15 ms-offset,55489,50985,51323,51249,50985,71600,9142,275.22593333333333
+7,TT9,shrunk,"peel + in-pulse, in-pulse rate",control,987,815,878,821,815,71600,167,275.22593333333333
+7,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,7676,7616,12798,11244,7616,71600,21532,21.48
+7,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,55489,55072,57955,56418,55072,71600,10110,275.22593333333333
+7,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 0",control,987,815,878,821,815,71600,167,275.22593333333333
+7,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,7676,7559,10993,10183,7559,71600,19743,21.48
+7,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,55489,53927,54883,54568,53927,71600,9681,275.22593333333333
+7,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 10",control,987,815,878,821,815,71600,167,275.22593333333333
+7,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,7676,7559,10993,10183,7559,71600,19743,21.48
+7,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,55489,53927,54883,54568,53927,71600,9681,275.22593333333333
+7,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,987,815,878,821,815,71600,167,275.22593333333333
+7,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,7676,7509,10323,9692,7509,71600,19183,21.48
+7,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,55489,52771,53352,53196,52771,71600,9472,275.22593333333333
+7,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 15",control,987,815,878,821,815,71600,167,275.22593333333333
+7,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,7676,7593,11809,10695,7593,71600,20550,21.48
+7,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,55489,54649,56314,55617,54649,71600,9891,275.22593333333333
+7,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 5",control,987,815,878,821,815,71600,167,275.22593333333333
+7,TT9,sized,"in-pulse noise fit, in-pulse rate",0-15 ms,7676,7378,9978,9422,7378,71600,18689,21.48
+7,TT9,sized,"in-pulse noise fit, in-pulse rate",15 ms-offset,55489,47346,48205,48110,47346,71600,8524,275.22593333333333
+7,TT9,sized,"in-pulse noise fit, in-pulse rate",control,987,787,853,796,787,71600,161,275.22593333333333
+7,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,7676,7502,11245,10365,7502,71600,19802,21.48
+7,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,55489,51316,53240,52836,51316,71600,9270,275.22593333333333
+7,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 10",control,987,787,853,796,787,71600,161,275.22593333333333
+7,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,7676,7451,10556,9859,7451,71600,19205,21.48
+7,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,55489,49565,50856,50663,49565,71600,8927,275.22593333333333
+7,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 15",control,987,787,853,796,787,71600,161,275.22593333333333
+7,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,7676,7555,12122,10899,7555,71600,20643,21.48
+7,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,55489,52665,55534,54685,52665,71600,9590,275.22593333333333
+7,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 5",control,987,787,853,796,787,71600,161,275.22593333333333
+7,TT9,sized,peel,0-15 ms,7676,6953,7872,7546,6953,71600,17037,21.48
+7,TT9,sized,peel,15 ms-offset,55489,35788,35869,35853,35788,71600,6438,275.22593333333333
+7,TT9,sized,peel,control,987,787,853,796,787,71600,161,275.22593333333333
+7,TT9,sized,peel + in-pulse,0-15 ms,7676,7184,9028,8643,7184,71600,17764,21.48
+7,TT9,sized,peel + in-pulse,15 ms-offset,55489,41855,42259,42225,41855,71600,7498,275.22593333333333
+7,TT9,sized,peel + in-pulse,control,987,787,853,796,787,71600,161,275.22593333333333
+7,TT9,sized,"peel + in-pulse, in-pulse rate",0-15 ms,7676,7345,9841,9315,7345,71600,18520,21.48
+7,TT9,sized,"peel + in-pulse, in-pulse rate",15 ms-offset,55489,46250,47035,46956,46250,71600,8291,275.22593333333333
+7,TT9,sized,"peel + in-pulse, in-pulse rate",control,987,787,853,796,787,71600,161,275.22593333333333
+7,TT9,sized,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,7676,7576,12935,11354,7576,71600,21442,21.48
+7,TT9,sized,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,55489,53451,57550,55983,53451,71600,9854,275.22593333333333
+7,TT9,sized,"peel + in-pulse, in-pulse rate, theta 0",control,987,787,853,796,787,71600,161,275.22593333333333
+7,TT9,sized,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,7676,7480,11095,10263,7480,71600,19597,21.48
+7,TT9,sized,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,55489,50722,52469,52149,50722,71600,9138,275.22593333333333
+7,TT9,sized,"peel + in-pulse, in-pulse rate, theta 10",control,987,787,853,796,787,71600,161,275.22593333333333
+7,TT9,sized,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,7676,7480,11095,10263,7480,71600,19597,21.48
+7,TT9,sized,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,55489,50722,52469,52149,50722,71600,9138,275.22593333333333
+7,TT9,sized,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,987,787,853,796,787,71600,161,275.22593333333333
+7,TT9,sized,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,7676,7417,10416,9756,7417,71600,19011,21.48
+7,TT9,sized,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,55489,48692,49880,49722,48692,71600,8774,275.22593333333333
+7,TT9,sized,"peel + in-pulse, in-pulse rate, theta 15",control,987,787,853,796,787,71600,161,275.22593333333333
+7,TT9,sized,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,7676,7544,11941,10801,7544,71600,20452,21.48
+7,TT9,sized,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,55489,52282,54928,54221,52282,71600,9503,275.22593333333333
+7,TT9,sized,"peel + in-pulse, in-pulse rate, theta 5",control,987,787,853,796,787,71600,161,275.22593333333333
+7,native,native,"in-pulse noise fit, in-pulse rate",0-15 ms,7424,6553,8690,7014,6553,68600,18909,20.580000000000002
+7,native,native,"in-pulse noise fit, in-pulse rate",15 ms-offset,53603,27285,28317,27290,27285,68600,5062,263.70073333333335
+7,native,native,"in-pulse noise fit, in-pulse rate",control,923,613,915,631,613,68600,175,263.70073333333335
+7,native,native,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,7424,7216,10748,8127,7216,68600,22293,20.580000000000002
+7,native,native,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,53603,44700,50515,44778,44700,68600,9003,263.70073333333335
+7,native,native,"in-pulse noise fit, in-pulse rate, theta 10",control,923,613,915,631,613,68600,175,263.70073333333335
+7,native,native,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,7424,7007,9743,7640,7007,68600,20830,20.580000000000002
+7,native,native,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,53603,36511,39018,36533,36511,68600,7012,263.70073333333335
+7,native,native,"in-pulse noise fit, in-pulse rate, theta 15",control,923,613,915,631,613,68600,175,263.70073333333335
+7,native,native,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,7424,7315,11966,8646,7315,68600,23697,20.580000000000002
+7,native,native,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,53603,50061,61247,50280,50061,68600,10953,263.70073333333335
+7,native,native,"in-pulse noise fit, in-pulse rate, theta 5",control,923,613,915,631,613,68600,175,263.70073333333335
+7,native,native,peel,0-15 ms,7424,6050,8017,6595,6050,68600,17149,20.580000000000002
+7,native,native,peel,15 ms-offset,53603,27434,28475,27463,27434,68600,5082,263.70073333333335
+7,native,native,peel,control,923,613,915,631,613,68600,175,263.70073333333335
+7,native,native,peel + in-pulse,0-15 ms,7424,6806,9452,7423,6806,68600,20138,20.580000000000002
+7,native,native,peel + in-pulse,15 ms-offset,53603,36646,38815,36675,36646,68600,6946,263.70073333333335
+7,native,native,peel + in-pulse,control,923,613,915,631,613,68600,175,263.70073333333335
+7,native,native,"peel + in-pulse, in-pulse rate",0-15 ms,7424,7111,10351,7888,7111,68600,21731,20.580000000000002
+7,native,native,"peel + in-pulse, in-pulse rate",15 ms-offset,53603,44470,49683,44531,44470,68600,8931,263.70073333333335
+7,native,native,"peel + in-pulse, in-pulse rate",control,923,613,915,631,613,68600,175,263.70073333333335
+7,native,native,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,7424,7391,14355,9441,7391,68600,26471,20.580000000000002
+7,native,native,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,53603,53188,75839,54052,53188,68600,13457,263.70073333333335
+7,native,native,"peel + in-pulse, in-pulse rate, theta 0",control,923,613,915,631,613,68600,175,263.70073333333335
+7,native,native,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,7424,7326,11952,8596,7326,68600,23905,20.580000000000002
+7,native,native,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,53603,51167,63586,51413,51167,68600,11387,263.70073333333335
+7,native,native,"peel + in-pulse, in-pulse rate, theta 10",control,923,613,915,631,613,68600,175,263.70073333333335
+7,native,native,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,7424,7329,12344,8714,7329,68600,24359,20.580000000000002
+7,native,native,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,53603,51298,64319,51625,51298,68600,11512,263.70073333333335
+7,native,native,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,923,613,915,631,613,68600,175,263.70073333333335
+7,native,native,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,7424,7256,11135,8244,7256,68600,22869,20.580000000000002
+7,native,native,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,53603,48553,56993,48683,48553,68600,10217,263.70073333333335
+7,native,native,"peel + in-pulse, in-pulse rate, theta 15",control,923,613,915,631,613,68600,175,263.70073333333335
+7,native,native,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,7424,7369,12990,8979,7369,68600,25030,20.580000000000002
+7,native,native,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,53603,52582,69743,53037,52582,68600,12449,263.70073333333335
+7,native,native,"peel + in-pulse, in-pulse rate, theta 5",control,923,613,915,631,613,68600,175,263.70073333333335
+16,TT11,none,"in-pulse noise fit, in-pulse rate",0-15 ms,0,0,119,0,0,71600,281,21.48
+16,TT11,none,"in-pulse noise fit, in-pulse rate",15 ms-offset,0,0,36,0,0,71600,6,275.22593333333333
+16,TT11,none,"in-pulse noise fit, in-pulse rate",control,0,0,138,0,0,71600,10,275.22593333333333
+16,TT11,none,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,0,0,465,0,0,71600,1096,21.48
+16,TT11,none,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,0,0,455,0,0,71600,86,275.22593333333333
+16,TT11,none,"in-pulse noise fit, in-pulse rate, theta 10",control,0,0,138,0,0,71600,10,275.22593333333333
+16,TT11,none,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,0,0,236,0,0,71600,532,21.48
+16,TT11,none,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,0,0,125,0,0,71600,26,275.22593333333333
+16,TT11,none,"in-pulse noise fit, in-pulse rate, theta 15",control,0,0,138,0,0,71600,10,275.22593333333333
+16,TT11,none,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,0,0,929,0,0,71600,2150,21.48
+16,TT11,none,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,0,0,1392,0,0,71600,261,275.22593333333333
+16,TT11,none,"in-pulse noise fit, in-pulse rate, theta 5",control,0,0,138,0,0,71600,10,275.22593333333333
+16,TT11,none,peel,0-15 ms,0,0,61,0,0,71600,145,21.48
+16,TT11,none,peel,15 ms-offset,0,0,46,0,0,71600,12,275.22593333333333
+16,TT11,none,peel,control,0,0,138,0,0,71600,10,275.22593333333333
+16,TT11,none,peel + in-pulse,0-15 ms,0,0,69,0,0,71600,149,21.48
+16,TT11,none,peel + in-pulse,15 ms-offset,0,0,47,0,0,71600,13,275.22593333333333
+16,TT11,none,peel + in-pulse,control,0,0,138,0,0,71600,10,275.22593333333333
+16,TT11,none,"peel + in-pulse, in-pulse rate",0-15 ms,0,0,87,0,0,71600,187,21.48
+16,TT11,none,"peel + in-pulse, in-pulse rate",15 ms-offset,0,0,59,0,0,71600,16,275.22593333333333
+16,TT11,none,"peel + in-pulse, in-pulse rate",control,0,0,138,0,0,71600,10,275.22593333333333
+16,TT11,none,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,0,0,1629,0,0,71600,3668,21.48
+16,TT11,none,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,0,0,4136,0,0,71600,749,275.22593333333333
+16,TT11,none,"peel + in-pulse, in-pulse rate, theta 0",control,0,0,138,0,0,71600,10,275.22593333333333
+16,TT11,none,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,0,0,426,0,0,71600,1001,21.48
+16,TT11,none,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,0,0,546,0,0,71600,107,275.22593333333333
+16,TT11,none,"peel + in-pulse, in-pulse rate, theta 10",control,0,0,138,0,0,71600,10,275.22593333333333
+16,TT11,none,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,0,0,461,0,0,71600,1125,21.48
+16,TT11,none,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,0,0,645,0,0,71600,120,275.22593333333333
+16,TT11,none,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,0,0,138,0,0,71600,10,275.22593333333333
+16,TT11,none,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,0,0,179,0,0,71600,418,21.48
+16,TT11,none,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,0,0,171,0,0,71600,43,275.22593333333333
+16,TT11,none,"peel + in-pulse, in-pulse rate, theta 15",control,0,0,138,0,0,71600,10,275.22593333333333
+16,TT11,none,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,0,0,838,0,0,71600,1959,21.48
+16,TT11,none,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,0,0,1540,0,0,71600,282,275.22593333333333
+16,TT11,none,"peel + in-pulse, in-pulse rate, theta 5",control,0,0,138,0,0,71600,10,275.22593333333333
+16,TT11,real,"in-pulse noise fit, in-pulse rate",0-15 ms,1712,678,813,686,678,71600,1836,21.48
+16,TT11,real,"in-pulse noise fit, in-pulse rate",15 ms-offset,7765,1515,1569,1516,1515,71600,310,275.22593333333333
+16,TT11,real,"in-pulse noise fit, in-pulse rate",control,5657,4107,4570,4224,4107,71600,763,275.22593333333333
+16,TT11,real,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,1712,1023,1547,1068,1023,71600,3436,21.48
+16,TT11,real,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,7765,3597,4152,3609,3597,71600,781,275.22593333333333
+16,TT11,real,"in-pulse noise fit, in-pulse rate, theta 10",control,5657,4107,4570,4224,4107,71600,763,275.22593333333333
+16,TT11,real,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,1712,830,1076,846,830,71600,2418,21.48
+16,TT11,real,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,7765,2415,2588,2417,2415,71600,505,275.22593333333333
+16,TT11,real,"in-pulse noise fit, in-pulse rate, theta 15",control,5657,4107,4570,4224,4107,71600,763,275.22593333333333
+16,TT11,real,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,1712,1250,2369,1361,1250,71600,5101,21.48
+16,TT11,real,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,7765,4811,6458,4872,4811,71600,1208,275.22593333333333
+16,TT11,real,"in-pulse noise fit, in-pulse rate, theta 5",control,5657,4107,4570,4224,4107,71600,763,275.22593333333333
+16,TT11,real,peel,0-15 ms,1712,564,641,568,564,71600,1477,21.48
+16,TT11,real,peel,15 ms-offset,7765,1168,1228,1170,1168,71600,250,275.22593333333333
+16,TT11,real,peel,control,5657,4107,4570,4224,4107,71600,763,275.22593333333333
+16,TT11,real,peel + in-pulse,0-15 ms,1712,657,739,662,657,71600,1689,21.48
+16,TT11,real,peel + in-pulse,15 ms-offset,7765,1663,1728,1664,1663,71600,331,275.22593333333333
+16,TT11,real,peel + in-pulse,control,5657,4107,4570,4224,4107,71600,763,275.22593333333333
+16,TT11,real,"peel + in-pulse, in-pulse rate",0-15 ms,1712,730,834,737,730,71600,1910,21.48
+16,TT11,real,"peel + in-pulse, in-pulse rate",15 ms-offset,7765,2179,2262,2180,2179,71600,415,275.22593333333333
+16,TT11,real,"peel + in-pulse, in-pulse rate",control,5657,4107,4570,4224,4107,71600,763,275.22593333333333
+16,TT11,real,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,1712,1432,3382,1678,1432,71600,6999,21.48
+16,TT11,real,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,7765,6153,10950,6337,6153,71600,2004,275.22593333333333
+16,TT11,real,"peel + in-pulse, in-pulse rate, theta 0",control,5657,4107,4570,4224,4107,71600,763,275.22593333333333
+16,TT11,real,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,1712,1076,1516,1114,1076,71600,3360,21.48
+16,TT11,real,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,7765,4159,4811,4177,4159,71600,909,275.22593333333333
+16,TT11,real,"peel + in-pulse, in-pulse rate, theta 10",control,5657,4107,4570,4224,4107,71600,763,275.22593333333333
+16,TT11,real,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,1712,1034,1513,1076,1034,71600,3402,21.48
+16,TT11,real,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,7765,4137,4911,4158,4137,71600,911,275.22593333333333
+16,TT11,real,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,5657,4107,4570,4224,4107,71600,763,275.22593333333333
+16,TT11,real,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,1712,859,1064,874,859,71600,2422,21.48
+16,TT11,real,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,7765,3123,3340,3124,3123,71600,649,275.22593333333333
+16,TT11,real,"peel + in-pulse, in-pulse rate, theta 15",control,5657,4107,4570,4224,4107,71600,763,275.22593333333333
+16,TT11,real,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,1712,1257,2187,1351,1257,71600,4721,21.48
+16,TT11,real,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,7765,5242,7058,5304,5242,71600,1312,275.22593333333333
+16,TT11,real,"peel + in-pulse, in-pulse rate, theta 5",control,5657,4107,4570,4224,4107,71600,763,275.22593333333333
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate",0-15 ms,1712,580,638,584,580,71600,1470,21.48
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate",15 ms-offset,7765,1299,1335,1299,1299,71600,269,275.22593333333333
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate",control,5657,4566,4750,4614,4566,71600,809,275.22593333333333
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,1712,937,1290,962,937,71600,2935,21.48
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,7765,3467,3889,3467,3467,71600,721,275.22593333333333
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",control,5657,4566,4750,4614,4566,71600,809,275.22593333333333
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,1712,740,886,745,740,71600,2004,21.48
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,7765,2224,2351,2224,2224,71600,457,275.22593333333333
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",control,5657,4566,4750,4614,4566,71600,809,275.22593333333333
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,1712,1161,1941,1236,1161,71600,4300,21.48
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,7765,4742,6058,4757,4742,71600,1131,275.22593333333333
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",control,5657,4566,4750,4614,4566,71600,809,275.22593333333333
+16,TT11,shrunk,peel,0-15 ms,1712,462,481,462,462,71600,1098,21.48
+16,TT11,shrunk,peel,15 ms-offset,7765,1113,1148,1113,1113,71600,227,275.22593333333333
+16,TT11,shrunk,peel,control,5657,4566,4750,4614,4566,71600,809,275.22593333333333
+16,TT11,shrunk,peel + in-pulse,0-15 ms,1712,540,561,541,540,71600,1252,21.48
+16,TT11,shrunk,peel + in-pulse,15 ms-offset,7765,1625,1664,1625,1625,71600,328,275.22593333333333
+16,TT11,shrunk,peel + in-pulse,control,5657,4566,4750,4614,4566,71600,809,275.22593333333333
+16,TT11,shrunk,"peel + in-pulse, in-pulse rate",0-15 ms,1712,642,681,644,642,71600,1550,21.48
+16,TT11,shrunk,"peel + in-pulse, in-pulse rate",15 ms-offset,7765,2133,2179,2133,2133,71600,419,275.22593333333333
+16,TT11,shrunk,"peel + in-pulse, in-pulse rate",control,5657,4566,4750,4614,4566,71600,809,275.22593333333333
+16,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,1712,1413,2878,1583,1413,71600,6150,21.48
+16,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,7765,6317,10266,6371,6317,71600,1878,275.22593333333333
+16,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 0",control,5657,4566,4750,4614,4566,71600,809,275.22593333333333
+16,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,1712,1029,1321,1050,1029,71600,2979,21.48
+16,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,7765,4235,4734,4236,4235,71600,894,275.22593333333333
+16,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 10",control,5657,4566,4750,4614,4566,71600,809,275.22593333333333
+16,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,1712,1002,1325,1026,1002,71600,3022,21.48
+16,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,7765,4246,4822,4248,4246,71600,910,275.22593333333333
+16,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,5657,4566,4750,4614,4566,71600,809,275.22593333333333
+16,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,1712,815,935,822,815,71600,2118,21.48
+16,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,7765,3142,3299,3142,3142,71600,642,275.22593333333333
+16,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 15",control,5657,4566,4750,4614,4566,71600,809,275.22593333333333
+16,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,1712,1236,1904,1299,1236,71600,4258,21.48
+16,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,7765,5385,6812,5397,5385,71600,1274,275.22593333333333
+16,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 5",control,5657,4566,4750,4614,4566,71600,809,275.22593333333333
+16,TT11,sized,"in-pulse noise fit, in-pulse rate",0-15 ms,1712,684,745,691,684,71600,1680,21.48
+16,TT11,sized,"in-pulse noise fit, in-pulse rate",15 ms-offset,7765,1407,1441,1407,1407,71600,295,275.22593333333333
+16,TT11,sized,"in-pulse noise fit, in-pulse rate",control,5657,4417,4616,4481,4417,71600,790,275.22593333333333
+16,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,1712,1022,1395,1071,1022,71600,3084,21.48
+16,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,7765,3332,3758,3335,3332,71600,701,275.22593333333333
+16,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 10",control,5657,4417,4616,4481,4417,71600,790,275.22593333333333
+16,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,1712,826,979,841,826,71600,2200,21.48
+16,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,7765,2214,2339,2214,2214,71600,456,275.22593333333333
+16,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 15",control,5657,4417,4616,4481,4417,71600,790,275.22593333333333
+16,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,1712,1214,2045,1343,1214,71600,4436,21.48
+16,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,7765,4464,5795,4494,4464,71600,1066,275.22593333333333
+16,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 5",control,5657,4417,4616,4481,4417,71600,790,275.22593333333333
+16,TT11,sized,peel,0-15 ms,1712,564,584,566,564,71600,1325,21.48
+16,TT11,sized,peel,15 ms-offset,7765,1160,1195,1161,1160,71600,244,275.22593333333333
+16,TT11,sized,peel,control,5657,4417,4616,4481,4417,71600,790,275.22593333333333
+16,TT11,sized,peel + in-pulse,0-15 ms,1712,664,688,670,664,71600,1543,21.48
+16,TT11,sized,peel + in-pulse,15 ms-offset,7765,1665,1703,1665,1665,71600,337,275.22593333333333
+16,TT11,sized,peel + in-pulse,control,5657,4417,4616,4481,4417,71600,790,275.22593333333333
+16,TT11,sized,"peel + in-pulse, in-pulse rate",0-15 ms,1712,744,789,753,744,71600,1800,21.48
+16,TT11,sized,"peel + in-pulse, in-pulse rate",15 ms-offset,7765,2130,2176,2130,2130,71600,409,275.22593333333333
+16,TT11,sized,"peel + in-pulse, in-pulse rate",control,5657,4417,4616,4481,4417,71600,790,275.22593333333333
+16,TT11,sized,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,1712,1422,2958,1664,1422,71600,6160,21.48
+16,TT11,sized,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,7765,5978,9957,6076,5978,71600,1814,275.22593333333333
+16,TT11,sized,"peel + in-pulse, in-pulse rate, theta 0",control,5657,4417,4616,4481,4417,71600,790,275.22593333333333
+16,TT11,sized,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,1712,1089,1402,1138,1089,71600,3132,21.48
+16,TT11,sized,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,7765,4024,4529,4031,4024,71600,855,275.22593333333333
+16,TT11,sized,"peel + in-pulse, in-pulse rate, theta 10",control,5657,4417,4616,4481,4417,71600,790,275.22593333333333
+16,TT11,sized,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,1712,1072,1423,1121,1072,71600,3214,21.48
+16,TT11,sized,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,7765,4022,4606,4031,4022,71600,872,275.22593333333333
+16,TT11,sized,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,5657,4417,4616,4481,4417,71600,790,275.22593333333333
+16,TT11,sized,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,1712,903,1026,921,903,71600,2321,21.48
+16,TT11,sized,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,7765,3061,3221,3062,3061,71600,623,275.22593333333333
+16,TT11,sized,"peel + in-pulse, in-pulse rate, theta 15",control,5657,4417,4616,4481,4417,71600,790,275.22593333333333
+16,TT11,sized,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,1712,1269,1996,1395,1269,71600,4330,21.48
+16,TT11,sized,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,7765,5023,6481,5057,5023,71600,1195,275.22593333333333
+16,TT11,sized,"peel + in-pulse, in-pulse rate, theta 5",control,5657,4417,4616,4481,4417,71600,790,275.22593333333333
+16,TT4,none,"in-pulse noise fit, in-pulse rate",0-15 ms,0,0,519,0,0,68600,1109,20.580000000000002
+16,TT4,none,"in-pulse noise fit, in-pulse rate",15 ms-offset,0,0,90,0,0,68600,16,263.70073333333335
+16,TT4,none,"in-pulse noise fit, in-pulse rate",control,0,0,176,0,0,68600,42,263.70073333333335
+16,TT4,none,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,0,0,661,0,0,68600,1371,20.580000000000002
+16,TT4,none,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,0,0,284,0,0,68600,61,263.70073333333335
+16,TT4,none,"in-pulse noise fit, in-pulse rate, theta 10",control,0,0,176,0,0,68600,42,263.70073333333335
+16,TT4,none,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,0,0,505,0,0,68600,1077,20.580000000000002
+16,TT4,none,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,0,0,124,0,0,68600,29,263.70073333333335
+16,TT4,none,"in-pulse noise fit, in-pulse rate, theta 15",control,0,0,176,0,0,68600,42,263.70073333333335
+16,TT4,none,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,0,0,1070,0,0,68600,2156,20.580000000000002
+16,TT4,none,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,0,0,617,0,0,68600,112,263.70073333333335
+16,TT4,none,"in-pulse noise fit, in-pulse rate, theta 5",control,0,0,176,0,0,68600,42,263.70073333333335
+16,TT4,none,peel,0-15 ms,0,0,707,0,0,68600,1522,20.580000000000002
+16,TT4,none,peel,15 ms-offset,0,0,681,0,0,68600,122,263.70073333333335
+16,TT4,none,peel,control,0,0,176,0,0,68600,42,263.70073333333335
+16,TT4,none,peel + in-pulse,0-15 ms,0,0,689,0,0,68600,1479,20.580000000000002
+16,TT4,none,peel + in-pulse,15 ms-offset,0,0,570,0,0,68600,111,263.70073333333335
+16,TT4,none,peel + in-pulse,control,0,0,176,0,0,68600,42,263.70073333333335
+16,TT4,none,"peel + in-pulse, in-pulse rate",0-15 ms,0,0,714,0,0,68600,1524,20.580000000000002
+16,TT4,none,"peel + in-pulse, in-pulse rate",15 ms-offset,0,0,487,0,0,68600,105,263.70073333333335
+16,TT4,none,"peel + in-pulse, in-pulse rate",control,0,0,176,0,0,68600,42,263.70073333333335
+16,TT4,none,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,0,0,2836,0,0,68600,5436,20.580000000000002
+16,TT4,none,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,0,0,3408,0,0,68600,636,263.70073333333335
+16,TT4,none,"peel + in-pulse, in-pulse rate, theta 0",control,0,0,176,0,0,68600,42,263.70073333333335
+16,TT4,none,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,0,0,1234,0,0,68600,2570,20.580000000000002
+16,TT4,none,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,0,0,1085,0,0,68600,211,263.70073333333335
+16,TT4,none,"peel + in-pulse, in-pulse rate, theta 10",control,0,0,176,0,0,68600,42,263.70073333333335
+16,TT4,none,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,0,0,1604,0,0,68600,3367,20.580000000000002
+16,TT4,none,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,0,0,9793,0,0,68600,1855,263.70073333333335
+16,TT4,none,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,0,0,176,0,0,68600,42,263.70073333333335
+16,TT4,none,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,0,0,827,0,0,68600,1773,20.580000000000002
+16,TT4,none,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,0,0,711,0,0,68600,137,263.70073333333335
+16,TT4,none,"peel + in-pulse, in-pulse rate, theta 15",control,0,0,176,0,0,68600,42,263.70073333333335
+16,TT4,none,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,0,0,1832,0,0,68600,3713,20.580000000000002
+16,TT4,none,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,0,0,1801,0,0,68600,346,263.70073333333335
+16,TT4,none,"peel + in-pulse, in-pulse rate, theta 5",control,0,0,176,0,0,68600,42,263.70073333333335
+16,TT4,real,"in-pulse noise fit, in-pulse rate",0-15 ms,1700,386,915,426,386,68600,2010,20.580000000000002
+16,TT4,real,"in-pulse noise fit, in-pulse rate",15 ms-offset,7756,734,886,735,734,68600,155,263.70073333333335
+16,TT4,real,"in-pulse noise fit, in-pulse rate",control,5431,4270,4840,4402,4270,68600,849,263.70073333333335
+16,TT4,real,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,1700,591,1360,655,591,68600,2873,20.580000000000002
+16,TT4,real,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,7756,1725,2129,1734,1725,68600,382,263.70073333333335
+16,TT4,real,"in-pulse noise fit, in-pulse rate, theta 10",control,5431,4270,4840,4402,4270,68600,849,263.70073333333335
+16,TT4,real,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,1700,462,993,507,462,68600,2149,20.580000000000002
+16,TT4,real,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,7756,1027,1228,1029,1027,68600,220,263.70073333333335
+16,TT4,real,"in-pulse noise fit, in-pulse rate, theta 15",control,5431,4270,4840,4402,4270,68600,849,263.70073333333335
+16,TT4,real,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,1700,804,2010,911,804,68600,4109,20.580000000000002
+16,TT4,real,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,7756,2919,3815,2967,2919,68600,657,263.70073333333335
+16,TT4,real,"in-pulse noise fit, in-pulse rate, theta 5",control,5431,4270,4840,4402,4270,68600,849,263.70073333333335
+16,TT4,real,peel,0-15 ms,1700,545,1247,591,545,68600,2699,20.580000000000002
+16,TT4,real,peel,15 ms-offset,7756,1356,2152,1358,1356,68600,399,263.70073333333335
+16,TT4,real,peel,control,5431,4270,4840,4402,4270,68600,849,263.70073333333335
+16,TT4,real,peel + in-pulse,0-15 ms,1700,597,1280,652,597,68600,2772,20.580000000000002
+16,TT4,real,peel + in-pulse,15 ms-offset,7756,1704,2368,1708,1704,68600,428,263.70073333333335
+16,TT4,real,peel + in-pulse,control,5431,4270,4840,4402,4270,68600,849,263.70073333333335
+16,TT4,real,"peel + in-pulse, in-pulse rate",0-15 ms,1700,650,1368,708,650,68600,2937,20.580000000000002
+16,TT4,real,"peel + in-pulse, in-pulse rate",15 ms-offset,7756,2020,2592,2025,2020,68600,486,263.70073333333335
+16,TT4,real,"peel + in-pulse, in-pulse rate",control,5431,4270,4840,4402,4270,68600,849,263.70073333333335
+16,TT4,real,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,1700,1176,4314,1450,1176,68600,8378,20.580000000000002
+16,TT4,real,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,7756,5686,10014,5912,5686,68600,1806,263.70073333333335
+16,TT4,real,"peel + in-pulse, in-pulse rate, theta 0",control,5431,4270,4840,4402,4270,68600,849,263.70073333333335
+16,TT4,real,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,1700,884,2167,997,884,68600,4508,20.580000000000002
+16,TT4,real,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,7756,3783,5103,3812,3783,68600,914,263.70073333333335
+16,TT4,real,"peel + in-pulse, in-pulse rate, theta 10",control,5431,4270,4840,4402,4270,68600,849,263.70073333333335
+16,TT4,real,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,1700,936,2619,1060,936,68600,5532,20.580000000000002
+16,TT4,real,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,7756,4051,13426,4157,4051,68600,2479,263.70073333333335
+16,TT4,real,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,5431,4270,4840,4402,4270,68600,849,263.70073333333335
+16,TT4,real,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,1700,758,1627,830,758,68600,3513,20.580000000000002
+16,TT4,real,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,7756,2774,3622,2785,2774,68600,646,263.70073333333335
+16,TT4,real,"peel + in-pulse, in-pulse rate, theta 15",control,5431,4270,4840,4402,4270,68600,849,263.70073333333335
+16,TT4,real,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,1700,1022,2947,1185,1022,68600,5997,20.580000000000002
+16,TT4,real,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,7756,4762,6993,4850,4762,68600,1236,263.70073333333335
+16,TT4,real,"peel + in-pulse, in-pulse rate, theta 5",control,5431,4270,4840,4402,4270,68600,849,263.70073333333335
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate",0-15 ms,1700,213,654,239,213,68600,1460,20.580000000000002
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate",15 ms-offset,7756,345,434,346,345,68600,73,263.70073333333335
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate",control,5431,4453,4662,4498,4453,68600,841,263.70073333333335
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,1700,435,1007,479,435,68600,2152,20.580000000000002
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,7756,1259,1544,1260,1259,68600,276,263.70073333333335
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",control,5431,4453,4662,4498,4453,68600,841,263.70073333333335
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,1700,282,711,312,282,68600,1571,20.580000000000002
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,7756,574,692,575,574,68600,135,263.70073333333335
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",control,5431,4453,4662,4498,4453,68600,841,263.70073333333335
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,1700,640,1584,718,640,68600,3289,20.580000000000002
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,7756,2493,3099,2501,2493,68600,548,263.70073333333335
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",control,5431,4453,4662,4498,4453,68600,841,263.70073333333335
+16,TT4,shrunk,peel,0-15 ms,1700,401,987,442,401,68600,2141,20.580000000000002
+16,TT4,shrunk,peel,15 ms-offset,7756,1107,1779,1109,1107,68600,327,263.70073333333335
+16,TT4,shrunk,peel,control,5431,4453,4662,4498,4453,68600,841,263.70073333333335
+16,TT4,shrunk,peel + in-pulse,0-15 ms,1700,428,984,463,428,68600,2139,20.580000000000002
+16,TT4,shrunk,peel + in-pulse,15 ms-offset,7756,1307,1859,1308,1307,68600,343,263.70073333333335
+16,TT4,shrunk,peel + in-pulse,control,5431,4453,4662,4498,4453,68600,841,263.70073333333335
+16,TT4,shrunk,"peel + in-pulse, in-pulse rate",0-15 ms,1700,500,1082,538,500,68600,2347,20.580000000000002
+16,TT4,shrunk,"peel + in-pulse, in-pulse rate",15 ms-offset,7756,1672,2137,1673,1672,68600,385,263.70073333333335
+16,TT4,shrunk,"peel + in-pulse, in-pulse rate",control,5431,4453,4662,4498,4453,68600,841,263.70073333333335
+16,TT4,shrunk,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,1700,1105,3728,1307,1105,68600,7293,20.580000000000002
+16,TT4,shrunk,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,7756,5881,9198,5963,5881,68600,1654,263.70073333333335
+16,TT4,shrunk,"peel + in-pulse, in-pulse rate, theta 0",control,5431,4453,4662,4498,4453,68600,841,263.70073333333335
+16,TT4,shrunk,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,1700,782,1838,854,782,68600,3916,20.580000000000002
+16,TT4,shrunk,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,7756,3729,4769,3742,3729,68600,855,263.70073333333335
+16,TT4,shrunk,"peel + in-pulse, in-pulse rate, theta 10",control,5431,4453,4662,4498,4453,68600,841,263.70073333333335
+16,TT4,shrunk,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,1700,856,2289,948,856,68600,4836,20.580000000000002
+16,TT4,shrunk,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,7756,3832,12847,3905,3832,68600,2381,263.70073333333335
+16,TT4,shrunk,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,5431,4453,4662,4498,4453,68600,841,263.70073333333335
+16,TT4,shrunk,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,1700,608,1317,656,608,68600,2868,20.580000000000002
+16,TT4,shrunk,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,7756,2538,3225,2540,2538,68600,579,263.70073333333335
+16,TT4,shrunk,"peel + in-pulse, in-pulse rate, theta 15",control,5431,4453,4662,4498,4453,68600,841,263.70073333333335
+16,TT4,shrunk,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,1700,939,2555,1057,939,68600,5258,20.580000000000002
+16,TT4,shrunk,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,7756,4842,6575,4875,4842,68600,1190,263.70073333333335
+16,TT4,shrunk,"peel + in-pulse, in-pulse rate, theta 5",control,5431,4453,4662,4498,4453,68600,841,263.70073333333335
+16,TT4,sized,"in-pulse noise fit, in-pulse rate",0-15 ms,1700,292,734,322,292,68600,1627,20.580000000000002
+16,TT4,sized,"in-pulse noise fit, in-pulse rate",15 ms-offset,7756,405,494,406,405,68600,88,263.70073333333335
+16,TT4,sized,"in-pulse noise fit, in-pulse rate",control,5431,4311,4535,4372,4311,68600,813,263.70073333333335
+16,TT4,sized,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,1700,545,1125,604,545,68600,2426,20.580000000000002
+16,TT4,sized,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,7756,1307,1589,1309,1307,68600,284,263.70073333333335
+16,TT4,sized,"in-pulse noise fit, in-pulse rate, theta 10",control,5431,4311,4535,4372,4311,68600,813,263.70073333333335
+16,TT4,sized,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,1700,385,813,420,385,68600,1778,20.580000000000002
+16,TT4,sized,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,7756,674,793,675,674,68600,139,263.70073333333335
+16,TT4,sized,"in-pulse noise fit, in-pulse rate, theta 15",control,5431,4311,4535,4372,4311,68600,813,263.70073333333335
+16,TT4,sized,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,1700,737,1706,841,737,68600,3483,20.580000000000002
+16,TT4,sized,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,7756,2455,3066,2467,2455,68600,551,263.70073333333335
+16,TT4,sized,"in-pulse noise fit, in-pulse rate, theta 5",control,5431,4311,4535,4372,4311,68600,813,263.70073333333335
+16,TT4,sized,peel,0-15 ms,1700,502,1107,547,502,68600,2353,20.580000000000002
+16,TT4,sized,peel,15 ms-offset,7756,1182,1856,1183,1182,68600,332,263.70073333333335
+16,TT4,sized,peel,control,5431,4311,4535,4372,4311,68600,813,263.70073333333335
+16,TT4,sized,peel + in-pulse,0-15 ms,1700,548,1112,593,548,68600,2421,20.580000000000002
+16,TT4,sized,peel + in-pulse,15 ms-offset,7756,1414,1961,1415,1414,68600,358,263.70073333333335
+16,TT4,sized,peel + in-pulse,control,5431,4311,4535,4372,4311,68600,813,263.70073333333335
+16,TT4,sized,"peel + in-pulse, in-pulse rate",0-15 ms,1700,626,1205,674,626,68600,2612,20.580000000000002
+16,TT4,sized,"peel + in-pulse, in-pulse rate",15 ms-offset,7756,1755,2223,1756,1755,68600,413,263.70073333333335
+16,TT4,sized,"peel + in-pulse, in-pulse rate",control,5431,4311,4535,4372,4311,68600,813,263.70073333333335
+16,TT4,sized,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,1700,1144,3817,1381,1144,68600,7436,20.580000000000002
+16,TT4,sized,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,7756,5542,8904,5666,5542,68600,1583,263.70073333333335
+16,TT4,sized,"peel + in-pulse, in-pulse rate, theta 0",control,5431,4311,4535,4372,4311,68600,813,263.70073333333335
+16,TT4,sized,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,1700,861,1933,955,861,68600,4096,20.580000000000002
+16,TT4,sized,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,7756,3504,4550,3517,3504,68600,799,263.70073333333335
+16,TT4,sized,"peel + in-pulse, in-pulse rate, theta 10",control,5431,4311,4535,4372,4311,68600,813,263.70073333333335
+16,TT4,sized,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,1700,935,2413,1061,935,68600,5047,20.580000000000002
+16,TT4,sized,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,7756,3669,12691,3745,3669,68600,2344,263.70073333333335
+16,TT4,sized,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,5431,4311,4535,4372,4311,68600,813,263.70073333333335
+16,TT4,sized,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,1700,727,1458,794,727,68600,3150,20.580000000000002
+16,TT4,sized,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,7756,2526,3217,2530,2526,68600,577,263.70073333333335
+16,TT4,sized,"peel + in-pulse, in-pulse rate, theta 15",control,5431,4311,4535,4372,4311,68600,813,263.70073333333335
+16,TT4,sized,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,1700,1008,2678,1161,1008,68600,5439,20.580000000000002
+16,TT4,sized,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,7756,4578,6307,4618,4578,68600,1142,263.70073333333335
+16,TT4,sized,"peel + in-pulse, in-pulse rate, theta 5",control,5431,4311,4535,4372,4311,68600,813,263.70073333333335
+16,TT9,none,"in-pulse noise fit, in-pulse rate",0-15 ms,0,0,112,0,0,71600,243,21.48
+16,TT9,none,"in-pulse noise fit, in-pulse rate",15 ms-offset,0,0,19,0,0,71600,3,275.22593333333333
+16,TT9,none,"in-pulse noise fit, in-pulse rate",control,0,0,7,0,0,71600,1,275.22593333333333
+16,TT9,none,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,0,0,285,0,0,71600,612,21.48
+16,TT9,none,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,0,0,177,0,0,71600,37,275.22593333333333
+16,TT9,none,"in-pulse noise fit, in-pulse rate, theta 10",control,0,0,7,0,0,71600,1,275.22593333333333
+16,TT9,none,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,0,0,162,0,0,71600,353,21.48
+16,TT9,none,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,0,0,55,0,0,71600,12,275.22593333333333
+16,TT9,none,"in-pulse noise fit, in-pulse rate, theta 15",control,0,0,7,0,0,71600,1,275.22593333333333
+16,TT9,none,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,0,0,529,0,0,71600,1166,21.48
+16,TT9,none,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,0,0,506,0,0,71600,97,275.22593333333333
+16,TT9,none,"in-pulse noise fit, in-pulse rate, theta 5",control,0,0,7,0,0,71600,1,275.22593333333333
+16,TT9,none,peel,0-15 ms,0,0,77,0,0,71600,169,21.48
+16,TT9,none,peel,15 ms-offset,0,0,7,0,0,71600,0,275.22593333333333
+16,TT9,none,peel,control,0,0,7,0,0,71600,1,275.22593333333333
+16,TT9,none,peel + in-pulse,0-15 ms,0,0,89,0,0,71600,187,21.48
+16,TT9,none,peel + in-pulse,15 ms-offset,0,0,10,0,0,71600,0,275.22593333333333
+16,TT9,none,peel + in-pulse,control,0,0,7,0,0,71600,1,275.22593333333333
+16,TT9,none,"peel + in-pulse, in-pulse rate",0-15 ms,0,0,107,0,0,71600,223,21.48
+16,TT9,none,"peel + in-pulse, in-pulse rate",15 ms-offset,0,0,17,0,0,71600,3,275.22593333333333
+16,TT9,none,"peel + in-pulse, in-pulse rate",control,0,0,7,0,0,71600,1,275.22593333333333
+16,TT9,none,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,0,0,896,0,0,71600,1949,21.48
+16,TT9,none,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,0,0,1308,0,0,71600,252,275.22593333333333
+16,TT9,none,"peel + in-pulse, in-pulse rate, theta 0",control,0,0,7,0,0,71600,1,275.22593333333333
+16,TT9,none,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,0,0,273,0,0,71600,588,21.48
+16,TT9,none,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,0,0,151,0,0,71600,30,275.22593333333333
+16,TT9,none,"peel + in-pulse, in-pulse rate, theta 10",control,0,0,7,0,0,71600,1,275.22593333333333
+16,TT9,none,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,0,0,273,0,0,71600,588,21.48
+16,TT9,none,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,0,0,151,0,0,71600,30,275.22593333333333
+16,TT9,none,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,0,0,7,0,0,71600,1,275.22593333333333
+16,TT9,none,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,0,0,167,0,0,71600,352,21.48
+16,TT9,none,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,0,0,53,0,0,71600,11,275.22593333333333
+16,TT9,none,"peel + in-pulse, in-pulse rate, theta 15",control,0,0,7,0,0,71600,1,275.22593333333333
+16,TT9,none,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,0,0,502,0,0,71600,1124,21.48
+16,TT9,none,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,0,0,449,0,0,71600,85,275.22593333333333
+16,TT9,none,"peel + in-pulse, in-pulse rate, theta 5",control,0,0,7,0,0,71600,1,275.22593333333333
+16,TT9,real,"in-pulse noise fit, in-pulse rate",0-15 ms,1712,1224,1513,1252,1224,71600,3371,21.48
+16,TT9,real,"in-pulse noise fit, in-pulse rate",15 ms-offset,7765,4822,4899,4822,4822,71600,880,275.22593333333333
+16,TT9,real,"in-pulse noise fit, in-pulse rate",control,5657,5082,5653,5222,5082,71600,979,275.22593333333333
+16,TT9,real,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,1712,1412,2052,1479,1412,71600,4389,21.48
+16,TT9,real,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,7765,6242,6662,6270,6242,71600,1227,275.22593333333333
+16,TT9,real,"in-pulse noise fit, in-pulse rate, theta 10",control,5657,5082,5653,5222,5082,71600,979,275.22593333333333
+16,TT9,real,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,1712,1312,1715,1353,1312,71600,3766,21.48
+16,TT9,real,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,7765,5579,5745,5588,5579,71600,1051,275.22593333333333
+16,TT9,real,"in-pulse noise fit, in-pulse rate, theta 15",control,5657,5082,5653,5222,5082,71600,979,275.22593333333333
+16,TT9,real,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,1712,1496,2576,1613,1496,71600,5412,21.48
+16,TT9,real,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,7765,6762,7801,6832,6762,71600,1408,275.22593333333333
+16,TT9,real,"in-pulse noise fit, in-pulse rate, theta 5",control,5657,5082,5653,5222,5082,71600,979,275.22593333333333
+16,TT9,real,peel,0-15 ms,1712,953,1151,967,953,71600,2542,21.48
+16,TT9,real,peel,15 ms-offset,7765,2713,2739,2713,2713,71600,484,275.22593333333333
+16,TT9,real,peel,control,5657,5082,5653,5222,5082,71600,979,275.22593333333333
+16,TT9,real,peel + in-pulse,0-15 ms,1712,1123,1364,1145,1123,71600,3022,21.48
+16,TT9,real,peel + in-pulse,15 ms-offset,7765,4233,4278,4233,4233,71600,770,275.22593333333333
+16,TT9,real,peel + in-pulse,control,5657,5082,5653,5222,5082,71600,979,275.22593333333333
+16,TT9,real,"peel + in-pulse, in-pulse rate",0-15 ms,1712,1200,1479,1226,1200,71600,3268,21.48
+16,TT9,real,"peel + in-pulse, in-pulse rate",15 ms-offset,7765,4796,4868,4798,4796,71600,878,275.22593333333333
+16,TT9,real,"peel + in-pulse, in-pulse rate",control,5657,5082,5653,5222,5082,71600,979,275.22593333333333
+16,TT9,real,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,1712,1560,3315,1775,1560,71600,6729,21.48
+16,TT9,real,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,7765,7107,9411,7230,7107,71600,1666,275.22593333333333
+16,TT9,real,"peel + in-pulse, in-pulse rate, theta 0",control,5657,5082,5653,5222,5082,71600,979,275.22593333333333
+16,TT9,real,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,1712,1394,1995,1457,1394,71600,4326,21.48
+16,TT9,real,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,7765,6180,6556,6205,6180,71600,1209,275.22593333333333
+16,TT9,real,"peel + in-pulse, in-pulse rate, theta 10",control,5657,5082,5653,5222,5082,71600,979,275.22593333333333
+16,TT9,real,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,1712,1394,1995,1457,1394,71600,4326,21.48
+16,TT9,real,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,7765,6180,6556,6205,6180,71600,1209,275.22593333333333
+16,TT9,real,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,5657,5082,5653,5222,5082,71600,979,275.22593333333333
+16,TT9,real,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,1712,1299,1681,1335,1299,71600,3694,21.48
+16,TT9,real,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,7765,5503,5657,5509,5503,71600,1022,275.22593333333333
+16,TT9,real,"peel + in-pulse, in-pulse rate, theta 15",control,5657,5082,5653,5222,5082,71600,979,275.22593333333333
+16,TT9,real,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,1712,1485,2513,1599,1485,71600,5301,21.48
+16,TT9,real,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,7765,6709,7634,6767,6709,71600,1384,275.22593333333333
+16,TT9,real,"peel + in-pulse, in-pulse rate, theta 5",control,5657,5082,5653,5222,5082,71600,979,275.22593333333333
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate",0-15 ms,1712,1178,1262,1184,1178,71600,2859,21.48
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate",15 ms-offset,7765,5124,5144,5124,5124,71600,936,275.22593333333333
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate",control,5657,5245,5288,5281,5245,71600,934,275.22593333333333
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,1712,1393,1635,1410,1393,71600,3643,21.48
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,7765,6587,6755,6587,6587,71600,1241,275.22593333333333
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",control,5657,5245,5288,5281,5245,71600,934,275.22593333333333
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,1712,1284,1420,1292,1284,71600,3203,21.48
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,7765,5904,5957,5904,5904,71600,1098,275.22593333333333
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",control,5657,5245,5288,5281,5245,71600,934,275.22593333333333
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,1712,1491,1956,1521,1491,71600,4350,21.48
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,7765,7058,7544,7060,7058,71600,1381,275.22593333333333
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",control,5657,5245,5288,5281,5245,71600,934,275.22593333333333
+16,TT9,shrunk,peel,0-15 ms,1712,842,905,847,842,71600,2016,21.48
+16,TT9,shrunk,peel,15 ms-offset,7765,2643,2649,2643,2643,71600,484,275.22593333333333
+16,TT9,shrunk,peel,control,5657,5245,5288,5281,5245,71600,934,275.22593333333333
+16,TT9,shrunk,peel + in-pulse,0-15 ms,1712,1064,1135,1070,1064,71600,2566,21.48
+16,TT9,shrunk,peel + in-pulse,15 ms-offset,7765,4474,4484,4474,4474,71600,812,275.22593333333333
+16,TT9,shrunk,peel + in-pulse,control,5657,5245,5288,5281,5245,71600,934,275.22593333333333
+16,TT9,shrunk,"peel + in-pulse, in-pulse rate",0-15 ms,1712,1156,1234,1164,1156,71600,2797,21.48
+16,TT9,shrunk,"peel + in-pulse, in-pulse rate",15 ms-offset,7765,5082,5101,5082,5082,71600,928,275.22593333333333
+16,TT9,shrunk,"peel + in-pulse, in-pulse rate",control,5657,5245,5288,5281,5245,71600,934,275.22593333333333
+16,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,1712,1566,2399,1645,1566,71600,5235,21.48
+16,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,7765,7347,8604,7360,7347,71600,1559,275.22593333333333
+16,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 0",control,5657,5245,5288,5281,5245,71600,934,275.22593333333333
+16,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,1712,1387,1623,1399,1387,71600,3629,21.48
+16,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,7765,6551,6699,6551,6551,71600,1221,275.22593333333333
+16,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 10",control,5657,5245,5288,5281,5245,71600,934,275.22593333333333
+16,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,1712,1387,1623,1399,1387,71600,3629,21.48
+16,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,7765,6551,6699,6551,6551,71600,1221,275.22593333333333
+16,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,5657,5245,5288,5281,5245,71600,934,275.22593333333333
+16,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,1712,1270,1401,1279,1270,71600,3162,21.48
+16,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,7765,5870,5920,5870,5870,71600,1085,275.22593333333333
+16,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 15",control,5657,5245,5288,5281,5245,71600,934,275.22593333333333
+16,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,1712,1488,1940,1519,1488,71600,4328,21.48
+16,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,7765,7025,7459,7028,7025,71600,1361,275.22593333333333
+16,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 5",control,5657,5245,5288,5281,5245,71600,934,275.22593333333333
+16,TT9,sized,"in-pulse noise fit, in-pulse rate",0-15 ms,1712,1205,1298,1221,1205,71600,2901,21.48
+16,TT9,sized,"in-pulse noise fit, in-pulse rate",15 ms-offset,7765,4635,4656,4635,4635,71600,837,275.22593333333333
+16,TT9,sized,"in-pulse noise fit, in-pulse rate",control,5657,5117,5178,5171,5117,71600,912,275.22593333333333
+16,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,1712,1396,1672,1446,1396,71600,3657,21.48
+16,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,7765,6028,6207,6035,6028,71600,1136,275.22593333333333
+16,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 10",control,5657,5117,5178,5171,5117,71600,912,275.22593333333333
+16,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,1712,1303,1452,1327,1303,71600,3238,21.48
+16,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,7765,5374,5428,5375,5374,71600,988,275.22593333333333
+16,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 15",control,5657,5117,5178,5171,5117,71600,912,275.22593333333333
+16,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,1712,1467,1979,1545,1467,71600,4307,21.48
+16,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,7765,6608,7118,6635,6608,71600,1304,275.22593333333333
+16,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 5",control,5657,5117,5178,5171,5117,71600,912,275.22593333333333
+16,TT9,sized,peel,0-15 ms,1712,946,1009,953,946,71600,2246,21.48
+16,TT9,sized,peel,15 ms-offset,7765,2563,2569,2563,2563,71600,454,275.22593333333333
+16,TT9,sized,peel,control,5657,5117,5178,5171,5117,71600,912,275.22593333333333
+16,TT9,sized,peel + in-pulse,0-15 ms,1712,1123,1199,1135,1123,71600,2675,21.48
+16,TT9,sized,peel + in-pulse,15 ms-offset,7765,4045,4055,4045,4045,71600,733,275.22593333333333
+16,TT9,sized,peel + in-pulse,control,5657,5117,5178,5171,5117,71600,912,275.22593333333333
+16,TT9,sized,"peel + in-pulse, in-pulse rate",0-15 ms,1712,1203,1294,1219,1203,71600,2896,21.48
+16,TT9,sized,"peel + in-pulse, in-pulse rate",15 ms-offset,7765,4601,4621,4601,4601,71600,839,275.22593333333333
+16,TT9,sized,"peel + in-pulse, in-pulse rate",control,5657,5117,5178,5171,5117,71600,912,275.22593333333333
+16,TT9,sized,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,1712,1532,2420,1669,1532,71600,5147,21.48
+16,TT9,sized,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,7765,7046,8325,7098,7046,71600,1517,275.22593333333333
+16,TT9,sized,"peel + in-pulse, in-pulse rate, theta 0",control,5657,5117,5178,5171,5117,71600,912,275.22593333333333
+16,TT9,sized,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,1712,1385,1659,1427,1385,71600,3660,21.48
+16,TT9,sized,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,7765,5991,6149,5999,5991,71600,1127,275.22593333333333
+16,TT9,sized,"peel + in-pulse, in-pulse rate, theta 10",control,5657,5117,5178,5171,5117,71600,912,275.22593333333333
+16,TT9,sized,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,1712,1385,1659,1427,1385,71600,3660,21.48
+16,TT9,sized,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,7765,5991,6149,5999,5991,71600,1127,275.22593333333333
+16,TT9,sized,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,5657,5117,5178,5171,5117,71600,912,275.22593333333333
+16,TT9,sized,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,1712,1296,1441,1318,1296,71600,3221,21.48
+16,TT9,sized,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,7765,5365,5413,5365,5365,71600,989,275.22593333333333
+16,TT9,sized,"peel + in-pulse, in-pulse rate, theta 15",control,5657,5117,5178,5171,5117,71600,912,275.22593333333333
+16,TT9,sized,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,1712,1463,1960,1541,1463,71600,4264,21.48
+16,TT9,sized,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,7765,6578,7039,6611,6578,71600,1289,275.22593333333333
+16,TT9,sized,"peel + in-pulse, in-pulse rate, theta 5",control,5657,5117,5178,5171,5117,71600,912,275.22593333333333
+16,native,native,"in-pulse noise fit, in-pulse rate",0-15 ms,1619,652,745,657,652,65600,1650,19.68
+16,native,native,"in-pulse noise fit, in-pulse rate",15 ms-offset,7645,663,743,663,663,65600,127,252.1911
+16,native,native,"in-pulse noise fit, in-pulse rate",control,5318,4447,5224,4540,4447,65600,895,252.1911
+16,native,native,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,1619,1125,1472,1134,1125,65600,3326,19.68
+16,native,native,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,7645,2952,3924,2952,2952,65600,739,252.1911
+16,native,native,"in-pulse noise fit, in-pulse rate, theta 10",control,5318,4447,5224,4540,4447,65600,895,252.1911
+16,native,native,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,1619,901,1086,906,901,65600,2492,19.68
+16,native,native,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,7645,1490,1793,1490,1490,65600,318,252.1911
+16,native,native,"in-pulse noise fit, in-pulse rate, theta 15",control,5318,4447,5224,4540,4447,65600,895,252.1911
+16,native,native,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,1619,1353,2038,1380,1353,65600,4637,19.68
+16,native,native,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,7645,4853,7515,4853,4853,65600,1383,252.1911
+16,native,native,"in-pulse noise fit, in-pulse rate, theta 5",control,5318,4447,5224,4540,4447,65600,895,252.1911
+16,native,native,peel,0-15 ms,1619,550,563,551,550,65600,1269,19.68
+16,native,native,peel,15 ms-offset,7645,482,485,482,482,65600,82,252.1911
+16,native,native,peel,control,5318,4447,5224,4540,4447,65600,895,252.1911
+16,native,native,peel + in-pulse,0-15 ms,1619,690,706,691,690,65600,1588,19.68
+16,native,native,peel + in-pulse,15 ms-offset,7645,1152,1159,1152,1152,65600,199,252.1911
+16,native,native,peel + in-pulse,control,5318,4447,5224,4540,4447,65600,895,252.1911
+16,native,native,"peel + in-pulse, in-pulse rate",0-15 ms,1619,805,830,807,805,65600,1900,19.68
+16,native,native,"peel + in-pulse, in-pulse rate",15 ms-offset,7645,1864,1882,1864,1864,65600,351,252.1911
+16,native,native,"peel + in-pulse, in-pulse rate",control,5318,4447,5224,4540,4447,65600,895,252.1911
+16,native,native,"peel + in-pulse, in-pulse rate, theta 0",0-15 ms,1619,1515,2313,1572,1515,65600,5183,19.68
+16,native,native,"peel + in-pulse, in-pulse rate, theta 0",15 ms-offset,7645,7324,12551,7327,7324,65600,2245,252.1911
+16,native,native,"peel + in-pulse, in-pulse rate, theta 0",control,5318,4447,5224,4540,4447,65600,895,252.1911
+16,native,native,"peel + in-pulse, in-pulse rate, theta 10",0-15 ms,1619,1206,1351,1212,1206,65600,3067,19.68
+16,native,native,"peel + in-pulse, in-pulse rate, theta 10",15 ms-offset,7645,4989,5649,4989,4989,65600,1032,252.1911
+16,native,native,"peel + in-pulse, in-pulse rate, theta 10",control,5318,4447,5224,4540,4447,65600,895,252.1911
+16,native,native,"peel + in-pulse, in-pulse rate, theta 10, donor only",0-15 ms,1619,1206,1351,1212,1206,65600,3067,19.68
+16,native,native,"peel + in-pulse, in-pulse rate, theta 10, donor only",15 ms-offset,7645,4989,5649,4989,4989,65600,1032,252.1911
+16,native,native,"peel + in-pulse, in-pulse rate, theta 10, donor only",control,5318,4447,5224,4540,4447,65600,895,252.1911
+16,native,native,"peel + in-pulse, in-pulse rate, theta 15",0-15 ms,1619,983,1042,985,983,65600,2391,19.68
+16,native,native,"peel + in-pulse, in-pulse rate, theta 15",15 ms-offset,7645,3255,3400,3255,3255,65600,603,252.1911
+16,native,native,"peel + in-pulse, in-pulse rate, theta 15",control,5318,4447,5224,4540,4447,65600,895,252.1911
+16,native,native,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,1619,1404,1762,1425,1404,65600,3979,19.68
+16,native,native,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,7645,6443,8595,6443,6443,65600,1559,252.1911
+16,native,native,"peel + in-pulse, in-pulse rate, theta 5",control,5318,4447,5224,4540,4447,65600,895,252.1911

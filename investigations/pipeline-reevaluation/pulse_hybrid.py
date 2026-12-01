@@ -27,7 +27,15 @@ Donors are units whose in-pulse events are one cell's by their intervals (pulse_
   (equal weights), and variants that, inside the pulses (onset to 5 ms after offset), add an in-pulse template (the
   mean of a unit's events from 15 ms after onset over the other pulse windows) for the donor and for each of the
   tetrode's other driven units, at peel's defaults, at each unit's in-pulse rate, and at that rate with theta offset
-  15, 10, 5 and 0; and at theta offset 10 with the donor's in-pulse template only.
+  15, 10, 5 and 0; at theta offset 10 with the donor's in-pulse template only; and, for the matching inside the
+  pulses, with the noise fit made inside them instead (one piece of 4,096 samples in each pulse from 15 ms after
+  onset, spread_pieces), at the in-pulse rate and theta offsets 20 to 5. What that fit calls noise is partly the
+  driven population; its quiet share (the fraction of 64-sample windows it could use) is recorded. An in-pulse fit
+  that fails (peelmatch 0.4.0 raises when the autocovariance it estimates is not positive definite, which made the
+  level about 0 and the matcher flood in 0.3.0) or has any wire's noise level under a tenth of the window fit's is
+  degenerate; its variants are skipped for that tetrode and window, which _degenerate.csv lists, and
+  _scores_common.csv sums the scores over the rest. --ar-method burg estimates every noise fit here, the window's
+  and the in-pulse one, by Burg's method, which cannot fail that way.
 Scores per donor, tetrode, window, plant kind, variant and span (0 to 15 ms, 15 ms to offset, a control span as long
 from 500 ms after onset): planted events and those matched one to one (closest first, each used once) by a fit of the
 donor (R or its in-pulse template) within 10 samples, the donor's fits, those within 10 samples of a planted event
@@ -48,6 +56,7 @@ import ast
 import json
 import pathlib
 import sys
+import time
 
 sys.dont_write_bytecode = True
 
@@ -72,12 +81,19 @@ PAD_S, POST_MS, ONSET_MS, CONTROL_MS, EXCL_MS = 2.0, 5.0, 15.0, 500.0, 100.0
 NEAR, REFR, DET_SD, DET_GAP_MS = 10, 45, 4.0, 0.5
 MIN_SHAPE, MIN_OUT = 300, 50
 DONORS = {7: [8, 9, 10], 16: [3, 8, 10]}
-VARIANTS = [("peel + in-pulse", THETA, "default", True), ("peel + in-pulse, in-pulse rate", THETA, "in-pulse", True),
-            ("peel + in-pulse, in-pulse rate, theta 15", 15.0, "in-pulse", True),
-            ("peel + in-pulse, in-pulse rate, theta 10", 10.0, "in-pulse", True),
-            ("peel + in-pulse, in-pulse rate, theta 5", 5.0, "in-pulse", True),
-            ("peel + in-pulse, in-pulse rate, theta 0", 0.0, "in-pulse", True),
-            ("peel + in-pulse, in-pulse rate, theta 10, donor only", 10.0, "in-pulse", False)]
+VARIANTS = [("peel + in-pulse", THETA, "default", True, "window"),
+            ("peel + in-pulse, in-pulse rate", THETA, "in-pulse", True, "window"),
+            ("peel + in-pulse, in-pulse rate, theta 15", 15.0, "in-pulse", True, "window"),
+            ("peel + in-pulse, in-pulse rate, theta 10", 10.0, "in-pulse", True, "window"),
+            ("peel + in-pulse, in-pulse rate, theta 5", 5.0, "in-pulse", True, "window"),
+            ("peel + in-pulse, in-pulse rate, theta 0", 0.0, "in-pulse", True, "window"),
+            ("peel + in-pulse, in-pulse rate, theta 10, donor only", 10.0, "in-pulse", False, "window"),
+            ("in-pulse noise fit, in-pulse rate", THETA, "in-pulse", True, "in-pulse"),
+            ("in-pulse noise fit, in-pulse rate, theta 15", 15.0, "in-pulse", True, "in-pulse"),
+            ("in-pulse noise fit, in-pulse rate, theta 10", 10.0, "in-pulse", True, "in-pulse"),
+            ("in-pulse noise fit, in-pulse rate, theta 5", 5.0, "in-pulse", True, "in-pulse")]
+PIECE = 4096
+DEGEN = 0.1
 TBINS = [("0-15 ms", 0.0, 15.0), ("15-50 ms", 15.0, 50.0), ("50-100 ms", 50.0, 100.0), ("100 ms-offset", 100.0, 1e9)]
 DONOR, TWIN = 900_000, 100_000
 CHANCE_PER_PULSE = 50
@@ -136,7 +152,12 @@ def match_one_to_one(fits, truth, d=NEAR):
     return len(used_t), within, len(used_f)
 
 
-def job(run, inp, params, u, w, hosts, on, off, means, in_rates, sizes_only=False):
+def _log(*a):
+    print(time.strftime("%H:%M:%S"), *a, file=sys.stderr, flush=True)
+
+
+def job(run, inp, params, u, w, hosts, on, off, means, in_rates, sizes_only=False, ar_method="yule-walker"):
+    t_job = time.time()
     in_rate = in_rates[u]
     drop = ast.literal_eval(inp["dropped_channels"]) if inp.get("dropped_channels") else []
     _, rec = cr._open(inp["binary"], np.load(inp["whitening"])["W"], drop)
@@ -268,7 +289,7 @@ def job(run, inp, params, u, w, hosts, on, off, means, in_rates, sizes_only=Fals
                          is_in_uV=False, channel_ids=chan, unit_ids=np.asarray(ids), probe=None)
 
     sub_d = rec.frame_slice(a, b).select_channels(np.asarray(rec.channel_ids)[cd])
-    fit_d = peelmatch.fit_noise(sub_d, ar_pieces=60)
+    fit_d = peelmatch.fit_noise(sub_d, ar_pieces=60, ar_method=ar_method)
     md = peelmatch.PeelMatch(sub_d, tpl(np.stack([R_lowo * nd, twin_sigma * nd]), [0, 1], np.asarray(sub_d.channel_ids)),
                              noise_fit=fit_d, confidence=False).model
     rows_s, rows_h, rows_e, rows_z = [], [], [], []
@@ -283,14 +304,31 @@ def job(run, inp, params, u, w, hosts, on, off, means, in_rates, sizes_only=Fals
         ids_h = bank.ids[gh]
         Th = bank.T[gh][:, :, :len(ch)].astype(np.float32)
         sub = sub_d if native else rec.frame_slice(a, b).select_channels(np.asarray(rec.channel_ids)[ch])
-        fit = fit_d if native else peelmatch.fit_noise(sub, ar_pieces=60)
+        fit = fit_d if native else peelmatch.fit_noise(sub, ar_pieces=60, ar_method=ar_method)
+        ranges = peelmatch.spread_pieces([(int(x0 + o15 - a), int(x1 - a)) for x0, x1 in zip(pon, poff)], len(pon), PIECE)
+        try:
+            fit_in = peelmatch.fit_noise(sub, ar_pieces=ranges, ar_method=ar_method)
+            lev_ratio = float(np.min(np.asarray(fit_in[1]) / np.asarray(fit[1])))
+        except ValueError:
+            fit_in, lev_ratio = None, float("nan")
+        degen_in = fit_in is None or lev_ratio < DEGEN
+        _log(f"donor {u} window {w} host {g_h + 1}: {len(pon)} pulses, quiet share {np.mean(fit[2]):.3f} window, "
+             f"{np.mean(fit_in[2]) if fit_in is not None else float('nan'):.3f} in-pulse, lowest level ratio {lev_ratio:.3g}"
+             f"{' (in-pulse fit degenerate, its variants skipped)' if degen_in else ''}, {time.time() - t_job:.0f} s into the job")
         chan = np.asarray(sub.channel_ids)
         mh = peelmatch.PeelMatch(sub, tpl(np.stack([R_lowo * nh, twin_sigma * nh]), [0, 1], chan), noise_fit=fit,
                                  confidence=False).model
         host = "native" if native else f"TT{g_h + 1}"
+        mi = None if fit_in is None else peelmatch.PeelMatch(
+            sub, tpl(np.stack([R_lowo * nh, twin_sigma * nh]), [0, 1], chan), noise_fit=fit_in, confidence=False).model
         rows_e.append(dict(donor=u, host=host, window=w, energy_R=float(mh.nu[0, mh.J0]),
                            energy_in_pulse=float(mh.nu[1, mh.J0]), energy_R_donor_tetrode=float(md.nu[0, md.J0]),
-                           energy_in_pulse_donor_tetrode=float(md.nu[1, md.J0])))
+                           energy_in_pulse_donor_tetrode=float(md.nu[1, md.J0]),
+                           energy_R_in_pulse_noise=float(mi.nu[0, mi.J0]) if mi is not None else float("nan"),
+                           energy_in_pulse_in_pulse_noise=float(mi.nu[1, mi.J0]) if mi is not None else float("nan"),
+                           quiet_share_window=float(np.mean(fit[2])),
+                           quiet_share_in_pulse=float(np.mean(fit_in[2])) if fit_in is not None else float("nan"),
+                           level_ratio_min=lev_ratio, in_pulse_fit_degenerate=degen_in))
         T1 = np.concatenate([Th, (R_lowo * nh)[None]])
         id1 = np.r_[ids_h, DONOR]
         hosted = [(hu, lowo(int(hu))) for hu in ids_h if int(hu) in in_rates and lowo(int(hu)) is not None]
@@ -333,17 +371,23 @@ def job(run, inp, params, u, w, hosts, on, off, means, in_rates, sizes_only=Fals
             continue
         for kind, tr in plants.items():
             r = NumpyRecording([np.ascontiguousarray(tr, dtype=np.float32)], sampling_frequency=fs, channel_ids=chan)
+            t_p = time.time()
             s1p = peel(r, tpl(T1, id1, chan), fit)
+            _log(f"donor {u} window {w} host {g_h + 1} {kind} bank: {len(s1p)} fits, {time.time() - t_p:.0f} s")
             f1, u1 = s1p["sample_index"].astype(np.int64) + s0, id1[s1p["cluster_index"]]
             fits = {"peel": (f1, u1)}
-            for name, theta_twin, rate_twin, with_host in VARIANTS:
+            for name, theta_twin, rate_twin, with_host, noise_mode in VARIANTS:
+                if noise_mode == "in-pulse" and degen_in:
+                    continue
                 K = len(id1)
                 T2, id2 = (T2h, id2h) if with_host else (T2d, id2d)
                 hr = host_rates if with_host else np.zeros(0)
                 inp_ = rate_twin == "in-pulse"
                 kw = dict(theta_offset=np.r_[np.full(K, THETA), np.full(len(hr), theta_twin), theta_twin],
                           rates=np.r_[np.full(K, RATE), hr if inp_ else np.full(len(hr), RATE), in_rate if inp_ else RATE])
-                s2 = peel(r, tpl(T2, id2, chan), fit, **kw)
+                t_p = time.time()
+                s2 = peel(r, tpl(T2, id2, chan), fit_in if noise_mode == "in-pulse" else fit, **kw)
+                _log(f"donor {u} window {w} host {g_h + 1} {kind} {name}: {len(s2)} fits, {time.time() - t_p:.0f} s")
                 f2, u2 = s2["sample_index"].astype(np.int64) + s0, id2[s2["cluster_index"]]
                 ins = cr.in_intervals(f2, pon, poff + post)
                 keep1 = ~cr.in_intervals(f1, pon, poff + post)
@@ -367,6 +411,7 @@ def job(run, inp, params, u, w, hosts, on, off, means, in_rates, sizes_only=Fals
                                            unit=int(hu), driven=int(hu) in in_rates,
                                            fits=int((inf & ((uu == hu) | (uu == TWIN + hu))).sum()),
                                            fits_in_pulse_template=int((inf & (uu == TWIN + hu)).sum())))
+    _log(f"donor {u} window {w} done in {time.time() - t_job:.0f} s")
     return rows_s, rows_h, (rows_z if sizes_only else rows_e), rows_shape
 
 
@@ -379,6 +424,8 @@ def main():
     ap.add_argument("--windows", default=None)
     ap.add_argument("--jobs", type=int, default=12)
     ap.add_argument("--sizes-only", action="store_true", help="only peel's sizes of the events, to OUT_PREFIX_sizes.csv")
+    ap.add_argument("--ar-method", default="yule-walker", choices=["yule-walker", "burg"],
+                    help="how peel estimates every noise fit here, the window's and the in-pulse one (peelmatch 0.4.0)")
     args = ap.parse_args()
     run, bulk = pathlib.Path(args.run), pathlib.Path(args.shapes_bulk)
     cpj = json.load(open(run / "carry_params.json"))
@@ -405,7 +452,8 @@ def main():
           flush=True)
     jobs = [(u, w) for u in DONORS for w in pwins]
     out = Parallel(n_jobs=args.jobs, verbose=5)(
-        delayed(job)(run, inp, params, u, w, DONORS[u], on, off, means, in_rates, args.sizes_only) for u, w in jobs)
+        delayed(job)(run, inp, params, u, w, DONORS[u], on, off, means, in_rates, args.sizes_only, args.ar_method)
+        for u, w in jobs)
     if args.sizes_only:
         sz = pd.DataFrame([r for o in out for r in o[2]]).groupby(["donor", "host", "kind", "span"], as_index=False)[
             ["n", "sum", "sum2", "placed", "given", "above_075", "above_065", "measured_scale_sum"]].sum()
@@ -419,12 +467,22 @@ def main():
     sc = pd.DataFrame([r for o in out for r in o[0]])
     sc.groupby(keys, as_index=False)[["truth", "found", "donor_fits", "donor_fits_near", "donor_fits_matched", "chance_n",
                                       "chance_found", "seconds"]].sum().to_csv(f"{args.out_prefix}_scores.csv", index=False)
+    en_all = pd.DataFrame([r for o in out for r in o[2]])
+    bad = en_all.loc[en_all.in_pulse_fit_degenerate, ["donor", "host", "window", "level_ratio_min"]]
+    bad.to_csv(f"{args.out_prefix}_degenerate.csv", index=False)
+    common = sc.merge(bad[["donor", "host", "window"]], how="left", indicator=True)
+    common = common[common._merge == "left_only"].drop(columns="_merge")
+    common.groupby(keys, as_index=False)[["truth", "found", "donor_fits", "donor_fits_near", "donor_fits_matched",
+                                           "chance_n", "chance_found", "seconds"]].sum().to_csv(
+        f"{args.out_prefix}_scores_common.csv", index=False)
     host = pd.DataFrame([r for o in out for r in o[1]])
     host.groupby(keys + ["unit", "driven"], as_index=False)[["fits", "fits_in_pulse_template"]].sum().to_csv(
         f"{args.out_prefix}_host.csv", index=False)
     en = pd.DataFrame([r for o in out for r in o[2]])
     en.groupby(["donor", "host"], as_index=False)[["energy_R", "energy_in_pulse", "energy_R_donor_tetrode",
-                                                    "energy_in_pulse_donor_tetrode"]].median().to_csv(
+                                                    "energy_in_pulse_donor_tetrode", "energy_R_in_pulse_noise",
+                                                    "energy_in_pulse_in_pulse_noise", "quiet_share_window",
+                                                    "quiet_share_in_pulse"]].median().to_csv(
         f"{args.out_prefix}_energy.csv", index=False)
     shp = pd.DataFrame([r for o in out for r in o[3]])
     shp.groupby(["donor", "bin", "shape_from"], as_index=False).agg(

@@ -433,6 +433,16 @@ TTM-003-48H", whose method the session that developed peel reviewed.
   planted events have nearly the native mean but up to 2.6 times the
   spread, which puts more of them over the bar. For a cell near the bar a
   hybrid's found is not the native one without a native arm to show it.
+- Fitting peel's noise inside the pulses (about 8 s a window) instead of
+  over the window does not help. Read at equal false rates on the hybrid's
+  hosts, found moves by -0.07 to +0.006 (Burg's method for every fit);
+  the fit changes the noise's spectrum (template energies 0.68 to 1.30 of
+  the window fit's) more than its level (0.90 to 1.05), which acts as a
+  change of theta offset. With peelmatch's default estimator such a fit
+  fails on 3 of 120 tetrode-windows, and in 0.3.0 a failed fit set a
+  wire's level near 0 and made peel take over 500,000 fits in a pass;
+  peelmatch 0.4.0 raises instead and offers Burg's method
+  (`noise_fit_census.py`, `pulse_hybrid.py --ar-method`).
 
 ## Where the stages stand
 
@@ -482,6 +492,10 @@ Proposals, not yet signed off, apart from the two marked signed off.
   noise fit uses 60 pieces of 1 s spread over the window (`peelmatch`
   0.3.0, `ar_pieces=60`), which on TTM-003-48H matches the spread fit
   above within 0.1 % and puts window 54's snr back at 1.00.
+  The default estimator failed on none of 120 such fits on TTM-003-48H's
+  pulse windows; Burg's method (peelmatch 0.4.0) cannot fail and gives
+  levels about 14 % lower, so thresholds tuned with the default would
+  need retuning. Which estimator a peel carry should use is open.
 - Template update: no measurable effect over 2 h; one donor's decline
   over 5 h is the case to study, with the 48 h hybrid.
 - Coincident spikes of two units: in excess on SD1 and the hybrid; a rule

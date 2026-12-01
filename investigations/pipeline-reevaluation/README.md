@@ -333,7 +333,7 @@ accepted fits per second inside pulses in window 24), TT10, TT11 and TT4
 (72 to 216); TT15 has three wires and is left out. Planted events are
 matched one to one (closest first) by a fit of the donor within 10
 samples. The noise fit is the window's average, inside and outside
-pulses.
+pulses, except in the variants that fit it inside the pulses (below).
 
 Inside the pulses from 15 ms after onset, the share of planted events
 found (sized plants; native: the donor's own events) and the donor's
@@ -439,3 +439,42 @@ fit this many times per second there with nothing planted
   fits are read from the runs with nothing planted.
 - Found against random in-pulse times stays above chance (unit 7: chance
   0.12 to 0.13 at theta offset 10; unit 16: 0.01 to 0.02).
+
+Further variants fit the noise inside the pulses (one piece of 4,096
+samples per pulse from 15 ms after onset, about 8 s a window) and use that
+fit for the second matching, at the in-pulse rate and theta offsets 20 to
+5. With peelmatch's default estimator the fit fails on 3 of the 120
+tetrode-windows (`noise_fit_census.py` above); those are listed in
+`results_pulse_hybrid_48h_degenerate.csv` and left out of both fits in
+`results_pulse_hybrid_48h_scores_common.csv`. With Burg's method for every
+fit, window and in-pulse (`--ar-method burg`,
+`results_pulse_hybrid_48h_burg_*.csv`), none fails. Read at equal false
+rates, with the theta offset swept under each fit (sized plants, from 15
+ms after onset):
+
+- The in-pulse fit does not find more. Under Burg, found at the in-pulse
+  fit's false rates is within 0.012 of the window fit's for unit 7 on
+  TT9, TT10 and TT11 and for unit 16 on TT9; for unit 16 it is 0.055 to
+  0.070 lower on TT11 and 0.023 lower on TT4 (the one rate where the two
+  curves overlap there). The default estimator, its failed fits left out,
+  gives the same (-0.074 to +0.028).
+- What it changes is the noise's spectrum more than its level. A wire's
+  level under it is 0.90 to 1.05 of the window fit's (Burg), but a
+  template's energy under it is a median 0.68 to 1.30 of its energy under
+  the window fit: on TT4, 52 against 76 for unit 7's reference and 51
+  against 69 for unit 16's; on TT11, 58 against 74 and 63 against 69; on
+  TT6, 97 against 75 for unit 16's; on TT9 and TT10 within 6 %
+  (`results_pulse_hybrid_48h_burg_energy.csv`). Both estimators give the
+  same medians. On the hosts that acts as a change of theta offset along
+  nearly the same curve. Conjecture: on TT4 the quiet windows inside the
+  pulses hold small spikes and tails of unit 7's train, which puts power
+  in the templates' band.
+- On the donors' own tetrodes, where no false rate can be read, found at
+  each theta offset is lower under the in-pulse fit: at theta offset 10,
+  0.84 against 0.96 for unit 7 and 0.41 against 0.66 for unit 16 (Burg),
+  though unit 16's template energy rises there; why is not established.
+  The one-window first look (window 24, unit 16 up from 0.23 to 0.55 under
+  the default estimator) is not what the 24 windows give.
+- On this hybrid, then, the in-pulse fit improved the trade between found
+  and false fits on no host, and on the donors' own tetrodes it raised the
+  bar, which the theta offset can also do.

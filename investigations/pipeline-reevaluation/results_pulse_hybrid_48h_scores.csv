@@ -1,4 +1,16 @@
 donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_matched,chance_n,chance_found,seconds
+7,TT10,none,"in-pulse noise fit, in-pulse rate",0-15 ms,0,0,335,0,0,71600,794,21.48
+7,TT10,none,"in-pulse noise fit, in-pulse rate",15 ms-offset,0,0,166,0,0,71600,35,275.22593333333333
+7,TT10,none,"in-pulse noise fit, in-pulse rate",control,0,0,364,0,0,71600,73,275.22593333333333
+7,TT10,none,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,0,0,824,0,0,71600,1887,21.48
+7,TT10,none,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,0,0,679,0,0,71600,133,275.22593333333333
+7,TT10,none,"in-pulse noise fit, in-pulse rate, theta 10",control,0,0,364,0,0,71600,73,275.22593333333333
+7,TT10,none,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,0,0,543,0,0,71600,1259,21.48
+7,TT10,none,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,0,0,328,0,0,71600,64,275.22593333333333
+7,TT10,none,"in-pulse noise fit, in-pulse rate, theta 15",control,0,0,364,0,0,71600,73,275.22593333333333
+7,TT10,none,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,0,0,1254,0,0,71600,2810,21.48
+7,TT10,none,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,0,0,1392,0,0,71600,263,275.22593333333333
+7,TT10,none,"in-pulse noise fit, in-pulse rate, theta 5",control,0,0,364,0,0,71600,73,275.22593333333333
 7,TT10,none,peel,0-15 ms,0,0,243,0,0,71600,576,21.48
 7,TT10,none,peel,15 ms-offset,0,0,106,0,0,71600,19,275.22593333333333
 7,TT10,none,peel,control,0,0,364,0,0,71600,73,275.22593333333333
@@ -23,6 +35,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 7,TT10,none,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,0,0,1144,0,0,71600,2594,21.48
 7,TT10,none,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,0,0,1203,0,0,71600,230,275.22593333333333
 7,TT10,none,"peel + in-pulse, in-pulse rate, theta 5",control,0,0,364,0,0,71600,73,275.22593333333333
+7,TT10,real,"in-pulse noise fit, in-pulse rate",0-15 ms,7676,6778,9523,7331,6778,71600,20452,21.48
+7,TT10,real,"in-pulse noise fit, in-pulse rate",15 ms-offset,55489,43168,45722,43635,43168,71600,8117,275.22593333333333
+7,TT10,real,"in-pulse noise fit, in-pulse rate",control,987,662,1113,687,662,71600,205,275.22593333333333
+7,TT10,real,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,7676,7280,11923,8398,7280,71600,24180,21.48
+7,TT10,real,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,55489,49994,57386,51373,49994,71600,10095,275.22593333333333
+7,TT10,real,"in-pulse noise fit, in-pulse rate, theta 10",control,987,662,1113,687,662,71600,205,275.22593333333333
+7,TT10,real,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,7676,7043,10512,7799,7043,71600,22023,21.48
+7,TT10,real,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,55489,46957,51224,47770,46957,71600,9073,275.22593333333333
+7,TT10,real,"in-pulse noise fit, in-pulse rate, theta 15",control,987,662,1113,687,662,71600,205,275.22593333333333
+7,TT10,real,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,7676,7446,13697,9069,7446,71600,26578,21.48
+7,TT10,real,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,55489,52178,64541,54537,52178,71600,11124,275.22593333333333
+7,TT10,real,"in-pulse noise fit, in-pulse rate, theta 5",control,987,662,1113,687,662,71600,205,275.22593333333333
 7,TT10,real,peel,0-15 ms,7676,5296,6878,5567,5296,71600,15148,21.48
 7,TT10,real,peel,15 ms-offset,55489,28176,29241,28363,28176,71600,5234,275.22593333333333
 7,TT10,real,peel,control,987,662,1113,687,662,71600,205,275.22593333333333
@@ -47,6 +71,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 7,TT10,real,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,7676,7422,13291,8938,7422,71600,26061,21.48
 7,TT10,real,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,55489,51940,62991,54041,51940,71600,10952,275.22593333333333
 7,TT10,real,"peel + in-pulse, in-pulse rate, theta 5",control,987,662,1113,687,662,71600,205,275.22593333333333
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate",0-15 ms,7676,7049,8618,8185,7049,71600,17480,21.48
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate",15 ms-offset,55489,45783,46151,45990,45783,71600,8188,275.22593333333333
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate",control,987,741,1108,746,741,71600,213,275.22593333333333
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,7676,7446,10562,9623,7446,71600,19649,21.48
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,55489,51910,53177,52512,51910,71600,9439,275.22593333333333
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",control,987,741,1108,746,741,71600,213,275.22593333333333
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,7676,7264,9508,8880,7264,71600,18449,21.48
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,55489,49341,50023,49706,49341,71600,8871,275.22593333333333
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",control,987,741,1108,746,741,71600,213,275.22593333333333
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,7676,7528,11569,10227,7528,71600,20710,21.48
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,55489,53623,55859,54574,53623,71600,9853,275.22593333333333
+7,TT10,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",control,987,741,1108,746,741,71600,213,275.22593333333333
 7,TT10,shrunk,peel,0-15 ms,7676,6034,6511,6231,6034,71600,14687,21.48
 7,TT10,shrunk,peel,15 ms-offset,55489,29554,29660,29580,29554,71600,5229,275.22593333333333
 7,TT10,shrunk,peel,control,987,741,1108,746,741,71600,213,275.22593333333333
@@ -71,6 +107,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 7,TT10,shrunk,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,7676,7527,11407,10154,7527,71600,20576,21.48
 7,TT10,shrunk,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,55489,53491,55540,54375,53491,71600,9812,275.22593333333333
 7,TT10,shrunk,"peel + in-pulse, in-pulse rate, theta 5",control,987,741,1108,746,741,71600,213,275.22593333333333
+7,TT10,sized,"in-pulse noise fit, in-pulse rate",0-15 ms,7676,6987,8691,8240,6987,71600,17396,21.48
+7,TT10,sized,"in-pulse noise fit, in-pulse rate",15 ms-offset,55489,41284,41946,41772,41284,71600,7419,275.22593333333333
+7,TT10,sized,"in-pulse noise fit, in-pulse rate",control,987,714,1082,722,714,71600,206,275.22593333333333
+7,TT10,sized,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,7676,7353,10657,9701,7353,71600,19432,21.48
+7,TT10,sized,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,55489,48066,50000,49343,48066,71600,8763,275.22593333333333
+7,TT10,sized,"in-pulse noise fit, in-pulse rate, theta 10",control,987,714,1082,722,714,71600,206,275.22593333333333
+7,TT10,sized,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,7676,7194,9599,8948,7194,71600,18375,21.48
+7,TT10,sized,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,55489,44997,46175,45848,44997,71600,8130,275.22593333333333
+7,TT10,sized,"in-pulse noise fit, in-pulse rate, theta 15",control,987,714,1082,722,714,71600,206,275.22593333333333
+7,TT10,sized,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,7676,7470,11671,10329,7470,71600,20588,21.48
+7,TT10,sized,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,55489,50589,53694,52387,50589,71600,9322,275.22593333333333
+7,TT10,sized,"in-pulse noise fit, in-pulse rate, theta 5",control,987,714,1082,722,714,71600,206,275.22593333333333
 7,TT10,sized,peel,0-15 ms,7676,5991,6534,6246,5991,71600,14600,21.48
 7,TT10,sized,peel,15 ms-offset,55489,28135,28266,28173,28135,71600,5060,275.22593333333333
 7,TT10,sized,peel,control,987,714,1082,722,714,71600,206,275.22593333333333
@@ -95,6 +143,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 7,TT10,sized,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,7676,7459,11488,10225,7459,71600,20430,21.48
 7,TT10,sized,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,55489,50278,53157,51984,50278,71600,9251,275.22593333333333
 7,TT10,sized,"peel + in-pulse, in-pulse rate, theta 5",control,987,714,1082,722,714,71600,206,275.22593333333333
+7,TT11,none,"in-pulse noise fit, in-pulse rate",0-15 ms,0,0,310,0,0,71600,697,21.48
+7,TT11,none,"in-pulse noise fit, in-pulse rate",15 ms-offset,0,0,306,0,0,71600,41,275.22593333333333
+7,TT11,none,"in-pulse noise fit, in-pulse rate",control,0,0,560,0,0,71600,102,275.22593333333333
+7,TT11,none,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,0,0,878,0,0,71600,1980,21.48
+7,TT11,none,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,0,0,1441,0,0,71600,259,275.22593333333333
+7,TT11,none,"in-pulse noise fit, in-pulse rate, theta 10",control,0,0,560,0,0,71600,102,275.22593333333333
+7,TT11,none,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,0,0,517,0,0,71600,1153,21.48
+7,TT11,none,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,0,0,635,0,0,71600,102,275.22593333333333
+7,TT11,none,"in-pulse noise fit, in-pulse rate, theta 15",control,0,0,560,0,0,71600,102,275.22593333333333
+7,TT11,none,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,0,0,1490,0,0,71600,3233,21.48
+7,TT11,none,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,0,0,3178,0,0,71600,568,275.22593333333333
+7,TT11,none,"in-pulse noise fit, in-pulse rate, theta 5",control,0,0,560,0,0,71600,102,275.22593333333333
 7,TT11,none,peel,0-15 ms,0,0,249,0,0,71600,586,21.48
 7,TT11,none,peel,15 ms-offset,0,0,299,0,0,71600,54,275.22593333333333
 7,TT11,none,peel,control,0,0,560,0,0,71600,102,275.22593333333333
@@ -119,6 +179,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 7,TT11,none,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,0,0,1351,0,0,71600,3037,21.48
 7,TT11,none,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,0,0,3515,0,0,71600,665,275.22593333333333
 7,TT11,none,"peel + in-pulse, in-pulse rate, theta 5",control,0,0,560,0,0,71600,102,275.22593333333333
+7,TT11,real,"in-pulse noise fit, in-pulse rate",0-15 ms,7676,6149,7946,6433,6149,71600,17554,21.48
+7,TT11,real,"in-pulse noise fit, in-pulse rate",15 ms-offset,55489,32892,34364,33078,32892,71600,6133,275.22593333333333
+7,TT11,real,"in-pulse noise fit, in-pulse rate",control,987,513,1124,524,513,71600,204,275.22593333333333
+7,TT11,real,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,7676,6898,10313,7664,6898,71600,21624,21.48
+7,TT11,real,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,55489,44212,50122,45138,44212,71600,8809,275.22593333333333
+7,TT11,real,"in-pulse noise fit, in-pulse rate, theta 10",control,987,513,1124,524,513,71600,204,275.22593333333333
+7,TT11,real,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,7676,6577,8986,7047,6577,71600,19464,21.48
+7,TT11,real,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,55489,38872,41806,39291,38872,71600,7392,275.22593333333333
+7,TT11,real,"in-pulse noise fit, in-pulse rate, theta 15",control,987,513,1124,524,513,71600,204,275.22593333333333
+7,TT11,real,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,7676,7173,12217,8429,7173,71600,24406,21.48
+7,TT11,real,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,55489,48342,59795,50213,48342,71600,10389,275.22593333333333
+7,TT11,real,"in-pulse noise fit, in-pulse rate, theta 5",control,987,513,1124,524,513,71600,204,275.22593333333333
 7,TT11,real,peel,0-15 ms,7676,4903,6137,5080,4903,71600,13833,21.48
 7,TT11,real,peel,15 ms-offset,55489,22003,22992,22103,22003,71600,4098,275.22593333333333
 7,TT11,real,peel,control,987,513,1124,524,513,71600,204,275.22593333333333
@@ -143,6 +215,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 7,TT11,real,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,7676,7184,12043,8483,7184,71600,24070,21.48
 7,TT11,real,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,55489,48624,60515,50462,48624,71600,10481,275.22593333333333
 7,TT11,real,"peel + in-pulse, in-pulse rate, theta 5",control,987,513,1124,524,513,71600,204,275.22593333333333
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate",0-15 ms,7676,6613,7846,7475,6613,71600,16341,21.48
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate",15 ms-offset,55489,34521,34852,34616,34521,71600,6219,275.22593333333333
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate",control,987,672,1227,676,672,71600,222,275.22593333333333
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,7676,7220,9907,9007,7220,71600,18964,21.48
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,55489,46292,47899,46760,46292,71600,8533,275.22593333333333
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",control,987,672,1227,676,672,71600,222,275.22593333333333
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,7676,6965,8862,8276,6965,71600,17702,21.48
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,55489,41006,41739,41233,41006,71600,7451,275.22593333333333
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",control,987,672,1227,676,672,71600,222,275.22593333333333
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,7676,7368,11119,9720,7368,71600,20352,21.48
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,55489,50198,53637,51043,50198,71600,9457,275.22593333333333
+7,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",control,987,672,1227,676,672,71600,222,275.22593333333333
 7,TT11,shrunk,peel,0-15 ms,7676,5716,6281,5949,5716,71600,14153,21.48
 7,TT11,shrunk,peel,15 ms-offset,55489,24187,24409,24207,24187,71600,4348,275.22593333333333
 7,TT11,shrunk,peel,control,987,672,1227,676,672,71600,222,275.22593333333333
@@ -167,6 +251,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 7,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,7676,7410,11402,10010,7410,71600,20599,21.48
 7,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,55489,51022,54957,51988,51022,71600,9726,275.22593333333333
 7,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 5",control,987,672,1227,676,672,71600,222,275.22593333333333
+7,TT11,sized,"in-pulse noise fit, in-pulse rate",0-15 ms,7676,6547,7947,7559,6547,71600,16208,21.48
+7,TT11,sized,"in-pulse noise fit, in-pulse rate",15 ms-offset,55489,32156,32660,32429,32156,71600,5852,275.22593333333333
+7,TT11,sized,"in-pulse noise fit, in-pulse rate",control,987,644,1202,651,644,71600,216,275.22593333333333
+7,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,7676,7125,9998,9080,7125,71600,18790,21.48
+7,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,55489,42439,44554,43415,42439,71600,7874,275.22593333333333
+7,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 10",control,987,644,1202,651,644,71600,216,275.22593333333333
+7,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,7676,6877,8905,8323,6877,71600,17504,21.48
+7,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,55489,37511,38572,38058,37511,71600,6799,275.22593333333333
+7,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 15",control,987,644,1202,651,644,71600,216,275.22593333333333
+7,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,7676,7301,11213,9815,7301,71600,20147,21.48
+7,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,55489,46562,50722,48166,46562,71600,8876,275.22593333333333
+7,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 5",control,987,644,1202,651,644,71600,216,275.22593333333333
 7,TT11,sized,peel,0-15 ms,7676,5693,6351,6001,5693,71600,14153,21.48
 7,TT11,sized,peel,15 ms-offset,55489,23882,24126,23921,23882,71600,4244,275.22593333333333
 7,TT11,sized,peel,control,987,644,1202,651,644,71600,216,275.22593333333333
@@ -191,6 +287,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 7,TT11,sized,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,7676,7342,11468,10086,7342,71600,20439,21.48
 7,TT11,sized,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,55489,47743,52416,49484,47743,71600,9160,275.22593333333333
 7,TT11,sized,"peel + in-pulse, in-pulse rate, theta 5",control,987,644,1202,651,644,71600,216,275.22593333333333
+7,TT9,none,"in-pulse noise fit, in-pulse rate",0-15 ms,0,0,149,0,0,71600,328,21.48
+7,TT9,none,"in-pulse noise fit, in-pulse rate",15 ms-offset,0,0,32,0,0,71600,10,275.22593333333333
+7,TT9,none,"in-pulse noise fit, in-pulse rate",control,0,0,55,0,0,71600,11,275.22593333333333
+7,TT9,none,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,0,0,388,0,0,71600,834,21.48
+7,TT9,none,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,0,0,237,0,0,71600,32,275.22593333333333
+7,TT9,none,"in-pulse noise fit, in-pulse rate, theta 10",control,0,0,55,0,0,71600,11,275.22593333333333
+7,TT9,none,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,0,0,233,0,0,71600,510,21.48
+7,TT9,none,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,0,0,91,0,0,71600,14,275.22593333333333
+7,TT9,none,"in-pulse noise fit, in-pulse rate, theta 15",control,0,0,55,0,0,71600,11,275.22593333333333
+7,TT9,none,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,0,0,672,0,0,71600,1424,21.48
+7,TT9,none,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,0,0,579,0,0,71600,105,275.22593333333333
+7,TT9,none,"in-pulse noise fit, in-pulse rate, theta 5",control,0,0,55,0,0,71600,11,275.22593333333333
 7,TT9,none,peel,0-15 ms,0,0,97,0,0,71600,205,21.48
 7,TT9,none,peel,15 ms-offset,0,0,5,0,0,71600,1,275.22593333333333
 7,TT9,none,peel,control,0,0,55,0,0,71600,11,275.22593333333333
@@ -215,6 +323,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 7,TT9,none,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,0,0,611,0,0,71600,1284,21.48
 7,TT9,none,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,0,0,477,0,0,71600,88,275.22593333333333
 7,TT9,none,"peel + in-pulse, in-pulse rate, theta 5",control,0,0,55,0,0,71600,11,275.22593333333333
+7,TT9,real,"in-pulse noise fit, in-pulse rate",0-15 ms,7676,7297,10678,8161,7297,71600,22386,21.48
+7,TT9,real,"in-pulse noise fit, in-pulse rate",15 ms-offset,55489,47778,50745,48316,47778,71600,8939,275.22593333333333
+7,TT9,real,"in-pulse noise fit, in-pulse rate",control,987,738,908,773,738,71600,165,275.22593333333333
+7,TT9,real,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,7676,7482,12572,8906,7482,71600,25047,21.48
+7,TT9,real,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,55489,51889,60171,53288,51889,71600,10492,275.22593333333333
+7,TT9,real,"in-pulse noise fit, in-pulse rate, theta 10",control,987,738,908,773,738,71600,165,275.22593333333333
+7,TT9,real,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,7676,7401,11429,8499,7401,71600,23440,21.48
+7,TT9,real,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,55489,50098,55048,50942,50098,71600,9680,275.22593333333333
+7,TT9,real,"in-pulse noise fit, in-pulse rate, theta 15",control,987,738,908,773,738,71600,165,275.22593333333333
+7,TT9,real,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,7676,7553,13991,9414,7553,71600,26821,21.48
+7,TT9,real,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,55489,53171,66433,55460,53171,71600,11452,275.22593333333333
+7,TT9,real,"in-pulse noise fit, in-pulse rate, theta 5",control,987,738,908,773,738,71600,165,275.22593333333333
 7,TT9,real,peel,0-15 ms,7676,6342,8344,6829,6342,71600,18158,21.48
 7,TT9,real,peel,15 ms-offset,55489,34318,35256,34490,34318,71600,6223,275.22593333333333
 7,TT9,real,peel,control,987,738,908,773,738,71600,165,275.22593333333333
@@ -239,6 +359,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 7,TT9,real,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,7676,7534,13710,9308,7534,71600,26436,21.48
 7,TT9,real,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,55489,52966,65215,55102,52966,71600,11292,275.22593333333333
 7,TT9,real,"peel + in-pulse, in-pulse rate, theta 5",control,987,738,908,773,738,71600,165,275.22593333333333
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate",0-15 ms,7676,7481,9901,9363,7481,71600,18875,21.48
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate",15 ms-offset,55489,51892,52272,52181,51892,71600,9318,275.22593333333333
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate",control,987,815,878,821,815,71600,167,275.22593333333333
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,7676,7575,11159,10296,7575,71600,19949,21.48
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,55489,54225,55322,54928,54225,71600,9741,275.22593333333333
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",control,987,815,878,821,815,71600,167,275.22593333333333
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,7676,7533,10468,9796,7533,71600,19346,21.48
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,55489,53312,53953,53765,53312,71600,9565,275.22593333333333
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",control,987,815,878,821,815,71600,167,275.22593333333333
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,7676,7597,11996,10807,7597,71600,20694,21.48
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,55489,54801,56659,55825,54801,71600,9933,275.22593333333333
+7,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",control,987,815,878,821,815,71600,167,275.22593333333333
 7,TT9,shrunk,peel,0-15 ms,7676,7067,7859,7549,7067,71600,17276,21.48
 7,TT9,shrunk,peel,15 ms-offset,55489,39676,39711,39693,39676,71600,7091,275.22593333333333
 7,TT9,shrunk,peel,control,987,815,878,821,815,71600,167,275.22593333333333
@@ -263,6 +395,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 7,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,7676,7593,11809,10695,7593,71600,20550,21.48
 7,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,55489,54649,56314,55617,54649,71600,9891,275.22593333333333
 7,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 5",control,987,815,878,821,815,71600,167,275.22593333333333
+7,TT9,sized,"in-pulse noise fit, in-pulse rate",0-15 ms,7676,7378,9978,9422,7378,71600,18689,21.48
+7,TT9,sized,"in-pulse noise fit, in-pulse rate",15 ms-offset,55489,47346,48205,48110,47346,71600,8524,275.22593333333333
+7,TT9,sized,"in-pulse noise fit, in-pulse rate",control,987,787,853,796,787,71600,161,275.22593333333333
+7,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,7676,7502,11245,10365,7502,71600,19802,21.48
+7,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,55489,51316,53240,52836,51316,71600,9270,275.22593333333333
+7,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 10",control,987,787,853,796,787,71600,161,275.22593333333333
+7,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,7676,7451,10556,9859,7451,71600,19205,21.48
+7,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,55489,49565,50856,50663,49565,71600,8927,275.22593333333333
+7,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 15",control,987,787,853,796,787,71600,161,275.22593333333333
+7,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,7676,7555,12122,10899,7555,71600,20643,21.48
+7,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,55489,52665,55534,54685,52665,71600,9590,275.22593333333333
+7,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 5",control,987,787,853,796,787,71600,161,275.22593333333333
 7,TT9,sized,peel,0-15 ms,7676,6953,7872,7546,6953,71600,17037,21.48
 7,TT9,sized,peel,15 ms-offset,55489,35788,35869,35853,35788,71600,6438,275.22593333333333
 7,TT9,sized,peel,control,987,787,853,796,787,71600,161,275.22593333333333
@@ -287,6 +431,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 7,TT9,sized,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,7676,7544,11941,10801,7544,71600,20452,21.48
 7,TT9,sized,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,55489,52282,54928,54221,52282,71600,9503,275.22593333333333
 7,TT9,sized,"peel + in-pulse, in-pulse rate, theta 5",control,987,787,853,796,787,71600,161,275.22593333333333
+7,native,native,"in-pulse noise fit, in-pulse rate",0-15 ms,7424,6553,8690,7014,6553,68600,18909,20.580000000000002
+7,native,native,"in-pulse noise fit, in-pulse rate",15 ms-offset,53603,27285,28317,27290,27285,68600,5062,263.70073333333335
+7,native,native,"in-pulse noise fit, in-pulse rate",control,923,613,915,631,613,68600,175,263.70073333333335
+7,native,native,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,7424,7216,10748,8127,7216,68600,22293,20.580000000000002
+7,native,native,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,53603,44700,50515,44778,44700,68600,9003,263.70073333333335
+7,native,native,"in-pulse noise fit, in-pulse rate, theta 10",control,923,613,915,631,613,68600,175,263.70073333333335
+7,native,native,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,7424,7007,9743,7640,7007,68600,20830,20.580000000000002
+7,native,native,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,53603,36511,39018,36533,36511,68600,7012,263.70073333333335
+7,native,native,"in-pulse noise fit, in-pulse rate, theta 15",control,923,613,915,631,613,68600,175,263.70073333333335
+7,native,native,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,7424,7315,11966,8646,7315,68600,23697,20.580000000000002
+7,native,native,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,53603,50061,61247,50280,50061,68600,10953,263.70073333333335
+7,native,native,"in-pulse noise fit, in-pulse rate, theta 5",control,923,613,915,631,613,68600,175,263.70073333333335
 7,native,native,peel,0-15 ms,7676,6232,8277,6785,6232,71600,17710,21.48
 7,native,native,peel,15 ms-offset,55489,28328,29416,28357,28328,71600,5266,275.22593333333333
 7,native,native,peel,control,987,642,958,661,642,71600,179,275.22593333333333
@@ -311,6 +467,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 7,native,native,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,7676,7617,13463,9262,7617,71600,26007,21.48
 7,native,native,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,55489,54410,72429,54889,54410,71600,12915,275.22593333333333
 7,native,native,"peel + in-pulse, in-pulse rate, theta 5",control,987,642,958,661,642,71600,179,275.22593333333333
+16,TT11,none,"in-pulse noise fit, in-pulse rate",0-15 ms,0,0,119,0,0,71600,281,21.48
+16,TT11,none,"in-pulse noise fit, in-pulse rate",15 ms-offset,0,0,36,0,0,71600,6,275.22593333333333
+16,TT11,none,"in-pulse noise fit, in-pulse rate",control,0,0,138,0,0,71600,10,275.22593333333333
+16,TT11,none,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,0,0,465,0,0,71600,1096,21.48
+16,TT11,none,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,0,0,455,0,0,71600,86,275.22593333333333
+16,TT11,none,"in-pulse noise fit, in-pulse rate, theta 10",control,0,0,138,0,0,71600,10,275.22593333333333
+16,TT11,none,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,0,0,236,0,0,71600,532,21.48
+16,TT11,none,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,0,0,125,0,0,71600,26,275.22593333333333
+16,TT11,none,"in-pulse noise fit, in-pulse rate, theta 15",control,0,0,138,0,0,71600,10,275.22593333333333
+16,TT11,none,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,0,0,929,0,0,71600,2150,21.48
+16,TT11,none,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,0,0,1392,0,0,71600,261,275.22593333333333
+16,TT11,none,"in-pulse noise fit, in-pulse rate, theta 5",control,0,0,138,0,0,71600,10,275.22593333333333
 16,TT11,none,peel,0-15 ms,0,0,61,0,0,71600,145,21.48
 16,TT11,none,peel,15 ms-offset,0,0,46,0,0,71600,12,275.22593333333333
 16,TT11,none,peel,control,0,0,138,0,0,71600,10,275.22593333333333
@@ -335,6 +503,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 16,TT11,none,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,0,0,838,0,0,71600,1959,21.48
 16,TT11,none,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,0,0,1540,0,0,71600,282,275.22593333333333
 16,TT11,none,"peel + in-pulse, in-pulse rate, theta 5",control,0,0,138,0,0,71600,10,275.22593333333333
+16,TT11,real,"in-pulse noise fit, in-pulse rate",0-15 ms,1712,678,813,686,678,71600,1836,21.48
+16,TT11,real,"in-pulse noise fit, in-pulse rate",15 ms-offset,7765,1515,1569,1516,1515,71600,310,275.22593333333333
+16,TT11,real,"in-pulse noise fit, in-pulse rate",control,5657,4107,4570,4224,4107,71600,763,275.22593333333333
+16,TT11,real,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,1712,1023,1547,1068,1023,71600,3436,21.48
+16,TT11,real,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,7765,3597,4152,3609,3597,71600,781,275.22593333333333
+16,TT11,real,"in-pulse noise fit, in-pulse rate, theta 10",control,5657,4107,4570,4224,4107,71600,763,275.22593333333333
+16,TT11,real,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,1712,830,1076,846,830,71600,2418,21.48
+16,TT11,real,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,7765,2415,2588,2417,2415,71600,505,275.22593333333333
+16,TT11,real,"in-pulse noise fit, in-pulse rate, theta 15",control,5657,4107,4570,4224,4107,71600,763,275.22593333333333
+16,TT11,real,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,1712,1250,2369,1361,1250,71600,5101,21.48
+16,TT11,real,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,7765,4811,6458,4872,4811,71600,1208,275.22593333333333
+16,TT11,real,"in-pulse noise fit, in-pulse rate, theta 5",control,5657,4107,4570,4224,4107,71600,763,275.22593333333333
 16,TT11,real,peel,0-15 ms,1712,564,641,568,564,71600,1477,21.48
 16,TT11,real,peel,15 ms-offset,7765,1168,1228,1170,1168,71600,250,275.22593333333333
 16,TT11,real,peel,control,5657,4107,4570,4224,4107,71600,763,275.22593333333333
@@ -359,6 +539,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 16,TT11,real,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,1712,1257,2187,1351,1257,71600,4721,21.48
 16,TT11,real,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,7765,5242,7058,5304,5242,71600,1312,275.22593333333333
 16,TT11,real,"peel + in-pulse, in-pulse rate, theta 5",control,5657,4107,4570,4224,4107,71600,763,275.22593333333333
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate",0-15 ms,1712,580,638,584,580,71600,1470,21.48
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate",15 ms-offset,7765,1299,1335,1299,1299,71600,269,275.22593333333333
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate",control,5657,4566,4750,4614,4566,71600,809,275.22593333333333
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,1712,937,1290,962,937,71600,2935,21.48
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,7765,3467,3889,3467,3467,71600,721,275.22593333333333
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",control,5657,4566,4750,4614,4566,71600,809,275.22593333333333
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,1712,740,886,745,740,71600,2004,21.48
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,7765,2224,2351,2224,2224,71600,457,275.22593333333333
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",control,5657,4566,4750,4614,4566,71600,809,275.22593333333333
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,1712,1161,1941,1236,1161,71600,4300,21.48
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,7765,4742,6058,4757,4742,71600,1131,275.22593333333333
+16,TT11,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",control,5657,4566,4750,4614,4566,71600,809,275.22593333333333
 16,TT11,shrunk,peel,0-15 ms,1712,462,481,462,462,71600,1098,21.48
 16,TT11,shrunk,peel,15 ms-offset,7765,1113,1148,1113,1113,71600,227,275.22593333333333
 16,TT11,shrunk,peel,control,5657,4566,4750,4614,4566,71600,809,275.22593333333333
@@ -383,6 +575,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 16,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,1712,1236,1904,1299,1236,71600,4258,21.48
 16,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,7765,5385,6812,5397,5385,71600,1274,275.22593333333333
 16,TT11,shrunk,"peel + in-pulse, in-pulse rate, theta 5",control,5657,4566,4750,4614,4566,71600,809,275.22593333333333
+16,TT11,sized,"in-pulse noise fit, in-pulse rate",0-15 ms,1712,684,745,691,684,71600,1680,21.48
+16,TT11,sized,"in-pulse noise fit, in-pulse rate",15 ms-offset,7765,1407,1441,1407,1407,71600,295,275.22593333333333
+16,TT11,sized,"in-pulse noise fit, in-pulse rate",control,5657,4417,4616,4481,4417,71600,790,275.22593333333333
+16,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,1712,1022,1395,1071,1022,71600,3084,21.48
+16,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,7765,3332,3758,3335,3332,71600,701,275.22593333333333
+16,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 10",control,5657,4417,4616,4481,4417,71600,790,275.22593333333333
+16,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,1712,826,979,841,826,71600,2200,21.48
+16,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,7765,2214,2339,2214,2214,71600,456,275.22593333333333
+16,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 15",control,5657,4417,4616,4481,4417,71600,790,275.22593333333333
+16,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,1712,1214,2045,1343,1214,71600,4436,21.48
+16,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,7765,4464,5795,4494,4464,71600,1066,275.22593333333333
+16,TT11,sized,"in-pulse noise fit, in-pulse rate, theta 5",control,5657,4417,4616,4481,4417,71600,790,275.22593333333333
 16,TT11,sized,peel,0-15 ms,1712,564,584,566,564,71600,1325,21.48
 16,TT11,sized,peel,15 ms-offset,7765,1160,1195,1161,1160,71600,244,275.22593333333333
 16,TT11,sized,peel,control,5657,4417,4616,4481,4417,71600,790,275.22593333333333
@@ -407,6 +611,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 16,TT11,sized,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,1712,1269,1996,1395,1269,71600,4330,21.48
 16,TT11,sized,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,7765,5023,6481,5057,5023,71600,1195,275.22593333333333
 16,TT11,sized,"peel + in-pulse, in-pulse rate, theta 5",control,5657,4417,4616,4481,4417,71600,790,275.22593333333333
+16,TT4,none,"in-pulse noise fit, in-pulse rate",0-15 ms,0,0,519,0,0,68600,1109,20.580000000000002
+16,TT4,none,"in-pulse noise fit, in-pulse rate",15 ms-offset,0,0,90,0,0,68600,16,263.70073333333335
+16,TT4,none,"in-pulse noise fit, in-pulse rate",control,0,0,176,0,0,68600,42,263.70073333333335
+16,TT4,none,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,0,0,661,0,0,68600,1371,20.580000000000002
+16,TT4,none,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,0,0,284,0,0,68600,61,263.70073333333335
+16,TT4,none,"in-pulse noise fit, in-pulse rate, theta 10",control,0,0,176,0,0,68600,42,263.70073333333335
+16,TT4,none,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,0,0,505,0,0,68600,1077,20.580000000000002
+16,TT4,none,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,0,0,124,0,0,68600,29,263.70073333333335
+16,TT4,none,"in-pulse noise fit, in-pulse rate, theta 15",control,0,0,176,0,0,68600,42,263.70073333333335
+16,TT4,none,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,0,0,1070,0,0,68600,2156,20.580000000000002
+16,TT4,none,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,0,0,617,0,0,68600,112,263.70073333333335
+16,TT4,none,"in-pulse noise fit, in-pulse rate, theta 5",control,0,0,176,0,0,68600,42,263.70073333333335
 16,TT4,none,peel,0-15 ms,0,0,720,0,0,71600,1545,21.48
 16,TT4,none,peel,15 ms-offset,0,0,688,0,0,71600,122,275.22593333333333
 16,TT4,none,peel,control,0,0,184,0,0,71600,44,275.22593333333333
@@ -431,6 +647,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 16,TT4,none,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,0,0,1901,0,0,71600,3840,21.48
 16,TT4,none,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,0,0,1835,0,0,71600,355,275.22593333333333
 16,TT4,none,"peel + in-pulse, in-pulse rate, theta 5",control,0,0,184,0,0,71600,44,275.22593333333333
+16,TT4,real,"in-pulse noise fit, in-pulse rate",0-15 ms,1700,386,915,426,386,68600,2010,20.580000000000002
+16,TT4,real,"in-pulse noise fit, in-pulse rate",15 ms-offset,7756,734,886,735,734,68600,155,263.70073333333335
+16,TT4,real,"in-pulse noise fit, in-pulse rate",control,5431,4270,4840,4402,4270,68600,849,263.70073333333335
+16,TT4,real,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,1700,591,1360,655,591,68600,2873,20.580000000000002
+16,TT4,real,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,7756,1725,2129,1734,1725,68600,382,263.70073333333335
+16,TT4,real,"in-pulse noise fit, in-pulse rate, theta 10",control,5431,4270,4840,4402,4270,68600,849,263.70073333333335
+16,TT4,real,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,1700,462,993,507,462,68600,2149,20.580000000000002
+16,TT4,real,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,7756,1027,1228,1029,1027,68600,220,263.70073333333335
+16,TT4,real,"in-pulse noise fit, in-pulse rate, theta 15",control,5431,4270,4840,4402,4270,68600,849,263.70073333333335
+16,TT4,real,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,1700,804,2010,911,804,68600,4109,20.580000000000002
+16,TT4,real,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,7756,2919,3815,2967,2919,68600,657,263.70073333333335
+16,TT4,real,"in-pulse noise fit, in-pulse rate, theta 5",control,5431,4270,4840,4402,4270,68600,849,263.70073333333335
 16,TT4,real,peel,0-15 ms,1712,550,1265,596,550,71600,2733,21.48
 16,TT4,real,peel,15 ms-offset,7765,1356,2159,1358,1356,71600,399,275.22593333333333
 16,TT4,real,peel,control,5657,4438,5031,4575,4438,71600,879,275.22593333333333
@@ -455,6 +683,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 16,TT4,real,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,1712,1030,3025,1196,1030,71600,6133,21.48
 16,TT4,real,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,7765,4763,7028,4851,4763,71600,1245,275.22593333333333
 16,TT4,real,"peel + in-pulse, in-pulse rate, theta 5",control,5657,4438,5031,4575,4438,71600,879,275.22593333333333
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate",0-15 ms,1700,213,654,239,213,68600,1460,20.580000000000002
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate",15 ms-offset,7756,345,434,346,345,68600,73,263.70073333333335
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate",control,5431,4453,4662,4498,4453,68600,841,263.70073333333335
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,1700,435,1007,479,435,68600,2152,20.580000000000002
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,7756,1259,1544,1260,1259,68600,276,263.70073333333335
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",control,5431,4453,4662,4498,4453,68600,841,263.70073333333335
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,1700,282,711,312,282,68600,1571,20.580000000000002
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,7756,574,692,575,574,68600,135,263.70073333333335
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",control,5431,4453,4662,4498,4453,68600,841,263.70073333333335
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,1700,640,1584,718,640,68600,3289,20.580000000000002
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,7756,2493,3099,2501,2493,68600,548,263.70073333333335
+16,TT4,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",control,5431,4453,4662,4498,4453,68600,841,263.70073333333335
 16,TT4,shrunk,peel,0-15 ms,1712,406,1005,447,406,71600,2176,21.48
 16,TT4,shrunk,peel,15 ms-offset,7765,1108,1787,1110,1108,71600,327,275.22593333333333
 16,TT4,shrunk,peel,control,5657,4628,4845,4675,4628,71600,869,275.22593333333333
@@ -479,6 +719,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 16,TT4,shrunk,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,1712,947,2633,1067,947,71600,5396,21.48
 16,TT4,shrunk,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,7765,4845,6612,4878,4845,71600,1200,275.22593333333333
 16,TT4,shrunk,"peel + in-pulse, in-pulse rate, theta 5",control,5657,4628,4845,4675,4628,71600,869,275.22593333333333
+16,TT4,sized,"in-pulse noise fit, in-pulse rate",0-15 ms,1700,292,734,322,292,68600,1627,20.580000000000002
+16,TT4,sized,"in-pulse noise fit, in-pulse rate",15 ms-offset,7756,405,494,406,405,68600,88,263.70073333333335
+16,TT4,sized,"in-pulse noise fit, in-pulse rate",control,5431,4311,4535,4372,4311,68600,813,263.70073333333335
+16,TT4,sized,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,1700,545,1125,604,545,68600,2426,20.580000000000002
+16,TT4,sized,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,7756,1307,1589,1309,1307,68600,284,263.70073333333335
+16,TT4,sized,"in-pulse noise fit, in-pulse rate, theta 10",control,5431,4311,4535,4372,4311,68600,813,263.70073333333335
+16,TT4,sized,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,1700,385,813,420,385,68600,1778,20.580000000000002
+16,TT4,sized,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,7756,674,793,675,674,68600,139,263.70073333333335
+16,TT4,sized,"in-pulse noise fit, in-pulse rate, theta 15",control,5431,4311,4535,4372,4311,68600,813,263.70073333333335
+16,TT4,sized,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,1700,737,1706,841,737,68600,3483,20.580000000000002
+16,TT4,sized,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,7756,2455,3066,2467,2455,68600,551,263.70073333333335
+16,TT4,sized,"in-pulse noise fit, in-pulse rate, theta 5",control,5431,4311,4535,4372,4311,68600,813,263.70073333333335
 16,TT4,sized,peel,0-15 ms,1712,507,1125,552,507,71600,2388,21.48
 16,TT4,sized,peel,15 ms-offset,7765,1183,1864,1184,1183,71600,332,275.22593333333333
 16,TT4,sized,peel,control,5657,4479,4712,4543,4479,71600,840,275.22593333333333
@@ -503,6 +755,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 16,TT4,sized,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,1712,1016,2755,1170,1016,71600,5575,21.48
 16,TT4,sized,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,7765,4581,6344,4621,4581,71600,1152,275.22593333333333
 16,TT4,sized,"peel + in-pulse, in-pulse rate, theta 5",control,5657,4479,4712,4543,4479,71600,840,275.22593333333333
+16,TT9,none,"in-pulse noise fit, in-pulse rate",0-15 ms,0,0,112,0,0,71600,243,21.48
+16,TT9,none,"in-pulse noise fit, in-pulse rate",15 ms-offset,0,0,19,0,0,71600,3,275.22593333333333
+16,TT9,none,"in-pulse noise fit, in-pulse rate",control,0,0,7,0,0,71600,1,275.22593333333333
+16,TT9,none,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,0,0,285,0,0,71600,612,21.48
+16,TT9,none,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,0,0,177,0,0,71600,37,275.22593333333333
+16,TT9,none,"in-pulse noise fit, in-pulse rate, theta 10",control,0,0,7,0,0,71600,1,275.22593333333333
+16,TT9,none,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,0,0,162,0,0,71600,353,21.48
+16,TT9,none,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,0,0,55,0,0,71600,12,275.22593333333333
+16,TT9,none,"in-pulse noise fit, in-pulse rate, theta 15",control,0,0,7,0,0,71600,1,275.22593333333333
+16,TT9,none,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,0,0,529,0,0,71600,1166,21.48
+16,TT9,none,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,0,0,506,0,0,71600,97,275.22593333333333
+16,TT9,none,"in-pulse noise fit, in-pulse rate, theta 5",control,0,0,7,0,0,71600,1,275.22593333333333
 16,TT9,none,peel,0-15 ms,0,0,77,0,0,71600,169,21.48
 16,TT9,none,peel,15 ms-offset,0,0,7,0,0,71600,0,275.22593333333333
 16,TT9,none,peel,control,0,0,7,0,0,71600,1,275.22593333333333
@@ -527,6 +791,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 16,TT9,none,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,0,0,502,0,0,71600,1124,21.48
 16,TT9,none,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,0,0,449,0,0,71600,85,275.22593333333333
 16,TT9,none,"peel + in-pulse, in-pulse rate, theta 5",control,0,0,7,0,0,71600,1,275.22593333333333
+16,TT9,real,"in-pulse noise fit, in-pulse rate",0-15 ms,1712,1224,1513,1252,1224,71600,3371,21.48
+16,TT9,real,"in-pulse noise fit, in-pulse rate",15 ms-offset,7765,4822,4899,4822,4822,71600,880,275.22593333333333
+16,TT9,real,"in-pulse noise fit, in-pulse rate",control,5657,5082,5653,5222,5082,71600,979,275.22593333333333
+16,TT9,real,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,1712,1412,2052,1479,1412,71600,4389,21.48
+16,TT9,real,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,7765,6242,6662,6270,6242,71600,1227,275.22593333333333
+16,TT9,real,"in-pulse noise fit, in-pulse rate, theta 10",control,5657,5082,5653,5222,5082,71600,979,275.22593333333333
+16,TT9,real,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,1712,1312,1715,1353,1312,71600,3766,21.48
+16,TT9,real,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,7765,5579,5745,5588,5579,71600,1051,275.22593333333333
+16,TT9,real,"in-pulse noise fit, in-pulse rate, theta 15",control,5657,5082,5653,5222,5082,71600,979,275.22593333333333
+16,TT9,real,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,1712,1496,2576,1613,1496,71600,5412,21.48
+16,TT9,real,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,7765,6762,7801,6832,6762,71600,1408,275.22593333333333
+16,TT9,real,"in-pulse noise fit, in-pulse rate, theta 5",control,5657,5082,5653,5222,5082,71600,979,275.22593333333333
 16,TT9,real,peel,0-15 ms,1712,953,1151,967,953,71600,2542,21.48
 16,TT9,real,peel,15 ms-offset,7765,2713,2739,2713,2713,71600,484,275.22593333333333
 16,TT9,real,peel,control,5657,5082,5653,5222,5082,71600,979,275.22593333333333
@@ -551,6 +827,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 16,TT9,real,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,1712,1485,2513,1599,1485,71600,5301,21.48
 16,TT9,real,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,7765,6709,7634,6767,6709,71600,1384,275.22593333333333
 16,TT9,real,"peel + in-pulse, in-pulse rate, theta 5",control,5657,5082,5653,5222,5082,71600,979,275.22593333333333
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate",0-15 ms,1712,1178,1262,1184,1178,71600,2859,21.48
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate",15 ms-offset,7765,5124,5144,5124,5124,71600,936,275.22593333333333
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate",control,5657,5245,5288,5281,5245,71600,934,275.22593333333333
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,1712,1393,1635,1410,1393,71600,3643,21.48
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,7765,6587,6755,6587,6587,71600,1241,275.22593333333333
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 10",control,5657,5245,5288,5281,5245,71600,934,275.22593333333333
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,1712,1284,1420,1292,1284,71600,3203,21.48
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,7765,5904,5957,5904,5904,71600,1098,275.22593333333333
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 15",control,5657,5245,5288,5281,5245,71600,934,275.22593333333333
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,1712,1491,1956,1521,1491,71600,4350,21.48
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,7765,7058,7544,7060,7058,71600,1381,275.22593333333333
+16,TT9,shrunk,"in-pulse noise fit, in-pulse rate, theta 5",control,5657,5245,5288,5281,5245,71600,934,275.22593333333333
 16,TT9,shrunk,peel,0-15 ms,1712,842,905,847,842,71600,2016,21.48
 16,TT9,shrunk,peel,15 ms-offset,7765,2643,2649,2643,2643,71600,484,275.22593333333333
 16,TT9,shrunk,peel,control,5657,5245,5288,5281,5245,71600,934,275.22593333333333
@@ -575,6 +863,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 16,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,1712,1488,1940,1519,1488,71600,4328,21.48
 16,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,7765,7025,7459,7028,7025,71600,1361,275.22593333333333
 16,TT9,shrunk,"peel + in-pulse, in-pulse rate, theta 5",control,5657,5245,5288,5281,5245,71600,934,275.22593333333333
+16,TT9,sized,"in-pulse noise fit, in-pulse rate",0-15 ms,1712,1205,1298,1221,1205,71600,2901,21.48
+16,TT9,sized,"in-pulse noise fit, in-pulse rate",15 ms-offset,7765,4635,4656,4635,4635,71600,837,275.22593333333333
+16,TT9,sized,"in-pulse noise fit, in-pulse rate",control,5657,5117,5178,5171,5117,71600,912,275.22593333333333
+16,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,1712,1396,1672,1446,1396,71600,3657,21.48
+16,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,7765,6028,6207,6035,6028,71600,1136,275.22593333333333
+16,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 10",control,5657,5117,5178,5171,5117,71600,912,275.22593333333333
+16,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,1712,1303,1452,1327,1303,71600,3238,21.48
+16,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,7765,5374,5428,5375,5374,71600,988,275.22593333333333
+16,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 15",control,5657,5117,5178,5171,5117,71600,912,275.22593333333333
+16,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,1712,1467,1979,1545,1467,71600,4307,21.48
+16,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,7765,6608,7118,6635,6608,71600,1304,275.22593333333333
+16,TT9,sized,"in-pulse noise fit, in-pulse rate, theta 5",control,5657,5117,5178,5171,5117,71600,912,275.22593333333333
 16,TT9,sized,peel,0-15 ms,1712,946,1009,953,946,71600,2246,21.48
 16,TT9,sized,peel,15 ms-offset,7765,2563,2569,2563,2563,71600,454,275.22593333333333
 16,TT9,sized,peel,control,5657,5117,5178,5171,5117,71600,912,275.22593333333333
@@ -599,6 +899,18 @@ donor,host,kind,variant,span,truth,found,donor_fits,donor_fits_near,donor_fits_m
 16,TT9,sized,"peel + in-pulse, in-pulse rate, theta 5",0-15 ms,1712,1463,1960,1541,1463,71600,4264,21.48
 16,TT9,sized,"peel + in-pulse, in-pulse rate, theta 5",15 ms-offset,7765,6578,7039,6611,6578,71600,1289,275.22593333333333
 16,TT9,sized,"peel + in-pulse, in-pulse rate, theta 5",control,5657,5117,5178,5171,5117,71600,912,275.22593333333333
+16,native,native,"in-pulse noise fit, in-pulse rate",0-15 ms,1619,652,745,657,652,65600,1650,19.68
+16,native,native,"in-pulse noise fit, in-pulse rate",15 ms-offset,7645,663,743,663,663,65600,127,252.1911
+16,native,native,"in-pulse noise fit, in-pulse rate",control,5318,4447,5224,4540,4447,65600,895,252.1911
+16,native,native,"in-pulse noise fit, in-pulse rate, theta 10",0-15 ms,1619,1125,1472,1134,1125,65600,3326,19.68
+16,native,native,"in-pulse noise fit, in-pulse rate, theta 10",15 ms-offset,7645,2952,3924,2952,2952,65600,739,252.1911
+16,native,native,"in-pulse noise fit, in-pulse rate, theta 10",control,5318,4447,5224,4540,4447,65600,895,252.1911
+16,native,native,"in-pulse noise fit, in-pulse rate, theta 15",0-15 ms,1619,901,1086,906,901,65600,2492,19.68
+16,native,native,"in-pulse noise fit, in-pulse rate, theta 15",15 ms-offset,7645,1490,1793,1490,1490,65600,318,252.1911
+16,native,native,"in-pulse noise fit, in-pulse rate, theta 15",control,5318,4447,5224,4540,4447,65600,895,252.1911
+16,native,native,"in-pulse noise fit, in-pulse rate, theta 5",0-15 ms,1619,1353,2038,1380,1353,65600,4637,19.68
+16,native,native,"in-pulse noise fit, in-pulse rate, theta 5",15 ms-offset,7645,4853,7515,4853,4853,65600,1383,252.1911
+16,native,native,"in-pulse noise fit, in-pulse rate, theta 5",control,5318,4447,5224,4540,4447,65600,895,252.1911
 16,native,native,peel,0-15 ms,1712,567,583,568,567,71600,1309,21.48
 16,native,native,peel,15 ms-offset,7765,484,488,484,484,71600,84,275.22593333333333
 16,native,native,peel,control,5657,4762,5624,4858,4762,71600,974,275.22593333333333
