@@ -29,7 +29,7 @@ def one(w):
         gi = np.flatnonzero(bank.group == g)
         T = bank.T[gi][:, :, :len(ch)].astype(np.float64) * mad[None, None, :]
         for method in ("yule-walker", "burg"):
-            ar, lev, _ = peelmatch.fit_noise(sub, ar_seconds=60.0, ar_method=method)
+            ar, lev, _ = peelmatch.fit_noise(sub, ar_seconds=60.0, ar_pieces=1, ar_method=method)
             sb = []
             for c in range(len(ch)):
                 _, h = signal.freqz([1.0], np.r_[1.0, -ar[c]], worN=freqs, fs=fs)

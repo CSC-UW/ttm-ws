@@ -5,7 +5,8 @@ For each pulse window of the carry (run main) and each tetrode holding a unit th
 4 or more windows: the bank the carry matched in that window (bankin_wNN, whitened), peel (peelmatch.PeelMatch, edge
 8, no confidence field) on the tetrode's whitened traces from 2 s before the window's first pulse (at a whole second
 of the window, so peel's 1 s chunks fall where a matching of the whole window puts them) to 2 s after its last, with
-the noise fit made on the whole window from 60 pieces of 1 s spread over it. Variants:
+the noise fit made on the whole window from 60 pieces of 1 s spread over it with ar_method="yule-walker" (peelmatch's
+default up to 0.4.0). Variants:
 - peel: the bank;
 - peel + in-pulse: the bank and, for each driven unit, its events' mean inside pulses from 15 ms after onset
   (pulse_shapes.py, unit_window_means.npz) over the other pulse windows, weighted by their event counts, as an extra
@@ -95,7 +96,7 @@ def check_block(run, inp, params, w, g, on, off, n_jobs):
     channels = np.flatnonzero(groups == g)
     tpl = group_templates(bank.templates(rec, NB), units, channels)
     sub = rec.frame_slice(a, b).select_channels(np.asarray(rec.channel_ids)[channels])
-    fit = peelmatch.fit_noise(sub, ar_pieces=60)
+    fit = peelmatch.fit_noise(sub, ar_pieces=60, ar_method="yule-walker")
     whole = peel(sub, tpl, fit, n_jobs=n_jobs)
     blk = peel(sub.frame_slice(s0 - a, s1 - a), tpl, fit)
     fw = whole["sample_index"].astype(np.int64) + a
@@ -128,7 +129,7 @@ def job(run, inp, params, w, g, driven, on, off, means, events, in_rates):
     tpl = group_templates(bank.templates(rec, NB), units, channels)
     ids = bank.ids[units]
     sub = rec.frame_slice(a, b).select_channels(np.asarray(rec.channel_ids)[channels])
-    fit = peelmatch.fit_noise(sub, ar_pieces=60)
+    fit = peelmatch.fit_noise(sub, ar_pieces=60, ar_method="yule-walker")
     blk = sub.frame_slice(s0 - a, s1 - a)
     post = int(POST_MS * 1e-3 * fs)
     dr = [u for u in driven if u in set(ids.tolist())]

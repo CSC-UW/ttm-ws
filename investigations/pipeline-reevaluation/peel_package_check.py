@@ -4,7 +4,8 @@ ttm.carry.match_window, and both against the fits each carry saved.
 For each window: the bank the carry matched (bankin_wNN.npz, with its noise), the same binary recording object and
 window slice as run_carry, and match_window run twice, with the run's method ("peel-e0" or "peel-e8", the design
 folder's peel_si through peel_matcher.py) and with peelmatch.PeelMatch at the same edge without the confidence
-field. The two spike arrays are compared field by field, and each against the saved fits (frame, unit and the
+field and with the design folder's noise fit (the first 60 s, ar_method="yule-walker", peelmatch's default up to
+0.4.0). The two spike arrays are compared field by field, and each against the saved fits (frame, unit and the
 matcher's amplitude a_matched, before the amplitude guard), sorted by frame and unit. The files behind both
 implementations are printed with their md5s, the design ones must equal the run's peel_src/md5.txt, and the
 package's must be other files. Needs PYTHONPATH with this folder, the design folder, its peel_speed/ and the
@@ -42,6 +43,8 @@ class PkgPeel(peelmatch.PeelMatch):
     def __init__(self, recording, templates, return_output=True, **kw):
         kw.setdefault("edge", self.edge)
         kw.setdefault("confidence", False)
+        kw.setdefault("ar_pieces", 1)
+        kw.setdefault("ar_method", "yule-walker")
         super().__init__(recording, templates, return_output=return_output, **kw)
 
 

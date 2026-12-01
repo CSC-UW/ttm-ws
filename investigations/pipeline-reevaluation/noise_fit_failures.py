@@ -45,7 +45,7 @@ def one(binary, whitening, drop, window_s, w):
             row = dict(binary=binary, whitening=whitening, window=w, tetrode=f"TT{g + 1}", method=method,
                        seconds=(b - a) / fs)
             try:
-                ar, lev, q = peelmatch.fit_noise(sub, ar_seconds=FIRST_S, ar_method=method)
+                ar, lev, q = peelmatch.fit_noise(sub, ar_seconds=FIRST_S, ar_pieces=1, ar_method=method)
                 row.update(failed=False, quiet=float(np.mean(q)),
                            max_root=float(max(np.abs(np.roots(np.r_[1.0, -x])).max() for x in ar)),
                            **{f"level{i + 1}": float(v) for i, v in enumerate(np.ravel(lev))})

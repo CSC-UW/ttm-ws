@@ -1,8 +1,8 @@
 """What the choice of peel's noise estimator changes for the matcher: template energies against noise levels.
 
 For each window with laser pulses and each of the given tetrodes, on the carry's whitened traces, the four noise fits
-of noise_fit_census.py (window and in-pulse, each with peelmatch's default estimator and with Burg's method), and
-under each fit:
+of noise_fit_census.py (window and in-pulse, each with "yule-walker", peelmatch's default up to 0.4.0, and with Burg's
+method), and under each fit:
 - the energy in peel's units (model.nu at the central shift) of each of the tetrode's bank templates for that window,
   scaled to trace units by each wire's MAD over the window fit's pieces, in total and wire by wire;
 - the noise spectrum each fit implies, level^2 / |1 - sum ar_k exp(-i w k)|^2, as its geometric mean over

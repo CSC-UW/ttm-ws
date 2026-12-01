@@ -3,8 +3,8 @@
 For each window with laser pulses and each of the given tetrodes, on the carry's whitened traces: the window fit
 (60 pieces of 1 s spread over the window, as peel_pulses.py and pulse_hybrid.py make it) and the in-pulse fit (one
 piece of 4,096 samples in each pulse from 15 ms after onset, spread_pieces, as pulse_hybrid.py makes it), each with
-peelmatch's default estimator ("yule-walker", which since 0.4.0 raises when its filter is unstable) and with Burg's
-method. One row per window, tetrode, fit and estimator: failed or not, the quiet share, the largest root of the
+peelmatch's "yule-walker" estimator (its default up to 0.4.0, which since 0.4.0 raises when its filter is unstable)
+and with Burg's method. One row per window, tetrode, fit and estimator: failed or not, the quiet share, the largest root of the
 whitening filters and each wire's noise level.
 ~/projects/ttm-ws/.venv/bin/python noise_fit_census.py RUN OUT.csv [--tetrodes 4 6 9 10 11] [--jobs 8]
 (PYTHONPATH must reach peelmatch 0.4.0 or later.)"""
