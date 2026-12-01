@@ -1,6 +1,6 @@
 ---
 title: The SD1 variants on the template hybrid
-updated: 2026-11-29
+updated: 2026-12-01
 ---
 
 # The SD1 variants on the template hybrid
@@ -58,7 +58,10 @@ up to 20 %.
 - Floors are replayed on a finished run's fits with
   `../hybrid/readmit_floors.py` (templates stay the run's).
 - `score_pulses.py` scores the laser pulses, which `score.py` leaves out
-  (below).
+  (below), and `compare_pulses.py` puts runs' pulse scores side by side.
+- `runs_burg.sh` carries the four runs with peel again with the noise fit
+  signed off for a peel carry, and `runs_spread_yw.sh` runs a control for
+  it (below).
 
 ## Runs
 
@@ -71,6 +74,8 @@ up to 20 %.
 | `t45_peel_cos0` | `t45_cx`'s bank | peel-e8 | none |
 | `t45s45_cx` | MountainSort5 4.5, seed floor 4.5 | circus-omp | 0.5 |
 | `t45s45_peel_cos0` | `t45s45_cx`'s bank | peel-e8 | none |
+| `peel_burg`, `peel_cos0_burg`, `t45_peel_cos0_burg`, `t45s45_peel_cos0_burg` | as without `_burg` | peelmatch 0.4.0, Burg's method on spread pieces | as without `_burg` |
+| `t45s45_peel_cos0_ywspread` | `t45s45_cx`'s bank | peelmatch 0.4.0, default estimator on spread pieces | none |
 
 `t45_peel_cos0` is the variant the SD1 hybrid favoured. The seed bank's
 snr floor is production's 5.0 in all but the last two.
@@ -199,6 +204,86 @@ production's bank and the same matcher:
   that the floor of 5.0 lost and three with under 400 spikes on TT3
   (`../hybrid/README.md`, "The seed floor at 4.5").
 
+### Peel's noise fit as signed off (`runs_burg.sh`)
+
+The four carries with peel above fitted each tetrode's noise on the first
+60 s of each window with peel's default estimator. On this hybrid that
+fit is badly off on TT8's wire 1 in windows 2 and 4 without failing
+(`../README.md`). `runs_burg.sh` carries the four again with the fit
+signed off for a peel carry on 2026-12-01: Burg's method on 60 pieces of
+1 s spread over each window (peelmatch 0.4.0, `peelpkg-burg` in
+`../peel_matcher.py`). Banks and other settings are the earlier runs',
+peelmatch's kernel is a byte copy of the one they used, and its matcher
+differs from theirs only in the noise fit. The three seeds' whitening
+files are the same (the whitening depends on the binary, not the seed),
+so all these runs share each window's noise fit and differ in their
+banks. `runs_spread_yw.sh` keeps the default estimator on the spread
+pieces (`t45s45_peel_cos0_ywspread`), to tell the pieces' part from the
+estimator's. Per unit and window in `results_burg.csv` and
+`results_burg_windows.csv`, pulses in `results_burg_pulses.csv`.
+
+Units whose found or false moves by 0.02 or more in any pair (`_b` is the
+run with Burg on spread pieces, `_yw` the control):
+
+| Unit | Tetrode | peel | peel_b | peel_cos0 | peel_cos0_b | t45_peel_cos0 | t45_peel_cos0_b | t45s45_peel_cos0 | t45s45_peel_cos0_yw | t45s45_peel_cos0_b |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GT4 | TT9 | 0.94/0.09 | 0.94/0.04 | 0.96/0.16 | 0.96/0.08 | 0.83/0.15 | 0.82/0.13 | 0.96/0.14 | 0.96/0.07 | 0.96/0.08 |
+| GT8 | TT14 | 0.93/0.00 | 0.93/0.00 | 0.94/0.01 | 0.94/0.01 | 0.56/0.28 | 0.57/0.26 | 0.95/0.01 | 0.94/0.01 | 0.94/0.01 |
+| GT12 | TT4 | 0.68/0.11 | 0.68/0.13 | 0.68/0.26 | 0.68/0.29 | 0.72/0.09 | 0.72/0.10 | 0.72/0.10 | 0.72/0.10 | 0.72/0.11 |
+| GT16 | TT10 | 0.87/0.00 | 0.87/0.00 | 0.97/0.03 | 0.97/0.03 | 0.03/1.81 | 0.04/1.90 | 0.97/0.01 | 0.97/0.01 | 0.97/0.01 |
+| GT17 | TT11 | 0.94/0.35 | 0.94/0.37 | 0.95/0.53 | 0.95/0.56 | 0.95/0.51 | 0.95/0.56 | 0.95/0.56 | 0.95/0.53 | 0.95/0.58 |
+| GT18 | TT12 | 0.49/0.00 | 0.54/0.00 | 0.59/0.00 | 0.65/0.00 | 0.58/0.00 | 0.64/0.00 | 0.58/0.00 | 0.58/0.00 | 0.65/0.00 |
+| GT20 | TT8 | 0.09/1.21 | 0.09/0.99 | 0.11/1.64 | 0.11/1.20 | 0.20/0.54 | 0.20/0.27 | 0.20/0.52 | 0.20/0.23 | 0.20/0.27 |
+| median, not similar | | 0.953/0.002 | 0.953/0.002 | 0.963/0.011 | 0.961/0.016 | 0.954/0.014 | 0.954/0.014 | 0.958/0.009 | 0.958/0.009 | 0.958/0.009 |
+| found >= 0.8, false <= 0.1 | | 12 | 12 | 12 | 13 | 11 | 11 | 13 | 14 | 14 |
+
+- With the default estimator, moving the fit from the first minute to
+  the spread pieces (`t45s45_peel_cos0` against `_yw`) lowers false on
+  three units, GT20 from 0.52 to 0.23, GT4 from 0.14 to 0.07 and GT17
+  from 0.56 to 0.53, and moves found by -0.004 to +0.008. GT20's false
+  falls most in windows 2 and 4 (0.49 to 0.17, 0.86 to 0.20), where the
+  first-minute fit put TT8's wire 1 at 0.56 and 0.58 of Burg's level,
+  and GT4's nearly all in window 1 (0.69 to 0.10), where it put TT9's
+  wire 1 at 0.66. Over the 12 windows the rank correlation between that
+  ratio, the smallest over a tetrode's wires, and the fall in false with
+  Burg is -0.64 to -0.73 for GT20 and -0.71 to -0.76 for GT4 in the four
+  pairs. GT20's false also falls in windows whose ratio is like the
+  others', which fits false fits in the bad windows having moved its
+  template (conjecture).
+- Burg's method on the same pieces (`_yw` against `_b`) then adds 0.076
+  of found to GT18 on TT12, in every window, with no false, and 0.06,
+  0.04 and 0.02 of false to GT17, GT20 and GT12; no other unit moves by
+  0.005 in found or 0.01 in false. On spread pieces Burg's spectrum is
+  still 2 to 9 % below the default's between 5 and 7 kHz on TT4 and TT12,
+  inside the filter's roll-off, and GT18's template has 1.07 to 1.12
+  times its energy under Burg in the four windows with pulses. On quiet
+  windows held out from the fit, Burg's filter leaves 1 to 15 % less
+  power than the default's on those two tetrodes, and its squared level
+  matches what it leaves (`../README.md`). The estimator, not the pieces,
+  gives GT18's gain.
+- Over the four pairs (each earlier run against its `_b`), GT20 loses
+  0.21 to 0.44 of false and GT4 0.02 to 0.08, GT18 gains 0.05 to 0.07 of
+  found, GT12 and GT17 gain 0.01 to 0.05 of false, and GT16, which
+  `t45_peel_cos0`'s bank never found, 0.09. No unit loses more than
+  0.008 of found, and burst tails move by -0.012 to +0.033. GT4 reaching
+  false 0.1 is the only change to the count, and `t45s45_peel_cos0` keeps
+  the most units at found 0.8 and false 0.1 (14, production 10).
+- In the pulses, found for the half-size spikes of GT6, GT13 and GT16
+  rises by 0.01 to 0.035 with Burg (GT16 in `t45_peel_cos0`, never
+  found, aside; in `t45s45_peel_cos0`, from
+  0.22/0.32/0.18 to 0.23/0.35/0.20), most of it from the pieces
+  (0.23/0.34/0.20 in `_yw`). The silent units' best units take more
+  spikes in pulses (mean 0.43 to 0.55, 0.63 to 0.83, 0.47 to 0.59 and
+  0.48 to 0.61 Hz; 0.55 in `_yw`), nearly all of it in the best units of
+  GT12 and GT17 (1.2 to 2.6 Hz and 0.5 to 0.9 Hz more), whose templates
+  are mixed with real units of TT4 and TT11; GT4's falls by 0.10 to 0.12
+  Hz. The real units' median in-pulse over outside rate rises from 0.05,
+  0.09, 0.12 and 0.12 to 0.09, 0.15, 0.15 and 0.17 (0.13 in `_yw`;
+  production 0.25). Which of the added in-pulse spikes are true cannot
+  be told here. On the pulse hybrid at the same theta, Burg found up to
+  0.04 more of the planted in-pulse spikes with up to 1.21 times the
+  false fits (`../README.md`).
+
 ### Floors replayed on `cx`
 
 Templates stay `cx`'s, so the floors' effect on the template updates is
@@ -315,6 +400,7 @@ Median found and false, over the donors that are not look-alike pairs
 - Here production is close to the best circus-omp variant and loses
   mostly the units whose size falls toward the floors. With the 4.5 seed
   at floor 4.5, peel and no shape floor, 13 units reach found 0.8 with
-  false 0.1 against production's 10, with median found 0.013 lower. On
+  false 0.1 (14 with peel's noise fit as signed off, above) against
+  production's 10, with median found 0.013 lower. On
   SD1's held-out donors the same variant found more than production at
   either floor (0.80 against 0.70) with less false.
