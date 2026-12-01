@@ -170,7 +170,8 @@ holds the questions, the order of work and the results so far.
   `results_noise_fit_energy_template_hybrid_*.csv`). Between 300 and
   3,000 Hz the spectra agree within 2 %, but between 5 and 7 kHz, inside
   the filter's roll-off, Burg's is 0.91 to 0.98 of the default's on TT4
-  and TT12 (median 0.95 and 0.94) and 0.96 to 1.00 on TT9. 13 of 96 and
+  and TT12 (median 0.95 and 0.94), 0.93 to 1.00 on TT8 and TT11 and
+  0.96 to 1.00 on TT9. 13 of 96 and
   18 of 108 template-windows have 1.03 to 1.32 times the energy under
   Burg: two large TT12 units (1.07 to 1.15, one of them GT18's template),
   a TT4 unit (1.11 to 1.32), a third TT12 unit in one bank, and another

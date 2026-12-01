@@ -504,17 +504,18 @@ Proposals, not yet signed off, apart from the three marked signed off.
   % for every template but one, and on the pulse hybrid found and false
   fits barely move (`noise_fit_energy.py`). On the 48 h template hybrid,
   also on spread pieces, Burg's spectrum is 2 to 9 % lower between 5 and 7
-  kHz on two tetrodes, and three large units there have 1.07 to 1.32 times
-  the energy under Burg; Burg's model fits held-out noise better on every
-  wire tested. On the first minute of a window, as the earlier carries
-  with peel fitted, the default can also fit a wire badly without failing:
-  on the template hybrid one template had up to 1.76 times its Burg energy
+  kHz on every wire of two tetrodes (up to 7 % on some wires of two
+  others), and three large units there have 1.07 to 1.32 times the energy
+  under Burg; Burg's model fits held-out noise better on every wire
+  tested. On the first minute of a window, as the earlier carries with
+  peel fitted, the default can also fit a wire badly without failing: on
+  the template hybrid one template had up to 1.76 times its Burg energy
   (`noise_fit_energy_runs.py`). Signed off 2026-12-01: a peel carry fits
   with Burg's method (`ar_method="burg"`, peelmatch 0.4.0), set in the
   carry's own call rather than taken from peelmatch's default, and its
   theta offset is chosen under that fit. The four carries with peel on the
   template hybrid were run again with it (`template_hybrid/README.md`).
-  The spread pieces alone, with the default estimator, take away most of
+  The spread pieces alone, with the default estimator, lower by about half
   the false fits that the bad first-minute fits gave two units (GT20's
   false 0.52 to 0.23, GT4's 0.14 to 0.07); Burg on the same pieces then
   finds 0.076 more of the unit whose template gains energy, with no false,
