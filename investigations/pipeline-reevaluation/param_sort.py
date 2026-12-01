@@ -66,7 +66,7 @@ def main(argv=None) -> None:
         import peel_matcher
 
         run_dir = experiment_from_args(a).sorting_dir(a.run, subdir="sortings_carry")
-        print(f"peel from {peel_matcher.DESIGN}: {peel_matcher.snapshot(run_dir)}", flush=True)
+        print(f"peel ({a.method}) from {peel_matcher.DESIGN}: {peel_matcher.snapshot(run_dir, a.method)}", flush=True)
         peel_matcher.register()
     sort.main(rest)
 
