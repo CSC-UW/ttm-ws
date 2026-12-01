@@ -82,6 +82,22 @@ holds the questions, the order of work and the results so far.
   tetrodes in the same pulses to measure peel's found and false fits
   there, and `pulse_background.py` compares the tetrodes' in-pulse
   backgrounds ("Laser pulses on TTM-003-48H" below).
+- `noise_fit_census.py` fits peel's noise model on every pulse window of a
+  carry, on the window (60 pieces of 1 s) and inside the pulses (one piece
+  of 4,096 samples per pulse from 15 ms after onset, about 8 s), with
+  peelmatch's default estimator and with Burg's method (`ar_method`,
+  peelmatch 0.4.0). On TTM-003-48H's `main` (24 windows; TT4, TT6, TT9,
+  TT10, TT11; `results_noise_fit_census_48h.csv`) the default fails, its
+  filter unstable, on 3 of 120 in-pulse fits (TT6 window 32 and TT4 window
+  84 with a wire's level near 0, TT6 window 52 with a level a third of the
+  window's) and on none of the 120 window fits; Burg fails on none of the
+  240, largest root 0.95. Over the 117 in-pulse fits that do not fail, a
+  wire's level under the default is 0.61 to 1.56 times its level in the
+  window fit (5 to 95 %: 0.74 to 1.25); under Burg 0.90 to 1.05, a median
+  0.98. So two default fits on so little data differ mostly by estimation
+  error, and a default fit can fail silently: in peelmatch 0.3.0 the two
+  failures with a level near 0 made peel take 510,706 and 555,413 fits in
+  one pass where other windows give 3,300 to 3,800.
 
 SD1's real sorts are in
 `/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59/sortings_carry/`:
