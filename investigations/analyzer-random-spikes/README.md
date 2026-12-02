@@ -1,6 +1,6 @@
 ---
 title: Random spikes per unit for the SortingAnalyzer
-updated: 2026-11-04
+updated: 2026-12-02
 ---
 
 # Random spikes per unit for the SortingAnalyzer
@@ -9,7 +9,9 @@ SpikeInterface's analyzer draws up to 500 spikes per unit (`random_spikes`,
 method `uniform`, its default) and computes waveforms, templates, principal
 components and the PC-based quality metrics from those spikes only. The
 question is whether 500 is enough for the final TTM-003-48H sorting, or
-whether a larger draw changes the results.
+whether a larger draw changes the results. The sections were run on
+2026-11-04, except the one on the sorting as re-made on 2026-11-09, which
+repeats the comparison with every spike on the current `sortings_carry/main`.
 
 ## What was run
 
@@ -163,6 +165,62 @@ spike, and its isolation distance 14.1 and 12.7 against 7.9. At 5,000 it
 is drawn in full and matches. At 5,000 the largest remaining relative
 errors are on L-ratios near zero (unit 5: 0.0014 against 0.0020) and on
 isolation distance 6 % (unit 5: 68.3 against 64.4).
+
+## The sorting as re-made on 2026-11-09
+
+`sortings_carry/main` was re-made on 2026-11-09 with circus-omp's
+duplicate-atom fix, after the sections above were run, so their figures
+describe a sorting that is no longer on disk. The current one has 60 units
+and 147,305,820 spikes; unit 0 had 929,430 spikes and has 1,021,905, and
+unit 2015 is gone.
+
+`current_sorting.py` repeats `weighted_vs_all.py` on it: the same analyzer
+in ADC counts and PCA fit (5 components per channel, up to 5,000 spikes per
+unit, seed 0), the projections of every spike (5.5 min with 48 jobs,
+11.8 GB, not kept), the all-spike values and the draws (caps of 500, 2,000,
+5,000 and 20,000, seeds 0 to 4). `run_for_all_spikes` gives the analyzer's
+random spikes the same projections the analyzer stored. It adds a third
+estimate: the weighted one with every D² multiplied by
+`(m - p - 2) / (m - 1) * (N - 1) / (N - p - 2)`, where m is the unit's
+drawn spikes, N its total and p the number of features (20, or 15 on TT15,
+which has 3 channels). Under a Gaussian model the inverse of a covariance
+estimated from m spikes is on average (m - 1) / (m - p - 2) times the true
+inverse, and the all-spike value carries the same factor at N.
+`current_estimates.py` adds the plain estimate from the same projections and
+draws and writes the summary. The metrics took about 19 min.
+
+L-ratio covers the 58 units on tetrodes with two or more units (TT3's unit
+2008, 34 spikes, and TT13's 2009, 429 spikes, are alone). Isolation distance
+covers 54, leaving out 0 (TT1), 1 (TT2), 22 (TT8) and 44 (TT16), each with
+more spikes than the rest of its tetrode together. Median over units of the
+relative error (the median over seeds), and the lowest Spearman correlation
+with the all-spike values over the five seeds:
+
+| Estimate | Cap | Isolation distance error | Rank correlation | L-ratio error | Rank correlation |
+|---|---|---|---|---|---|
+| plain | 500 | 17.5 % | 0.755 | 45.2 % | 0.756 |
+| plain | 2,000 | 17.9 % | 0.775 | 39.5 % | 0.761 |
+| plain | 5,000 | 16.4 % | 0.785 | 38.1 % | 0.781 |
+| plain | 20,000 | 16.3 % | 0.796 | 36.3 % | 0.786 |
+| weighted | 500 | 5.2 % | 0.992 | 13.1 % | 0.993 |
+| weighted | 2,000 | 1.8 % | 0.995 | 4.1 % | 0.996 |
+| weighted | 5,000 | 0.8 % | 0.998 | 2.2 % | 0.998 |
+| weighted | 20,000 | 0.3 % | 0.999 | 0.8 % | 0.999 |
+| weighted and scaled | 500 | 1.8 % | 0.992 | 5.2 % | 0.994 |
+| weighted and scaled | 2,000 | 0.9 % | 0.995 | 2.5 % | 0.996 |
+| weighted and scaled | 5,000 | 0.5 % | 0.998 | 1.8 % | 0.998 |
+| weighted and scaled | 20,000 | 0.3 % | 0.999 | 0.7 % | 0.999 |
+
+The scaling removes most of the one-sided error the weighted estimate has at
+small caps. The median signed error of isolation distance goes from +5.2 %
+to +0.7 % at 500 and from +1.8 % to +0.8 % at 2,000, and that of L-ratio
+from -12.8 % to -2.2 % and from -4.0 % to -1.1 %. At 20,000 the two differ
+by under 0.1 point. The plain estimate stays 16 to 18 % from the all-spike
+isolation distance and 36 to 45 % from the L-ratio at every cap.
+
+Results: `results/current_sorting_units.csv` (all-spike, weighted and
+scaled values per unit, cap and seed), `results/current_estimates_units.csv`
+(the same with the plain values), `results/current_estimates_summary.csv`.
 
 ## `run_for_all_spikes` ignores `return_in_uV`
 
