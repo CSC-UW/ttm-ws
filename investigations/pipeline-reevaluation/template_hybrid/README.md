@@ -1,6 +1,6 @@
 ---
 title: The SD1 variants on the template hybrid
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # The SD1 variants on the template hybrid
@@ -62,6 +62,10 @@ up to 20 %.
 - `runs_burg.sh` carries the four runs with peel again with the noise fit
   signed off for a peel carry, and `runs_spread_yw.sh` runs a control for
   it (below).
+- `runs_matcher.sh` carries `t45s45_cx`'s and `cx`'s banks with
+  circus-omp's selection held to the amplitude bounds, the matcher floor
+  raised, and units that accept almost nothing left out of the matching
+  (below).
 
 ## Runs
 
@@ -76,6 +80,9 @@ up to 20 %.
 | `t45s45_peel_cos0` | `t45s45_cx`'s bank | peel-e8 | none |
 | `peel_burg`, `peel_cos0_burg`, `t45_peel_cos0_burg`, `t45s45_peel_cos0_burg` | as without `_burg` | peelmatch 0.4.0, Burg's method on spread pieces | as without `_burg` |
 | `t45s45_peel_cos0_ywspread` | `t45s45_cx`'s bank | peelmatch 0.4.0, default estimator on spread pieces | none |
+| `t45s45_cxg`, `cxg` | `t45s45_cx`'s, `cx`'s bank | circus-omp, selection held to the bounds | 0.5 |
+| `t45s45_cx_mf45`, `t45s45_cxg_mf45` | `t45s45_cx`'s bank | circus-omp, stock or held selection, matcher floor 4.5 | 0.5 |
+| `t45s45_cx_ret`, `t45s45_cxg_ret` | `t45s45_cx`'s bank | as `t45s45_cx` and `t45s45_cxg`, with retirement | 0.5 |
 
 `t45_peel_cos0` is the variant the SD1 hybrid favoured. The seed bank's
 snr floor is production's 5.0 in all but the last two.
@@ -283,6 +290,117 @@ run with Burg on spread pieces, `_yw` the control):
   be told here. On the pulse hybrid at the same theta, Burg found up to
   0.04 more of the planted in-pulse spikes with up to 1.21 times the
   false fits (`../README.md`).
+
+### circus-omp's selection, its floor and retirement (`runs_matcher.sh`)
+
+The pinned circus-omp selects a template at each step when its
+amplitude estimate is over 0.25, whatever the amplitude bounds. The
+carry's matcher floor (`match_snr_floor` 2.5, a lower bound of
+max(0.2, 2.5 sigma over the template's norm)) only sets when it stops
+(5 rounds without a fit inside the bounds) and which fits it returns
+(`../README.md`). `runs_matcher.sh` carries `t45s45_cx`'s bank with the
+selection held to the bounds (`../omp_gated.py`, "gated": a template is
+selected only when its estimate is over max(0.25, its lower bound)),
+with the floor at 4.5, with both, and with retirement
+(`../retire_units.py`: a unit with under 100 accepted spikes in each of
+the last 2 windows it was matched in is not matched until window 6 or
+12, where all units are), and `cx`'s bank with gated selection.
+Everything else is `runs.sh`'s, so the pulse rule is off. Per unit and
+window in `results_matcher.csv` and `results_matcher_windows.csv`,
+pulses in `results_matcher_pulses.csv`, and per run and window the
+carry's accepted spikes, fits and matching time in
+`results_matcher_timing.csv`.
+
+The six carries ran at the same time, beside the 48H trial, so their
+matching times compare with each other and not with `t45s45_cx` and
+`cx`, which ran in earlier batches. `t45s45_cx_ret` and
+`t45s45_cx_mf45` are stock selection in the same batch. Window 1 is
+apart because it has 10.7 to 26.3 million fits; in `t45s45_cx`, 46 % of
+them are on TT1, TT3, TT4, TT14, TT15 and TT16 between 600 and 870 s
+into it.
+
+| Run | Fits, millions | Accepted, millions | Matching, min (windows but 1) | Matching, min (window 1) |
+|---|---|---|---|---|
+| `t45s45_cx` (earlier batch) | 139.2 | 19.38 | 97.3 | 33.1 |
+| `t45s45_cx_ret` | 136.6 | 19.37 | 93.6 | 41.1 |
+| `t45s45_cx_mf45` | 39.2 | 15.06 | 73.5 | 38.0 |
+| `t45s45_cxg` | 99.3 | 18.42 | 41.3 | 21.9 |
+| `t45s45_cxg_ret` | 96.6 | 18.42 | 37.6 | 21.5 |
+| `t45s45_cxg_mf45` | 28.6 | 15.17 | 20.2 | 11.2 |
+| `cx` (earlier batch) | 119.0 | 18.31 | 63.7 | 34.5 |
+| `cxg` | 89.2 | 17.45 | 33.4 | 17.4 |
+
+Units whose found or false moves by 0.02 or more between any two of
+these runs (the runs with retirement are left out, below):
+
+| Unit | Tetrode | t45s45_cx | t45s45_cxg | t45s45_cx_mf45 | t45s45_cxg_mf45 | cx | cxg |
+|---|---|---|---|---|---|---|---|
+| GT0 | TT1 | 0.35/0.03 | 0.34/0.01 | 0.29/0.00 | 0.29/0.00 | 0.32/0.03 | 0.31/0.02 |
+| GT1 | TT1 | 0.99/0.13 | 0.99/0.11 | 0.98/0.04 | 0.98/0.03 | 0.99/0.46 | 0.99/0.41 |
+| GT4 | TT9 | 0.97/0.29 | 0.96/0.17 | 0.96/0.08 | 0.96/0.07 | 0.97/0.29 | 0.96/0.18 |
+| GT5 | TT9 | 0.62/0.00 | 0.60/0.00 | 0.56/0.00 | 0.56/0.00 | 0.61/0.03 | 0.60/0.02 |
+| GT6 | TT13 | 0.99/0.11 | 0.99/0.09 | 0.98/0.05 | 0.98/0.04 | 0.99/0.10 | 0.99/0.09 |
+| GT7 | TT13 | 1.00/0.05 | 1.00/0.04 | 1.00/0.03 | 1.00/0.02 | 1.00/0.06 | 1.00/0.06 |
+| GT12 | TT4 | 0.75/0.27 | 0.73/0.29 | 0.70/0.13 | 0.69/0.17 | 0.73/0.39 | 0.71/0.41 |
+| GT14 | TT6 | 0.88/0.13 | 0.87/0.11 | 0.81/0.06 | 0.79/0.06 | 0.88/0.12 | 0.86/0.10 |
+| GT15 | TT7 | 0.49/0.02 | 0.46/0.01 | 0.38/0.00 | 0.39/0.01 | 0.48/0.02 | 0.46/0.01 |
+| GT16 | TT10 | 0.96/0.01 | 0.95/0.00 | 0.90/0.00 | 0.89/0.00 | 0.96/0.02 | 0.94/0.01 |
+| GT17 | TT11 | 0.96/0.85 | 0.96/0.76 | 0.95/0.42 | 0.94/0.43 | 0.96/0.86 | 0.96/0.77 |
+| GT18 | TT12 | 0.71/0.00 | 0.70/0.00 | 0.59/0.00 | 0.63/0.00 | 0.54/0.00 | 0.52/0.00 |
+| GT20 | TT8 | 0.27/0.35 | 0.25/0.31 | 0.19/0.23 | 0.19/0.18 | 0.16/0.68 | 0.15/0.67 |
+| median, not similar | | 0.972/0.012 | 0.971/0.004 | 0.967/0.003 | 0.966/0.002 | 0.971/0.018 | 0.971/0.011 |
+| found >= 0.8, false <= 0.1 | | 10 | 11 | 14 | 13 | 10 | 11 |
+
+- Gated selection returns 29 % fewer fits on `t45s45_cx`'s bank (25 %
+  on `cx`'s) and takes 0.44 of the matching time of stock selection in
+  the same batch outside window 1 (41.3 against 93.6 min), 0.53 in
+  window 1. It accepts 4.9 % fewer spikes (4.7 % on `cx`'s bank). Found
+  falls by 0.013 to 0.025 on eight units, most on GT15 (0.025) and GT5
+  (0.018), and false falls by 0.01 or more on eight, most on GT4 (0.29
+  to 0.17) and GT17 (0.85 to 0.76); GT12's rises by 0.018. Burst tails
+  lose up to 0.04 (GT16). Both banks move alike.
+- Of stock selection's accepted spikes in windows 2 and 7, 2.6 to 3.0 %
+  have an snr under the admission floor of 4.5 by the matcher's own
+  amplitude, though their snr on the peeled snippet is over it; with
+  gated selection none do. Stock selection's fits under the bounds are
+  left out of what it returns and so of the residual the scores are
+  taken on.
+- The floor at 4.5 with stock selection returns 72 % fewer fits but
+  saves only 21 % of the matching time, since selection is unchanged.
+  It accepts 22 % fewer spikes. Found falls by 0.049 to 0.124 on eight
+  units (GT18 0.71 to 0.59, GT15 0.49 to 0.38) and false by 0.01 or
+  more on twelve, most on GT17 (0.85 to 0.42), GT4 (0.29 to 0.08) and
+  GT12 (0.27 to 0.13). Few of the lost spikes are under the floor by
+  the matcher's amplitude: 0.6 % of the accepted spikes of GT18's best
+  unit in `t45s45_cx` are, and that unit accepts 18 % fewer with the
+  floor. GT16's lost found goes nearly all to the shape floor (0.02 to
+  0.08 of its planted spikes rejected for shape), and GT18's to the
+  shape floor (0.06 to 0.10), to another unit (0.09 to 0.14) and to no
+  fit. Burst tails lose up to 0.14 (GT16).
+- Gated selection with the floor at 4.5 takes 0.22 of stock's matching
+  time outside window 1 (20.2 against 93.6 min) and scores like the
+  floor at 4.5 alone, found within 0.035 and false within 0.05 unit by
+  unit.
+- Retirement left out two of TT13's native units from window 2 and one
+  of TT14's from window 8, and with gated selection also TT2's unit 5,
+  matching them again in window 6. It saves 2 to 3 % of the fits, found
+  moves by 0.0005 or less and false by 0.009 or less, and in pulses
+  GT6's half-size found (TT13) falls from 0.46 to 0.44 with stock
+  selection and 0.45 to 0.44 with gated. TT13 and TT14 carry
+  planted units here, so the hybrid has no tetrode as dead as TT3,
+  TT13 and TT14 are on 48H, where most of the time goes
+  (`../README.md`).
+- In the pulses, without the pulse rule, gated selection lowers found
+  for GT16's first three spikes from 0.86 to 0.81 and for its half-size
+  spikes from 0.276 to 0.255, and the share of those with no fit rises
+  from 0.07 to 0.11; GT6 and GT13 move by 0.01 or less. With the floor
+  at 4.5, GT16's first three fall to 0.64 and its half-size spikes to
+  0.17, and 0.57 of the half-size spikes have no fit (GT6 0.38, GT13
+  0.26). The pulse rule admits a sustained responder's fits down to snr
+  2.5 in pulses, so a floor of 4.5 leaves it nothing to admit between
+  2.5 and 4.5; these runs, without the rule, understate that loss. The
+  silent units' best units take 0.86 Hz in pulses with gated selection
+  (0.88 stock) and 0.53 with the floor at 4.5.
 
 ### Floors replayed on `cx`
 

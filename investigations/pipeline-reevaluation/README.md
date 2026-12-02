@@ -1,6 +1,6 @@
 ---
 title: Re-evaluating the tetrode sorting pipeline
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # Re-evaluating the tetrode sorting pipeline
@@ -191,6 +191,52 @@ holds the questions, the order of work and the results so far.
   what it leaves; the default's is 1.18 to 1.56 of it
   on TT4 and TT12 and 1.02 to 1.17 on TT9. Where the two differ, Burg's
   model fits held-out noise better.
+- `runs_48h_seedfloor.sh` sorts TTM-003-48H with MountainSort5 at 4.5 and
+  the seed bank's snr floor at 4.5, everything else `main`'s, in
+  `sortings_carry/t45s45`, and `native_48h.py` puts two runs of one
+  session side by side on the native data (its docstring).
+- `omp_gated.py` registers circus-omp with its selection held to the
+  amplitude bounds ("gated"). The pinned circus-omp selects a template at
+  each step when its amplitude estimate is over 0.25, whatever the
+  bounds; the carry's matcher floor (`match_snr_floor`) only sets when it
+  stops and which fits it returns. Gated, a template is selected only
+  when its estimate is over max(0.25, its lower bound).
+  `matcher_floor_timing.py` matches 60 s of a run's window on one tetrode
+  at a time, on one core, at floors 2.5 to 4.5 with both selections, and
+  admits the fits as the carry does, without pulses or bad periods. On
+  windows 5 and 30 of `t45s45` and of `main`
+  (`results_matcher_floor_timing_48h.csv`), stock selection at 2.5 takes
+  68 to 219 s for the minute on TT3, TT13 and TT14, which accept 2 to 251
+  spikes in it, against 10 to 11 s on TT4, 22 to 57 s on TT10 and 19 to
+  92 s on TT9. Raising the floor with stock selection saves under 16 % of
+  the time on TT4, TT9 and TT10 even at 4.5, and on the three dead
+  tetrodes takes 19 to 77 s at 4.5. It also loses accepted spikes far
+  above the floor: at 3.5, TT10 keeps 0.62 to 0.72 of the spikes accepted
+  at 2.5 and TT9 0.32 to 0.56. Gated at 2.5 takes 3.6 to 6.6 s on the
+  dead tetrodes, 6 s on TT4, 7 to 14 s on TT10 and 3 to 5 s on TT9, and
+  keeps 0.95 to 0.96 of stock's accepted spikes on TT4, 0.68 to 0.82 on
+  TT10 and 0.37 to 0.69 on TT9, where 0.08 to 0.25 of what it accepts is
+  not in stock's. Over the spikes both accept, its amplitude is 0.77 to
+  0.88 of stock's at the 1st percentile and 1.10 to 1.50 at the 99th.
+- `retire_replay.py` replays rules that stop matching a unit which
+  accepts almost nothing on a carry's saved counts, taking the other
+  units' fits as unchanged. Retiring a unit after 2 windows under 100
+  accepted spikes and matching every unit again every 6 windows leaves
+  out 9.7 % of the fits of `t45s45`'s first 36 windows (13 units) and
+  0.4 % of `main`'s 96 (3 units), with 0.02 % and 0.001 % of the accepted
+  spikes (`results_retire_replay_48h_*.csv`). Fits are not time: in the
+  timing above stock selection takes 4.5 to 5.4 ms per returned fit on
+  TT3 and 0.5 ms on TT4.
+- `retire_units.py` runs a carry with such a rule, and
+  `param_sort_variants.py` is `param_sort.py` with gated circus-omp
+  registered and `--retire N,K,M`. On the template hybrid
+  (`template_hybrid/README.md`, "circus-omp's selection, its floor and
+  retirement") gated selection takes 0.44 of stock's matching time, accepts
+  4.9 % fewer spikes, finds 0.013 to 0.025 less of eight units and has
+  less false on eight; the floor at 4.5 accepts 22 % fewer and finds up
+  to 0.124 less. `runs_native_matcher.sh` carries windows 0 to 23 of
+  TTM-003-48H with `t45s45`'s seed bank and re-seed sorts, gated, gated
+  with retirement, and gated with retirement and the floor at 4.5.
 
 SD1's real sorts are in
 `/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59/sortings_carry/`:
