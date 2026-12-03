@@ -14,7 +14,9 @@ false is the unit's accepted fits that match none; in C only the injected spikes
 (per condition, selection, residual and floors: foreign units' injected, found and false pooled, and own units'
 accepted spikes) and OUT_PREFIX_units.csv (per case and unit at the default floors), and prints the pooled table
 at the default floors.
-~/projects/ttm-ws/.venv/bin/python admit_hybrid_gated.py OUT_PREFIX [--conds A B C] [--jobs 16]
+With --extra DIR it also admits match_hybrid_masked.py's output in DIR ("maskprod" as "masked", "unbprod" as
+"unblocked"), for the families found there.
+~/projects/ttm-ws/.venv/bin/python admit_hybrid_gated.py OUT_PREFIX [--conds A B C] [--jobs 16] [--extra DIR]
 """
 import argparse
 import itertools
@@ -30,6 +32,7 @@ from joblib import Parallel, delayed  # noqa: E402
 
 OUT = f"{DESIGN}/hybrid_gated/out"
 SELECTIONS = {"locprod": "stock", "gateprod": "gated"}
+EXTRA = {"maskprod": "masked", "unbprod": "unblocked"}
 RESIDUALS = ("carry", "admitted", "mf45")
 SNR_FLOORS = (4.0, 4.5, 5.0, 5.5, 6.0, 7.0)
 COS_FLOORS = (0.3, 0.4, 0.45, 0.5, 0.55, 0.6)
@@ -46,7 +49,7 @@ def match(gt, out, tol=3):
     return hg, ho
 
 
-def one(key, cond):
+def one(key, cond, extra=None):
     import dataclasses
 
     import prep
@@ -64,8 +67,11 @@ def one(key, cond):
     gt_t, gt_u = z["gt_t"], z["gt_u"]
     gk = c["spk_ok"] if cond == "C" else np.ones(gt_t.size, bool)
     rows = []
-    for fam, sel in SELECTIONS.items():
-        r = np.load(f"{OUT}/{key}__{cond}__{fam}.npz")
+    sources = [(OUT, fam, sel) for fam, sel in SELECTIONS.items()]
+    if extra:
+        sources += [(extra, fam, sel) for fam, sel in EXTRA.items() if os.path.exists(f"{extra}/{key}__{cond}__{fam}.npz")]
+    for folder, fam, sel in sources:
+        r = np.load(f"{folder}/{key}__{cond}__{fam}.npz")
         n = prep.CHUNK * prep.SECONDS
         x = np.ascontiguousarray(d["Y"][prep.M : prep.M + n], dtype=np.float32)
         noise, _ = cp.noise_mad_excised(x)
@@ -105,9 +111,10 @@ def main():
     ap.add_argument("out_prefix")
     ap.add_argument("--conds", nargs="+", default=["A", "B", "C"])
     ap.add_argument("--jobs", type=int, default=16)
+    ap.add_argument("--extra")
     args = ap.parse_args()
     keys = sorted(f.split("__")[0] for f in os.listdir(OUT) if f.endswith("__A__locprod.npz"))
-    parts = Parallel(n_jobs=args.jobs)(delayed(one)(k, cond) for k in keys for cond in args.conds)
+    parts = Parallel(n_jobs=args.jobs)(delayed(one)(k, cond, args.extra) for k in keys for cond in args.conds)
     R = pd.DataFrame([r for p in parts for r in p])
     write(R, args.out_prefix)
 

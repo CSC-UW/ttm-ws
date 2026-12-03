@@ -317,6 +317,60 @@ holds the questions, the order of work and the results so far.
   by up to 0.03. The two selections are within 0.02 of each other on A
   and C; on B stock is up to 0.05 ahead at false 0.05 or less with the
   carry's residual and within 0.01 with `mf45`.
+- `select_within_bounds_generated.py` runs circus-omp with its default
+  bounds ([0.6, inf]) on the generated data of the benchmark in
+  SpikeInterface PR #4950's discussion (`generate_drifting_recording`
+  defaults, 250 units on Neuropixels1-128, static, 100 s, ground-truth
+  templates on the channels within 100 µm, 1 s chunks, seeds 0 to 2, every
+  spike at its template's size or sizes N(1, 0.1)) and on the same noise
+  without the spikes (`results_select_within_bounds_generated.csv`). The
+  pin's `select_within_bounds=True` loses 2.0 to 2.7 points of recall and
+  0.4 to 2.0 of mean precision against stock on every seed. Its selection
+  leaves a template under its threshold out of the selection but not out
+  of the peak search: circus-omp takes the best template at each sample,
+  keeps the samples whose product is the largest within the vicinity
+  (300 samples here, across all channels) and only then applies the
+  threshold, so an unselectable peak stays the largest in its window in
+  every pass. `omp_masked.py` sets the products of the atoms under the
+  threshold to 0 before the peak search, at 0.25 ("unblocked") or at
+  max(0.25, the lower bound) ("masked"). With every spike at its
+  template's size, unblocked adds 3.1 to 5.7 points of recall and 3.9 to
+  6.3 of mean precision on the pin, and 2.5 to 4.9 and 3.8 to 5.0 on
+  0.105.4 as released (`omp_release.py`, whose circus-omp equals upstream
+  main's at ba38e4d83 apart from one line), most of it on units whose
+  template peaks under 5 times the noise (mean recall 0.071 to 0.228 on
+  0.105.4; 0.951 to 0.966 on the rest). With sizes varied the mean gains
+  are 0.5 to 0.7 points smaller. Masking at the bound adds 0.4 to 0.6
+  points of recall to unblocked. On the noise alone, stock returns 1,153
+  to 2,199 fits per 100 s, unblocked 1,694 to 5,741 and masked 5,450 to
+  17,857,
+  all on templates that peak under 5 times the noise. Amplitude errors on
+  the spikes all selections find move by under 0.005.
+- `omp_blockers.py` records, in 0.105.4's stock run, the peaks left when
+  each chunk's loop ends whose best template's estimate is not over 0.25
+  (`results_omp_blockers_seed0.txt`, 30 s of seed 0). There are 90 per
+  second; their templates' median norm is 2.2 times that of all
+  templates, their median estimate 0.14, and 7 % lie within a template
+  length of a stock fit of the same template. Of the 2,149 spikes that
+  unblocked finds and stock does not, 93 % are outranked at the end of
+  stock's loop, at their sample or within the vicinity, by such a
+  product, and 99 % have an estimate over 0.25 themselves.
+  `omp_blocking_toy.py` checks the reading that a large template's
+  projection on noise hides a small unit's spike: circus-omp divides each
+  template by its norm before the scalar products, and in the toy (a
+  large template on one channel, 8 sd spikes of a small one on another)
+  every matcher finds all the small unit's spikes, so the unselectable
+  peaks come from signal, not noise.
+- `match_hybrid_masked.py` matches `hybrid_gated`'s cases with masked and
+  unblocked selection, reproducing its stored stock and gated output
+  exactly with the pin, and `admit_hybrid_gated.py --extra` admits them
+  (`results_hybrid_masked_admission*.csv`; the stock and gated rows equal
+  `results_hybrid_gated_admission.csv`). The selections return 5.57
+  (stock), 3.47 (gated), 4.01 (masked) and 6.37 (unblocked) million fits.
+  After admission, at equal false rates, unblocked is within 0.013 of
+  stock and masked within 0.013 of gated, masked a little ahead on B and
+  C at low false rates (0.478 against 0.465 on B at false 0.05 or less
+  with the carry's residual).
 
 SD1's real sorts are in
 `/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59/sortings_carry/`:

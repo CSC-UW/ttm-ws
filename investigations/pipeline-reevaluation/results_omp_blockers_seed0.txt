@@ -1,0 +1,18 @@
+omp_blockers.py DATA_DIR/seed0 --seconds 30 --jobs 15 (select_within_bounds_generated.py's seed 0, amplitude_std None)
+30 s, 39045 ground-truth spikes, vicinity 300 samples, 2688 blockers (90 per s)
+  found by both: 30773 spikes, 0.000 within 150 samples of a blocker with a product at least their own
+  recovered (unblocked only): 2149 spikes, 0.354 within 150 samples of a blocker with a product at least their own
+  lost (stock only): 212 spikes, 0.000 within 150 samples of a blocker with a product at least their own
+  missed by both: 5911 spikes, 0.499 within 150 samples of a blocker with a product at least their own
+  blockers: estimate median 0.138; product median 106.7 (template norms: median 360.0, 90th percentile 970.1); their templates' norm median 779.6; 0.070 within 90 samples of a stock fit of the same template
+  recovered spikes: own product median 145.8; units' template norm median 145.8; share from templates with snr >= 5 0.270
+  recovered spikes, by why stock left them:
+    own estimate not over 0.25 at the end: 14 (0.007)
+    outranked by an unselectable product: 2007 (0.934)
+    outranked only by selectable products: 123 (0.057)
+    none of these: 5 (0.002)
+  missed by both, the same:
+    own estimate not over 0.25 at the end: 2767 (0.468)
+    outranked by an unselectable product: 3050 (0.516)
+    outranked only by selectable products: 90 (0.015)
+    none of these: 4 (0.001)
