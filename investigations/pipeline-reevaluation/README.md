@@ -378,6 +378,17 @@ holds the questions, the order of work and the results so far.
   stock and masked within 0.013 of gated, masked a little ahead on B and
   C at low false rates (0.478 against 0.465 on B at false 0.05 or less
   with the carry's residual).
+- `matcher_floor_timing.py --selections gated gated_before stock
+  --repeats 3` times masked selection ("gated_before": max(0.25, lower
+  bound) checked before picking) against gated and stock on the same
+  tetrodes and windows as above, at the carry's floor of 2.5, each
+  selection run three times in turn on one core and the median kept
+  (`results_check_before_picking_timing_48h.csv`). Over the 18 tetrode
+  minutes stock takes 1,429 s, gated 137 s and masked 144 s, so masked
+  takes 0.10 of stock's time and 5 % more than gated. On TT4, TT9 and
+  TT10 stock takes 480 s and masked 116 s; on TT3, TT13 and TT14, 949 s
+  and 28 s. Masked returns 391,000 fits against gated's 345,000 and
+  stock's 773,000, and accepts 48,405 spikes against 46,379 and 53,959.
 
 SD1's real sorts are in
 `/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59/sortings_carry/`:
