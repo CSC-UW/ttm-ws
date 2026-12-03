@@ -206,7 +206,7 @@ def _binary(tmp_path, n=4 * 60_000):
 def test_carry_writes_each_window_and_resumes(tmp_path) -> None:
     path, rec, bank = _binary(tmp_path)
     params = dataclasses.replace(P, window_s=2.0, whiten_s=2.0, reseed_every=0, rebuild_min_accepted=20,
-                                 rebuild_min_selected=10, rel_min_lead=10)
+                                 rebuild_min_selected=10, rel_min_lead=10, retire_min_accepted=0)
     W = cr.whitening_matrix(rec, params)
     groups = np.asarray(rec.get_property("group")).astype(int)
     bank_w = bank.whitened(W, groups)
@@ -233,7 +233,8 @@ def test_carry_writes_each_window_and_resumes(tmp_path) -> None:
 def test_readmit_replays_the_carry_and_applies_new_pulse_parameters(tmp_path) -> None:
     path, rec, bank = _binary(tmp_path)
     params = dataclasses.replace(P, window_s=2.0, whiten_s=2.0, reseed_every=0, rebuild_min_accepted=20,
-                                 rebuild_min_selected=10, rel_min_lead=10, sustained_min_spikes=5)
+                                 rebuild_min_selected=10, rel_min_lead=10, sustained_min_spikes=5,
+                                 retire_min_accepted=0)
     W = cr.whitening_matrix(rec, params)
     groups = np.asarray(rec.get_property("group")).astype(int)
     on = np.arange(3_000, rec.get_num_frames() - 10_000, 9_000)
@@ -409,3 +410,94 @@ def test_package_versions_append_the_commit_of_a_git_install(tmp_path, monkeypat
     monkeypatch.syspath_prepend(str(tmp_path))
     assert cr.package_versions(("fakepkg", "numpy", "no-such-package-ttm")) == {
         "fakepkg": "1.2.3+git.0a15bb81e", "numpy": np.__version__, "no-such-package-ttm": None}
+
+
+def test_retired_units_after_low_windows_until_a_probe_window() -> None:
+    p = dataclasses.replace(P, retire_min_accepted=100, retire_windows=2, retire_probe_every=6)
+    ids = np.array([1, 2, 3, 4])
+    history = {1: [500, 50, 40], 2: [50], 3: [40, 150], 4: []}
+    assert cr.retired_units(ids, history, 5, p).tolist() == [True, False, False, False]
+    assert not cr.retired_units(ids, history, 6, p).any()
+    assert cr.retired_units(ids, history, 6, dataclasses.replace(p, retire_probe_every=0)).tolist() == [
+        True, False, False, False]
+    assert not cr.retired_units(ids, history, 5, dataclasses.replace(p, retire_min_accepted=0)).any()
+
+
+def _silent_bank(bank):
+    """``bank`` with a third unit on group 0 whose positive-going template matches nothing in ``_binary``."""
+    t = np.arange(P.nbefore + P.nafter) - P.nbefore
+    silent = np.zeros((P.nbefore + P.nafter, 4), np.float32)
+    silent[:, 2] = 36 * np.exp(-(t / 3.0) ** 2)
+    return cr.Bank(np.array([0, 1, 2]), np.array([0, 1, 0]), np.concatenate([bank.T, silent[None]]))
+
+
+def test_carry_retires_a_silent_unit_until_a_probe_window_and_resumes(tmp_path) -> None:
+    path, rec, bank = _binary(tmp_path)
+    params = dataclasses.replace(P, window_s=2.0, whiten_s=2.0, reseed_every=0, rebuild_min_accepted=20,
+                                 rebuild_min_selected=10, rel_min_lead=10, retire_min_accepted=10,
+                                 retire_windows=1, retire_probe_every=3)
+    W = cr.whitening_matrix(rec, params)
+    bank_w = _silent_bank(bank).whitened(W, np.asarray(rec.get_property("group")).astype(int))
+    out, full = tmp_path / "carry", tmp_path / "carry_full"
+    cr.run_carry(path, W, bank_w, out, params=params, windows=range(0, 2), n_jobs=1, workers=1)
+    cr.run_carry(path, W, bank_w, out, params=params, windows=range(0, 4), n_jobs=1, workers=1)
+    cr.run_carry(path, W, bank_w, full, params=params, windows=range(0, 4), n_jobs=1, workers=1)
+    matched = [np.load(out / f"bankin_w{w:02d}.npz")["matched"].tolist() for w in range(4)]
+    assert matched == [[True, True, True], [True, True, False], [True, True, False], [True, True, True]]
+    for w in range(4):
+        a, b = np.load(out / f"spikes_w{w:02d}.npz"), np.load(full / f"spikes_w{w:02d}.npz")
+        np.testing.assert_array_equal(a["frame"], b["frame"])
+        np.testing.assert_array_equal(a["reason"], b["reason"])
+        np.testing.assert_array_equal(np.load(out / f"bankin_w{w:02d}.npz")["matched"],
+                                      np.load(full / f"bankin_w{w:02d}.npz")["matched"])
+    for w in (1, 2):
+        assert not (np.load(out / f"spikes_w{w:02d}.npz")["unit"] == 2).any()
+    np.testing.assert_array_equal(np.load(out / "bank_w02.npz")["T"][2], bank_w.T[2])
+    assert ((np.load(out / "spikes_w01.npz")["unit"] == 0) & (np.load(out / "spikes_w01.npz")["reason"] == 0)).sum() > 50
+
+
+def test_gated_selection_reaches_circus_omp(tmp_path) -> None:
+    path, rec, bank = _binary(tmp_path)
+    params = dataclasses.replace(P, window_s=2.0, whiten_s=2.0)
+    W = cr.whitening_matrix(rec, params)
+    bank_w = bank.whitened(W, np.asarray(rec.get_property("group")).astype(int))
+    _, wrec = cr._open(path, W)
+    win = wrec.frame_slice(0, 60_000)
+    sigma = np.array([cr.window_noise(wrec, g, 0, 60_000, bank_w.T[[g]], params)[0] for g in (0, 1)])
+    norm = np.sqrt((bank_w.T.astype(np.float64) ** 2).sum(axis=(1, 2)))
+    small = cr.Bank(bank_w.ids, bank_w.group, (bank_w.T * (4 * sigma / norm)[:, None, None]).astype(np.float32))
+    bounds = cr.amplitude_bounds(small, sigma, params)
+    assert (bounds[:, 0] > 0.25).all()
+    gated = cr.match_window(win, small, bounds, params, n_jobs=1)
+    stock = cr.match_window(win, small, bounds, dataclasses.replace(params, gated_selection=False), n_jobs=1)
+    assert 0 < len(gated) < len(stock)
+
+
+def test_runs_before_gated_selection_read_as_ungated_and_unretired(tmp_path) -> None:
+    import json
+
+    new = ("gated_selection", "retire_min_accepted", "retire_windows", "retire_probe_every")
+    old = {k: v for k, v in P.to_dict().items() if k not in new}
+    d = cr._params_dict(old)
+    assert d["gated_selection"] is False and d["retire_min_accepted"] == 0
+    path = tmp_path / "carry_params.json"
+    path.write_text(json.dumps({"params": old, "inputs": {}}))
+    with pytest.raises(ValueError, match="different parameters"):
+        cr.write_run_info(path, P)
+    cr.write_run_info(path, dataclasses.replace(P, gated_selection=False, retire_min_accepted=0))
+
+
+def test_a_window_with_every_unit_retired_matches_nothing(tmp_path) -> None:
+    path, rec, bank = _binary(tmp_path)
+    params = dataclasses.replace(P, window_s=2.0, whiten_s=2.0, reseed_every=0, rebuild_min_accepted=20,
+                                 rebuild_min_selected=10, rel_min_lead=10, retire_min_accepted=10**6,
+                                 retire_windows=1, retire_probe_every=0)
+    W = cr.whitening_matrix(rec, params)
+    bank_w = bank.whitened(W, np.asarray(rec.get_property("group")).astype(int))
+    out = tmp_path / "carry"
+    cr.run_carry(path, W, bank_w, out, params=params, windows=range(0, 3), n_jobs=1, workers=1)
+    assert np.load(out / "spikes_w00.npz")["frame"].size > 100
+    for w in (1, 2):
+        assert np.load(out / f"spikes_w{w:02d}.npz")["frame"].size == 0
+        assert not np.load(out / f"bankin_w{w:02d}.npz")["matched"].any()
+    np.testing.assert_array_equal(np.load(out / "bank_w02.npz")["T"], np.load(out / "bank_w00.npz")["T"])

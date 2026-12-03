@@ -1,6 +1,6 @@
 ---
 title: Spike sorting pipeline for 48 h tetrode recordings
-updated: 2026-11-09
+updated: 2026-12-03
 status: needs_verification
 ---
 
@@ -398,7 +398,13 @@ separately, with the bank as it stands (window 0 uses the seed bank):
 
 1. Noise: for each template, the MAD noise of the whitened traces
    projected on the unit-length template, over six 10 s blocks evenly
-   spaced through the window.
+   spaced through the window. A unit that accepted under 100 spikes in
+   each of the last 2 windows it was matched in is retired: it is left
+   out of the matching, and its template carried unchanged, until a
+   window whose index is a multiple of 6, where every unit is matched
+   (decided 2026-12-03; `--no-retire` matches every unit, as runs made
+   before then did). `bankin_wNN.npz` marks the units matched in
+   `matched`.
 2. Matching: circus-omp (SpikeInterface 0.105.4; since 2026-11-08 with
    the fork's fix pinned in `docs/SETUP.md`, in which each selection
    re-fits the nearby selected templates and no template is selected
@@ -408,7 +414,13 @@ separately, with the bank as it stands (window 0 uses the seed bank):
    0.1, `relative_error` 5e-5, `rank` 5, `vicinity` 2), in 1 s chunks. A fit's amplitude is its scale relative to the
    template (1 is template size). The lower bound is
    max(0.2, 2.5 x noise / the template's L2 norm), with no upper bound,
-   so matching is permissive and the rules below decide. A fit with an
+   so matching is permissive and the rules below decide. A template is
+   selected only where its amplitude estimate is over the larger of 0.25
+   and its lower bound (the fork's `select_within_bounds`, decided
+   2026-12-03; `docs/plans/2026-12-03_spikeinterface_circus_omp_selection_pr.md`).
+   With `--no-gated-selection`, as in runs made before then, it is
+   selected wherever the estimate is over 0.25, and the bound only decides
+   when matching stops and which fits are returned. A fit with an
    amplitude over 10 is set to 1 for the rules below and the template
    update, and is then scored and admitted like any other fit (decided
    2026-11-07; `--no-amp-guard` turns this off; runs made before commit

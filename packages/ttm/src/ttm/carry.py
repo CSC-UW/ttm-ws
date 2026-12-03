@@ -61,6 +61,16 @@ class CarryParams:
     subtracted in the template update at ``amp_guard_to`` instead; circus-omp gives such amplitudes when
     it selects an atom it already holds (``docs/plans/2026-11-07_spikeinterface_circus_omp_pr.md``).
     None turns the guard off, as in runs before 2026-11-07.
+
+    With ``gated_selection``, circus-omp selects a template only where its amplitude estimate is over the
+    larger of 0.25 and its lower bound (``amplitude_bounds``); without it, as in runs before 2026-12-03,
+    it selects wherever the estimate is over 0.25, and the bounds only set when it stops and which fits
+    it returns (``docs/plans/2026-12-03_spikeinterface_circus_omp_selection_pr.md``).
+
+    A unit that accepted under ``retire_min_accepted`` spikes in each of the last ``retire_windows``
+    windows it was matched in is retired: it is not matched, so it stays retired, until a window ``w``
+    with ``w % retire_probe_every == 0``, where every unit is matched (0: never). Its template is carried
+    unchanged. ``retire_min_accepted`` 0 retires nothing, as in runs before 2026-12-03.
     """
 
     window_s: float = 1800.0
@@ -74,6 +84,7 @@ class CarryParams:
     method: str = "circus-omp"
     match_amp_floor: float = 0.2
     match_snr_floor: float = 2.5
+    gated_selection: bool = True
     amp_guard: float | None = 10.0
     amp_guard_to: float = 1.0
     snr_floor: float = 4.5
@@ -97,6 +108,9 @@ class CarryParams:
     rebuild_min_accepted: int = 100
     rebuild_min_selected: int = 50
     rebuild_seed: int = 0
+    retire_min_accepted: int = 100
+    retire_windows: int = 2
+    retire_probe_every: int = 6
     reseed_every: int = 12
     detect_threshold: float = 5.5
     whitening_seed: int = 42
@@ -455,13 +469,14 @@ def guard_amplitudes(amps: np.ndarray, params: CarryParams) -> np.ndarray:
 def match_window(recording, bank: Bank, amplitudes: np.ndarray, params: CarryParams, *, n_jobs: int) -> np.ndarray:
     """Spikes of every tetrode in ``recording`` (one window), each tetrode matched on its own.
 
-    ``amplitudes`` (``amplitude_bounds``) are passed to circus-omp only; another ``params.method``
-    gets no bounds."""
+    ``amplitudes`` (``amplitude_bounds``) and ``params.gated_selection`` are passed to circus-omp only;
+    another ``params.method`` gets neither."""
     from spikeinterface.core.node_pipeline import run_node_pipeline
 
     from ttm.matching import PerGroupMatching
 
-    kw = {"amplitudes": amplitudes} if params.method == "circus-omp" else {}
+    kw = ({"amplitudes": amplitudes, "select_within_bounds": params.gated_selection}
+          if params.method == "circus-omp" else {})
     node = PerGroupMatching(recording, bank.templates(recording, params.nbefore), method=params.method, **kw)
     spikes = run_node_pipeline(recording, [node], {"n_jobs": n_jobs, "chunk_duration": "1s", "progress_bar": False},
                                job_name="per-tetrode matching", squeeze_output=True, names=["spikes"])
@@ -694,6 +709,29 @@ def _tetrode_job(binary, W, drop, g, a, b, frames_abs, local, amps, T, sigma, pa
     return r
 
 
+def retired_units(ids: np.ndarray, history: dict[int, list[int]], w: int, params: CarryParams) -> np.ndarray:
+    """Which units of ``ids`` window ``w`` leaves out of the matching (``CarryParams``' retirement).
+    ``history`` maps a unit id to its accepted spikes in each window it was matched in, oldest first."""
+    out = np.zeros(len(ids), bool)
+    n, k, m = params.retire_min_accepted, params.retire_windows, params.retire_probe_every
+    if n <= 0 or k <= 0 or (m and w % m == 0):
+        return out
+    for i, u in enumerate(ids):
+        h = history.get(int(u), [])[-k:]
+        out[i] = len(h) == k and max(h) < n
+    return out
+
+
+def _record_matched(history: dict[int, list[int]], ids: np.ndarray, matched: np.ndarray,
+                    accepted_units: np.ndarray) -> None:
+    """Append each matched unit's accepted spikes in a window to ``history``."""
+    u, c = np.unique(accepted_units, return_counts=True)
+    counts = {int(a): int(b) for a, b in zip(u, c)}
+    for unit, m in zip(ids, matched):
+        if m:
+            history.setdefault(int(unit), []).append(counts.get(int(unit), 0))
+
+
 def run_carry(binary, W: np.ndarray, bank0: Bank, out_dir: pathlib.Path, *, params: CarryParams = CarryParams(),
               windows: range | None = None, pulses=None, bad_periods: dict | None = None,
               reseed_dir: pathlib.Path | None = None, drop_channel_ids=(), n_jobs: int = 16,
@@ -705,7 +743,8 @@ def run_carry(binary, W: np.ndarray, bank0: Bank, out_dir: pathlib.Path, *, para
 
     Per window ``w`` writes ``spikes_wNN.npz`` (frame, unit, a, a_matched, snr, cos_raw, cos_pl, resid,
     trough, reason; ``a`` is the matched amplitude ``a_matched`` after ``guard_amplitudes``),
-    ``bankin_wNN.npz`` (the bank matched, with each template's noise ``sigma``) and
+    ``bankin_wNN.npz`` (the bank carried into the window, with each template's noise ``sigma`` and
+    ``matched``, False for the units retired in it) and
     ``bank_wNN.npz`` (the bank after the rebuild and any re-seed). A window whose spikes and bank exist
     is skipped and its bank read, so a run resumes. Re-seed sorts go to ``reseed_dir/reseed_w<w>``
     (default ``out_dir/reseed_sorts``) and are read from there when present.
@@ -727,9 +766,13 @@ def run_carry(binary, W: np.ndarray, bank0: Bank, out_dir: pathlib.Path, *, para
     bank = bank0.select_groups(nch)
     if len(bank.ids) < len(bank0.ids):
         log(f"not carried (no channel left on their tetrode): {sorted(set(bank0.ids.tolist()) - set(bank.ids.tolist()))}")
+    history: dict[int, list[int]] = {}
     for w in windows:
         f_sp, f_bk = out_dir / f"spikes_w{w:02d}.npz", out_dir / f"bank_w{w:02d}.npz"
         if f_sp.exists() and f_bk.exists():
+            z, zb = np.load(f_sp), np.load(out_dir / f"bankin_w{w:02d}.npz")
+            matched = zb["matched"] if "matched" in zb.files else np.ones(len(zb["ids"]), bool)
+            _record_matched(history, zb["ids"], matched, z["unit"][z["reason"] == 0])
             bank = Bank.load(f_bk)
             continue
         t0 = time.time()
@@ -741,10 +784,19 @@ def run_carry(binary, W: np.ndarray, bank0: Bank, out_dir: pathlib.Path, *, para
         for g, s in zip(groups, sig):
             sigma[bank.group == g] = s
         win = rec.frame_slice(a, b)
-        sp = match_window(win, bank, amplitude_bounds(bank, sigma, params), params, n_jobs=n_jobs)
+        retired = retired_units(bank.ids, history, w, params)
+        matched = ~retired
+        bounds = amplitude_bounds(bank, sigma, params)
+        if not matched.any():
+            sp = np.zeros(0, dtype=[("sample_index", np.int64), ("cluster_index", np.int64), ("amplitude", np.float64)])
+        elif retired.any():
+            sub = Bank(bank.ids[matched], bank.group[matched], bank.T[matched])
+            sp = match_window(win, sub, bounds[matched], params, n_jobs=n_jobs)
+        else:
+            sp = match_window(win, bank, bounds, params, n_jobs=n_jobs)
         t_match = time.time() - t0
         fr = sp["sample_index"].astype(np.int64) + a
-        ci = sp["cluster_index"].astype(np.int64)
+        ci = np.flatnonzero(matched)[sp["cluster_index"].astype(np.int64)]
         amp_matched = sp["amplitude"].astype(np.float64)
         amp = guard_amplitudes(amp_matched, params)
         n_guarded = int((amp != amp_matched).sum())
@@ -780,20 +832,21 @@ def run_carry(binary, W: np.ndarray, bank0: Bank, out_dir: pathlib.Path, *, para
         arrays = {k: np.concatenate(v) for k, v in cols.items()}
         o = np.argsort(arrays["frame"], kind="stable")
         np.savez(f_sp, **{k: v[o] for k, v in arrays.items()})
-        bank.save(out_dir / f"bankin_w{w:02d}.npz", sigma=sigma)
+        bank.save(out_dir / f"bankin_w{w:02d}.npz", sigma=sigma, matched=matched)
         sustained = np.array(sorted(sustained), np.int64)
         noise_arr = np.full((len(groups), bank.T.shape[2]), np.nan)
         for i, g in enumerate(groups):
             noise_arr[i, :noise[g].size] = noise[g]
         extra = dict(noise=noise_arr, noise_groups=np.array(groups), sustained=sustained)
         acc = arrays["reason"] == 0
+        _record_matched(history, bank.ids, matched, arrays["unit"][acc])
         if params.reseed_every and w > 0 and w % params.reseed_every == 0:
             newbank = reseed(plain, rec, newbank, a, b, reseed_dir / f"reseed_w{w}", params, n_jobs=n_jobs,
                              bad_periods=bad_periods)
             n_used = np.r_[n_used, np.zeros(len(newbank.ids) - len(n_used), np.int64)]
         newbank.save(f_bk, n_used=n_used, **extra)
         log(f"w{w:02d}: {acc.sum():,} accepted of {acc.size:,} fits ({n_guarded:,} guarded); "
-            f"sustained {sustained.tolist()}; "
+            f"sustained {sustained.tolist()}; retired {bank.ids[retired].tolist()}; "
             f"{(n_used > 0).sum()}/{len(bank.ids)} templates re-estimated; match {t_match / 60:.1f} min, "
             f"total {(time.time() - t0) / 60:.1f} min")
         bank = newbank
@@ -880,9 +933,14 @@ def _params_dict(d: dict) -> dict:
     """A recorded parameter dict in the current form. Before 2026-11-06, ``pulse_post_ms`` set both
     the exclusion and the relaxed span, with the pulse rule on, the sustained-response test's
     parameters were named ``driven_*``, and the seed snr used SpikeInterface's own noise draw. Before
-    2026-11-07 the carry had no amplitude guard."""
+    2026-11-07 the carry had no amplitude guard. Before 2026-12-03 circus-omp selected under its lower
+    bound and no unit was retired."""
     d = {(f"sustained_{k[7:]}" if k.startswith("driven_") else k): v for k, v in d.items()}
     d.setdefault("seed_noise_chunk_s", None)
+    d.setdefault("gated_selection", False)
+    if "retire_min_accepted" not in d:
+        d.update(retire_min_accepted=0, retire_windows=CarryParams.retire_windows,
+                 retire_probe_every=CarryParams.retire_probe_every)
     d.setdefault("amp_guard", None)
     d.setdefault("amp_guard_to", CarryParams.amp_guard_to)
     if "pulse_post_ms" in d:

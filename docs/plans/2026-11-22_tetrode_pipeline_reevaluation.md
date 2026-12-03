@@ -1,6 +1,6 @@
 ---
 title: Re-evaluating the tetrode sorting pipeline
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # Re-evaluating the tetrode sorting pipeline
@@ -498,12 +498,15 @@ carry's admission on its output is ours.
 
 ## Where the stages stand
 
-Proposals, not yet signed off, apart from the three marked signed off.
+Proposals, not yet signed off, apart from those marked signed off.
 
-- Matcher compute: gated selection, made a commit on the circus-omp fork
-  branch with a pin bump and planned upstream, since SpikeInterface's
-  default bound is over 0.25 as well; and retirement (100, 2, 6) in
-  `ttm.carry`. Open: whether admission should score on `mf45` with its
+- Matcher compute: signed off 2026-12-03, gated selection (the fork's
+  `select_within_bounds`, `CarryParams.gated_selection`, planned upstream in
+  `2026-12-03_spikeinterface_circus_omp_selection_pr.md`, since
+  SpikeInterface's default bound is over 0.25 as well) and retirement
+  (`CarryParams.retire_min_accepted` 100, `retire_windows` 2,
+  `retire_probe_every` 6), both on by default in `ttm.carry` and off for
+  runs recorded before. Open: whether admission should score on `mf45` with its
   floors set from the phase surrogate. On these hybrids that is a change
   of operating point, and without the pulse rule it lowers a small driven
   unit's in-pulse found.

@@ -30,7 +30,10 @@ floor's reference and the template updates, and sustained responders' fits from 
 ``--pulse-relax-post-ms`` after the offset are admitted under the pulse rule, unless
 ``--no-pulse-relax``. Without a pulse table, neither applies. Fits with a matched amplitude over 10
 times the template are scored, admitted and subtracted at 1 (``CarryParams.amp_guard``), unless
-``--no-amp-guard``.
+``--no-amp-guard``. circus-omp selects templates only within their amplitude bounds
+(``CarryParams.gated_selection``), unless ``--no-gated-selection``, and units that accept almost nothing
+are left out of the matching until a probe window (``CarryParams.retire_min_accepted``), unless
+``--no-retire``; both are off in runs before 2026-12-03.
 
 Example: ttm-sort all --subject TTM-003 --experiment TTM-003-48H --pulses PULSES.csv
          ttm-sort all --subject TTM-003 --experiment TTM-003-48H-2 --pulses PULSES.csv --no-pulse-relax
@@ -72,6 +75,10 @@ def main(argv: list[str] | None = None) -> None:
                     help="keep pulse times out of the floor and template updates, without the pulse rule")
     ap.add_argument("--no-amp-guard", action="store_true",
                     help="score, admit and rebuild at the matched amplitudes, however large (no amplitude guard)")
+    ap.add_argument("--no-gated-selection", action="store_true",
+                    help="let circus-omp select templates under their lower amplitude bound, as before 2026-12-03")
+    ap.add_argument("--no-retire", action="store_true",
+                    help="match every unit in every window, as before 2026-12-03")
     ap.add_argument("--pulse-relax-post-ms", type=float, default=None,
                     help="end of the pulse rule's span after each offset (default: CarryParams)")
     ap.add_argument("--pulse-exclude-post-ms", type=float, default=None,
@@ -116,6 +123,10 @@ def main(argv: list[str] | None = None) -> None:
     over = {"pulse_relax": False} if a.no_pulse_relax else {}
     if a.no_amp_guard:
         over["amp_guard"] = None
+    if a.no_gated_selection:
+        over["gated_selection"] = False
+    if a.no_retire:
+        over["retire_min_accepted"] = 0
     for key in ("pulse_relax_post_ms", "pulse_exclude_post_ms", "sustained_start_ms", "method"):
         if getattr(a, key) is not None:
             over[key] = getattr(a, key)
