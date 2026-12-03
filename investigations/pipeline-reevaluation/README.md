@@ -288,6 +288,13 @@ holds the questions, the order of work and the results so far.
   surrogate's under every residual, probably fits to negated spikes of
   other units (conjecture); on TT13, which has no live units, they are
   0.74 to 1.13 of the native count under every residual and selection.
+  Rerun on 2026-12-03 with masked selection added (`--selections stock
+  gated masked`; the stock and gated rows are unchanged): masked returns
+  277,000 fits native and 311,000 on the phase surrogate, and accepts
+  30,133 and 2,405 with the carry's residual and 21,999 and 591 with
+  `mf45`. It keeps gated's rejection on TT9, TT13 and TT14 (TT9 468
+  native and 5 phase with the carry's residual, stock 1,570 and 515), so
+  what gated drops there is not spikes hidden by unselectable peaks.
 - `rescore_admission.py` replays a finished carry's admission on those
   residuals from its saved fits and banks, without matching again, and
   `template_hybrid/runs_rescore.sh` does it for `t45s45_cx` and
