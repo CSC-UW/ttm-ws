@@ -2,7 +2,7 @@
 
 The hybrid (in the peel design folder, read only: wobble/design/real/hybrid_gated, from ../hybrid_snip and ../hybrid)
 has 30 cases of 120 s from TTM-003-48H-2, each a tetrode's own bank plus 4 foreign units injected as template copies
-(condition A) or real spike snippets (C), matched by circus-omp with the pipeline's bounds and its stock selection
+(condition A), template copies each with a real noise snippet added (B) or real spike snippets (C), matched by circus-omp with the pipeline's bounds and its stock selection
 ("locprod") or selection gated at each template's lower bound ("gateprod"). Here each output is admitted with
 spike_scores and admit at the carry's parameters (no pulses or bad periods), with the scores taken on three
 residuals: "carry", left by every returned fit; and, from the carry's admission at its default floors and rescored
@@ -14,7 +14,7 @@ false is the unit's accepted fits that match none; in C only the injected spikes
 (per condition, selection, residual and floors: foreign units' injected, found and false pooled, and own units'
 accepted spikes) and OUT_PREFIX_units.csv (per case and unit at the default floors), and prints the pooled table
 at the default floors.
-~/projects/ttm-ws/.venv/bin/python admit_hybrid_gated.py OUT_PREFIX [--jobs 16]
+~/projects/ttm-ws/.venv/bin/python admit_hybrid_gated.py OUT_PREFIX [--conds A B C] [--jobs 16]
 """
 import argparse
 import itertools
@@ -103,10 +103,11 @@ def one(key, cond):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out_prefix")
+    ap.add_argument("--conds", nargs="+", default=["A", "B", "C"])
     ap.add_argument("--jobs", type=int, default=16)
     args = ap.parse_args()
     keys = sorted(f.split("__")[0] for f in os.listdir(OUT) if f.endswith("__A__locprod.npz"))
-    parts = Parallel(n_jobs=args.jobs)(delayed(one)(k, cond) for k in keys for cond in ("A", "C"))
+    parts = Parallel(n_jobs=args.jobs)(delayed(one)(k, cond) for k in keys for cond in args.conds)
     R = pd.DataFrame([r for p in parts for r in p])
     write(R, args.out_prefix)
 

@@ -237,6 +237,82 @@ holds the questions, the order of work and the results so far.
   to 0.124 less. `runs_native_matcher.sh` carries windows 0 to 23 of
   TTM-003-48H with `t45s45`'s seed bank and re-seed sorts, gated, gated
   with retirement, and gated with retirement and the floor at 4.5.
+  `compare_native_matcher.py` compares them with `t45s45`'s own carry
+  (stock selection) over those windows
+  (`results_native_matcher_48h_*.csv`). Gated selection returns 204
+  million fits against 403 million and accepts 33.5 million spikes
+  against 36.6 million (8.3 % fewer). TT4, TT6, TT8 and TT15 keep 0.96 to
+  0.97 of stock's accepted spikes and share 0.85 to 0.93 of them (same
+  unit within 1 sample); TT9 keeps 0.50, TT13 0.59 and TT14 0.43, and
+  shares 0.17 to 0.23. Its matching took 104 min against 637 min, but
+  `t45s45`'s carry ran beside other jobs, so only the fits compare
+  cleanly. Retirement leaves out a further 12 % of the fits (179 million)
+  and 0.14 % of the accepted spikes, and took 89 min. It retired TT3's
+  four units, two of TT13's and one of TT14's from window 2, TT2's unit 3
+  in windows 2 to 11, another of TT14's in windows 13 to 17, and 10 of the
+  units the re-seed added in window 12 from window 15. The floor at 4.5
+  accepts 27 % fewer spikes.
+- `circus_gated.py` is the pinned `circus.py` with gated selection, for
+  scripts that load a matcher by path. On 20 s of 48H it returns exactly
+  the fits of `omp_gated.py`, and with a scalar bound under 0.25 exactly
+  stock's.
+- `negated_fits.py` matches 60 s chunks of 48H with both selections on
+  the native traces, on the traces negated, and on a phase surrogate (the
+  same random phase shift per frequency on the tetrode's four channels,
+  which keeps the auto- and cross-spectra and destroys the spikes'
+  shapes), and admits the fits with the scores taken on four residuals:
+  every returned fit (the carry's), the admitted fits only, and the
+  admitted fits with the fits at or over the snr floor by their own size
+  (`mf45`) or by their carry snr (`snr45`), each rescored once
+  (`results_negated_48h*.csv`, windows 5 and 17 on TT4, TT5, TT9, TT10,
+  TT13 and TT14, 720 tetrode-seconds). Both selections return about as
+  many fits on the surrogates as on the native traces (stock 605,000
+  native, 641,000 negated, 678,000 phase; gated 250,000, 243,000 and
+  259,000), template by template. With the carry's residual stock accepts
+  34,269 spikes on the native traces and 4,274 on the phase surrogate,
+  gated 28,953 and 1,858. With `mf45` they accept 22,270 and 21,888
+  native and 603 and 579 on the surrogate (about 0.8 per second per
+  tetrode), and gated's accepted spikes are 96 % stock's. On TT9 the
+  carry's residual gives stock 1,570 native and 515 phase, gated 457 and
+  4. Of the fits on the phase surrogate whose snr is at or over 4.5,
+  29 % (stock) and 19 % (gated) have cos_pl at or over 0.5 with the
+  carry's residual, and 8 % with `mf45`, where 0.56 is its 99th
+  percentile. Admitting on the admitted fits alone until nothing changes
+  takes most of the change in the first rescore and then alternates
+  between two states 1 to 3 % apart, so the variants rescore once.
+  Negated acceptances on TT4, TT5 and TT10 stay above the phase
+  surrogate's under every residual, probably fits to negated spikes of
+  other units (conjecture); on TT13, which has no live units, they are
+  0.74 to 1.13 of the native count under every residual and selection.
+- `rescore_admission.py` replays a finished carry's admission on those
+  residuals from its saved fits and banks, without matching again, and
+  `template_hybrid/runs_rescore.sh` does it for `t45s45_cx` and
+  `t45s45_cxg` (`template_hybrid/README.md`, "Admission on other
+  residuals").
+- `admit_hybrid_gated.py` admits the stored circus-omp output of the
+  peel design folder's real-spike hybrid (`hybrid_gated`: 30 cases of
+  120 s from TTM-003-48H-2, each tetrode's bank and four foreign units
+  injected as template copies, A, as copies each with a real noise
+  snippet added, B, or as real spike snippets, C; stock and gated
+  selection with the carry's bounds) on three residuals and a grid of snr
+  floors 4 to 7 and shape floors 0.3 to 0.6
+  (`results_hybrid_gated_admission*.csv`). At the carry's floors, with
+  stock selection, found and false per injected spike are 0.842 and
+  0.194 on A, 0.716 and 0.213 on B and 0.597 and 0.237 on C with the
+  carry's residual, and 0.798 and 0.153, 0.585 and 0.152, and 0.450 and
+  0.169 with `mf45`, so `mf45` costs 0.044, 0.131 and 0.147 of found;
+  gated selection gives 0.828, 0.662 and 0.541 found with the carry's
+  residual and 0.794, 0.576 and 0.441 with `mf45`. B and C carry their
+  source's background on top of the host's, and B has most of C's extra
+  cost, so that cost comes mostly from the added background, not from
+  the spikes' departure from their templates. Taking the best found over
+  the grid at or under each false rate, the carry's residual and `mf45`
+  cross on A (`mf45` 0.49 against 0.40 at false 0.03 or less, the carry's
+  residual up to 0.04 ahead at 0.08 to 0.12), and the carry's residual is
+  ahead on B (0.52 against 0.40 at 0.05 or less, level by 0.2) and on C
+  by up to 0.03. The two selections are within 0.02 of each other on A
+  and C; on B stock is up to 0.05 ahead at false 0.05 or less with the
+  carry's residual and within 0.01 with `mf45`.
 
 SD1's real sorts are in
 `/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59/sortings_carry/`:
