@@ -1,6 +1,6 @@
 ---
 title: Re-evaluating the tetrode sorting pipeline
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # Re-evaluating the tetrode sorting pipeline
@@ -444,9 +444,69 @@ TTM-003-48H", whose method the session that developed peel reviewed.
   peelmatch 0.4.0 raises instead and offers Burg's method
   (`noise_fit_census.py`, `pulse_hybrid.py --ar-method`).
 
+## Results: circus-omp's selection, admission's residual and retirement
+
+`investigations/pipeline-reevaluation/README.md`, from `omp_gated.py` on,
+and `template_hybrid/README.md`, "circus-omp's selection, its floor and
+retirement" and "Admission on other residuals". The real-spike hybrid is
+the peel design folder's `hybrid_gated` (30 cases of 120 s of 48H-2 with
+four foreign units each, as template copies, copies with a real noise
+snippet, or real spikes), run by the session that developed peel; the
+carry's admission on its output is ours.
+
+- circus-omp selects a template wherever its amplitude estimate is over
+  0.25, a constant, whatever the amplitude bounds. The carry's lower
+  bound (2.5 sd of the template's matched-filter noise; median 0.46 on
+  48H, over 0.25 for 98 % of templates) only sets when it stops and what
+  it returns. SpikeInterface's default lower bound, 0.6, is over 0.25 too.
+- Most of what it returns is noise: on 60 s chunks of 48H it returns as
+  many fits on the traces negated or phase-scrambled as on the native
+  traces, template by template, with either selection. Holding the
+  selection to the bound ("gated") halves the fits (204 million against
+  403 million over 48H's first 24 windows) and takes 0.29 to 0.44 of
+  stock's matching time on the two hybrids.
+- The carry scores admission on the residual left by every returned fit,
+  including the many that fail admission. On the phase surrogate it then
+  accepts 12 % (stock) and 6 % (gated) of the native count; scored on the
+  residual left by the admitted fits and the fits at or over 4.5 sd by
+  their own size (`mf45`), 3 %. On TT9, TT13 and TT14 most of what stock
+  accepts and gated does not is of the kind the surrogates also give.
+- After admission the two selections score alike: on the real-spike
+  hybrid within 0.02 of found at matched false rates, but for up to 0.05
+  for stock at the lowest false rates on copies with real noise; on the
+  template hybrid on `mf45`, within 0.008 of found unit by unit.
+- The residual moves the operating point more than the curve. On the
+  template hybrid at the carry's floors `mf45` accepts 17 % fewer spikes,
+  finds 0.026 less and has 0.046 less false on average, and 14 units reach
+  found 0.8 with false 0.1 against 10. It lowers GT16's in-pulse found as
+  the matcher floor at 4.5 did (first three spikes 0.86 to 0.65, without
+  the pulse rule). On the real-spike hybrid at matched false rates the two
+  residuals cross on copies, and the carry's residual leads by up to 0.03
+  on real spikes and by more on copies with real noise. The added
+  background in those two conditions may favour a residual that fits
+  noise away (conjecture).
+- On the carry's residual the shape floor of 0.5 passes about a quarter of
+  the phase surrogate's fits that clear the snr floor; on `mf45`, 8 %, and
+  0.56 is the 99th percentile.
+- Retirement (under 100 accepted spikes in 2 windows; every unit matched
+  every 6 windows) with gated selection over 48H's first 24 windows
+  leaves out 12 % of the fits and 0.14 % of the accepted spikes. It
+  retired TT3's units, two of TT13's and one of TT14's from window 2 and
+  10 units the re-seed added in window 12.
+- The matcher floor at 4.5 accepts 27 % fewer spikes on 48H and removes
+  the in-pulse fits the pulse rule admits, so it is not proposed.
+
 ## Where the stages stand
 
 Proposals, not yet signed off, apart from the three marked signed off.
+
+- Matcher compute: gated selection, made a commit on the circus-omp fork
+  branch with a pin bump and planned upstream, since SpikeInterface's
+  default bound is over 0.25 as well; and retirement (100, 2, 6) in
+  `ttm.carry`. Open: whether admission should score on `mf45` with its
+  floors set from the phase surrogate. On these hybrids that is a change
+  of operating point, and without the pulse rule it lowers a small driven
+  unit's in-pulse found.
 
 - Filter: 300 to 6000 Hz stays, with peel's template ends ramped (signed
   off 2026-11-29). The high-pass band gave no gain on the hybrid for
