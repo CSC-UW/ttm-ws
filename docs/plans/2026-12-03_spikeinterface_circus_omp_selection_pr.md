@@ -5,8 +5,10 @@ updated: 2026-12-03
 
 # spikeinterface: circus-omp's unselectable peaks block its search
 
-Not filed. An issue is drafted (the text is under "The issue" below); open
-nothing upstream without my go-ahead. Before filing, check
+Not filed. An issue is drafted (the text is under "The issue" below) and
+was handed on 2026-12-03 to the spikeinterface session that manages
+spike-sorting-sensei (spikeinterface-f0 that day), which takes it upstream;
+open nothing upstream without my go-ahead. Before filing, check
 spikeinterface's current `main` and its issues again: on 2026-12-03
 `main` (ba38e4d83) had the same loop, and the only related issue was
 #4824 (open, 2026-10-02), whose author asks whether 0.25 matters and got
@@ -40,8 +42,10 @@ of the argmax and the maximum filter adds 2.1 to 4.9 points of recall and
 main's but for one line), and 3.1 to 5.7 and 3.9 to 6.3 with #4950's
 LocOMP, mostly on units whose template peaks under 5 times the noise.
 93 % of the spikes it adds were outranked by an unselectable product when
-0.105.4's loop ended. It returns 1.5 to 3.8 times as many fits on noise alone
-and took 7 to 44 % longer. Raising the threshold to the lower
+0.105.4's loop ended. It returns 1.5 to 3.8 times as many fits on noise
+alone. Its run times (7 to 44 % longer) came from 32-job runs on a shared
+machine where load varied single runs up to threefold, so they need
+measuring again before they are quoted. Raising the threshold to the lower
 bound without masking, as the fork's `select_within_bounds` does, loses
 2.0 to 2.7 points of recall; masking at the bound adds 0.4 to 0.6 points
 over masking at 0.25 and triples the fits on noise.
@@ -64,7 +68,14 @@ added spikes to unselectable products; the cost (fits on noise, run
 time); the 0.25 against the bounds, citing #4824; and two questions: is
 the argmax-then-threshold order intended, and should the threshold follow
 the lower bound. It offers a PR independent of #4950. Rebuild it from the
-README's numbers if the scratchpad is gone.
+README's numbers if the scratchpad is gone. The SNR it uses is a
+template's largest absolute value on any channel over that channel's
+noise level (`get_noise_levels`, MAD).
+
+The draft's form is probably wrong. In #4950's thread Sam asks why the
+LocOMP fix changes so little on this same benchmark, and LocOMP alone
+adds 0.8 points of recall there (1.4 with masking). So the finding may
+be better as a comment answering him than as a new issue.
 
 ## What the PR could do
 
@@ -74,9 +85,11 @@ README's numbers if the scratchpad is gone.
    nothing is the maintainers' call.
 2. If they want the threshold to follow the bounds, mask at
    max(0.25, lower bound), for scalar and per-template bounds.
-3. Base it on `main`, independent of #4950 (it touches other lines), with
-   a test on generated data that fails on `main`, and the benchmark
-   script. The toy with one large template and isolated small spikes on
+3. Either a commit in #4950 or a follow-up PR based on `main`, as the
+   maintainers prefer. Both change `compute_matching`. #4950 is approved,
+   and this changes the default output, which argues for a follow-up.
+   Either way, with a test on generated data that fails on `main`, and
+   the benchmark script. The toy with one large template and isolated small spikes on
    other channels does not fail on `main` (`omp_blocking_toy.py`), so the
    test needs overlapping units.
 
