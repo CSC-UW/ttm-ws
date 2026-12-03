@@ -1,110 +1,95 @@
 ---
-title: A spikeinterface issue and PR for circus-omp selecting under its amplitude bounds
+title: A spikeinterface issue and PR for circus-omp's selection threshold and peak search
 updated: 2026-12-03
 ---
 
-# spikeinterface: circus-omp selects templates under its lower amplitude bound
+# spikeinterface: circus-omp's unselectable peaks block its search
 
-Not filed. Whether the behaviour is intended is not known, so this is a
-question for the maintainers with an option attached, not a bug report.
-On 2026-12-03 the option was committed on my fork's
-`circus-omp-duplicate-atoms-0.105.4` (the branch ttm-ws pins, on 0.105.4
-with the LocOMP fix of `2026-11-07_spikeinterface_circus_omp_pr.md`), and
-the carry uses it by default (signed off 2026-12-03). Open an issue that
-asks why the selection ignores the bounds, with a PR that adds the option
-and changes no default, and push or open nothing upstream without my
-go-ahead. Check spikeinterface's current `main` and search its issues
-again first: on 2026-12-03 `main` (ba38e4d83) had the same selection line
-and a search found no issue about it. The measurements are in
-`investigations/pipeline-reevaluation/README.md`, from `omp_gated.py` on.
+Not filed. An issue is drafted (the text is under "The issue" below); open
+nothing upstream without my go-ahead. Before filing, check
+spikeinterface's current `main` and its issues again: on 2026-12-03
+`main` (ba38e4d83) had the same loop, and the only related issue was
+#4824 (open, 2026-10-02), whose author asks whether 0.25 matters and got
+no answer. The measurements are in
+`investigations/pipeline-reevaluation/README.md`, from
+`select_within_bounds_generated.py` on.
 
 ## The behaviour
 
-`CircusOMPPeeler.compute_matching` (`sortingcomponents/matching/circus.py`)
-selects, in each pass, the best template at each peak of the scalar
-products where `products / norm > 0.25` (`cond_1`). The constant does not
-depend on the `amplitudes` argument. The bounds enter only twice: the
-`max_failures` stop counts passes in which the number of selected spikes
-within the bounds does not rise, and the output keeps only spikes within
-them. With a lower bound above 0.25, which the default `[0.6, np.inf]` is,
-a spike selected between 0.25 and its bound is re-fitted with the others.
-If a re-fit lifts it over the bound it is returned; otherwise it is held to
-the end and never returned, but its amplitude has taken part in its
-neighbours' fits. The constant came in with 275e5017c ("Sc2 fixes",
-2024-10-09), first released in 0.102.0, with the selection of several
-peaks per pass; neither the commit nor the code says why 0.25. How the
-original SpyKING CIRCUS treats fits outside the bounds was not read.
+`CircusOMPPeeler.compute_matching` (`sortingcomponents/matching/circus.py`,
+lines 411 to 417 on ba38e4d83), in each pass, takes the best template at
+each sample (largest scalar product with the normalized templates), keeps
+the samples whose product is the largest within `vicinity` samples (a
+maximum filter over time, across all templates and channels), and only
+then keeps those whose amplitude estimate is over 0.25. A peak under 0.25
+is never selected or subtracted, so it stays the largest in its window in
+every later pass and hides any smaller peak within `vicinity // 2`
+samples. The original SpyKING CIRCUS (`circus/fitting.py`, lines 552 to
+560 on master bf16ba09) takes its argmax only over atoms within the
+amplitude limits.
 
-What it does, on TTM-003 with the carry's bounds (2.5 sd of each
-template's matched-filter noise over its norm, at least 0.2; median 0.46 on
-48H, over 0.25 for 98 % of templates):
+The 0.25 also ignores the `amplitudes` argument (default lower bound
+0.6): atoms between 0.25 and the bound are selected and refitted and
+returned only if a refit lifts them over it. It came in with 275e5017c
+("Sc2 fixes", 2024-10-09, first in 0.102.0).
 
-- circus-omp returned about as many fits on the traces negated, or with a
-  random phase shift per frequency on all four wires, as on the native
-  traces, template by template, with either selection: stock 605,000
-  native, 641,000 negated, 678,000 scrambled in 720 tetrode-seconds
-  (`negated_fits.py`).
-- Selecting only over the larger of 0.25 and the template's bound returned
-  204 million fits against 403 million over 48H's first 24 windows
-  (`compare_native_matcher.py`), and took 0.44 of the matching time on the
-  template hybrid in one batch and 0.29 on the peel design folder's
-  real-spike hybrid (`hybrid_gated`).
-- Without an admission step, on the real-spike hybrid, it found 0.8 points
-  fewer template copies and 1.8 fewer real spikes; four fifths of those
-  were fitted under 4.5 sd by the stock selection.
-- After the carry's admission, found at an equal false rate was within 0.02
-  or higher with the option, but for up to 0.05 at the lowest false rates
-  on copies carrying a real noise snippet (`admit_hybrid_gated.py`).
+On generated Neuropixels data (the setup of #4950's benchmark, default
+bounds, 3 seeds, two amplitude settings), leaving atoms under 0.25 out
+of the argmax and the maximum filter adds 2.1 to 4.9 points of recall and
+3.7 to 5.0 of precision per seed on 0.105.4 (whose circus-omp equals
+main's but for one line), and 3.1 to 5.7 and 3.9 to 6.3 with #4950's
+LocOMP, mostly on units whose template peaks under 5 times the noise.
+93 % of the spikes it adds were outranked by an unselectable product when
+0.105.4's loop ended. It returns 1.5 to 3.8 times as many fits on noise alone
+and took 7 to 44 % longer. Raising the threshold to the lower
+bound without masking, as the fork's `select_within_bounds` does, loses
+2.0 to 2.7 points of recall; masking at the bound adds 0.4 to 0.6 points
+over masking at 0.25 and triples the fits on noise.
 
-So on these data the held spikes cost half the matching time and change
-little after admission. Whether that holds for spykingcircus2's own bounds
-(per-template, from the templates' similarity, when `amplitudes` is None)
-and on dense probes was not measured.
+On TTM-003's tetrodes the effect is small. On the real-spike hybrid,
+after the carry's admission, masked selection is within 0.013 of gated at
+equal false rates and unblocked within 0.013 of stock; on 48H's noise
+controls masked keeps gated's rejection on TT9, TT13 and TT14 and accepts
+4 % more native and 29 % more phase-surrogate spikes with the carry's
+residual.
+
+## The issue
+
+The draft, in the session scratchpad on 2026-12-03, has: the mechanism
+with the permalink; the original's order with its permalink; the
+three-line mask; the table on 0.105.4 and on #4950, stock and masked
+(recall, mean precision, mean recall by SNR, units with accuracy 0);
+the per-seed gains in both amplitude settings; the attribution of the
+added spikes to unselectable products; the cost (fits on noise, run
+time); the 0.25 against the bounds, citing #4824; and two questions: is
+the argmax-then-threshold order intended, and should the threshold follow
+the lower bound. It offers a PR independent of #4950. Rebuild it from the
+README's numbers if the scratchpad is gone.
 
 ## What the PR could do
 
-1. Add `select_within_bounds` (default False) to `CircusOMPPeeler`: with
-   True, `cond_1` compares each peak with the larger of 0.25 and its
-   template's lower bound. Scalar bounds (a list) and per-template bounds
-   (an array of shape (templates, 2), as when `amplitudes` is None) both
-   work. The fork's commit does this in 19 lines and keeps the default
-   path's output identical (on 20 s of two 48H windows, three tetrodes).
-2. In the issue, ask whether 0.25 is meant as a fixed floor for selection
-   or should follow the bounds, and whether the maintainers want the
-   option, a change of default, or neither. A change of default changes
-   spykingcircus2's output.
-3. The PR touches the same function as #4950 (LocOMP) but not the same
-   lines; base it on `main` and say in the body that it is independent.
-
-## The test
-
-The fork's commit adds `test_circus_omp_select_within_bounds` to
-`sortingcomponents/matching/tests/test_template_matching.py`: two noiseless
-rank-1 templates, a full-size spike and a spike at 0.4 of the other
-template 12 samples later. With a lower bound of 0.2 both selections
-return both spikes at 1 and 0.4. With 0.6, the default selection holds
-the small spike and returns the large one at 1.00; with the option the
-small spike is not selected and the large one comes out at 0.81, its
-amplitude taking the overlap. The test shows what the option changes, not
-that either is right. For the PR body, a `MatchingStudy` on generated
-ground truth with `amplitude_std` set (the generators' default gives every
-spike its template's size) for both settings: recall, precision and run
-time.
+1. Mask atoms under the selection threshold before the argmax and the
+   maximum filter. This changes circus-omp's default output and so
+   spykingcircus2's; whether it should be the default, an option or
+   nothing is the maintainers' call.
+2. If they want the threshold to follow the bounds, mask at
+   max(0.25, lower bound), for scalar and per-template bounds.
+3. Base it on `main`, independent of #4950 (it touches other lines), with
+   a test on generated data that fails on `main`, and the benchmark
+   script. The toy with one large template and isolated small spikes on
+   other channels does not fail on `main` (`omp_blocking_toy.py`), so the
+   test needs overlapping units.
 
 ## Where to work
 
-The commit is on the fork's `circus-omp-duplicate-atoms-0.105.4` in the
-clone at `~/projects/spikeinterface-ttm-pin` (a single-branch clone made
-for it). For the upstream PR, make a branch from upstream `main` in a new
-worktree of `~/projects/spikeinterface`, leaving its checked-out branches
-alone, with an environment that has zarr 3, as the LocOMP plan's "Where to
-work" says; ttm-ws's `.venv` keeps zarr below 3 and cannot run `main`.
+For the PR, a branch from upstream `main` in a new worktree of
+`~/projects/spikeinterface`, leaving its checked-out branches alone, in an
+environment with zarr 3, as the LocOMP plan says.
 
-## Until a release has it
+## The fork and the carry
 
-ttm-ws pins the fork's branch with the option, and `ttm.carry.match_window`
-passes `select_within_bounds=CarryParams.gated_selection` (default True) to
-circus-omp. `ttm-sort --no-gated-selection` selects as before, and a run
-recorded before 2026-12-03 reads as without it (`_params_dict`). The
-investigation scripts' runtime patch (`omp_gated.py`) and file copy
-(`circus_gated.py`) return the same fits as the option.
+The fork's `circus-omp-duplicate-atoms-0.105.4` has
+`select_within_bounds` without masking (05ac652df), and ttm-ws pins it
+with `CarryParams.gated_selection=True` (signed off 2026-12-03 on the
+tetrode evidence, which still holds). Whether to replace it with masked
+selection waits for my decision. No production sort uses it yet.
