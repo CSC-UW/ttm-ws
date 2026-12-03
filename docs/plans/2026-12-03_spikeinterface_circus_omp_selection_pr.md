@@ -36,8 +36,9 @@ returned only if a refit lifts them over it. It came in with 275e5017c
 ("Sc2 fixes", 2024-10-09, first in 0.102.0).
 
 On generated Neuropixels data (the setup of #4950's benchmark, default
-bounds, 3 seeds, two amplitude settings), leaving atoms under 0.25 out
-of the argmax and the maximum filter adds 2.1 to 4.9 points of recall and
+bounds, 3 seeds, two amplitude settings), checking the 0.25 before
+picking (leaving templates under it out of the argmax and the maximum
+filter) adds 2.1 to 4.9 points of recall and
 3.7 to 5.0 of precision per seed on 0.105.4 (whose circus-omp equals
 main's but for one line), and 3.1 to 5.7 and 3.9 to 6.3 with #4950's
 LocOMP, mostly on units whose template peaks under 5 times the noise.
@@ -46,14 +47,17 @@ LocOMP, mostly on units whose template peaks under 5 times the noise.
 alone. Its run times (7 to 44 % longer) came from 32-job runs on a shared
 machine where load varied single runs up to threefold, so they need
 measuring again before they are quoted. Raising the threshold to the lower
-bound without masking, as the fork's `select_within_bounds` does, loses
-2.0 to 2.7 points of recall; masking at the bound adds 0.4 to 0.6 points
-over masking at 0.25 and triples the fits on noise.
+bound but still checking after picking, as `select_within_bounds` on
+my fork does (below), loses 2.0 to 2.7 points of recall; checking the
+bound before picking adds 0.4 to 0.6 points over checking 0.25 before
+picking and triples the fits on noise.
 
 On TTM-003's tetrodes the effect is small. On the real-spike hybrid,
-after the carry's admission, masked selection is within 0.013 of gated at
-equal false rates and unblocked within 0.013 of stock; on 48H's noise
-controls masked keeps gated's rejection on TT9, TT13 and TT14 and accepts
+after the carry's admission, checking the bound before picking is
+within 0.013 of checking it after (`select_within_bounds`) at equal
+false rates, and checking 0.25 before picking within 0.013 of stock; on
+48H's noise controls checking the bound before picking keeps the
+rejection of checking it after on TT9, TT13 and TT14 and accepts
 4 % more native and 29 % more phase-surrogate spikes with the carry's
 residual.
 
@@ -61,7 +65,8 @@ residual.
 
 The draft, in the session scratchpad on 2026-12-03, has: the mechanism
 with the permalink; the original's order with its permalink; the
-three-line mask; the table on 0.105.4 and on #4950, stock and masked
+three-line change; the table on 0.105.4 and on #4950, stock and checking
+before picking (labelled "masked" until 2026-12-03)
 (recall, mean precision, mean recall by SNR, units with accuracy 0);
 the per-seed gains in both amplitude settings; the attribution of the
 added spikes to unselectable products; the cost (fits on noise, run
@@ -75,17 +80,17 @@ noise level (`get_noise_levels`, MAD).
 
 The draft's form is probably wrong. In #4950's thread Sam asks why the
 LocOMP fix changes so little on this same benchmark, and LocOMP alone
-adds 0.8 points of recall there (1.4 with masking). So the finding may
+adds 0.8 points of recall there (1.4 when checking before picking). So the finding may
 be better as a comment answering him than as a new issue.
 
 ## What the PR could do
 
-1. Mask atoms under the selection threshold before the argmax and the
-   maximum filter. This changes circus-omp's default output and so
+1. Check the selection threshold before picking: leave templates under
+   it out of the argmax and the maximum filter. This changes circus-omp's default output and so
    spykingcircus2's; whether it should be the default, an option or
    nothing is the maintainers' call.
-2. If they want the threshold to follow the bounds, mask at
-   max(0.25, lower bound), for scalar and per-template bounds.
+2. If they want the threshold to follow the bounds, check
+   max(0.25, lower bound) before picking, for scalar and per-template bounds.
 3. Either a commit in #4950 or a follow-up PR based on `main`, as the
    maintainers prefer. Both change `compute_matching`. #4950 is approved,
    and this changes the default output, which argues for a follow-up.
@@ -100,10 +105,12 @@ For the PR, a branch from upstream `main` in a new worktree of
 `~/projects/spikeinterface`, leaving its checked-out branches alone, in an
 environment with zarr 3, as the LocOMP plan says.
 
-## The fork and the carry
+## My fork and the carry
 
-The fork's `circus-omp-duplicate-atoms-0.105.4` has
-`select_within_bounds` without masking (05ac652df), and ttm-ws pins it
+My fork's branch `circus-omp-duplicate-atoms-0.105.4`
+(`grahamfindlay/spikeinterface`, which ttm-ws pins) adds the circus-omp
+parameter `select_within_bounds` (05ac652df), which raises the threshold
+to the lower bound but still checks it after picking. ttm-ws turns it on
 with `CarryParams.gated_selection=True` (signed off 2026-12-03 on the
-tetrode evidence, which still holds). Whether to replace it with masked
-selection waits for my decision. No production sort uses it yet.
+tetrode evidence, which still holds). Whether to make it check before
+picking waits for my decision. No production sort uses it yet.
