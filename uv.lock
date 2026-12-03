@@ -4354,7 +4354,7 @@ wheels = [
 [[package]]
 name = "spikeinterface"
 version = "0.105.4"
-source = { git = "https://github.com/grahamfindlay/spikeinterface.git?rev=0a15bb81eb6fd2a3994863bf422a3c1403dbc5e8#0a15bb81eb6fd2a3994863bf422a3c1403dbc5e8" }
+source = { git = "https://github.com/grahamfindlay/spikeinterface.git?rev=05ac652df4ec1ccc1c35eeeed713c1876d55602a#05ac652df4ec1ccc1c35eeeed713c1876d55602a" }
 dependencies = [
     { name = "neo" },
     { name = "numcodecs" },
@@ -4773,7 +4773,7 @@ requires-dist = [
     { name = "probeinterface" },
     { name = "scikit-learn", marker = "extra == 'advisory'" },
     { name = "seaborn", marker = "extra == 'analysis'" },
-    { name = "spikeinterface", git = "https://github.com/grahamfindlay/spikeinterface.git?rev=0a15bb81eb6fd2a3994863bf422a3c1403dbc5e8" },
+    { name = "spikeinterface", git = "https://github.com/grahamfindlay/spikeinterface.git?rev=05ac652df4ec1ccc1c35eeeed713c1876d55602a" },
     { name = "spikeinterface-gui", extras = ["desktop", "web"], marker = "extra == 'curation'", specifier = ">=0.14.0" },
     { name = "wavpack-numcodecs", marker = "extra == 'lossy-compression'" },
     { name = "xarray" },
