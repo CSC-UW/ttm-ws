@@ -6,24 +6,26 @@ negated spikes of other units. The phase surrogate gives every frequency of the 
 on all channels, which keeps the auto- and cross-spectra and destroys the spikes' shapes (their power stays, as
 noise). For each given window and tetrode, on SECONDS of the
 run's whitened traces from OFFSET seconds into the window, with the bank the run matched in that window
-(bankin_wNN.npz and its sigma) and its carry parameters: per selection ("stock", and "gated" from omp_gated.py),
-trace ("native", "negated", "phase"), admission and template, the fits circus-omp returns and the fits by reason.
+(bankin_wNN.npz and its sigma) and its carry parameters: per selection (--selections: "stock"; "gated", the pin's
+select_within_bounds, which returns the fits omp_gated.py did on the pin before 2026-12-03; "masked" and "unblocked"
+from omp_masked.py), trace ("native", "negated", "phase"), admission and template, the fits circus-omp returns and the fits by reason.
 Admissions are spike_scores and admit without pulses or bad periods, on four residuals: "carry", left by every
 returned fit, as the carry does; and, from the carry's admission and rescored once, "admitted", left by the fits it
 admitted, "mf45", left by those and the fits whose own size is at or over the snr floor (a x template norm / sigma),
-and "snr45", left by those it admitted and the fits whose carry snr is at or over the floor. Per selection pair,
-trace and admission, "shared" counts the template's accepted spikes under gated selection that stock also accepts
-(same template within 1 sample). OUT_cos.csv: per window, tetrode, trace, selection and admission, the histogram
+and "snr45", left by those it admitted and the fits whose carry snr is at or over the floor. Per selection other than
+stock, trace and admission, "shared" counts the template's accepted spikes that stock also accepts (same template
+within 1 sample). OUT_cos.csv: per window, tetrode, trace, selection and admission, the histogram
 of cos_pl (bins of 0.02 from -1 to 1) of the fits whose snr is at or over the floor, before the shape floor.
 ~/projects/ttm-ws/.venv/bin/python negated_fits.py RUN OUT.csv [--windows 5] [--tetrodes 4 5 9 10 13 14]
     [--seconds 60] [--offset 600] [--traces native negated phase] [--seed 0] [--jobs 12]
+    [--selections stock gated]
 """
 import argparse
 import ast
 import json
 
 import numpy as np
-import omp_gated
+import omp_masked
 import pandas as pd
 from joblib import Parallel, delayed
 from spikeinterface.core import NumpyRecording
@@ -35,6 +37,9 @@ from ttm.matching import PerGroupMatching
 REASONS = {0: "accepted", 1: "floor", 2: "shape", 3: "refractory", 5: "bad_period"}
 ADMISSIONS = ("carry", "admitted", "mf45", "snr45")
 COS_BINS = np.linspace(-1.0, 1.0, 101)
+SELECTIONS = {"stock": ("circus-omp", {}), "gated": ("circus-omp", {"select_within_bounds": True}),
+              "masked": ("circus-omp-masked", {"select_within_bounds": True}),
+              "unblocked": ("circus-omp-unblocked", {"select_within_bounds": False})}
 
 
 def phase_surrogate(x, rng):
@@ -47,8 +52,8 @@ def phase_surrogate(x, rng):
     return np.fft.irfft(X * ph[:, None], n=x.shape[0], axis=0).astype(np.float32)
 
 
-def one(run, w, tt, seconds, offset, traces, seed):
-    omp_gated.register()
+def one(run, w, tt, seconds, offset, traces, seed, selections):
+    omp_masked.register()
     cpj = json.load(open(f"{run}/carry_params.json"))
     inp = cpj["inputs"]
     params = cr.CarryParams(**{k: v for k, v in cpj["params"].items() if k in cr.CarryParams.__dataclass_fields__})
@@ -79,9 +84,9 @@ def one(run, w, tt, seconds, offset, traces, seed):
         win.set_channel_locations(rec.get_channel_locations(channel_ids=ids))
         win.set_property("group", np.full(ids.size, tt - 1))
         acc_by = {}
-        for sel in ("stock", "gated"):
-            method = "circus-omp" if sel == "stock" else "circus-omp-gated"
-            node = PerGroupMatching(win, bank.templates(win, params.nbefore), method=method, amplitudes=bounds)
+        for sel in selections:
+            method, kw = SELECTIONS[sel]
+            node = PerGroupMatching(win, bank.templates(win, params.nbefore), method=method, amplitudes=bounds, **kw)
             sp = run_node_pipeline(win, [node], {"n_jobs": 1, "chunk_duration": "1s", "progress_bar": False},
                                    job_name="match", squeeze_output=True, names=["spikes"])
             node.clean()
@@ -115,9 +120,11 @@ def one(run, w, tt, seconds, offset, traces, seed):
                                      fits=int(m.sum()),
                                      **{name: int(np.sum(m & (reason == r))) for r, name in REASONS.items()},
                                      median_snr_rejected=float(np.median(sc["snr"][rej])) if rej.any() else np.nan))
-        for adm in ADMISSIONS:
+        for adm, other in ((adm, o) for adm in ADMISSIONS for o in selections if o != "stock"):
+            if "stock" not in selections:
+                break
             fs_, ls_ = acc_by["stock", adm]
-            fg, lg = acc_by["gated", adm]
+            fg, lg = acc_by[other, adm]
             span = b - a + 10
             ks, kg = np.sort(ls_ * span + fs_), lg * span + fg
             hit = np.zeros(kg.size, bool)
@@ -125,7 +132,7 @@ def one(run, w, tt, seconds, offset, traces, seed):
                 i = np.clip(np.searchsorted(ks, kg + d), 0, max(ks.size - 1, 0))
                 hit |= (ks[i] == kg + d) if ks.size else False
             for r in rows:
-                if r["trace"] == trace and r["admission"] == adm and r["selection"] == "gated":
+                if r["trace"] == trace and r["admission"] == adm and r["selection"] == other:
                     k = int(np.flatnonzero(bank.ids == r["unit"])[0])
                     r["shared"] = int(np.sum(hit & (lg == k)))
     return rows, hists
@@ -142,8 +149,10 @@ def main():
     ap.add_argument("--traces", nargs="+", default=["native", "negated", "phase"])
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--jobs", type=int, default=12)
+    ap.add_argument("--selections", nargs="+", default=["stock", "gated"])
     args = ap.parse_args()
-    parts = Parallel(n_jobs=args.jobs)(delayed(one)(args.run, w, tt, args.seconds, args.offset, args.traces, args.seed)
+    parts = Parallel(n_jobs=args.jobs)(delayed(one)(args.run, w, tt, args.seconds, args.offset, args.traces, args.seed,
+                                                    args.selections)
                                        for w in args.windows for tt in args.tetrodes)
     R = pd.DataFrame([r for p in parts for r in p[0]])
     R.to_csv(args.out, index=False)
