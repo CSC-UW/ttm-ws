@@ -68,7 +68,8 @@ added spikes to unselectable products; the cost (fits on noise, run
 time); the 0.25 against the bounds, citing #4824; and two questions: is
 the argmax-then-threshold order intended, and should the threshold follow
 the lower bound. It offers a PR independent of #4950. Rebuild it from the
-README's numbers if the scratchpad is gone. The SNR it uses is a
+README's numbers if the scratchpad is gone. A copy is in
+`~/projects/spikeinterface-circus-omp-notes/omp/selection_order/issue_draft_from_ttm-ws-c4.md`. The SNR it uses is a
 template's largest absolute value on any channel over that channel's
 noise level (`get_noise_levels`, MAD).
 
