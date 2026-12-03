@@ -1,6 +1,6 @@
 ---
 title: Re-evaluating the tetrode sorting pipeline
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # Re-evaluating the tetrode sorting pipeline
@@ -255,7 +255,11 @@ holds the questions, the order of work and the results so far.
 - `circus_gated.py` is the pinned `circus.py` with gated selection, for
   scripts that load a matcher by path. On 20 s of 48H it returns exactly
   the fits of `omp_gated.py`, and with a scalar bound under 0.25 exactly
-  stock's.
+  stock's. Both copy the `circus.py` pinned until 2026-12-02 (0a15bb81);
+  `omp_gated.py` refuses to import on the pin after it, whose circus-omp
+  has the same selection as `select_within_bounds=True` (it returns the
+  same fits on the 48H check above), and which the carry has used since
+  2026-12-03.
 - `negated_fits.py` matches 60 s chunks of 48H with both selections on
   the native traces, on the traces negated, and on a phase surrogate (the
   same random phase shift per frequency on the tetrode's four channels,
