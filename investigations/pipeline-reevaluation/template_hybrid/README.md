@@ -66,6 +66,9 @@ up to 20 %.
   circus-omp's selection held to the amplitude bounds, the matcher floor
   raised, and units that accept almost nothing left out of the matching
   (below).
+- `runs_rescore.sh` admits `t45s45_cx`'s and `t45s45_cxg`'s saved fits
+  again with the scores taken on other residuals
+  (`../rescore_admission.py`) and scores each (below).
 
 ## Runs
 
@@ -83,6 +86,7 @@ up to 20 %.
 | `t45s45_cxg`, `cxg` | `t45s45_cx`'s, `cx`'s bank | circus-omp, selection held to the bounds | 0.5 |
 | `t45s45_cx_mf45`, `t45s45_cxg_mf45` | `t45s45_cx`'s bank | circus-omp, stock or held selection, matcher floor 4.5 | 0.5 |
 | `t45s45_cx_ret`, `t45s45_cxg_ret` | `t45s45_cx`'s bank | as `t45s45_cx` and `t45s45_cxg`, with retirement | 0.5 |
+| `rescored/t45s45_cx__*`, `rescored/t45s45_cxg__*` | as `t45s45_cx`, `t45s45_cxg` | their fits, admitted again on another residual | 0.5 |
 
 `t45_peel_cos0` is the variant the SD1 hybrid favoured. The seed bank's
 snr floor is production's 5.0 in all but the last two.
@@ -401,6 +405,57 @@ these runs (the runs with retirement are left out, below):
   2.5 and 4.5; these runs, without the rule, understate that loss. The
   silent units' best units take 0.86 Hz in pulses with gated selection
   (0.88 stock) and 0.53 with the floor at 4.5.
+
+### Admission on other residuals (`runs_rescore.sh`)
+
+The carry scores a fit's snr and cos_pl on the residual left by every fit
+circus-omp returned, admitted or not. On 48H most of the fits that fail
+admission are noise, and with that residual the carry accepts spikes on
+a phase surrogate of the traces at 12 % (stock selection) and 6 %
+(gated) of the native rate (`../README.md`, `negated_fits.py`).
+`runs_rescore.sh` replays `t45s45_cx`'s and `t45s45_cxg`'s admission
+from their saved fits and banks, without matching again, on the carry's
+residual (recomputed: its reasons equal the saved ones on every fit), on
+the residual left by the admitted fits only, and on the residual left by
+the admitted fits and the fits at or over the snr floor by their own
+size (`mf45`) or by their carry snr (`snr45`), each rescored once. The
+templates are the carries' own, so this is a replay; a carry with
+another residual would rebuild its templates from other spikes. Per unit
+and window in `results_rescore.csv` and `results_rescore_windows.csv`,
+pulses in `results_rescore_pulses.csv`.
+
+| Run | Accepted, millions | Mean found | Mean false | Median found/false, not similar | found >= 0.8, false <= 0.1 |
+|---|---|---|---|---|---|
+| `t45s45_cx`, carry's residual | 19.38 | 0.848 | 0.107 | 0.972/0.012 | 10 |
+| `t45s45_cx`, admitted only | 15.63 | 0.820 | 0.056 | 0.966/0.002 | 14 |
+| `t45s45_cx`, `mf45` | 16.11 | 0.823 | 0.061 | 0.967/0.003 | 14 |
+| `t45s45_cxg`, carry's residual | 18.42 | 0.842 | 0.092 | 0.971/0.004 | 11 |
+| `t45s45_cxg`, admitted only | 15.52 | 0.819 | 0.054 | 0.966/0.002 | 14 |
+| `t45s45_cxg`, `mf45` | 15.97 | 0.822 | 0.059 | 0.967/0.003 | 14 |
+
+`snr45` scores within 0.001 of `mf45` on every summary.
+
+- On `mf45` the two selections score alike: found within 0.008 and false
+  within 0.01 unit by unit, but GT20 (0.267 stock, 0.222 gated).
+- Against the carry's residual, with stock selection, `mf45` loses 0.05
+  to 0.074 of found on seven units (GT15 0.487 to 0.413, GT18 0.714 to
+  0.643, GT14 0.879 to 0.810, GT20, GT16 0.961 to 0.903, GT0, GT5) and
+  lowers false by 0.01 or more on eleven (GT17 0.848 to 0.505, GT4 0.294
+  to 0.090, GT1 0.125 to 0.043, GT20 0.347 to 0.267, GT12 0.268 to
+  0.202, GT6 0.108 to 0.046). That is close to what the matcher floor at
+  4.5 does (above), with less found lost on GT15 and GT18 and more false
+  left on GT17.
+- In the pulses, without the pulse rule, `mf45` lowers GT16's found for
+  its first three spikes from 0.863 to 0.645 and for its half-size spikes
+  from 0.276 to 0.171 (stock selection), as the matcher floor at 4.5 did
+  (0.64 and 0.17), though no fit is removed. GT6 and GT13 lose 0.01 to
+  0.05. The silent units' best units take 0.64 Hz in the pulses against
+  0.88.
+- Whether the found lost here is the price of the false removed, or a
+  worse trade, these scores at one set of floors cannot say; on the
+  real-spike hybrid, with the floors swept, the two residuals lie on
+  nearly one curve of found against false (`../README.md`,
+  `admit_hybrid_gated.py`).
 
 ### Floors replayed on `cx`
 
