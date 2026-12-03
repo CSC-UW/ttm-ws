@@ -55,7 +55,8 @@ picking and triples the fits on noise.
 On TTM-003's tetrodes the effect is small. On the real-spike hybrid,
 after the carry's admission, checking the bound before picking is
 within 0.013 of checking it after (`select_within_bounds`) at equal
-false rates, and checking 0.25 before picking within 0.013 of stock; on
+false rates, and checking 0.25 before picking within 0.013 of checking it after
+(0.105.4 with the LocOMP fix, as pinned); on
 48H's noise controls checking the bound before picking keeps the
 rejection of checking it after on TT9, TT13 and TT14 and accepts
 4 % more native and 29 % more phase-surrogate spikes with the carry's
@@ -65,7 +66,7 @@ residual.
 
 The draft, in the session scratchpad on 2026-12-03, has: the mechanism
 with the permalink; the original's order with its permalink; the
-three-line change; the table on 0.105.4 and on #4950, stock and checking
+three-line change; the table on 0.105.4 and on #4950, each checking after and checking
 before picking (labelled "masked" until 2026-12-03)
 (recall, mean precision, mean recall by SNR, units with accuracy 0);
 the per-seed gains in both amplitude settings; the attribution of the
