@@ -389,6 +389,13 @@ holds the questions, the order of work and the results so far.
   TT10 stock takes 480 s and masked 116 s; on TT3, TT13 and TT14, 949 s
   and 28 s. Masked returns 391,000 fits against gated's 345,000 and
   stock's 773,000, and accepts 48,405 spikes against 46,379 and 53,959.
+- From fork commit c8d111d22 (pinned 2026-12-04) the pin's
+  `select_within_bounds=True` checks before picking, and on 20 s of
+  `t45s45`'s window 5 (all tetrodes, the carry's bounds) it returns
+  exactly the spikes masked selection returned; with False it returns
+  exactly what 05ac652df did. `omp_masked.py` patches only 05ac652df, so
+  the scripts above that import it need that pin to run as they did,
+  and gated selection checked after picking is no longer in the pin.
 
 SD1's real sorts are in
 `/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59/sortings_carry/`:

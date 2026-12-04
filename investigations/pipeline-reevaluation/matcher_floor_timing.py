@@ -8,7 +8,8 @@ and which fits it returns. The selections timed (``--selections``, default stock
 commit 05ac652df; omp_gated.py before it), where a template is selected only when its amplitude estimate is over
 max(0.25, its lower bound), checked after the best template and the peaks are picked; "gated_before", the same
 threshold checked before picking (omp_masked.py's "circus-omp-masked"), so templates under it are left out of the
-argmax over templates and the maximum filter. With ``--repeats N`` each floor runs every selection N times in turn
+argmax over templates and the maximum filter. From pin c8d111d22 (2026-12-04) "gated" is checked before picking,
+the same as "gated_before", which needs omp_masked.py and so the pin at 05ac652df. With ``--repeats N`` each floor runs every selection N times in turn
 (interleaved, so changes in machine load fall on all of them); the admission columns come from the first repeat.
 
 For each given window and tetrode, on SECONDS of the run's whitened traces from OFFSET seconds into the window,
@@ -28,7 +29,6 @@ import json
 import time
 
 import numpy as np
-import omp_masked
 import pandas as pd
 from joblib import Parallel, delayed
 from spikeinterface.core.node_pipeline import run_node_pipeline
@@ -57,7 +57,10 @@ SELECTIONS = {"stock": ("circus-omp", dict(select_within_bounds=False)),
 
 
 def one(run, w, tt, floors, seconds, offset, selections=("stock", "gated"), repeats=1):
-    omp_masked.register()
+    if "gated_before" in selections:
+        import omp_masked
+
+        omp_masked.register()
     cpj = json.load(open(f"{run}/carry_params.json"))
     inp = cpj["inputs"]
     params = cr.CarryParams(**{k: v for k, v in cpj["params"].items() if k in cr.CarryParams.__dataclass_fields__})

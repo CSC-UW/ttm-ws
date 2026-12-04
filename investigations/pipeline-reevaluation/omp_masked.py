@@ -14,6 +14,10 @@ only with ``select_within_bounds=True`` (threshold max(0.25, lower bound)); with
 0.25 threshold applied before the peak search. The rest is the pinned code, read from the installed spikeinterface
 at import. ``register()`` adds them to SpikeInterface's ``matching_methods`` as "circus-omp-masked" and
 "circus-omp-unblocked". Worker processes must be able to import this module.
+
+It patches the pin at fork commit 05ac652df and raises ImportError on later pins. From c8d111d22 (2026-12-04) the
+pin's own ``select_within_bounds=True`` is the masked selection (identical spikes on 20 s of t45s45's window 5), so
+the scripts that import this module need the pin at 05ac652df to run as they did.
 """
 import inspect
 import textwrap
