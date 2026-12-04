@@ -228,15 +228,38 @@ holds the questions, the order of work and the results so far.
   Hz. So they may be neurons that `main` merges (conjecture).
   `reseed_one_or_two.py` tests 28 and 2016 in ways waveform adaptation
   cannot fake: 2016's channel peaks are 0.92, 0.72, 0.55 and 1.45 of
-  28's; 0.365 of 2016's spikes have a 28 spike 2 to 15 ms before and
-  0.350 one after, against 0.263 by chance; their 10 s rates correlate
-  at 0.40; and where they were fitted 0.5 to 1.5 ms apart (400 events)
-  the second template removes a median of 0.18 of the residual energy
-  of the unwhitened trace, against 0.013 for isolated 28 spikes with
-  2016's template placed as far away, with 0.76 of the events over the
-  controls' 95th percentile and two troughs about 1 ms apart in those
-  shown. On TT1, TT2,
-  TT9 and TT16 it has 36 units against 14 and 8.6 million spikes
+  28's (templates from the same window); 0.365 of 2016's spikes have a
+  28 spike 2 to 15 ms before and 0.350 one after, against 0.263 by
+  chance; and their 10 s rates correlate at 0.40. Its residual test
+  overstates the difference (0.18 against 0.013): the pair events' lags
+  were fitted and the controls' drawn at random, and it set two
+  templates against one rather than against a blend of both at one
+  time.
+  `reseed_one_or_two_blend.py` (`results_reseed_one_or_two_blend.csv`)
+  asks whether the events where two such units were fitted 0.5 to 1.5 ms
+  apart hold two spikes or one spike fitted twice. From an hour before
+  to 1.5 h after the start of the window that gave the templates, it
+  fits each event in the unwhitened traces with both templates at their
+  best alignment (one spike whose shape can lie between the two) and
+  with both 0.5 to 1.5 ms apart at positive amplitudes, each searched
+  over the 1.5 ms either side of the event, and takes the energy the
+  second model removes beyond the first as a share of the smaller
+  template's. For 28 and 2016 that is a median of 0.58 on 400 pair
+  events, against 0.18 for each unit's spikes 3 to 10 ms into a burst,
+  where adaptation would show, 0.08 and 0.11 for isolated spikes, and
+  0.60 for isolated 28 spikes with a real isolated 2016 spike added 0.5
+  to 1.5 ms away. The pair events' two-spike amplitudes are 0.98 and
+  1.00, and on them the one-spike blend removes 0.025 of the single
+  template's residual, as on isolated spikes (0.016 to 0.019). 26 and 27
+  against 2015, 26 and 27 against 2029, and 13 and 15 against 2041 give
+  0.33 to 0.80 for the pair events, 0.02 to 0.24 for burst spikes and
+  0.37 to 0.76 for the added spikes; against 2029 there are only 56 and
+  53 pair events, and 2029 has almost no bursts. A mixture of the
+  added-spike and burst distributions matches the pair events with
+  weight 0.66 to 1.00 on the added spikes (0.94 for 28 and 2016). So
+  most near-coincident events hold two spikes, and the re-seed units are
+  probably neurons that `main` merges with the units they resemble
+  (conjecture). On TT1, TT2, TT9 and TT16 it has 36 units against 14 and 8.6 million spikes
   against 6.5, and 19 of them are new, with a median rate of 0.11 Hz and
   snr of 3.6. On TT3, TT13 and TT14, which have no live spikes, it has
   21 units against 2, with 1.4 million spikes and a median snr of 3.35.
