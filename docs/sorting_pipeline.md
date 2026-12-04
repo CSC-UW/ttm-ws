@@ -416,8 +416,12 @@ separately, with the bank as it stands (window 0 uses the seed bank):
    max(0.2, 2.5 x noise / the template's L2 norm), with no upper bound,
    so matching is permissive and the rules below decide. A template is
    selected only where its amplitude estimate is over the larger of 0.25
-   and its lower bound (the fork's `select_within_bounds`, decided
-   2026-12-03; `docs/plans/2026-12-03_spikeinterface_circus_omp_selection_pr.md`).
+   and its lower bound, and templates under that are left out before
+   circus-omp picks the best template at each sample and the peaks near
+   it, so a peak it cannot select does not hide the spikes near it
+   (`select_within_bounds` on the spikeinterface fork, decided 2026-12-03,
+   checked before picking since 2026-12-04;
+   `docs/plans/2026-12-03_spikeinterface_circus_omp_selection_pr.md`).
    With `--no-gated-selection`, as in runs made before then, it is
    selected wherever the estimate is over 0.25, and the bound only decides
    when matching stops and which fits are returned. A fit with an

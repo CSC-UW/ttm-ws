@@ -110,8 +110,10 @@ environment with zarr 3, as the LocOMP plan says.
 
 My fork's branch `circus-omp-duplicate-atoms-0.105.4`
 (`grahamfindlay/spikeinterface`, which ttm-ws pins) adds the circus-omp
-parameter `select_within_bounds` (05ac652df), which raises the threshold
-to the lower bound but still checks it after picking. ttm-ws turns it on
-with `CarryParams.gated_selection=True` (signed off 2026-12-03 on the
-tetrode evidence, which still holds). Whether to make it check before
-picking waits for my decision. No production sort uses it yet.
+parameter `select_within_bounds` (05ac652df), which raised the threshold
+to the lower bound but still checked it after picking. Since c8d111d22
+(2026-12-04) it checks the threshold before picking. ttm-ws turns it on
+with `CarryParams.gated_selection=True` (signed off 2026-12-03; checking
+before picking signed off 2026-12-04). It returns exactly what
+`omp_masked.py`'s masked selection returned on 20 s of `t45s45`'s window 5.
+No production sort uses it yet.

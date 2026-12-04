@@ -506,7 +506,11 @@ Proposals, not yet signed off, apart from those marked signed off.
   SpikeInterface's default bound is over 0.25 as well) and retirement
   (`CarryParams.retire_min_accepted` 100, `retire_windows` 2,
   `retire_probe_every` 6), both on by default in `ttm.carry` and off for
-  runs recorded before. Open: whether admission should score on `mf45` with its
+  runs recorded before. Signed off 2026-12-04: gated selection checks its
+  threshold before picking (fork c8d111d22). Checked after picking, it
+  lost 2.0 to 2.7 points of recall on generated Neuropixels data; checked
+  before, it takes 5 % more matching time on 48H than checked after, and
+  0.10 of the time with neither change. Open: whether admission should score on `mf45` with its
   floors set from the phase surrogate. On these hybrids that is a change
   of operating point, and without the pulse rule it lowers a small driven
   unit's in-pulse found.

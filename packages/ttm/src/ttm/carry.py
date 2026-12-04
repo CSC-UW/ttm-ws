@@ -63,7 +63,9 @@ class CarryParams:
     None turns the guard off, as in runs before 2026-11-07.
 
     With ``gated_selection``, circus-omp selects a template only where its amplitude estimate is over the
-    larger of 0.25 and its lower bound (``amplitude_bounds``); without it, as in runs before 2026-12-03,
+    larger of 0.25 and its lower bound (``amplitude_bounds``), and leaves templates under that out before it
+    picks the best template at each sample and the peaks near it (spikeinterface c8d111d22; with 05ac652df,
+    in runs made on 2026-12-03, it checked after picking); without it, as in runs before 2026-12-03,
     it selects wherever the estimate is over 0.25, and the bounds only set when it stops and which fits
     it returns (``docs/plans/2026-12-03_spikeinterface_circus_omp_selection_pr.md``).
 
