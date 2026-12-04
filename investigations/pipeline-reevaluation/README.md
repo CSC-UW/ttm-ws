@@ -212,7 +212,20 @@ holds the questions, the order of work and the results so far.
   `main` (template cosine 0.98 to 0.99) with spikes divided differently
   between neighbours; on TT8 (two of `main`'s units) and TT5, re-seeds
   add units from hour 12 to 36 whose templates have cosine 0.88 to 0.99
-  to a unit already sorted. On TT1, TT2,
+  to a unit already sorted (figures from `native_48h_figures.py`).
+  `reseed_template_cosines.py` shows why the re-seed added them: their
+  whitened templates' best shift-cosine to the tetrode's bank was 0.55
+  to 0.79, under `reseed_add_cos` 0.8, with the bank templates at 0.93
+  to 0.998 to the mean of the next window's accepted spikes; from the
+  same window's spikes the pairs have cosine 0.72 to 0.94 unwhitened and
+  0.50 to 0.81 whitened. `reseed_ccg.py` and `reseed_ccg_fine.py` find
+  no refractory gap between them and the units they resemble: within
+  1.5 ms they fire together at 0.76 to 0.94 of the rate at 10 to 20 ms,
+  against 0.82 to 1.97 for pairs of distinct units on the same
+  tetrodes, with only the matcher's notch of about 0.5 ms at zero lag
+  that the distinct pairs share; 28's rate did not drop when 2016
+  appeared (25.9 to 26.9 Hz) while `main`'s 21 rose from 20.1 to 29.1
+  Hz. So they may be neurons that `main` merges (conjecture). On TT1, TT2,
   TT9 and TT16 it has 36 units against 14 and 8.6 million spikes
   against 6.5, and 19 of them are new, with a median rate of 0.11 Hz and
   snr of 3.6. On TT3, TT13 and TT14, which have no live spikes, it has
