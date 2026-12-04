@@ -197,12 +197,22 @@ holds the questions, the order of work and the results so far.
   session side by side on the native data (its docstring). Against
   `main` (`results_native_48h_t45s45_*.csv`; both with stock selection
   and no retirement), `t45s45` has 110 sorted units against 60. On the
-  tetrodes with clear units (TT4 to TT8, TT10 to TT12, TT15) it has 53
-  against 44 and 145.5 million spikes against 140.8: 29 units are the
-  same in both (each holds 0.7 or more of the other's spikes), 14 of
-  its units each hold 0.5 or more of one of `main`'s but less than 0.7
+  tetrodes with clear units (TT4 to TT8, TT10 to TT12) it has 44 against
+  39 and 118.9 million spikes against 115.9, and on TT15, which has
+  known signal problems, 9 against 5. Over those tetrodes 29 units are
+  the same in both (each holds 0.7 or more of the other's spikes), 14 of
+  `t45s45`'s each hold 0.5 or more of one of `main`'s but less than 0.7
   back, and 3 are new (no unit of `main`, sorted or multi-unit, holds
-  0.3 of their spikes; 5.9 million spikes, median snr 4.9). On TT1, TT2,
+  0.3 of their spikes). By their templates, autocorrelograms and
+  amplitudes over the 48 h, one new unit is plausible (TT12's 47, 2.4
+  million spikes, template cosine 0.93 to `main`'s 38 at about two
+  thirds of its size, none of its spikes in `main`); the others are
+  1,671 spikes with an ISI violation ratio of 20.6 (TT8's 2042) and a
+  ringing waveform on TT15. Of the 14, most are the same neuron as in
+  `main` (template cosine 0.98 to 0.99) with spikes divided differently
+  between neighbours; on TT8 (two of `main`'s units) and TT5, re-seeds
+  add units from hour 12 to 36 whose templates have cosine 0.88 to 0.99
+  to a unit already sorted. On TT1, TT2,
   TT9 and TT16 it has 36 units against 14 and 8.6 million spikes
   against 6.5, and 19 of them are new, with a median rate of 0.11 Hz and
   snr of 3.6. On TT3, TT13 and TT14, which have no live spikes, it has
