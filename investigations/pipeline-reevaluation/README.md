@@ -225,7 +225,17 @@ holds the questions, the order of work and the results so far.
   tetrodes, with only the matcher's notch of about 0.5 ms at zero lag
   that the distinct pairs share; 28's rate did not drop when 2016
   appeared (25.9 to 26.9 Hz) while `main`'s 21 rose from 20.1 to 29.1
-  Hz. So they may be neurons that `main` merges (conjecture). On TT1, TT2,
+  Hz. So they may be neurons that `main` merges (conjecture).
+  `reseed_one_or_two.py` tests 28 and 2016 in ways waveform adaptation
+  cannot fake: 2016's channel peaks are 0.92, 0.72, 0.55 and 1.45 of
+  28's; 0.365 of 2016's spikes have a 28 spike 2 to 15 ms before and
+  0.350 one after, against 0.263 by chance; their 10 s rates correlate
+  at 0.40; and where they were fitted 0.5 to 1.5 ms apart (400 events)
+  the second template removes a median of 0.18 of the residual energy
+  of the unwhitened trace, against 0.013 for isolated 28 spikes with
+  2016's template placed as far away, with 0.76 of the events over the
+  controls' 95th percentile and two troughs about 1 ms apart in those
+  shown. On TT1, TT2,
   TT9 and TT16 it has 36 units against 14 and 8.6 million spikes
   against 6.5, and 19 of them are new, with a median rate of 0.11 Hz and
   snr of 3.6. On TT3, TT13 and TT14, which have no live spikes, it has
