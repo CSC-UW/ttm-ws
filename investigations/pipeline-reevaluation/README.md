@@ -194,7 +194,21 @@ holds the questions, the order of work and the results so far.
 - `runs_48h_seedfloor.sh` sorts TTM-003-48H with MountainSort5 at 4.5 and
   the seed bank's snr floor at 4.5, everything else `main`'s, in
   `sortings_carry/t45s45`, and `native_48h.py` puts two runs of one
-  session side by side on the native data (its docstring).
+  session side by side on the native data (its docstring). Against
+  `main` (`results_native_48h_t45s45_*.csv`; both with stock selection
+  and no retirement), `t45s45` has 110 sorted units against 60. On the
+  tetrodes with clear units (TT4 to TT8, TT10 to TT12, TT15) it has 53
+  against 44 and 145.5 million spikes against 140.8: 29 units are the
+  same in both (each holds 0.7 or more of the other's spikes), 14 of
+  its units each hold 0.5 or more of one of `main`'s but less than 0.7
+  back, and 3 are new (no unit of `main`, sorted or multi-unit, holds
+  0.3 of their spikes; 5.9 million spikes, median snr 4.9). On TT1, TT2,
+  TT9 and TT16 it has 36 units against 14 and 8.6 million spikes
+  against 6.5, and 19 of them are new, with a median rate of 0.11 Hz and
+  snr of 3.6. On TT3, TT13 and TT14, which have no live spikes, it has
+  21 units against 2, with 1.4 million spikes and a median snr of 3.35.
+  39 of its units have under 100,000 spikes in the 48 h, against 6 of
+  `main`'s.
 - `omp_gated.py` registers circus-omp with its selection held to the
   amplitude bounds ("gated"). The pinned circus-omp selects a template at
   each step when its amplitude estimate is over 0.25, whatever the
