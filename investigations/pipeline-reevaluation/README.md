@@ -259,12 +259,12 @@ holds the questions, the order of work and the results so far.
   weight 0.66 to 1.00 on the added spikes (0.94 for 28 and 2016). So
   most near-coincident events hold two spikes, and the re-seed units are
   probably neurons that `main` merges with the units they resemble
-  (conjecture). On TT1, TT2, TT9 and TT16 it has 36 units against 14 and 8.6 million spikes
-  against 6.5, and 19 of them are new, with a median rate of 0.11 Hz and
-  snr of 3.6. On TT3, TT13 and TT14, which have no live spikes, it has
-  21 units against 2, with 1.4 million spikes and a median snr of 3.35.
-  39 of its units have under 100,000 spikes in the 48 h, against 6 of
-  `main`'s.
+  (conjecture). On TT1, TT2, TT9 and TT16 it has 36 units against 14 and
+  8.6 million spikes against 6.5, and 19 of them are new, with a median
+  rate of 0.11 Hz and snr of 3.6. On TT3, TT13 and TT14, which have no
+  live spikes, it has 21 units against 2, with 1.4 million spikes and a
+  median snr of 3.35. 39 of its units have under 100,000 spikes in the
+  48 h, against 6 of `main`'s.
 - `omp_gated.py` registers circus-omp with its selection held to the
   amplitude bounds ("gated"). The pinned circus-omp selects a template at
   each step when its amplitude estimate is over 0.25, whatever the
@@ -466,6 +466,70 @@ holds the questions, the order of work and the results so far.
   exactly what 05ac652df did. `omp_masked.py` patches only 05ac652df, so
   the scripts above that import it need that pin to run as they did,
   and gated selection checked after picking is no longer in the pin.
+- `sortings_carry/t45s45_checkbefore_retire` sorts TTM-003-48H with
+  `param_sort.py` at `detect_threshold` and `seed_min_snr` 4.5, the pin's
+  check before picking (`gated_selection`) and retirement after 2 windows
+  under 100 accepted spikes, matching every unit again every 6 windows.
+  Its seed bank and whitening came out identical to `t45s45`'s. Over the
+  96 windows it returns 773 million fits against `t45s45`'s 1,642 million
+  and accepts 142.8 million spikes against 155.5 million (8.2 % fewer).
+  Its matching took 353 min summed over the windows and the carry 12.7 h
+  from launch, against 2,718 min and 54 h for `t45s45`, which ran beside
+  other jobs. `native_48h.py` puts it beside `main` and `t45s45`
+  (`results_native_48h_checkbefore_main_*.csv`,
+  `results_native_48h_checkbefore_t45s45_*.csv`). It has 111 sorted units
+  against 110 and 60. On the tetrodes with clear units it has 46 units and
+  109.9 million spikes, against 44 and 118.9 million in `t45s45` and 39
+  and 115.9 million in `main`; against `t45s45` TT6 has 1.00 of the
+  spikes, TT4 0.98 and the others 0.84 to 0.94 (TT7 0.84, TT10 and TT11
+  0.87). On TT15 it has 9 units and 25.8 million spikes (`t45s45` 9 and
+  26.6 million). Over those tetrodes and TT15, 31 of its units are the
+  same as one of `t45s45`'s (each holds 0.7 or more of the other's
+  spikes), 19 hold 0.5 or more of one of them, and none is new; against
+  `main` it is 21, 24 and 3, the same three new units as `t45s45`'s
+  (TT12's 47 with 2.1 million spikes, TT8's 2046 with 535 where `t45s45`'s
+  2042 has 1,671, the ringing unit on TT15). The re-seed units on TT8 come
+  back (2015 and 2016 re-seeded after window 24, 2035 after window 60 as
+  `t45s45`'s 2029), as do those on TT5 (2014, and 2042 and 2043 after
+  window 72 as `t45s45`'s 2040 and 2041). Two re-seed units are new: TT6's
+  2034 after window 60 (0.60 million spikes, 0.63 of them in `t45s45`'s
+  21) and TT11's 2044 after window 72 (0.26 million, 0.75 of them in
+  `t45s45`'s 40), added at best-shift cosines 0.799 and 0.77 to the
+  tetrode's bank, under `reseed_add_cos` 0.8. On TT3, TT13 and TT14 it has
+  22 units with 0.61 million spikes (`t45s45` 21 and 1.40 million), and on
+  TT1, TT2, TT9 and TT16 34 with 6.41 million (36 and 8.60 million; `main`
+  14 and 6.49 million), 8 of them new against `main` (median 0.03 Hz),
+  against 19 for `t45s45`. 33 units were retired in some window and 18 at
+  the end; the 33 hold 1.68 million spikes. All are on TT1, TT2, TT3, TT9,
+  TT13, TT14 and TT16 apart from two on TT8: 2046, and 2015, which
+  accepted 78 and 94 spikes in windows 25 and 26 as it grew, sat out
+  windows 27 to 29 and came back at the probe in window 30 (`t45s45` has
+  103 to 161 of its spikes in each of those windows).
+- `native_48h_dropped.py` sorts what each of two runs accepts by what the
+  other did at the same time, over the 24 windows with pulses
+  (`results_native_48h_checkbefore_t45s45_dropped.csv`). On the tetrodes
+  with clear units `t45s45` accepts 29.3 million spikes there and
+  `t45s45_checkbefore_retire` 27.1 million. Of `t45s45`'s, 0.779 are
+  accepted by the other as the same unit and 0.067 as another unit, 0.006
+  were rejected there as refractory, 0.105 sit at a fit the other rejected
+  at the snr or relative floor, 0.039 at one rejected for shape, and 0.004
+  have no fit. Of `t45s45_checkbefore_retire`'s the shares are 0.848,
+  0.059, 0.009, 0.074, 0.009 and under 0.001. The spikes only one run
+  accepts (floor, shape or no fit) are small: snr 5.17 and 5.24 against
+  6.84 and 6.83 for those both accept as the same unit, amplitude 0.88 and
+  0.86 against 1.03 and 0.99, cos_pl 0.55 against 0.65 (means of the
+  units' medians, weighted by spikes). Units whose shared spikes fall
+  silent during the pulse (0.02 or less of the outside rate: TT6's 18 to
+  20, TT8's six units, TT12's 43, 44, 46 and 47) stay at 0.00 to 0.05 in
+  the spikes either run accepts alone. Elsewhere the two differ: at onset
+  TT4's 12 has 30.7 on shared spikes and 11.8 and 6.0 on those `t45s45`
+  and the other run accept alone, TT10's 35 10.8 against 3.0 and 6.2,
+  while TT4's 8 has 0.60 against 7.2 and 7.5 (2,083 and 2,424 spikes), and
+  units on TT5, TT7 and TT11 at 0.03 to 0.05 during the pulse are at 0.11
+  to 0.41. So the spikes either selection accepts alone are probably part
+  the unit's own and part fits to its neighbours' spikes (conjecture); on
+  this test the two runs' sets look alike, so it does not say which is
+  cleaner.
 
 SD1's real sorts are in
 `/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59/sortings_carry/`:
