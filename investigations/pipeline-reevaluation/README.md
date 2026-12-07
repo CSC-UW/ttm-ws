@@ -9,11 +9,14 @@ Scripts for `docs/plans/2026-11-22_tetrode_pipeline_reevaluation.md`, which
 holds the questions, the order of work and the results so far.
 
 Run directories are named as they were when each entry was written. On
-2026-12-07 TTM-003-48H's `sortings_carry/main` was renamed `main_t55s50`
-and its `t45s45_checkbefore_retire` became `main`. The bank, whitening and
-re-seed paths in the `carry_params.json` of `main`, `main_t55s50` and
-`main_noguard` were set to where those files are now, and the paths
-recorded at the time are under `inputs_before_rename`.
+2026-12-07 the `sortings_carry/main` of TTM-003-48H and of TTM-003-SD1 was
+renamed `main_t55s50` and the `t45s45_checkbefore_retire` of each became
+`main`. The bank, whitening and re-seed paths in the `carry_params.json`
+of 48H's `main`, `main_t55s50` and `main_noguard` and of SD1's `main`,
+`main_t55s50` and `peel` were set to where those files are now, and the
+paths recorded at the time are under `inputs_before_rename`. SD1's
+`main_t55s50/binary` is a link to `main/binary`, the path its analyzer
+records relative to itself.
 
 - `peel_matcher.py` registers peel as a carry matcher (`peel-e0`, template
   ends not ramped; `peel-e8`, ramped over 8 samples), read unchanged from

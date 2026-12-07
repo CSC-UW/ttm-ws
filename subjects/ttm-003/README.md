@@ -333,3 +333,13 @@ guard reset 2,488 fits with an amplitude over 10 to 1 (1,493 in window
 2, 951 in window 7, 44 in window 4). The sorting has 11,122,108 spikes in
 39 units on 15 tetrodes; TT3 has none. The analyzer adds one multi-unit
 unit on each of those tetrodes (428,090 spikes), 54 units in all.
+
+On 2026-12-07 this run was renamed `sortings_carry/main_t55s50`, and
+`main` became the run with the defaults of that day (seed and re-seed at
+4.5, check before picking, retirement), sorted with the same pulse table
+and `--no-pulse-relax` on the same binary: 12,595,819 spikes in 54 units
+on all 16 tetrodes, and 70 units with the 16 multi-unit units (322,968
+events). The comparison of the two, and the units of each that lock to the
+100 Hz clock cycle or to the 20.07 Hz bursts, are in
+`investigations/pipeline-reevaluation/README.md`. The viz bundle still
+holds the spikes of `main_t55s50`.
