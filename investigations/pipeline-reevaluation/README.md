@@ -1,12 +1,16 @@
 ---
 title: Re-evaluating the tetrode sorting pipeline
-updated: 2026-12-03
+updated: 2026-12-07
 ---
 
 # Re-evaluating the tetrode sorting pipeline
 
 Scripts for `docs/plans/2026-11-22_tetrode_pipeline_reevaluation.md`, which
 holds the questions, the order of work and the results so far.
+
+Run directories are named as they were when each entry was written. On
+2026-12-07 TTM-003-48H's `sortings_carry/main` was renamed `main_t55s50`
+and its `t45s45_checkbefore_retire` became `main`.
 
 - `peel_matcher.py` registers peel as a carry matcher (`peel-e0`, template
   ends not ramped; `peel-e8`, ramped over 8 samples), read unchanged from

@@ -1,6 +1,6 @@
 ---
 title: Subject TTM-003
-updated: 2026-11-11
+updated: 2026-12-07
 ---
 
 # TTM-003
@@ -101,7 +101,11 @@ store's is 0.19 against its own recomputation.
 --overwrite`: its `spikes.parquet` now holds the 147.31 M spikes of the
 60 units in `main/sorting` (multi-unit units are in `main/sorting_mua`
 and not in the bundle). The 2026-11-04 bundle's came from the run that
-is now `main_noguard` (138.68 M spikes, 61 units).
+is now `main_noguard` (138.68 M spikes, 61 units). On 2026-12-07 the
+run the bundle was rebuilt from was renamed `main_t55s50`, and `main`
+became the run with the seed at 4.5, check before picking and
+retirement (111 units), so the bundle holds `main_t55s50`'s spikes until
+it is rebuilt again.
 
 `ttm-imu` (`docs/pipeline.md`, step 6) ran on 2026-11-11 on this
 recording and on TTM-003-48H-2, TTM-003-OPTO1, TTM-003-OPTO2 and

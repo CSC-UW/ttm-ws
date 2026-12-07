@@ -24,10 +24,13 @@ sustained responder keeps firing through the pulse.
   to CH64; TT1 is CH34, CH36, CH38, CH40). A sorting's `group` property
   is the tetrode index from 0 (group 0 is TT1).
 - Sortings: since 2026-11-09 each recording's `sortings_carry/main` is
-  its run with the guard (step 5) and the circus-omp fix (step 5.2).
-  Counts below from TTM-003-48H's and TTM-003-48H-2's sortings were made
-  on earlier runs, mostly the first (now `main_noguard` in both), unless
-  the passage says otherwise; the linked studies name the run.
+  its run with the guard (step 5) and the circus-omp fix (step 5.2), and
+  since 2026-12-07 TTM-003-48H's is its run with the seed at 4.5, check
+  before picking and retirement (steps 4 to 6), the one before it being
+  `main_t55s50`. Counts below from TTM-003-48H's and TTM-003-48H-2's
+  sortings were made on earlier runs, mostly the first (now
+  `main_noguard` in both), unless the passage says otherwise; the linked
+  studies name the run.
 - Manifest: the per-recording TOML file in `subjects/<id>/experiments/`
   that names the session and lists its bad channels and tetrodes, the
   light schedule, and the experimenter's observations.
@@ -354,13 +357,13 @@ sections 6 and 10.
   each unit, from the preprocessed binary (not whitened), on its
   tetrode's wires. Step 5 whitens them (T W).
 - Units with template snr 4.5 or more (5.0 before 2026-12-07) and 100
-  spikes or more are kept (TTM-003-48H: 75 of 81 in the run
-  `t45s45_checkbefore_retire`; 53 of 59 in `main`, at 5.5 and 5.0).
+  spikes or more are kept (TTM-003-48H: 75 of 81 in `main`; 53 of 59 in
+  `main_t55s50`, at 5.5 and 5.0).
 - Units of one tetrode whose templates have cosine 0.95 or more (at the
-  best shift up to 10 samples) are merged: their spike trains are pooled,
-  spikes within 0.3 ms of each other counted once, merging is
+  best shift up to 10 samples) are merged: their spike trains are
+  pooled, spikes within 0.3 ms of each other counted once, merging is
   transitive, and the merged unit's template is recomputed (TTM-003-48H:
-  62 units after merging; `main` 45).
+  62 units after merging; `main_t55s50` 45).
 
 <details>
 <summary>Why</summary>
@@ -382,11 +385,11 @@ seed snr 4.90 to 4.98; with both at 4.5 no planted unit was lost, and
 the median found and false were 0.972 and 0.012, against 0.971 and 0.018
 at 5.5 and 5.0. On TTM-003-48H the seed and re-seeds at 4.5 add units on
 the tetrodes with clear units: TT12's 47 (2.1 million spikes, 0.28 of
-them within 5 samples of a spike of the sort at 5.5) and re-seed units
-on TT8 and TT5 whose events beside the units they resemble fit two
-spikes better than one spike of a blended shape. On TT3, TT13 and TT14,
-which have no live cells, they add 22 small units with 0.61 million
-spikes, 18 of which step 5 retires in some window.
+them within 5 samples of a spike of `main_t55s50`, the sort at 5.5) and
+re-seed units on TT8 and TT5 whose events beside the units they resemble
+fit two spikes better than one spike of a blended shape. On TT3, TT13
+and TT14, which have no live cells, they add 22 small units with 0.61
+million spikes, 18 of which step 5 retires in some window.
 
 The template snr's noise is measured as the analyzer stage measures it,
 so that a rerun keeps the same units. Until 2026-11-06 it was
@@ -547,8 +550,9 @@ keeps each unit's identity, and updating them slowly follows drift.
   0.3 between windows, and unit 2001 has accepted fits in every window
   from 13 to 95 in it (`investigations/carry-large-amplitudes/`, "The
   guarded run"). Both recordings sorted with the guard and the fix in
-  step 2 have been their `sortings_carry/main` since 2026-11-09 ("The
-  fixed matcher" and "TTM-003-48H with the fixed matcher" there). Per
+  step 2 have been their `sortings_carry/main` since 2026-11-09
+  (TTM-003-48H's until 2026-12-07, now `main_t55s50`; "The fixed
+  matcher" and "TTM-003-48H with the fixed matcher" there). Per
   unit and window, the median amplitude of the accepted fits is 0.61 to 1.30
   (1st to 99th percentile, both recordings), so a fixed bound of 10 is 7.7
   to 16.5 times it and does not depend on the window's admission. Of the
@@ -629,14 +633,13 @@ Studies: [`docs/reports/2026-10-29_ttm003_carry_bakeoff.md`](reports/2026-10-29_
 <details>
 <summary>Why</summary>
 
-Cells can appear, or grow large enough to sort, after window 0. Re-seeding
-adds them without disturbing the units already carried, and the 0.8 bar
-keeps a drifted copy of a carried unit out. It is stricter than the
-seed's 0.95 merge, so a new cell whose template is within cosine 0.8 of
-a carried unit's is not added. The interval and the bar were not
-tuned. On TTM-003-48H the seed gave 62 units and the seven
-re-seeds added 49 (`t45s45_checkbefore_retire`; `main`, at 5.5 and 5.0,
-45 and 16).
+Cells can appear, or grow large enough to sort, after window 0.
+Re-seeding adds them without disturbing the units already carried, and
+the 0.8 bar keeps a drifted copy of a carried unit out. It is stricter
+than the seed's 0.95 merge, so a new cell whose template is within
+cosine 0.8 of a carried unit's is not added. The interval and the bar
+were not tuned. On TTM-003-48H the seed gave 62 units and the seven
+re-seeds added 49 (`main`; `main_t55s50`, at 5.5 and 5.0, 45 and 16).
 
 </details>
 

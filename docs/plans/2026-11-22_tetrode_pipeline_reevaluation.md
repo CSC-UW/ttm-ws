@@ -522,9 +522,9 @@ Proposals, not yet signed off, apart from those marked signed off.
   bank's snr floor at 4.5 (`CarryParams.detect_threshold`,
   `seed_min_snr`; `ttm-sort --detect-threshold 5.5 --seed-min-snr 5.0`
   for runs made before), after the 48H rerun with check before picking
-  and retirement (`sortings_carry/t45s45_checkbefore_retire`,
-  `investigations/pipeline-reevaluation/README.md`). It is still the
-  weakest stage. No sorter tried separates the dev look-alike
+  and retirement (`sortings_carry/t45s45_checkbefore_retire`, 48H's
+  `main` since 2026-12-07; `investigations/pipeline-reevaluation/README.md`).
+  It is still the weakest stage. No sorter tried separates the dev look-alike
   pair, and the pair is less separable than first measured: 0.82 with
   labels where MountainSort5 cuts its spikes, 0.96 only where each
   donor's own sort placed them. MountainSort5 at 4.5
