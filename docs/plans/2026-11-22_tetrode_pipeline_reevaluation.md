@@ -1,6 +1,6 @@
 ---
 title: Re-evaluating the tetrode sorting pipeline
-updated: 2026-12-03
+updated: 2026-12-07
 ---
 
 # Re-evaluating the tetrode sorting pipeline
@@ -518,7 +518,13 @@ Proposals, not yet signed off, apart from those marked signed off.
 - Filter: 300 to 6000 Hz stays, with peel's template ends ramped (signed
   off 2026-11-29). The high-pass band gave no gain on the hybrid for
   either matcher and brings the 7.8 kHz bursts.
-- Seed: the weakest stage. No sorter tried separates the dev look-alike
+- Seed: signed off 2026-12-07, MountainSort5 at 4.5 with the seed
+  bank's snr floor at 4.5 (`CarryParams.detect_threshold`,
+  `seed_min_snr`; `ttm-sort --detect-threshold 5.5 --seed-min-snr 5.0`
+  for runs made before), after the 48H rerun with check before picking
+  and retirement (`sortings_carry/t45s45_checkbefore_retire`,
+  `investigations/pipeline-reevaluation/README.md`). It is still the
+  weakest stage. No sorter tried separates the dev look-alike
   pair, and the pair is less separable than first measured: 0.82 with
   labels where MountainSort5 cuts its spikes, 0.96 only where each
   donor's own sort placed them. MountainSort5 at 4.5

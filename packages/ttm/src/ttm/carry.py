@@ -114,9 +114,9 @@ class CarryParams:
     retire_windows: int = 2
     retire_probe_every: int = 6
     reseed_every: int = 12
-    detect_threshold: float = 5.5
+    detect_threshold: float = 4.5
     whitening_seed: int = 42
-    seed_min_snr: float = 5.0
+    seed_min_snr: float = 4.5
     seed_min_spikes: int = 100
     seed_dedup_cos: float = 0.95
     reseed_add_cos: float = 0.8

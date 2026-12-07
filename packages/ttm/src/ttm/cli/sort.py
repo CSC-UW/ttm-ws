@@ -33,7 +33,9 @@ times the template are scored, admitted and subtracted at 1 (``CarryParams.amp_g
 ``--no-amp-guard``. circus-omp selects templates only within their amplitude bounds
 (``CarryParams.gated_selection``), unless ``--no-gated-selection``, and units that accept almost nothing
 are left out of the matching until a probe window (``CarryParams.retire_min_accepted``), unless
-``--no-retire``; both are off in runs before 2026-12-03.
+``--no-retire``; both are off in runs before 2026-12-03. The seed and re-seed sorts detect at 4.5 and
+keep units of template snr 4.5 or more (``--detect-threshold``, ``--seed-min-snr``; 5.5 and 5.0 in runs
+before 2026-12-07).
 
 Example: ttm-sort all --subject TTM-003 --experiment TTM-003-48H --pulses PULSES.csv
          ttm-sort all --subject TTM-003 --experiment TTM-003-48H-2 --pulses PULSES.csv --no-pulse-relax
@@ -79,6 +81,11 @@ def main(argv: list[str] | None = None) -> None:
                     help="let circus-omp select templates under their lower amplitude bound, as before 2026-12-03")
     ap.add_argument("--no-retire", action="store_true",
                     help="match every unit in every window, as before 2026-12-03")
+    ap.add_argument("--detect-threshold", type=float, default=None,
+                    help="MountainSort5's detection threshold in the seed and re-seed sorts "
+                         "(default: CarryParams; 5.5 before 2026-12-07)")
+    ap.add_argument("--seed-min-snr", type=float, default=None,
+                    help="template snr a seed or re-seed unit needs (default: CarryParams; 5.0 before 2026-12-07)")
     ap.add_argument("--pulse-relax-post-ms", type=float, default=None,
                     help="end of the pulse rule's span after each offset (default: CarryParams)")
     ap.add_argument("--pulse-exclude-post-ms", type=float, default=None,
@@ -127,7 +134,8 @@ def main(argv: list[str] | None = None) -> None:
         over["gated_selection"] = False
     if a.no_retire:
         over["retire_min_accepted"] = 0
-    for key in ("pulse_relax_post_ms", "pulse_exclude_post_ms", "sustained_start_ms", "method"):
+    for key in ("pulse_relax_post_ms", "pulse_exclude_post_ms", "sustained_start_ms", "method",
+                "detect_threshold", "seed_min_snr"):
         if getattr(a, key) is not None:
             over[key] = getattr(a, key)
     params = dataclasses.replace(cr.CarryParams(), **over)

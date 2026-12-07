@@ -1,6 +1,6 @@
 ---
 title: Spike sorting pipeline for 48 h tetrode recordings
-updated: 2026-12-03
+updated: 2026-12-07
 status: needs_verification
 ---
 
@@ -345,21 +345,22 @@ sections 6 and 10.
 ## 4. Seed templates
 
 - MountainSort5, scheme 2, on window 0, each tetrode separately
-  (`ttm.tracking.sort_chunk`): detection threshold 5.5 times the noise of
-  MountainSort5's own whitened data, negative peaks, the random sample
-  for MountainSort5's whitening drawn with seed 42; other parameters at
-  the defaults of MountainSort5 0.5.9. It reads the preprocessed binary,
-  bad periods included.
+  (`ttm.tracking.sort_chunk`): detection threshold 4.5 times the noise
+  of MountainSort5's own whitened data (5.5 before 2026-12-07), negative
+  peaks, the random sample for MountainSort5's whitening drawn with seed
+  42; other parameters at the defaults of MountainSort5 0.5.9. It reads
+  the preprocessed binary, bad periods included.
 - Templates: the mean of up to 500 randomly chosen spikes (seeded) of
   each unit, from the preprocessed binary (not whitened), on its
   tetrode's wires. Step 5 whitens them (T W).
-- Units with template snr 5 or more and 100 spikes or more are kept
-  (TTM-003-48H: 53 of 59).
+- Units with template snr 4.5 or more (5.0 before 2026-12-07) and 100
+  spikes or more are kept (TTM-003-48H: 75 of 81 in the run
+  `t45s45_checkbefore_retire`; 53 of 59 in `main`, at 5.5 and 5.0).
 - Units of one tetrode whose templates have cosine 0.95 or more (at the
   best shift up to 10 samples) are merged: their spike trains are pooled,
   spikes within 0.3 ms of each other counted once, merging is
   transitive, and the merged unit's template is recomputed (TTM-003-48H:
-  45 units after merging).
+  62 units after merging; `main` 45).
 
 <details>
 <summary>Why</summary>
@@ -373,21 +374,38 @@ the same spikes in step 5; merging at cosine 0.95 removes them, while at
 0.9, 19 % of merges joined two cells (the merged unit broke the
 refractory period). The false-merge rate at 0.95 was not measured.
 
+The threshold and the snr floor were 5.5 and 5.0 until 2026-12-07. On
+the carry bake-off's template hybrid (21 planted units of 5 to 14 MAD),
+the floor of 5.0 dropped three planted units that MountainSort5 at 4.5
+put into clusters of purity 0.91 to 1.00, because those clusters had
+seed snr 4.90 to 4.98; with both at 4.5 no planted unit was lost, and
+the median found and false were 0.972 and 0.012, against 0.971 and 0.018
+at 5.5 and 5.0. On TTM-003-48H the seed and re-seeds at 4.5 add units on
+the tetrodes with clear units: TT12's 47 (2.1 million spikes, 0.28 of
+them within 5 samples of a spike of the sort at 5.5) and re-seed units
+on TT8 and TT5 whose events beside the units they resemble fit two
+spikes better than one spike of a blended shape. On TT3, TT13 and TT14,
+which have no live cells, they add 22 small units with 0.61 million
+spikes, 18 of which step 5 retires in some window.
+
 The template snr's noise is measured as the analyzer stage measures it,
 so that a rerun keeps the same units. Until 2026-11-06 it was
-SpikeInterface's default, the MAD of 20 random 0.33 s chunks drawn with a
-new seed in every process. Over 20 such draws, the median unit's snr
+SpikeInterface's default, the MAD of 20 random 0.33 s chunks drawn with
+a new seed in every process. Over 20 such draws, the median unit's snr
 differed between its lowest and highest draw by 9 % in one of the seed
-sorts of TTM-003-48H and TTM-003-48H-2 (TTM-003's second 48 h
-recording) and by 11 % in the other. In TTM-003-48H the same 53 units
-passed in every draw. The two closest to the bar ranged over the draws
+sorts of TTM-003-48H and TTM-003-48H-2 (TTM-003's second 48 h recording)
+and by 11 % in the other. In TTM-003-48H the same 53 units passed the
+floor of 5.0 in every draw. The two closest to it ranged over the draws
 from 5.13 to 5.61 and from 5.05 to 5.24; with the chunked noise they are
-at 5.37 and 5.14, and the chunked noise keeps the same 53. TTM-003-48H-2's seed
-bank is the same 40 templates with the chunked noise as with the draw it
-was made with. On the two windows timed, the chunked noise took 9 s
-(TTM-003-48H-2's window 0) and 11 s (its window 12, whitened).
+at 5.37 and 5.14, and the chunked noise keeps the same 53.
+TTM-003-48H-2's seed bank is the same 40 templates with the chunked
+noise as with the draw it was made with. On the two windows timed, the
+chunked noise took 9 s (TTM-003-48H-2's window 0) and 11 s (its window
+12, whitened).
 
-Studies: [`investigations/spike-sorting/`](../investigations/spike-sorting/README.md).
+Studies: [`investigations/spike-sorting/`](../investigations/spike-sorting/README.md),
+[`investigations/pipeline-reevaluation/`](../investigations/pipeline-reevaluation/README.md)
+and its `template_hybrid/README.md`.
 
 </details>
 
@@ -598,9 +616,10 @@ Studies: [`docs/reports/2026-10-29_ttm003_carry_bakeoff.md`](reports/2026-10-29_
 
 - After windows 12, 24, ..., 84: MountainSort5 as in step 4 on that
   window, bad intervals included in what it sorts, keeping clusters with
-  template snr 5 or more and 100 spikes or more; step 4's merge is not
-  applied. Here the snr is taken on the whitened window, templates and
-  noise alike, and the noise still leaves bad intervals out.
+  template snr 4.5 or more (5.0 before 2026-12-07) and 100 spikes or
+  more; step 4's merge is not applied. Here the snr is taken on the
+  whitened window, templates and noise alike, and the noise still leaves
+  bad intervals out.
 - In MountainSort5's order, a cluster joins the bank if its whitened
   template's cosine (best shift up to 10 samples) to every template on
   its tetrode, including clusters just added, is under 0.8. New units are numbered from 2000 (seed units
@@ -615,8 +634,9 @@ adds them without disturbing the units already carried, and the 0.8 bar
 keeps a drifted copy of a carried unit out. It is stricter than the
 seed's 0.95 merge, so a new cell whose template is within cosine 0.8 of
 a carried unit's is not added. The interval and the bar were not
-tuned. On TTM-003-48H the seed gave 45 units and the seven
-re-seeds added 16.
+tuned. On TTM-003-48H the seed gave 62 units and the seven
+re-seeds added 49 (`t45s45_checkbefore_retire`; `main`, at 5.5 and 5.0,
+45 and 16).
 
 </details>
 
