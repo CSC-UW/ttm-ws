@@ -206,7 +206,8 @@ holds the questions, the order of work and the results so far.
   0.3 of their spikes). By their templates, autocorrelograms and
   amplitudes over the 48 h, one new unit is plausible (TT12's 47, 2.4
   million spikes, template cosine 0.93 to `main`'s 38 at about two
-  thirds of its size, none of its spikes in `main`); the others are
+  thirds of its size, 0.26 of its spikes within 5 samples of one of
+  `main`'s and 0.14 of one of 38's); the others are
   1,671 spikes with an ISI violation ratio of 20.6 (TT8's 2042) and a
   ringing waveform on TT15. Of the 14, most are the same neuron as in
   `main` (template cosine 0.98 to 0.99) with spikes divided differently
