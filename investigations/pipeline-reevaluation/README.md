@@ -570,12 +570,57 @@ records relative to itself.
   and 0.24 million: three of them (470,392, 389,928 and 226,531 spikes,
   isolation distance 53 to 87, ISI violation ratio 0.001 to 0.034) hold
   0.03 to 0.30 of their spikes in `main`, whose one unit there has 0.59 of
-  its spikes in the largest. On TT15 it has 6 units and 2.59 million
-  spikes against 2 and 2.15 million, on TT3, TT13 and TT14 8 with 49,000
-  against 2 with 24,000 (TT3's four hold 30 to 10,976 spikes), and on TT1,
-  TT9 and TT16 5 units as `main` has, 3 the same as one of `main`'s and 2
-  holding 0.5 or more of one. It retired TT3's 7, 9 and 10 and TT14's 45
-  from window 2.
+  its spikes in the largest. Units 4, 5 and 6 there lock to the 100 Hz
+  cycle of the sample clock and to the 20.07 Hz bursts (next entry; 0.93,
+  0.96 and 0.61 to the cycle, 0.51, 0.27 and 0.42 to the bursts, against
+  0.06 at 21.3 Hz), as does `main`'s one TT2 unit (0.81 and 0.32). TT2's
+  other two new units, 2 and 3 (4,023 and 4,589 spikes), lock to neither
+  (0.09 and 0.11 to the cycle, 0.19 and 0.20 to the bursts, against 0.21
+  and 0.18 at 21.3 Hz). Conjecture: of TT2's added units only 2 and 3 can
+  be cells. On TT15 it has 6 units and 2.59 million spikes against 2 and
+  2.15 million, on TT3, TT13 and TT14 8 with 49,000 against 2 with 24,000
+  (TT3's four hold 30 to 10,976 spikes), and on TT1, TT9 and TT16 5 units
+  as `main` has, 3 the same as one of `main`'s and 2 holding 0.5 or more
+  of one. It retired TT3's 7, 9 and 10 and TT14's 45 from window 2.
+- `periodic_units.py` measures how each unit's spikes lock to two signals
+  in TTM-003's recordings: the 100 Hz cycle on the sample clock that
+  TT15's units follow (`docs/reports/2026-10-26_ttm003_bad_periods.md`,
+  section 7), taken as the frame mod 300, and the bursts of about 2.5 ms
+  at 7.7 to 7.8 kHz on all tetrodes at 20.07 Hz, which are not locked to
+  the clock (`docs/plans/2026-11-22_tetrode_pipeline_reevaluation.md`,
+  first results). In each 300 s block with 50 spikes or more (at most 1000
+  drawn) it takes the resultant length at 100 Hz, the best over 20.040 to
+  20.090 Hz (the bursts run from 20.04 to 20.07 Hz over TTM-003-48H and
+  from 20.06 to 20.08 Hz over 48H-2) and the best over 21.275 to 21.325 Hz
+  as a control, and reports the median of each over blocks
+  (`results_periodic_units.csv`: 48H's `main` and `main_t55s50`, 48H-2's
+  `main`, SD1's `main` and `main_t55s50`). On the clear tetrodes every
+  unit of these sorts is at 0.036 or less to the cycle and, but for one
+  unit, at 0.074 or less to the bursts, against 0.075 or less at 21.3 Hz.
+  The exception is TT4's unit 9 in 48H's `main` (2,666,691 spikes, 0.93 to
+  the bursts, 0.03 to the cycle), the same unit as `main_t55s50`'s 5 and
+  as 48H-2's `main`'s 5 (2,660,568 spikes, 0.94). Of its intervals 0.76
+  lie within 48.3 to 51.7 ms, its autocorrelogram is empty below 49 ms,
+  its snr is 3.8 and its template is ragged, and the cross-correlograms of
+  TT4's other four units in 48H's `main` with it are 0.80 to 0.88 as high
+  within 1.5 ms as at 20 to 40 ms. SD1's TT4 units are at 0.06 to the
+  bursts. Units at 0.6 or more to the cycle are on TT1, TT2 and TT15 only,
+  in every sort: 12 of the 31 units on those tetrodes in 48H's `main` (4
+  on TT1, 2 on TT2, 6 on TT15; 26.85 million spikes, 0.19 of the sort's),
+  5 of 14 in its `main_t55s50` (25.48 million, 0.17), 11 of 17 in 48H-2's
+  `main` (35.39 million, 0.26), 9 of 13 in SD1's `main` (4.04 million,
+  0.32) and 4 of 5 in SD1's `main_t55s50` (2.76 million, 0.25). To the
+  bursts they are at 0.08 to 0.52, with 0.13 or less at 21.3 Hz. Seven
+  units, all on TT2, are at 0.41 to 0.56 to the cycle (48H's `main` 2031
+  and 2032, its `main_t55s50`'s 3, 2012 and 2013, 48H-2's `main`'s 2008
+  and 2009), with 0.13 to 0.28 at 21.3 Hz, where fewer spikes per block
+  raise the control. Nothing in the carry or the analyzer marks any of
+  these units: they are in each run's `sorting` and in the viz bundles of
+  all three recordings. `native_units_figure.py` draws chosen units of one
+  session's runs side by side (template, autocorrelogram, amplitude over
+  time, cross-correlograms); `--renamed main=t45s45_checkbefore_retire`
+  reads 48H's renamed `main` from
+  `results_native_48h_checkbefore_main_units.csv`.
 
 SD1's real sorts are in
 `/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59/sortings_carry/`:
