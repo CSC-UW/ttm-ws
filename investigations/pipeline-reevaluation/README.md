@@ -10,7 +10,10 @@ holds the questions, the order of work and the results so far.
 
 Run directories are named as they were when each entry was written. On
 2026-12-07 TTM-003-48H's `sortings_carry/main` was renamed `main_t55s50`
-and its `t45s45_checkbefore_retire` became `main`.
+and its `t45s45_checkbefore_retire` became `main`. The bank, whitening and
+re-seed paths in the `carry_params.json` of `main`, `main_t55s50` and
+`main_noguard` were set to where those files are now, and the paths
+recorded at the time are under `inputs_before_rename`.
 
 - `peel_matcher.py` registers peel as a carry matcher (`peel-e0`, template
   ends not ramped; `peel-e8`, ramped over 8 samples), read unchanged from
@@ -535,6 +538,20 @@ and its `t45s45_checkbefore_retire` became `main`.
   the unit's own and part fits to its neighbours' spikes (conjecture); on
   this test the two runs' sets look alike, so it does not say which is
   cleaner.
+- `reseed_template_cosines.py` and `reseed_one_or_two_blend.py` take a
+  run, its cases and output places as optional arguments, and on
+  2026-12-07 ran on TTM-003-48H's new `main` for the two re-seed units it
+  adds over `t45s45` (`results_reseed_one_or_two_blend_main.csv`). TT6's
+  2034 has template cosine 0.80 to 21 unwhitened and 0.76 whitened (0.80
+  between the bank templates, just under `reseed_add_cos`), and 0.10 to
+  0.38 whitened to TT6's other units; TT11's 2044 has 0.81 and 0.71 to 40,
+  and 0.29 to 0.65 whitened to the others, though 0.84 and 0.85 unwhitened
+  to 38 and 39. The pair events' second spike's energy has a median of
+  0.68 for 21 and 2034 and 0.34 for 40 and 2044, against 0.57 and 0.32 for
+  the added spikes and 0.12 to 0.15 and 0.06 to 0.08 for the burst spikes,
+  with two-spike amplitudes of 0.99 to 1.06 and a mixture weight of 1.00
+  on the added spikes for both. So their near-coincident events hold two
+  spikes as well, like those of the TT8 and TT5 pairs.
 
 SD1's real sorts are in
 `/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59/sortings_carry/`:

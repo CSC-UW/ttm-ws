@@ -1,5 +1,7 @@
 """Re-seed duplicates on t45s45: cosines between unit templates built from the same window's accepted spikes,
-in whitened and in plain (unwhitened) traces, and against the saved bank templates."""
+in whitened and in plain (unwhitened) traces, and against the saved bank templates.
+Optional arguments RUN_DIR CASES_JSON OUT_DIR run it on another carry (CASES_JSON: [[window, group, [added units],
+[units they may resemble]], ...]); without them, t45s45's cases, written to the scratchpad."""
 import ast, json, sys
 import numpy as np
 from ttm import capture as cp
@@ -7,12 +9,17 @@ from ttm import carry as cr
 from ttm.tracking import cosine_from_templates
 
 R = "/nvme/neuropixels/tetrode_data/2026-10-20_09-02-12/sortings_carry/t45s45"
+if len(sys.argv) > 1:
+    R = sys.argv[1]
 cpj = json.load(open(f"{R}/carry_params.json")); inp = cpj["inputs"]
 P = cr.CarryParams(**{k: v for k, v in cpj["params"].items() if k in cr.CarryParams.__dataclass_fields__})
 drop = ast.literal_eval(inp["dropped_channels"]) if inp.get("dropped_channels") else []
 plain, white = cr._open(inp["binary"], np.load(inp["whitening"])["W"], drop)
 fs = plain.get_sampling_frequency(); wf = int(P.window_s * fs)
 CASES = [(25, 7, [2015, 2016], [26, 27, 28]), (61, 7, [2029], [26, 27, 28, 2015, 2016]), (73, 4, [2041], [13, 14, 15, 16, 17, 2014, 2040])]
+OUT = "/tmp/claude-295375638/-Users-gfindlay-ad-wisc-edu-projects-ttm-ws/e980bd61-79fb-4043-a37f-61959b628a69/scratchpad"
+if len(sys.argv) > 1:
+    R, CASES, OUT = sys.argv[1], json.loads(sys.argv[2]), sys.argv[3]
 sh = P.max_shift_samples
 for w, g, D, E in CASES:
     a, b = w * wf, (w + 1) * wf
@@ -44,6 +51,6 @@ for w, g, D, E in CASES:
             nc = tpl["white"][u].shape[1]
             print(f"  {u}: data vs bank template (whitened) {cosine_from_templates(tpl['white'][u], bT[u][:, :nc], max_shift_samples=sh):.3f}; "
                   f"peak |plain| {np.abs(tpl['plain'][u]).max():.1f}, peak |white| {np.abs(tpl['white'][u]).max():.2f}")
-    np.savez(f"/tmp/claude-295375638/-Users-gfindlay-ad-wisc-edu-projects-ttm-ws/e980bd61-79fb-4043-a37f-61959b628a69/scratchpad/dup_tpl_w{w}.npz",
+    np.savez(f"{OUT}/dup_tpl_w{w}.npz",
              **{f"{k}_{u}": v for k in tpl for u, v in tpl[k].items() if v is not None},
              **{f"bank_{u}": bT[u] for u in D + E if u in bT})

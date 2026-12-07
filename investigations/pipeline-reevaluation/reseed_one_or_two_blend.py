@@ -18,8 +18,10 @@ Event types, between an hour before and 1.5 h after the start of the window whos
   synth:   an iso_A event with the 3 ms around a real iso_B spike added 0.5 to 1.5 ms away, two spikes for certain.
 share_two: the weight on synth in the mixture of synth and the pooled burst events whose distribution of second
 best matches the pair events' (least squares between distribution functions).
-Writes results_reseed_one_or_two_blend.csv and example traces to the scratchpad."""
-import ast, csv, json
+Writes results_reseed_one_or_two_blend.csv and example traces to the scratchpad. Optional arguments RUN_DIR PAIRS_JSON
+TPL_DIR OUT_DIR CSV run it on another carry (PAIRS_JSON: [[A, B, group, window], ...]; templates from
+reseed_template_cosines.py run with the same RUN_DIR)."""
+import ast, csv, json, sys
 import numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -34,6 +36,9 @@ R = "/nvme/neuropixels/tetrode_data/2026-10-20_09-02-12/sortings_carry/t45s45"
 PAIRS = [(28, 2016, 7, 25), (15, 2041, 4, 73), (13, 2041, 4, 73),
          (26, 2015, 7, 61), (27, 2015, 7, 61), (26, 2029, 7, 61), (27, 2029, 7, 61)]
 N = 400
+CSV = "investigations/pipeline-reevaluation/results_reseed_one_or_two_blend.csv"
+if len(sys.argv) > 1:
+    R, PAIRS, TPL, OUT, CSV = sys.argv[1], [tuple(p) for p in json.loads(sys.argv[2])], *sys.argv[3:6]
 s = si.load(f"{R}/sorting"); fs = s.sampling_frequency; ms = fs / 1000
 grp = dict(zip(s.unit_ids, s.get_property("group")))
 cpj = json.load(open(f"{R}/carry_params.json")); inp = cpj["inputs"]
@@ -178,7 +183,7 @@ for A, B, g, w in PAIRS:
 
 keys = ["A", "B", "tetrode", "window", "align_lag", "kind", "n", "second_median", "second_q25", "second_q75",
         "amp_A_median", "amp_B_median", "blend_over_single_median", "auc_vs_burst", "auc_vs_synth", "share_two"]
-with open("investigations/pipeline-reevaluation/results_reseed_one_or_two_blend.csv", "w", newline="") as fh:
+with open(CSV, "w", newline="") as fh:
     wr = csv.DictWriter(fh, keys, extrasaction="ignore"); wr.writeheader()
     for r in rows:
         wr.writerow({kk: (round(float(v), 4) if isinstance(v, (float, np.floating)) else v) for kk, v in r.items()})
@@ -197,7 +202,8 @@ for (A, B, kind), exs in examples.items():
                  f"least to most second-spike energy", x=0.01, ha="left")
     fig.tight_layout(); fig.savefig(f"{OUT}/blend_{A}_{B}_{kind}.png", dpi=70); plt.close(fig)
 
-fig, ax = plt.subplots(1, len(cdfs), figsize=(3.2 * len(cdfs), 3.2), sharey=True)
+fig, ax = plt.subplots(1, len(cdfs), figsize=(3.2 * len(cdfs), 3.2), sharey=True, squeeze=False)
+ax = ax[0]
 colors = {"pair": "k", "synth": "tab:red", "burst": "tab:blue", "isolated": "tab:gray"}
 for a_, ((A, B, g), d) in zip(ax, cdfs.items()):
     for name, v in d.items():
