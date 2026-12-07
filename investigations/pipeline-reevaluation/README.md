@@ -552,6 +552,27 @@ recorded at the time are under `inputs_before_rename`.
   with two-spike amplitudes of 0.99 to 1.06 and a mixture weight of 1.00
   on the added spikes for both. So their near-coincident events hold two
   spikes as well, like those of the TT8 and TT5 pairs.
+- TTM-003-SD1 sorted with the defaults of 2026-12-07 (`ttm-sort all
+  --no-pulse-relax` on `main`'s binary, in
+  `sortings_carry/t45s45_checkbefore_retire`) took 70 min to the export
+  and the analyzer stage 13 min more. Its seed kept 65 of 65 units and
+  merged them to 54; with 11 windows it has no re-seed. Against SD1's
+  `main` (`results_native_sd1_checkbefore_main_*.csv`) it has 54 units and
+  12.60 million spikes against 39 and 11.12 million. On the tetrodes with
+  clear units it has 30 units and 7.92 million spikes against 29 and 7.74
+  million; 19 are the same as one of `main`'s, 8 hold 0.5 or more of one,
+  and one is new (TT5's 16, 51,558 spikes, snr 4.5, ISI violation ratio
+  0.002), while every unit of `main` there has 0.62 or more of its spikes
+  in the new run. On TT2 it has 5 units and 1.10 million spikes against 1
+  and 0.24 million: three of them (470,392, 389,928 and 226,531 spikes,
+  isolation distance 53 to 87, ISI violation ratio 0.001 to 0.034) hold
+  0.03 to 0.30 of their spikes in `main`, whose one unit there has 0.59 of
+  its spikes in the largest. On TT15 it has 6 units and 2.59 million
+  spikes against 2 and 2.15 million, on TT3, TT13 and TT14 8 with 49,000
+  against 2 with 24,000 (TT3's four hold 30 to 10,976 spikes), and on TT1,
+  TT9 and TT16 5 units as `main` has, 3 the same as one of `main`'s and 2
+  holding 0.5 or more of one. It retired TT3's 7, 9 and 10 and TT14's 45
+  from window 2.
 
 SD1's real sorts are in
 `/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59/sortings_carry/`:
