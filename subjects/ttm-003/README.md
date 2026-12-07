@@ -104,8 +104,10 @@ and not in the bundle). The 2026-11-04 bundle's came from the run that
 is now `main_noguard` (138.68 M spikes, 61 units). On 2026-12-07 the
 run the bundle was rebuilt from was renamed `main_t55s50`, and `main`
 became the run with the seed at 4.5, check before picking and
-retirement (111 units), so the bundle holds `main_t55s50`'s spikes until
-it is rebuilt again.
+retirement. The same day `spikes.parquet` was removed and the same
+command run without `--overwrite`, so the EMG, IMU and LFP stores were
+kept and the spikes are the new `main`'s: 142.76 M spikes of 111 units
+on all 16 tetrodes.
 
 `ttm-imu` (`docs/pipeline.md`, step 6) ran on 2026-11-11 on this
 recording and on TTM-003-48H-2, TTM-003-OPTO1, TTM-003-OPTO2 and
