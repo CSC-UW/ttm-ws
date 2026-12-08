@@ -26,8 +26,10 @@ alignment's reference leaves out the bursts that overlap any bad period. A chann
 one of them. Where every channel is inside a bad period no burst is found.
 
 On TTM-003's recordings the subtraction removed the units that were mostly a 300-sample cycle or
-20.07 Hz bursts and kept 0.998 or more of injected spikes. In 60 s blocks without bad periods it gives
-the cleaned binaries of ``investigations/periodic-signals/clean_binary.py`` to within 1 count; with
+20.07 Hz bursts. Of spikes added at the bursts of a TTM-003-48H block, to the traces and to the
+detection traces, the median kept 0.999 of its size and 0.5 % kept under 0.99, as little as 0.86 on
+TT4, where a large spike moved its burst's alignment. In 60 s blocks without bad periods it gives the
+cleaned binaries of ``investigations/periodic-signals/clean_binary.py`` to within 1 count; with
 bad periods it also finds the bursts that loud periods hid from that script's detection
 (``investigations/periodic-signals/README.md``). A 60 s block of 63 channels takes about 5 GB.
 """

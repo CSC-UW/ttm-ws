@@ -333,13 +333,18 @@ Units locked to TTM-003's 300-sample cycle or its bursts held 0.17 to
 0.32 of each production sort's spikes, on TT1, TT2 and TT15, and one
 unit on TT4 in both 48 h recordings was the bursts. Sorted from binaries
 with both subtracted, TTM-003-SD1 and TTM-003-48H's first 6 h lost the
-units that were mostly these signals, units on the other tetrodes kept
-0.98 or more of their mean waveforms, and injected spikes keep 0.998 or
-more of their size. The cleaned sort of the 6 h joined three of TT4's
-units into one with 0.75 of their spikes; sorts of that session without
-cleaning also split TT4 differently. Aligning the bursts over all
-channels between 300 and 6000 Hz kept as little as 0.86 of an injected
-spike, so they are aligned on the carrier band's power. Units locked to
+units that were mostly these signals, and units on the other tetrodes
+kept 0.98 or more of their mean waveforms. Of spikes added at the bursts,
+the median kept 0.999 of its size and 0.5 % kept under 0.99, as little as
+0.86 on TT4, where a large spike moved its burst's alignment. The cleaned
+sort of the 6 h joined three of TT4's units into one with 0.75 of their
+spikes and has 7 % fewer spikes in units on TT4 to TT12; sorts of that
+session without cleaning also split TT4 differently, but they differ in
+their parameters, and sorts of two copies of one binary have not been
+compared yet. Aligning the bursts over all
+channels between 300 and 6000 Hz left 4 to 6 % of the spikes added at
+the bursts under 0.99 of their size, so they are aligned on the carrier
+band's power. Units locked to
 the cycle stayed on TT1 and TT15 (and TT2 on TTM-003-SD1), with 0.084
 and 0.12 of the spikes. In a block of TTM-003-48H with loud periods on
 seven tetrodes, detection over the channels outside them found 1,206 of
