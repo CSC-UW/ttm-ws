@@ -185,14 +185,18 @@ seed bank; `hp_peel` uses `hp`'s.
   129 counts per tetrode; the aligned median reference lowers that to 20
   to 54 (to 54 from 57 on TT16), and the 7 to 8.6 kHz power during a
   burst stays 4.1 times that between bursts. It became units only on TT3
-  and TT16, which have no live cells. The source is unknown. Conjecture:
-  these bursts are the noise bump at 7.5 to 8.1 kHz in peel's noise
-  measurements. Wire shifts and gains fitted in a 6.5 to 9 kHz band
-  instead of 300 to 6000 Hz leave as much of the bursts (2.6 to 3.2 times
-  the power between bursts, against 2.8 to 3.0, in three 20 s blocks) and
-  1.6 to 4.7 times more 300 to 6000 Hz power between them, so the
-  reference as it is built cannot remove them; blanking them or
-  subtracting a burst template would be the alternatives.
+  and TT16, which have no live cells. Conjecture: they are the headstage
+  IMU's magnetometer measurements, at 20 Hz in the BNO055's fusion mode,
+  since the IMU repeats its previous output when read 580 to 630 frames
+  after a burst (`investigations/periodic-signals/`, "Both signals keep
+  time with the headstage IMU"). Conjecture: they are also the noise
+  bump at 7.5 to 8.1 kHz in peel's noise measurements. Wire shifts and
+  gains fitted in a 6.5 to 9 kHz band instead of 300 to 6000 Hz leave as
+  much of the bursts (2.6 to 3.2 times the power between bursts, against
+  2.8 to 3.0, in three 20 s blocks) and 1.6 to 4.7 times more 300 to
+  6000 Hz power between them, so the reference as it is built cannot
+  remove them; blanking them or subtracting a burst template would be
+  the alternatives.
 - Carry time with the machine at a load of about 140 of 224: peel 0.7 to
   4.1 min of matching per window, circus-omp 3.9 to 4.8 min.
 - Of circus-omp's accepted spikes, 32 % (300-6000) and 28 % (high-pass)
@@ -611,7 +615,8 @@ Proposals, not yet signed off, apart from those marked signed off.
   locked to the cycle at 0.70 or more on SD1 and 0.88 or more on 48H, and
   leaves the other tetrodes' units' waveforms as they were; units locked
   to the cycle stay on TT1 and TT15 (and TT2 on SD1), with 0.084 and 0.12
-  of the spikes. Whether to clean before sorting is open (2026-12-08).
+  of the spikes. Since 2026-12-08 the binary stage subtracts both
+  (`ttm.periodic_subtraction`); the sorts above predate it.
 - Template update: no measurable effect over 2 h; one donor's decline
   over 5 h is the case to study, with the 48 h hybrid.
 - Coincident spikes of two units: in excess on SD1 and the hybrid; a rule

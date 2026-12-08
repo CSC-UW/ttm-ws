@@ -249,12 +249,35 @@ Written once to a binary of int16 ADC counts:
   window without 3 takes the estimate of the nearest window that has
   them; if no window has them, the plain median is used (shift 0, gain
   1). Every window of TTM-003-48H had its own estimate.
+- The manifest's periodic signals that can be subtracted are taken out
+  of the referenced traces in 60 s blocks, each read with 0.1 s on
+  either side (`ttm.periodic_subtraction`). For one on the sample clock,
+  each channel's mean cycle over the block, counting cycles from frame
+  0, is subtracted at every cycle. For a free-running one with
+  `carrierHz` and `windowMs`, bursts are found where the power in
+  `carrierHz` of the store (without the removed channels), summed over
+  channels and smoothed over 1 ms, peaks above its median plus 10 MAD,
+  at least 30 ms apart, and a peak is kept if its interval to a
+  neighbouring peak is within 2 ms of the signal's period. Each burst's
+  snippet (`windowMs` around its peak) is aligned to the block's mean
+  burst by the shift of up to 10 samples at which its power smoothed
+  over 0.2 ms best matches the mean power, twice, and the mean burst is
+  subtracted there. Cycles and bursts that overlap a tetrode's bad
+  periods are left out of that tetrode's means, and channels inside
+  their bad periods out of the detection power and its threshold. For
+  TTM-003 these are the 300-sample cycle and the bursts at 7 to 8.6 kHz
+  (step 8). `periodic_subtraction.json` holds the parameters,
+  `periodic_subtraction.csv` each block's counts, and
+  `--no-subtract-periodic` leaves the signals in.
 - The result is clipped to the int16 range and rounded to the nearest
   ADC count (0.195 uV). The largest value on TTM-003-48H is about
   29,000 counts, inside the range of plus or minus 32,767.
   `--binary-dtype float32` keeps float32 instead.
-- Cost: the offset and gain fit 13 min (16 threads); the binary about
-  40 min (64 jobs).
+- Cost: the offset and gain fit 13 min (16 threads); the binary about 40
+  min (64 jobs). On one 60 s block of TTM-003-48H, in four runs with the
+  machine's load average at 117 to 150, the block's preprocessing read
+  at once took 25 to 57 s (26 to 40 s in 1 s chunks), reading the store
+  2.5 to 3.3 s and the subtraction 5.5 to 8.6 s, with 5.2 GB per job.
 
 <details>
 <summary>Why</summary>
@@ -306,12 +329,30 @@ borderline admissions: in the first window, those accepted by only one
 of the runs have a median matched-filter snr of 5.3, against 6.4 for
 spikes both accept.
 
+Units locked to TTM-003's 300-sample cycle or its bursts held 0.17 to
+0.32 of each production sort's spikes, on TT1, TT2 and TT15, and one
+unit on TT4 in both 48 h recordings was the bursts. Sorted from binaries
+with both subtracted, TTM-003-SD1 and TTM-003-48H's first 6 h lost the
+units that were mostly these signals, units on the other tetrodes kept
+0.98 or more of their mean waveforms, and injected spikes keep 0.998 or
+more of their size. The cleaned sort of the 6 h joined three of TT4's
+units into one with 0.75 of their spikes; sorts of that session without
+cleaning also split TT4 differently. Aligning the bursts over all
+channels between 300 and 6000 Hz kept as little as 0.86 of an injected
+spike, so they are aligned on the carrier band's power. Units locked to
+the cycle stayed on TT1 and TT15 (and TT2 on TTM-003-SD1), with 0.084
+and 0.12 of the spikes. In a block of TTM-003-48H with loud periods on
+seven tetrodes, detection over the channels outside them found 1,206 of
+the 1,208 bursts expected, against 1,065 over all channels.
+
 Studies:
 [`investigations/common-reference/`](../investigations/common-reference/README.md)
 (the remainder, the estimator, held-out validation, pooling);
 [`investigations/carry-bakeoff/`](../investigations/carry-bakeoff/README.md),
 sections "The aligned reference on the hybrid", "The aligned
-reference over the 48 h" and "An int16 binary".
+reference over the 48 h" and "An int16 binary";
+[`investigations/periodic-signals/`](../investigations/periodic-signals/README.md)
+(the subtraction, the sorts from cleaned binaries, the stage).
 
 </details>
 
@@ -902,6 +943,8 @@ Fixed:
   flagged units out unless `--keep-periodic`, `ttm-sort periodic` adds the
   locks to a finished run, and `--no-periodic` leaves them out of the
   analyzer stage (`investigations/pipeline-reevaluation/README.md`).
+  Since 2026-12-08 the binary stage subtracts these signals (step 2);
+  the sorts listed here predate it.
 Chosen when the stage was written (2026-11-05), not yet reviewed:
 
 - `ttm-sort analyzer` writes into the run directory `noise_levels.csv`

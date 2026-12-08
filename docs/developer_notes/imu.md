@@ -1,6 +1,6 @@
 ---
 title: The headstage IMU stream
-updated: 2026-11-11
+updated: 2026-12-08
 status: needs_verification
 ---
 
@@ -74,6 +74,16 @@ quaternion's resolution. In `imu_movement.zarr` a bin's angular speed is
 the rotation between consecutive quaternions summed over the bin's five
 samples and divided by its 50 ms, so a single repeated sample adds nothing
 and the next step carries its rotation.
+
+The repeats keep time with the 20.04 to 20.09 Hz bursts on the
+tetrodes: on TTM-003-SD1, 0.80 of the repeats fall 580 to 630 frames
+after a burst on `ttm.imu`'s line, where 0.65 of the samples repeat
+against 0.006 elsewhere, and TTM-003-48H's first 2 h show the same
+window (`investigations/periodic-signals/`, "Both signals keep time with
+the headstage IMU"). The BNO055 reads its magnetometer at 20 Hz in its
+fusion modes that use it; conjecture: a read that falls during that
+measurement returns the previous output, and the bursts are the
+measurement.
 
 ## Linear acceleration and the synthetic EMG
 
