@@ -33,12 +33,19 @@ PARAMS_FILENAME = "periodic_params.json"
 @dataclasses.dataclass(frozen=True)
 class PeriodicSignal:
     """One periodic signal: ``period_samples`` for a signal on the sample clock, ``freq_hz`` (low,
-    high) for a free-running one; exactly one of the two."""
+    high) for a free-running one; exactly one of the two.
+
+    A free-running signal of short bursts can also give ``carrier_hz`` (low, high), the band its
+    bursts are found in, and ``window_ms`` (before, after), the span around a burst's power peak
+    that holds it; with both, :mod:`ttm.periodic_subtraction` subtracts it (``subtractable``), as it
+    does every clock signal."""
 
     name: str
     period_samples: int | None = None
     freq_hz: tuple[float, float] | None = None
     note: str = ""
+    carrier_hz: tuple[float, float] | None = None
+    window_ms: tuple[float, float] | None = None
 
     def __post_init__(self):
         if (self.period_samples is None) == (self.freq_hz is None):
@@ -47,13 +54,30 @@ class PeriodicSignal:
             raise ValueError(f"periodic signal {self.name!r}: period_samples must be 2 or more")
         if self.freq_hz is not None and not 0 < self.freq_hz[0] < self.freq_hz[1]:
             raise ValueError(f"periodic signal {self.name!r}: freq_hz must be (low, high) with 0 < low < high")
+        if (self.carrier_hz is None) != (self.window_ms is None):
+            raise ValueError(f"periodic signal {self.name!r}: carrier_hz and window_ms go together")
+        if self.carrier_hz is not None:
+            if self.freq_hz is None:
+                raise ValueError(f"periodic signal {self.name!r}: carrier_hz is for a free-running signal (freq_hz)")
+            if not 0 < self.carrier_hz[0] < self.carrier_hz[1]:
+                raise ValueError(f"periodic signal {self.name!r}: carrier_hz must be (low, high) with 0 < low < high")
+            if not (self.window_ms[0] > 0 and self.window_ms[1] > 0):
+                raise ValueError(f"periodic signal {self.name!r}: window_ms must be (before, after), both above 0")
+
+    @property
+    def subtractable(self) -> bool:
+        return self.period_samples is not None or self.carrier_hz is not None
 
     @classmethod
     def from_manifest(cls, entry: dict) -> PeriodicSignal:
-        """From one ``[[periodicSignals]]`` table (``name``, ``periodSamples`` or ``freqHz``, ``note``)."""
-        freq = entry.get("freqHz")
-        return cls(name=entry["name"], period_samples=entry.get("periodSamples"),
-                   freq_hz=None if freq is None else (float(freq[0]), float(freq[1])), note=entry.get("note", ""))
+        """From one ``[[periodicSignals]]`` table (``name``, ``periodSamples`` or ``freqHz``, ``note``,
+        ``carrierHz`` and ``windowMs``)."""
+        def pair(key):
+            v = entry.get(key)
+            return None if v is None else (float(v[0]), float(v[1]))
+
+        return cls(name=entry["name"], period_samples=entry.get("periodSamples"), freq_hz=pair("freqHz"),
+                   note=entry.get("note", ""), carrier_hz=pair("carrierHz"), window_ms=pair("windowMs"))
 
 
 @dataclasses.dataclass(frozen=True)

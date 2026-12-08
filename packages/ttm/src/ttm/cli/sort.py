@@ -3,9 +3,12 @@
 Stages, each resumable, in ``<session>/sortings_carry/<run>/``:
 
   binary    bandpass (``--freq-max none``: high-pass only) and aligned median reference
-            (``preprocess_for_sorting`` defaults), rounded to int16 ADC counts (``quantize_int16``;
-            ``--binary-dtype float32`` keeps float32) and written to ``binary/``, its wire timing to
-            ``wire_timing.npz``
+            (``preprocess_for_sorting`` defaults), the manifest's subtractable ``periodicSignals``
+            subtracted (``ttm.periodic_subtraction``, bursts found on the store without the removed
+            channels, parameters in ``periodic_subtraction.json`` and counts per block in
+            ``periodic_subtraction.csv``) unless ``--no-subtract-periodic``, rounded to int16 ADC counts
+            (``quantize_int16``; ``--binary-dtype float32`` keeps float32) and written to ``binary/``,
+            its wire timing to ``wire_timing.npz``
   seed      MountainSort5 on window 0 (``seed_sort/``), the starting bank ``bank0.npz``, and the
             whitening ``whitening.npz``
   carry     the windows (``carry/spikes_wNN.npz``, ``bank_wNN.npz``), re-seed sorts in ``reseed_sorts/``
@@ -118,6 +121,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--no-periodic", action="store_true",
                     help="leave out the units' locks to the manifest's periodicSignals in the analyzer stage")
+    ap.add_argument("--no-subtract-periodic", action="store_true",
+                    help="leave the manifest's periodicSignals in the binary stage's output")
     ap.add_argument("--analyzer-workers", type=int, default=24,
                     help="processes for the multi-unit windows and noise levels (one window in memory each)")
     ap.add_argument("--keep-pc-projections", action="store_true",
@@ -166,11 +171,14 @@ def main(argv: list[str] | None = None) -> None:
         diff = cr.record_readmit(run_dir / "carry_params.json", params)
         cr.log(f"readmit with {diff or 'no change'}")
     stages = ["binary", "seed", "carry", "export", "analyzer"] if a.stage == "all" else [a.stage]
+    subtract = [] if a.no_subtract_periodic else [s for s in _periodic_signals(exp) if s.subtractable]
     if a.stage != "readmit" and set(stages) & {"binary", "seed", "carry"}:
         cr.write_run_info(run_dir / "carry_params.json", params, store=exp.store_path(), binary=binary,
                           dropped_channels=[str(c) for c in drop],
                           binary_dtype=a.binary_dtype if not a.binary else "as given",
                           freq_max=a.freq_max if not a.binary else "as given",
+                          periodic_subtraction=(", ".join(s.name for s in subtract) or "none") if not a.binary
+                          else "as given",
                           bad_periods=bad_path, pulses=a.pulses, bank=bank_path, whitening=whitening,
                           reseed_sorts=a.reseed_sorts or run_dir / "reseed_sorts")
 
@@ -185,12 +193,21 @@ def main(argv: list[str] | None = None) -> None:
         cr.log(f"wire timing in {(time.time() - t0) / 60:.1f} min; windows filled from a neighbour: "
                f"{np.flatnonzero(timing['filled']).tolist()}")
         pp = preprocess_for_sorting(raw, wire_timing=timing, freq_max=a.freq_max)
+        chunks = {"n_jobs": 64, "chunk_duration": "1s"}
+        if subtract:
+            pp, chunks = _subtract_periodic(pp, raw, subtract, run_dir, bad_path)
         if a.binary_dtype == "int16":
             pp = quantize_int16(pp)
         t0 = time.time()
-        pp.save(format="binary", folder=str(binary), dtype=a.binary_dtype, n_jobs=64, chunk_duration="1s",
-                progress_bar=False, overwrite=True)
+        pp.save(format="binary", folder=str(binary), dtype=a.binary_dtype, progress_bar=False, overwrite=True,
+                **chunks)
         cr.log(f"{a.binary_dtype} binary in {(time.time() - t0) / 60:.1f} min -> {binary}")
+        if subtract:
+            from ttm.periodic_subtraction import STATS_FILENAME, collect_stats
+
+            df = collect_stats(run_dir / "periodic_subtraction_blocks", run_dir / STATS_FILENAME)
+            found = {s.name: int(df[f"{s.name}_found"].sum()) for s in subtract if f"{s.name}_found" in df}
+            cr.log(f"periodic subtraction over {len(df)} blocks; bursts found {found} -> {STATS_FILENAME}")
 
     if "seed" in stages:
         rec = cr.open_sorting_recording(binary, drop)
@@ -233,6 +250,26 @@ def main(argv: list[str] | None = None) -> None:
         _analyzer_stage(a, exp, run_dir, binary, drop, bad_path)
     if "periodic" in stages:
         _periodic_stage(exp, run_dir)
+
+
+def _subtract_periodic(pp, raw, signals: list, run_dir: pathlib.Path, bad_path):
+    """``pp`` with ``signals`` subtracted, and the save's chunking: one block per chunk."""
+    import json
+
+    from ttm import carry as cr
+    from ttm.periodic_subtraction import PeriodicSubtractionRecording, SubtractionParams
+
+    params = SubtractionParams()
+    fs = pp.get_sampling_frequency()
+    bad = cr.read_bad_periods(bad_path, fs) if bad_path is not None else {}
+    sub = PeriodicSubtractionRecording(pp, raw, signals, bad_periods=bad, params=params,
+                                       stats_dir=run_dir / "periodic_subtraction_blocks")
+    (run_dir / "periodic_subtraction.json").write_text(json.dumps(
+        {"signals": [dataclasses.asdict(s) for s in signals], "params": params.to_dict(),
+         "block_frames": sub.block_frames, "detection": "the store without the removed channels",
+         "bad_periods": None if bad_path is None else str(bad_path)}, indent=2) + "\n")
+    cr.log(f"subtracting {[s.name for s in signals]} in blocks of {sub.block_frames / fs:.0f} s")
+    return sub, {"n_jobs": 64, "chunk_size": sub.block_frames}
 
 
 def _periodic_signals(exp) -> list:

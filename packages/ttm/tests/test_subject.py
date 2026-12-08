@@ -139,7 +139,8 @@ def test_observations_load_validate_and_reach_experiment_params(tmp_path: pathli
 def test_periodic_signals_load_validate_and_reach_experiment_params(tmp_path: pathlib.Path) -> None:
     path = _write_subject(tmp_path / "subjects")
     path.write_text(path.read_text() + '\n[[periodicSignals]]\nname = "clock100"\nperiodSamples = 300\n'
-                    '\n[[periodicSignals]]\nname = "bursts20"\nfreqHz = [20.04, 20.09]\nnote = "7.8 kHz bursts"\n')
+                    '\n[[periodicSignals]]\nname = "bursts20"\nfreqHz = [20.04, 20.09]\nnote = "7.8 kHz bursts"\n'
+                    'carrierHz = [7000, 8600]\nwindowMs = [2.5, 4.0]\n')
     exp = sj.Experiment.from_toml(path)
     assert [s["name"] for s in exp.periodicSignals] == ["clock100", "bursts20"]
     params = ep.ExperimentParams.from_experiment(exp, t0_unix=1767279600.0)
@@ -147,7 +148,9 @@ def test_periodic_signals_load_validate_and_reach_experiment_params(tmp_path: pa
     assert ep.load_experiment_params(out).periodicSignals == exp.periodicSignals
 
     for body in ('name = "x"\n', 'name = "x"\nperiodSamples = 300\nfreqHz = [1.0, 2.0]\n',
-                 'name = "clock100"\nperiodSamples = 200\n', 'name = "y"\nperiodSamples = 300\nphase = 3\n'):
+                 'name = "clock100"\nperiodSamples = 200\n', 'name = "y"\nperiodSamples = 300\nphase = 3\n',
+                 'name = "y"\nfreqHz = [1.0, 2.0]\ncarrierHz = [7000, 8600]\n',
+                 'name = "y"\nperiodSamples = 300\ncarrierHz = [7000, 8600]\nwindowMs = [2.5, 4.0]\n'):
         bad = _write_subject(tmp_path / f"s{abs(hash(body))}")
         bad.write_text(path.read_text() + "\n[[periodicSignals]]\n" + body)
         with pytest.raises(sj.ManifestError, match="periodic signal [02] needs"):

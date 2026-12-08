@@ -65,7 +65,7 @@ class Subject:
 
 
 OBSERVATION_KEYS = frozenset({"date", "source", "scope", "start", "end", "note"})
-PERIODIC_SIGNAL_KEYS = frozenset({"name", "periodSamples", "freqHz", "note"})
+PERIODIC_SIGNAL_KEYS = frozenset({"name", "periodSamples", "freqHz", "note", "carrierHz", "windowMs"})
 
 
 @dataclasses.dataclass(frozen=True, kw_only=True)
@@ -92,8 +92,12 @@ class Experiment:
     and are not neurons, as ``[[periodicSignals]]`` tables: ``name``, either
     ``periodSamples`` (a signal on the sample clock) or ``freqHz`` (``[low,
     high]``, the band a free-running signal's frequency stays in), and
-    optionally ``note``. ``ttm-sort analyzer`` flags units locked to one
-    (:mod:`ttm.periodic`).
+    optionally ``note``. A free-running signal of short bursts can add
+    ``carrierHz`` (``[low, high]``, the band its bursts are found in) and
+    ``windowMs`` (``[before, after]`` its power peak). ``ttm-sort binary``
+    subtracts the clock signals and those bursts from the sorting traces
+    (:mod:`ttm.periodic_subtraction`), and ``ttm-sort analyzer`` flags units
+    locked to any of them (:mod:`ttm.periodic`).
     """
 
     subject: str
@@ -143,9 +147,11 @@ class Experiment:
         for i, sig in enumerate(raw.get("periodicSignals", [])):
             bad = set(sig) - PERIODIC_SIGNAL_KEYS
             one = ("periodSamples" in sig) != ("freqHz" in sig)
-            if bad or "name" not in sig or not one or names.count(sig["name"]) > 1:
+            burst = ("carrierHz" in sig) == ("windowMs" in sig) and ("carrierHz" not in sig or "freqHz" in sig)
+            if bad or "name" not in sig or not one or not burst or names.count(sig["name"]) > 1:
                 raise ManifestError(f"{path}: periodic signal {i} needs a unique name and one of periodSamples "
-                                    f"and freqHz, and takes only {sorted(PERIODIC_SIGNAL_KEYS)} (got {sorted(sig)})")
+                                    f"and freqHz, carrierHz and windowMs together and only with freqHz, and "
+                                    f"takes only {sorted(PERIODIC_SIGNAL_KEYS)} (got {sorted(sig)})")
         return cls(**raw, manifest_path=path)
 
     # --- paths on this machine (data_root from the per-machine config) ---------
