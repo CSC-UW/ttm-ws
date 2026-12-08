@@ -47,12 +47,32 @@ Scripts, run from this directory with the workspace's environment
   from a cleaned binary against `main` over the cleaned binary's span, with
   the columns of `../pipeline-reevaluation/native_48h.py` and each unit's
   locks from `ttm.periodic`.
-
 - `bursts_vs_imu.py DETECTION IMU_STORE OUT_PREFIX` finds the bursts as
   `clean.py` does and bins each sample of the headstage IMU
   (`<session>.imu.zarr`, timed by `ttm.imu`'s line through its counter)
   by its lag after the last burst, for samples that repeat the previous
   quaternion (`stale`) and the others.
+- `_session.py` builds an experiment's store, its recording without the
+  manifest's bad channels, `main`'s preprocessing of it and the
+  manifest's periodic signals, as `ttm-sort binary` does.
+- `library_check.py EXPERIMENT CLEANED_BINARY OUT_CSV BLOCK_START_S...`
+  compares `ttm.periodic_subtraction` with a cleaned binary in chosen 60
+  s blocks, with the experiment's bad periods or without them
+  (`--no-bad-periods`), and the preprocessing alone with `main/binary`.
+- `detect_check.py EXPERIMENT OUT_CSV BLOCK_START_S...` counts the
+  bursts found with the 7 to 8.6 kHz power of the raw store summed over
+  all channels, over the channels outside their tetrode's bad periods
+  and over the tetrodes without one in the block, and the share of kept
+  bursts a period apart.
+- `alignment_check.py EXPERIMENT BLOCK_START_S OUT_CSV` refines each
+  burst's position, within 3 samples of the envelope alignment, by the 7
+  to 8.6 kHz band of the traces, and compares what each alignment leaves
+  in the burst window.
+- `residual_check.py EXPERIMENT CLEANED_BINARY OUT_CSV` compares what
+  `main/binary`, a cleaned binary and the stage leave around the bursts
+  over a session's first minutes.
+- `block_cost.py EXPERIMENT BLOCK_START_S` times one block's
+  preprocessing, store read and subtraction.
 
 Results are in `results/`. `measure_fit_sd1*.csv` came from `measure.py`
 before the two other burst alignments were added, on SD1 blocks at 0.1 and
@@ -255,15 +275,78 @@ kHz right after the burst, where the Z measurement would be. A few
 minutes recorded with the IMU off, or in a fusion mode without the
 magnetometer (IMU), would test both.
 
+## In the pipeline
+
+`ttm-sort binary` subtracts both signals from the referenced traces
+before they are rounded (`ttm.periodic_subtraction`, since 2026-12-08).
+It is `clean.py` with the bursts aligned on their power, with three
+additions: a burst is kept only if its interval to a neighbouring burst
+is within 2 ms of a period of 20.04 to 20.09 Hz (to both neighbours
+inside a bad period); cycles and bursts that overlap a tetrode's bad
+periods are left out of that tetrode's means; and channels inside their
+tetrode's bad periods are left out of the detection power and its
+threshold. Bursts are found on the store without the manifest's bad
+channels in every session.
+
+In 48H's blocks at 1 h and 5 h, which hold no bad period, the stage's
+output differs from `binary_cleaned` by at most 1 count, in 0.24 to 0.26
+of the samples (`results/library_check_48h.csv`): `clean_binary.py`
+subtracted from the rounded `main/binary`, the stage from the traces
+before rounding. A burst the train filter left out would have kept its
+mean burst, 7.0 noise sd peak to peak on TT4
+(`results/alignment_check_48h.csv`), so it left out none there. The
+preprocessing alone differs from `main/binary` by 1 count in under 0.005
+% of the samples.
+
+The block at 44 min holds loud periods of 51 to 60 s on TT1 to TT4,
+TT14, TT15 and TT16. Detection over all channels found 1,065 bursts
+there of the 1,208 expected, and detection over the channels outside
+those periods found 1,206, all a period apart
+(`results/detect_check_48h.csv`). So on TT5 to TT13 the stage subtracts
+bursts that `binary_cleaned` left in: 2.5 to 5.8 counts rms of
+difference, where `clean_binary.py` removed 5.4 to 15.3. With the bad
+periods ignored, the two differ on those tetrodes by 0.50 to 0.53 counts
+rms (`results/library_check_48h_no_bad_periods.csv`). TT1 and TT15 are
+inside loud periods for the whole block and the stage leaves them as
+they were, where `clean_binary.py` subtracted 152 and 16 counts rms.
+
+On SD1, where `binary_cleaned` found the bursts on `hp/binary`, the
+stage found all 1,208 and 1,209 expected in the blocks at 6 min and 2.5
+h (`results/detect_check_sd1.csv`). Over SD1's first 3 min, the rms in
+windows around the bursts over the rms in the same windows half a period
+later is lower after the stage than in `binary_cleaned` on all 16
+tetrodes, by 0.0001 to 0.0145 (TT16 1.017 against 1.032, and 1.112 in
+`main/binary`; `results/residual_check_sd1.csv`).
+
+Refining each burst's position within 3 samples of the envelope
+alignment by the 7 to 8.6 kHz band of the traces moved 0.54 of the
+bursts in 48H's block at 1 h. It left more in the burst window on 15
+tetrodes, by up to 0.014 noise sd, and 0.0003 sd less on TT6, against
+1.03 to 1.29 sd after the envelope alignment
+(`results/alignment_check_48h.csv`), so the stage keeps the envelope
+alignment. The stage's tests use synthetic bursts whose slow part is in
+the traces and whose 7.8 kHz carrier is in the detection traces only, as
+in the pipeline, where the traces are low-passed at 6000 Hz. With the
+carrier in the traces, the envelope alignment put 0.09 to 0.16 of the
+synthetic bursts 2 samples off, half a carrier period, so a signal whose
+carrier lies inside the sorting band would need another alignment.
+
+On one 60 s block of 48H, in four runs with tononi-2's load average at
+117 to 150, the block's preprocessing read at once took 25 to 57 s (26
+to 40 s in the 1 s chunks the stage used before), reading the store 2.5
+to 3.3 s and the subtraction 5.5 to 8.6 s, with 5.2 GB at peak
+(`block_cost.py`).
+
 ## Outcome
 
 Subtracting each block's mean cycle and its bursts aligned on their 7 to
 8.6 kHz power removes the units that were mostly those signals (TT4's
 burst unit on 48H, and the units locked to the cycle at 0.70 or more on
-SD1 and 0.88 or more on 48H) and leaves the waveforms of the units on the
-other tetrodes as they were. Units locked to the cycle remain on TT1 and
-TT15 (and TT2 on SD1) and hold 0.084 (SD1) and 0.12 (48H, 6 h) of the
-cleaned sorts' spikes, so cleaning does not replace the analyzer's flag.
-Differences on the clear tetrodes are of the kind seen between other
-sorts of the same session, with one costly case (TT4 on 48H). Whether
-the pipeline cleans before sorting is not decided here.
+SD1 and 0.88 or more on 48H) and leaves the waveforms of the units on
+the other tetrodes as they were. Units locked to the cycle remain on TT1
+and TT15 (and TT2 on SD1) and hold 0.084 (SD1) and 0.12 (48H, 6 h) of
+the cleaned sorts' spikes, so cleaning does not replace the analyzer's
+flag. Differences on the clear tetrodes are of the kind seen between
+other sorts of the same session, with one costly case (TT4 on 48H).
+Since 2026-12-08 the pipeline subtracts both in the binary stage
+(section "In the pipeline").

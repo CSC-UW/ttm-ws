@@ -1,0 +1,7 @@
+block_start_s,variant,tetrodes_with_bad_periods,found,kept,kept_one_period_share,expected
+2640.0,all_channels,TT1 TT2 TT3 TT4 TT14 TT15 TT16,1065,1064,0.9952963311382879,1208
+2640.0,outside_bad_periods,TT1 TT2 TT3 TT4 TT14 TT15 TT16,1206,1206,1.0,1208
+2640.0,tetrodes_without_bad_periods,TT1 TT2 TT3 TT4 TT14 TT15 TT16,1206,1206,1.0,1208
+3600.0,all_channels,,1208,1208,1.0,1208
+3600.0,outside_bad_periods,,1208,1208,1.0,1208
+3600.0,tetrodes_without_bad_periods,,1208,1208,1.0,1208
