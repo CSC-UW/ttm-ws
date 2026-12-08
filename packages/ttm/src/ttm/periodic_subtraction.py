@@ -20,9 +20,10 @@ subtracts each subtractable signal of the manifest's ``periodicSignals``
 Clock signals go first. Each channel's mean cycle and mean burst leave out the cycles and bursts that
 overlap its tetrode's bad periods; the detection power is summed over the channels outside their
 tetrode's bad periods (scaled to all channels), the threshold is taken where any channel is, and the
-alignment's reference leaves out the bursts that overlap any bad period. A channel with no cycle left
-in a block keeps its cycle there, and a tetrode with fewer than ``min_bursts`` bursts left keeps its
-bursts.
+alignment's reference leaves out the bursts that overlap any bad period. A channel with fewer than
+``min_cycles`` cycles left in a block keeps its cycle there, and a tetrode with fewer than
+``min_bursts`` bursts left keeps its bursts, since a mean over N takes 1/N of any spike that falls on
+one of them. Where every channel is inside a bad period no burst is found.
 
 On TTM-003's recordings the subtraction removed the units that were mostly a 300-sample cycle or
 20.07 Hz bursts and kept 0.998 or more of injected spikes. In 60 s blocks without bad periods it gives
@@ -66,7 +67,8 @@ class SubtractionParams:
     max_shift: int = 10
     align_smooth_ms: float = 0.2
     align_rounds: int = 2
-    min_bursts: int = 10
+    min_bursts: int = 50
+    min_cycles: int = 500
 
     def to_dict(self) -> dict:
         return dataclasses.asdict(self)
@@ -96,19 +98,20 @@ def _overlap_mask(intervals, start: int, n: int) -> np.ndarray:
     return m
 
 
-def clock_mean(x: np.ndarray, start: int, period: int, good: np.ndarray | None = None) -> np.ndarray:
+def clock_mean(x: np.ndarray, start: int, period: int, good: np.ndarray | None = None,
+               min_cycles: int = 1) -> np.ndarray:
     """Each channel's mean cycle of ``x`` (frames x channels, first frame ``start``) over its whole
     cycles; with ``good`` (frames x channels), only over the cycles good at every sample. A channel
-    with no such cycle gets zeros."""
+    with fewer than ``min_cycles`` such cycles gets zeros."""
     off = (-start) % period
     k = (len(x) - off) // period
     X = x[off:off + k * period].reshape(k, period, -1)
     if good is None:
-        return X.mean(0)
+        return X.mean(0) if k >= max(min_cycles, 1) else np.zeros((period, x.shape[1]), x.dtype)
     w = good[off:off + k * period].reshape(k, period, -1).all(1).astype(np.float64)
     n = w.sum(0)
     m = np.einsum("kpc,kc->pc", X, w, dtype=np.float64)
-    return np.divide(m, n, out=np.zeros_like(m), where=n > 0).astype(x.dtype)
+    return np.divide(m, n, out=np.zeros_like(m), where=n >= max(min_cycles, 1)).astype(x.dtype)
 
 
 def band_power(det: np.ndarray, band_hz: tuple[float, float], fs: float, order: int = 4,
@@ -264,7 +267,7 @@ def subtract_block(x: np.ndarray, det: np.ndarray | None, start: int, groups: np
     for s in signals:
         if s.period_samples is None:
             continue
-        m = clock_mean(y, start, s.period_samples, good)
+        m = clock_mean(y, start, s.period_samples, good, params.min_cycles)
         y -= m[(start + np.arange(n)) % s.period_samples]
         stats[s.name] = {"channels_kept": int((~m.any(0)).sum())}
     bursts = [s for s in signals if s.carrier_hz is not None]

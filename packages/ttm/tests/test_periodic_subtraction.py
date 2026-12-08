@@ -171,3 +171,12 @@ def test_burst_next_to_a_missing_one_inside_a_bad_period_is_subtracted():
     assert stats["bursts20"]["found"] == starts.size
     assert stats["bursts20"]["subtracted"] == starts.size
 
+
+def test_too_few_good_cycles_leave_the_cycle():
+    rng = np.random.default_rng(3)
+    x = rng.normal(0, 1, (300_000, 2)).astype(np.float32) + np.sin(np.arange(300_000) * 2 * np.pi / 300)[:, None]
+    good = np.ones(x.shape, bool)
+    good[90_000:, 1] = False
+    m = ps.clock_mean(x, 0, 300, good, min_cycles=500)
+    assert np.abs(m[:, 0]).max() > 0.5 and not m[:, 1].any()
+    assert np.abs(ps.clock_mean(x, 0, 300, good, min_cycles=100)[:, 1]).max() > 0.5
