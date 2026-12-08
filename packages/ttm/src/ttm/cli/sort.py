@@ -206,8 +206,17 @@ def main(argv: list[str] | None = None) -> None:
             from ttm.periodic_subtraction import STATS_FILENAME, collect_stats
 
             df = collect_stats(run_dir / "periodic_subtraction_blocks", run_dir / STATS_FILENAME)
-            found = {s.name: int(df[f"{s.name}_found"].sum()) for s in subtract if f"{s.name}_found" in df}
-            cr.log(f"periodic subtraction over {len(df)} blocks; bursts found {found} -> {STATS_FILENAME}")
+            cr.log(f"periodic subtraction over {len(df)} blocks -> {STATS_FILENAME}")
+            for s in subtract:
+                kept = df.get(f"{s.name}_channels_kept", df.get(f"{s.name}_tetrodes_kept"))
+                if f"{s.name}_found" in df:
+                    found, done = df[f"{s.name}_found"], df[f"{s.name}_subtracted"]
+                    cr.log(f"{s.name}: {int(found.sum())} bursts found, {int(done.sum())} subtracted")
+                    if (empty := int(((found > 0) & (done == 0)).sum())):
+                        cr.log(f"WARNING {s.name}: {empty} blocks with bursts found and none subtracted")
+                if kept is not None and (left := int((kept > 0).sum())):
+                    cr.log(f"{s.name}: {left} blocks left some {'channels' if s.period_samples else 'tetrodes'} "
+                           f"as they were (too few cycles or bursts outside bad periods)")
 
     if "seed" in stages:
         rec = cr.open_sorting_recording(binary, drop)
