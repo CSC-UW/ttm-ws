@@ -48,6 +48,12 @@ Scripts, run from this directory with the workspace's environment
   the columns of `../pipeline-reevaluation/native_48h.py` and each unit's
   locks from `ttm.periodic`.
 
+- `bursts_vs_imu.py DETECTION IMU_STORE OUT_PREFIX` finds the bursts as
+  `clean.py` does and bins each sample of the headstage IMU
+  (`<session>.imu.zarr`, timed by `ttm.imu`'s line through its counter)
+  by its lag after the last burst, for samples that repeat the previous
+  quaternion (`stale`) and the others.
+
 Results are in `results/`. `measure_fit_sd1*.csv` came from `measure.py`
 before the two other burst alignments were added, on SD1 blocks at 0.1 and
 2.5 h; `measure_align_*.csv` from the version here, on SD1 at 0.1 h and
@@ -203,6 +209,51 @@ The run's first analyzer had wrong duration-based metrics, because bad
 periods after the end of the 6 h made unit periods outside the binary;
 `ttm.analyzer.unit_periods` was fixed (f414465), the analyzer rebuilt,
 and the first one deleted.
+
+## Both signals keep time with the headstage IMU
+
+The headstage's IMU is a Bosch BNO055, read by the acquisition board at
+100 Hz (`docs/developer_notes/imu.md`). 2.8 % of SD1's IMU samples and
+4.8 % of 48H's repeat the previous quaternion exactly. On SD1
+(`results/bursts_vs_imu_sd1_lags.csv`, 363,421 bursts on `hp/binary`),
+0.80 of the repeats fall 580 to 630 frames after a burst's power peak, a
+window that holds 0.035 of the IMU samples; inside it 0.65 of the
+samples repeat, against 0.006 outside it. On 48H's first 2 h
+(`results/bursts_vs_imu_48h_2h_lags.csv`, 144,319 bursts on the raw
+store without CH22) the same window has 0.54 repeats against 0.072
+outside it, where longer runs of repeats make up most of them. So the
+chip returns its previous output when it is read at one point of the
+burst cycle, and the bursts keep time with the chip's own clock.
+
+The 300-sample cycle keeps time with the board's reads of the chip. On
+`ttm.imu`'s line the IMU samples fall at frame 87.9 of the cycle in 48H,
+61.2 in 48H-2 and 107.7 in SD1, and the cycle's trough on TT15 (60 s of
+`main/binary` at 1 h and at 4 h) at frame 12, 286 and 31 to 32: 75.2 to
+76.7 frames before the IMU sample in all three, and within 8 frames of
+that on TT1 and TT2.
+
+Bosch's datasheet (BST-BNO055-DS000-18, revision 1.8, section 3.6.3,
+table 3-14) gives the magnetometer's input rate as 20 Hz in the fusion
+modes that use it (NDOF, NDOF_FMC_OFF, COMPASS), against 100 Hz for the
+accelerometer and gyroscope, and table 3-7 (section 3.5.1) runs it in
+forced mode with 15 X/Y and 16 Z repetitions. The chip runs from an
+internal 32 kHz clock unless an external crystal is set up (section
+5.5). The magnetometer's datasheet (BST-BMM150-DS001-05, revision 1.4,
+section 4.2.4) puts a forced measurement at about 145 µs per X/Y
+repetition, 500 µs per Z repetition and 980 µs more. Conjecture: the
+bursts are the chip's magnetometer measurements, whose 15 X/Y
+repetitions would last 2.2 ms at one per 145 µs (6.9 kHz), against the
+bursts' 2.5 ms at 7.7 kHz; the 0.2 to 0.4 % by which the bursts run fast
+of 20 Hz would fit the internal clock, not a crystal; and the cycle is
+the board's reading of the chip, 2.5 ms before the sample's place on
+`ttm.imu`'s line. Averaged over 12,037 bursts of 48H's raw traces
+(high-passed at 300 Hz, median referenced; 10 min at 0.5 h), the burst
+cycle also holds deflections about every 10 ms, with an rms of 0.3 to
+0.5 noise sd 4 to 14 ms and 24 to 48 ms after the burst on TT1, TT4 and
+TT16 against 0.08 to 0.11 from 14 to 24 ms, but no 8 ms train at about 2
+kHz right after the burst, where the Z measurement would be. A few
+minutes recorded with the IMU off, or in a fusion mode without the
+magnetometer (IMU), would test both.
 
 ## Outcome
 
