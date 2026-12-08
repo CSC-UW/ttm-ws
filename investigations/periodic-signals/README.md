@@ -111,9 +111,52 @@ first 6 h, 1,204 or 1,205 in each 60 s block but the last (partial) one
 and minute 44 of 48H (1,063), which ends where loud bad periods begin on
 TT2, TT14 and TT16.
 
-In progress: SD1 whole (`2026-11-07_09-29-59/sortings_carry/cleaned`) and
-TTM-003-48H's first 6 h (`2026-10-20_09-02-12/sortings_carry/cleaned_6h`),
-each sorted with `ttm-sort all --binary` and the options of its `main`, to
-be compared with `main` (for 48H, `main`'s spikes in the same 6 h: its
-first 12 windows come from the same seed with the same parameters and
-nothing after them).
+SD1 whole (`2026-11-07_09-29-59/sortings_carry/cleaned`) and
+TTM-003-48H's first 6 h (`2026-10-20_09-02-12/sortings_carry/cleaned_6h`)
+were each sorted with `ttm-sort all --binary` and the options of its
+`main`, and compared with `main` (`compare_cleaned.py`; for 48H, `main`'s
+spikes in the same 6 h: its first 12 windows come from the same seed with
+the same parameters and nothing after them). `waveforms_cleaned.py` gives
+what the cleaning took from each of `main`'s units at its spike times.
+
+### SD1
+
+The cleaned sort has 56 units and 10,321,769 spikes against `main`'s 54
+and 12,595,819 (`results/cleaned_sd1_*.csv`). Units flagged periodic hold
+0.084 of its spikes (6 units) against 0.32 of `main`'s (9 units).
+
+`main`'s units locked to the cycle at 0.70 or more (TT1 unit 0, TT2 units
+4 and 5, TT15 units 47, 48, 50 and 51; 3,234,057 spikes) are gone: no
+cleaned unit holds more than 0.14 of any one's spikes, and all cleaned
+units together at most 0.22. At their spike times the cleaning removed
+0.52 to 0.83 of their mean waveform
+(`results/waveforms_cleaned_sd1.csv`), so most of each was the mean
+cycle. The two locked at 0.61 and 0.62 (TT2 unit 6, TT15 unit 49) keep
+0.985 and 0.994 of their mean waveform and come back as cleaned units 8
+and 50, locked at 0.62 and 0.60. The cleaned sort also has units locked
+at 0.69 to 0.81 that `main` did not have: on TT1 units 0 and 1 (42,497
+and 64,520 spikes, 0.04 and 0.001 of them in `main`'s units), on TT2 unit
+7 (53,468, 0.16) and on TT15 units 52 and 53 (240,065 and 254,210, 0.35
+and 0.25). TT15's unit 51 (371,476 spikes) is locked at 0.58, under the
+flag's threshold. Conjecture: these follow the cycle's variation from one
+cycle to the next, which the cleaning leaves on TT1, TT2 and TT15.
+
+On the other tetrodes the cleaning took nothing that matters from
+`main`'s units: each keeps 0.993 or more of its mean waveform (0.983 or
+more on TT3 and TT14, whose units are 160 to 330 µV), with at most 5.7
+µV peak to peak removed. Noise levels there fall by under 1% on 9
+tetrodes, by 1.2 to 1.3% on TT3 and TT16, 2.0% on TT8 and 4.2% on TT9;
+on TT1, TT2 and TT15 they fall by 0.4 to 4.2%, 0.7 to 4.4% and 2.1 to
+7.4% (standard deviations by up to 8, 10 and 13%). The units that differ between the two sorts there
+are those that also differ between `main` and `main_t55s50`
+(`../pipeline-reevaluation/results_native_sd1_checkbefore_main_units.csv`,
+where `main` is `t45s45_checkbefore_retire`): TT5 unit 16 (51,558
+spikes; 0.27 of them in cleaned units, 0.29 in `main_t55s50`'s), TT12
+unit 41 (0.59 and 0.54), TT14 unit 46 and TT10 unit 30. The cleaned sort
+adds TT10 unit 34 (65,978 spikes, 0.33 of them in `main`'s units) and
+two small units on TT1 (2,785 and 161 spikes), and has four units on TT14
+(2,402 to 10,931 spikes) against `main`'s three.
+
+### TTM-003-48H, first 6 h
+
+In progress.
