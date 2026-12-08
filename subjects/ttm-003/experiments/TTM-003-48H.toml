@@ -71,4 +71,6 @@ note = "A 300-sample cycle on the acquisition clock, strongest on CH22 (TT15); u
 [[periodicSignals]]
 name = "bursts20"
 freqHz = [20.04, 20.09]
+carrierHz = [7000, 8600]
+windowMs = [2.5, 4.0]
 note = "Bursts of about 2.5 ms at 7.7 to 7.8 kHz on all tetrodes, free-running at 20.04 to 20.07 Hz over TTM-003-48H, 20.06 to 20.08 Hz over TTM-003-48H-2 and 20.067 to 20.071 Hz over TTM-003-SD1."
