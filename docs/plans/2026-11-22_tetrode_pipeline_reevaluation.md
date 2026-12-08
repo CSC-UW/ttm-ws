@@ -1,6 +1,6 @@
 ---
 title: Re-evaluating the tetrode sorting pipeline
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Re-evaluating the tetrode sorting pipeline
@@ -606,8 +606,12 @@ Proposals, not yet signed off, apart from those marked signed off.
   48 h recordings, and those on the cycle hold 0.17 to 0.32 of each sort's
   spikes; TT4's other units in TTM-003-48H have 0.80 to 0.88 as many
   spikes within 1.5 ms of the burst unit's spikes as at 20 to 40 ms.
-  Removing the two signals before sorting is being tested on SD1
-  (2026-12-07).
+  Subtracting them before sorting (`investigations/periodic-signals/`,
+  SD1 and TTM-003-48H's first 6 h) removes TT4's burst unit and the units
+  locked to the cycle at 0.70 or more on SD1 and 0.88 or more on 48H, and
+  leaves the other tetrodes' units' waveforms as they were; units locked
+  to the cycle stay on TT1 and TT15 (and TT2 on SD1), with 0.084 and 0.12
+  of the spikes. Whether to clean before sorting is open (2026-12-08).
 - Template update: no measurable effect over 2 h; one donor's decline
   over 5 h is the case to study, with the 48 h hybrid.
 - Coincident spikes of two units: in excess on SD1 and the hybrid; a rule
