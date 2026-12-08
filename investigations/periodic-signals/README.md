@@ -41,7 +41,12 @@ Scripts, run from this directory with the workspace's environment
   min on tononi-2: each worker had spent 736 s in the kernel and 14 s in
   Python, at about 150 µs per page fault, with 7 GB of memory free and the
   rest page cache. With 60 s blocks and 8 workers, 20 min of SD1 took 32
-  s.
+  s, all of SD1 (5.03 h) 417 s, and 48H's first 6 h 1290 s (bursts found
+  on the raw store).
+- `compare_cleaned.py MAIN_RUN CLEANED_RUN OUT_PREFIX` sets a run sorted
+  from a cleaned binary against `main` over the cleaned binary's span, with
+  the columns of `../pipeline-reevaluation/native_48h.py` and each unit's
+  locks from `ttm.periodic`.
 
 Results are in `results/`. `measure_fit_sd1*.csv` came from `measure.py`
 before the two other burst alignments were added, on SD1 blocks at 0.1 and
@@ -100,6 +105,11 @@ SD1 against 15 and 18 elsewhere, and 55 against 16 on 48H's TT15); units
 that follow it are left to the analyzer's flag.
 
 ## Sorts on the cleaned binaries
+
+The cleaning subtracted 363,421 bursts from SD1 and 433,238 from 48H's
+first 6 h, 1,204 or 1,205 in each 60 s block but the last (partial) one
+and minute 44 of 48H (1,063), which ends where loud bad periods begin on
+TT2, TT14 and TT16.
 
 In progress: SD1 whole (`2026-11-07_09-29-59/sortings_carry/cleaned`) and
 TTM-003-48H's first 6 h (`2026-10-20_09-02-12/sortings_carry/cleaned_6h`),
