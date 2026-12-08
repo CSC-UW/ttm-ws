@@ -35,8 +35,13 @@ Scripts, run from this directory with the workspace's environment
   cycle, inside bursts and elsewhere, and how much of injected spikes
   (templates of units on TT4 to TT8 and TT10 to TT12, at random times, in
   bursts and in the locked part of the cycle) each variant keeps.
-- `clean_binary.py SRC OUT ...` writes a cleaned binary in 300 s blocks,
-  with `SRC`'s metadata and a `cleaning.json`.
+- `clean_binary.py SRC OUT ...` writes a cleaned binary in 60 s blocks,
+  with `SRC`'s metadata and a `cleaning.json`. With 300 s blocks and 16
+  workers on each of two binaries at once, no block had finished after 13
+  min on tononi-2: each worker had spent 736 s in the kernel and 14 s in
+  Python, at about 150 µs per page fault, with 7 GB of memory free and the
+  rest page cache. With 60 s blocks and 8 workers, 20 min of SD1 took 32
+  s.
 
 Results are in `results/`. `measure_fit_sd1*.csv` came from `measure.py`
 before the two other burst alignments were added, on SD1 blocks at 0.1 and

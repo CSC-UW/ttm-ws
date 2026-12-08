@@ -1,9 +1,10 @@
 """Write a sorting binary with the clock cycle and the bursts subtracted (clean.py), block by block.
 
 Usage: python clean_binary.py SRC_BINARY OUT_BINARY (--detect BINARY | --detect-store ZARR --drop CH ...)
-       [--block-s 300] [--align envelope|inband|median] [--start-s S --end-s E] [--workers N]
+       [--block-s 60] [--align envelope|inband|median] [--start-s S --end-s E] [--workers 8] [--overwrite]
 
-Each block of BLOCK_S seconds is read with 0.1 s on each side, cleaned with its own mean cycle and
+Each block of BLOCK_S seconds (60 by default; 300 s blocks with 16 workers each spent almost all
+their time in page faults on tononi-2) is read with 0.1 s on each side, cleaned with its own mean cycle and
 mean burst, and its interior written. With --start-s/--end-s only that span is written, from frame
 0 of the output. OUT_BINARY gets SRC_BINARY's metadata files and a `cleaning.json`.
 """
@@ -62,7 +63,9 @@ def main(a):
     start = int(a.start_s * fs) // cl.CYCLE * cl.CYCLE if a.start_s is not None else 0
     end = min(n_frames, int(a.end_s * fs)) if a.end_s is not None else n_frames
     block = int(a.block_s * fs) // cl.CYCLE * cl.CYCLE
-    out.mkdir(parents=True, exist_ok=False)
+    if out.exists() and not a.overwrite:
+        raise FileExistsError(f"{out} exists; --overwrite writes over it")
+    out.mkdir(parents=True, exist_ok=True)
     for f in src.iterdir():
         if f.name != "traces_cached_seg0.raw":
             (shutil.copytree if f.is_dir() else shutil.copy2)(f, out / f.name)
@@ -92,7 +95,8 @@ if __name__ == "__main__":
     ap.add_argument("src"); ap.add_argument("out")
     ap.add_argument("--detect", default=None); ap.add_argument("--detect-store", default=None)
     ap.add_argument("--drop", nargs="*", default=[])
-    ap.add_argument("--block-s", type=float, default=300.0); ap.add_argument("--align", default="envelope")
+    ap.add_argument("--block-s", type=float, default=60.0); ap.add_argument("--align", default="envelope")
     ap.add_argument("--start-s", type=float, default=None); ap.add_argument("--end-s", type=float, default=None)
-    ap.add_argument("--workers", type=int, default=16)
+    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--overwrite", action="store_true")
     main(ap.parse_args())
