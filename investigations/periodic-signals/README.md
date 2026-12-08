@@ -202,7 +202,7 @@ to 5.4 noise sd on TT16, kept it out of `main`'s seed.
 The run's first analyzer had wrong duration-based metrics, because bad
 periods after the end of the 6 h made unit periods outside the binary;
 `ttm.analyzer.unit_periods` was fixed (f414465), the analyzer rebuilt,
-and the first one moved to `cleaned_6h/analyzer_unclamped_periods.zarr`.
+and the first one deleted.
 
 ## Outcome
 

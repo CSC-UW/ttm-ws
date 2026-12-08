@@ -1,6 +1,6 @@
 ---
 title: Spike sorting pipeline for 48 h tetrode recordings
-updated: 2026-12-07
+updated: 2026-12-08
 status: needs_verification
 ---
 
@@ -25,9 +25,10 @@ sustained responder keeps firing through the pulse.
   is the tetrode index from 0 (group 0 is TT1).
 - Sortings: since 2026-11-09 each recording's `sortings_carry/main` is its
   run with the guard (step 5) and the circus-omp fix (step 5.2), and since
-  2026-12-07 TTM-003-48H's and TTM-003-SD1's are their runs with the seed
-  at 4.5, check before picking and retirement (steps 4 to 6), the ones
-  before them being `main_t55s50`. Counts below from TTM-003-48H's and
+  2026-12-07 TTM-003-48H's and TTM-003-SD1's, and since 2026-12-08
+  TTM-003-48H-2's, are their runs with the seed at 4.5, check before
+  picking and retirement (steps 4 to 6), the ones before them being
+  `main_t55s50`. Counts below from TTM-003-48H's and
   TTM-003-48H-2's sortings were made on earlier runs, mostly the first
   (now `main_noguard` in both), unless the passage says otherwise; the
   linked studies name the run.
@@ -551,8 +552,9 @@ keeps each unit's identity, and updating them slowly follows drift.
   from 13 to 95 in it (`investigations/carry-large-amplitudes/`, "The
   guarded run"). Both recordings sorted with the guard and the fix in
   step 2 have been their `sortings_carry/main` since 2026-11-09
-  (TTM-003-48H's until 2026-12-07, now `main_t55s50`; "The fixed
-  matcher" and "TTM-003-48H with the fixed matcher" there). Per
+  (TTM-003-48H's until 2026-12-07 and TTM-003-48H-2's until 2026-12-08,
+  both now `main_t55s50`; "The fixed matcher" and "TTM-003-48H with
+  the fixed matcher" there). Per
   unit and window, the median amplitude of the accepted fits is 0.61 to 1.30
   (1st to 99th percentile, both recordings), so a fixed bound of 10 is 7.7
   to 16.5 times it and does not depend on the window's admission. Of the

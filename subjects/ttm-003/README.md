@@ -1,6 +1,6 @@
 ---
 title: Subject TTM-003
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # TTM-003
@@ -107,7 +107,9 @@ became the run with the seed at 4.5, check before picking and
 retirement. The same day `spikes.parquet` was removed and the same
 command run without `--overwrite`, so the EMG, IMU and LFP stores were
 kept and the spikes are the new `main`'s: 142.76 M spikes of 111 units
-on all 16 tetrodes.
+on all 16 tetrodes. On 2026-12-08 `spikes.parquet` was rebuilt the same
+way, leaving out the 13 units `ttm-sort periodic` flags as locked to the
+clock cycle or the bursts: 113.24 M spikes of 98 units.
 
 `ttm-imu` (`docs/pipeline.md`, step 6) ran on 2026-11-11 on this
 recording and on TTM-003-48H-2, TTM-003-OPTO1, TTM-003-OPTO2 and
@@ -288,6 +290,17 @@ ratio 1.712), repairing three timestamp glitches (at samples 757,632,230,
 2,368,244,966 and 3,978,857,702; `slice_table.csv`). Three 1 s stretches of
 the store (start, middle, end) equal the acquisition's samples.
 
+Since 2026-12-08 `sortings_carry/main` is the run with the defaults of
+2026-12-07 (seed and re-seed at 4.5, check before picking, retirement),
+sorted with `results/laser_pulses_2026-11-03_09-01-38.csv` and
+`--no-pulse-relax` on the binary of the run before it, which became
+`main_t55s50`: 134.26 M spikes in 99 units on all 16 tetrodes
+(`investigations/pipeline-reevaluation/README.md`). `viz_bundle/`, built
+on 2026-11-11 from the run now `main_t55s50` (137.17 M spikes of 55
+units), had its `spikes.parquet` rebuilt on 2026-12-08 from `main`
+without the 21 units `ttm-sort periodic` flags: 94.36 M spikes of 78
+units.
+
 ## The sleep deprivation recording
 
 `TTM-003-SD1` (`2026-11-07_09-29-59`, 5.03 h) holds only recording2 of
@@ -341,5 +354,6 @@ and `--no-pulse-relax` on the same binary: 12,595,819 spikes in 54 units
 on all 16 tetrodes, and 70 units with the 16 multi-unit units (322,968
 events). The comparison of the two, and the units of each that lock to the
 100 Hz clock cycle or to the 20.07 Hz bursts, are in
-`investigations/pipeline-reevaluation/README.md`. The viz bundle still
-holds the spikes of `main_t55s50`.
+`investigations/pipeline-reevaluation/README.md`. On 2026-12-08 the viz
+bundle's `spikes.parquet` was rebuilt from `main` without the 9 units
+`ttm-sort periodic` flags: 8.56 M spikes of 45 units.
