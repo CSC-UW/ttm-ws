@@ -876,6 +876,30 @@ Fixed:
   48 of 56 units to 5 or more. The analyzers built on 2026-11-07 still
   hold the metric.
 
+- Units locked to a periodic signal in the recording are flagged, not
+  removed (decided 2026-12-07). The manifest's `periodicSignals` names
+  each signal, by its period in samples for one on the sample clock and by
+  the band its frequency stays in for a free-running one; for TTM-003 a
+  300-sample cycle on the acquisition clock and bursts of about 2.5 ms at
+  7.7 to 7.8 kHz at 20.04 to 20.09 Hz. In each 300 s block with 50 spikes
+  or more (at most 1,000 drawn) the stage takes the resultant length of a
+  unit's spikes at the signal's phase, the best over the band for a
+  free-running signal, and the same at 1.061 times the frequencies as a
+  control. `periodic_locks.csv` holds each one's median over blocks, and a
+  unit at 0.6 or more to any signal gets `is_periodic` (with
+  `lock_<name>`, a unit property in the analyzer; `ttm.periodic`). On
+  TTM-003's sorts, units on the tetrodes with clear units were at 0.036 or
+  less to the cycle and 0.074 or less to the bursts, against 0.075 or less
+  at the control, units following either signal at 0.61 to 1.0, and units
+  with few spikes per block reached 0.32 at the control. 13 of the 127
+  units in TTM-003-48H's analyzer are flagged (on TT1, TT2, TT4 and TT15)
+  and 9 of 70 in TTM-003-SD1's (TT1, TT2 and TT15). One of them is TT4's
+  unit 9 in TTM-003-48H, 2.67 M spikes at 0.93 to the bursts, whose
+  autocorrelogram is empty below 49 ms. No multi-unit unit reaches 0.6;
+  TT16's is at 0.54 to the cycle in TTM-003-48H. `ttm-viz-bundle` leaves
+  flagged units out unless `--keep-periodic`, `ttm-sort periodic` adds the
+  locks to a finished run, and `--no-periodic` leaves them out of the
+  analyzer stage (`investigations/pipeline-reevaluation/README.md`).
 Chosen when the stage was written (2026-11-05), not yet reviewed:
 
 - `ttm-sort analyzer` writes into the run directory `noise_levels.csv`
@@ -884,8 +908,9 @@ Chosen when the stage was written (2026-11-05), not yet reviewed:
   `multi_unit/` (each window's scored events,
   and `cutoffs.csv` with each tetrode's events, cutoff, admitted count
   and rejected fits), `sorting_mua/` (the sorting with the multi-unit units),
-  `pc_metrics.csv` (the all-spike PC metrics), `analyzer_params.json`
-  and `analyzer.zarr`. It reuses the noise levels, the scored windows and
+  `pc_metrics.csv` (the all-spike PC metrics), `periodic_locks.csv` and
+  `periodic_params.json` (above), `analyzer_params.json` and
+  `analyzer.zarr`. It reuses the noise levels, the scored windows and
   the PC metrics when they exist, and leaves a finished analyzer alone.
 - A multi-unit unit's id is 10^d plus its tetrode number, where d is the
   number of digits of the largest sorted id after adding 100 to it

@@ -353,7 +353,9 @@ look-alike pairs:
   is a fifth unit on TT2 at 0.3 Hz, and one splits most of `main`'s TT15
   unit 37 in two.
 - TT2's three units at 12 to 32 Hz, two of them locked to the 20.07 Hz
-  bursts, come with the 4.5 sort at either floor.
+  bursts, come with the 4.5 sort at either floor. All three also lock
+  to the 100 Hz cycle on the clock (measured 2026-12-07,
+  `investigations/pipeline-reevaluation/README.md`).
 
 ## Results: laser pulses and a split test
 
@@ -596,6 +598,16 @@ Proposals, not yet signed off, apart from those marked signed off.
   real units. No unit loses more than 0.008 of found. The 4.5 seed with
   floor 4.5, peel and no shape floor stays ahead, with 14 units at found
   0.8 and false 0.1 against production's 10.
+- Periodic signals: signed off 2026-12-07, the analyzer stage flags units
+  locked at 0.6 or more to the 100 Hz cycle on the clock or to the 20.07
+  Hz bursts (`ttm.periodic`, from the manifest's `periodicSignals`), and
+  the viz bundles leave them out. The signals stay in the recording. The
+  flagged units are on TT1, TT2 and TT15 in every sort and on TT4 in both
+  48 h recordings, and those on the cycle hold 0.17 to 0.32 of each sort's
+  spikes; TT4's other units in TTM-003-48H have 0.80 to 0.88 as many
+  spikes within 1.5 ms of the burst unit's spikes as at 20 to 40 ms.
+  Removing the two signals before sorting is being tested on SD1
+  (2026-12-07).
 - Template update: no measurable effect over 2 h; one donor's decline
   over 5 h is the case to study, with the 48 h hybrid.
 - Coincident spikes of two units: in excess on SD1 and the hybrid; a rule

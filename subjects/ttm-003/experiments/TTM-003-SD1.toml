@@ -38,3 +38,15 @@ badTetrodes = []
 # odd-channel half; TT1 and TT16 are on the even-channel half, whose tetrodes
 # failed together in TTM-003-48H (docs/developer_notes/bad_periods.md).
 emgTetrodes = ["TT5", "TT8", "TT12"]
+
+# Signals units lock to (ttm-sort analyzer flags them; ttm.periodic), as
+# measured on 2026-12-07 (investigations/pipeline-reevaluation/README.md).
+[[periodicSignals]]
+name = "clock100"
+periodSamples = 300
+note = "A 300-sample cycle on the acquisition clock, strongest on CH22 (TT15); units on TT1, TT2 and TT15 follow it (docs/reports/2026-10-26_ttm003_bad_periods.md, section 7)."
+
+[[periodicSignals]]
+name = "bursts20"
+freqHz = [20.04, 20.09]
+note = "Bursts of about 2.5 ms at 7.7 to 7.8 kHz on all tetrodes, free-running at 20.04 to 20.07 Hz over TTM-003-48H, 20.06 to 20.08 Hz over TTM-003-48H-2 and 20.067 to 20.071 Hz over TTM-003-SD1."

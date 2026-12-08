@@ -65,6 +65,7 @@ class Subject:
 
 
 OBSERVATION_KEYS = frozenset({"date", "source", "scope", "start", "end", "note"})
+PERIODIC_SIGNAL_KEYS = frozenset({"name", "periodSamples", "freqHz", "note"})
 
 
 @dataclasses.dataclass(frozen=True, kw_only=True)
@@ -86,6 +87,13 @@ class Experiment:
 
     ``emgTetrodes`` names the tetrodes ``ttm-emg`` takes one channel from each
     of; it has no default, since which tetrodes suit it depends on the subject.
+
+    ``periodicSignals`` are signals in the recording that repeat on a schedule
+    and are not neurons, as ``[[periodicSignals]]`` tables: ``name``, either
+    ``periodSamples`` (a signal on the sample clock) or ``freqHz`` (``[low,
+    high]``, the band a free-running signal's frequency stays in), and
+    optionally ``note``. ``ttm-sort analyzer`` flags units locked to one
+    (:mod:`ttm.periodic`).
     """
 
     subject: str
@@ -102,6 +110,7 @@ class Experiment:
     badTetrodes: list[str] = dataclasses.field(default_factory=list)
     emgTetrodes: list[str] = dataclasses.field(default_factory=list)
     observations: list[dict] = dataclasses.field(default_factory=list)
+    periodicSignals: list[dict] = dataclasses.field(default_factory=list)
     manifest_path: pathlib.Path | None = dataclasses.field(default=None, compare=False)
 
     @classmethod
@@ -130,6 +139,13 @@ class Experiment:
             if bad or not {"note", "source", "date"} <= set(ob):
                 raise ManifestError(f"{path}: observation {i} needs note, source and date and takes only "
                                     f"{sorted(OBSERVATION_KEYS)} (got {sorted(ob)})")
+        names = [sig.get("name") for sig in raw.get("periodicSignals", [])]
+        for i, sig in enumerate(raw.get("periodicSignals", [])):
+            bad = set(sig) - PERIODIC_SIGNAL_KEYS
+            one = ("periodSamples" in sig) != ("freqHz" in sig)
+            if bad or "name" not in sig or not one or names.count(sig["name"]) > 1:
+                raise ManifestError(f"{path}: periodic signal {i} needs a unique name and one of periodSamples "
+                                    f"and freqHz, and takes only {sorted(PERIODIC_SIGNAL_KEYS)} (got {sorted(sig)})")
         return cls(**raw, manifest_path=path)
 
     # --- paths on this machine (data_root from the per-machine config) ---------

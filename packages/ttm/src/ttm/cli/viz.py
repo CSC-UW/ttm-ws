@@ -3,7 +3,9 @@
 ``ttm-viz-bundle`` (server) assembles ``<session>/viz_bundle/``: the EMG store
 and the IMU movement store (``ttm-imu``, when it exists) copied verbatim, the 125 Hz tetrode-lead LFP re-exported as a plain xarray
 zarr, the sorting flattened to ``spikes.parquet`` in session seconds, the loupe
-``state_definitions.json`` and a ``manifest.json``. ``ttm-fetch-bundle viz``
+``state_definitions.json`` and a ``manifest.json``. Units the sort's
+``periodic_locks.csv`` flags as locked to a periodic signal (``ttm-sort
+periodic``) are left out, unless ``--keep-periodic``. ``ttm-fetch-bundle viz``
 copies it; ``ttm-loupe --data-dir DIR`` views it with no SpikeInterface, no
 source recording and no server mounts (install extra ``viz``).
 """
@@ -93,6 +95,7 @@ def main_build(argv: list[str] | None = None) -> None:
     import spikeinterface as si
 
     from ttm.lfp import make_subsampled_lfp, open_lfps_dataarray
+    from ttm.periodic import read_periodic_units
 
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     add_experiment_args(p)
@@ -104,6 +107,8 @@ def main_build(argv: list[str] | None = None) -> None:
     p.add_argument("--bundle", type=pathlib.Path, default=None, help="Output dir (default <session>/viz_bundle)")
     p.add_argument("--overwrite", action="store_true")
     p.add_argument("--no-imu", action="store_true", help="leave the IMU movement store out of the bundle")
+    p.add_argument("--keep-periodic", action="store_true",
+                   help="keep the units periodic_locks.csv flags as locked to a periodic signal")
     a = p.parse_args(argv)
     exp = experiment_from_args(a)
 
@@ -143,11 +148,17 @@ def main_build(argv: list[str] | None = None) -> None:
 
     print("[4/6] spikes")
     spikes_path = bundle / SPIKES_FILENAME
+    left_out = None
     if spikes_path.exists() and not a.overwrite:
         print(f"  exists, skipping: {spikes_path}")
         spikes = pl.read_parquet(spikes_path)
     else:
         agg = si.load(str(aggregated_dir))
+        periodic = None if a.keep_periodic else read_periodic_units(aggregated_dir.parent)
+        if periodic is not None:
+            left_out = [int(u) for u in agg.unit_ids if str(u) in {str(x) for x in periodic}]
+            agg = agg.remove_units(left_out) if left_out else agg
+            print(f"  left out as periodic (periodic_locks.csv): {left_out or 'none'}")
         spikes = build_spike_dataframe(agg, si.read_zarr(str(exp.store_path(a.source_compressor))))
         spikes.write_parquet(spikes_path, compression="zstd")
     tetrode_order, boundaries = tetrode_separators(spikes)
@@ -170,7 +181,8 @@ def main_build(argv: list[str] | None = None) -> None:
         "lfp": {"fs": float(da.attrs["fs"]), "n_samples": int(da.sizes["time"]),
                 "n_channels": int(da.sizes["channel"]), "tetrodes": tetrodes_lfp},
         "spikes": {"n_spikes": int(spikes.height), "n_units": n_units,
-                   "tetrode_order": tetrode_order, "separator_boundaries": boundaries},
+                   "tetrode_order": tetrode_order, "separator_boundaries": boundaries,
+                   "left_out_periodic": left_out},
         "emg_methods": list(EMG_METHODS),
         "imu_measures": list(IMU_MEASURES) if with_imu else [],
         "state_definitions": STATE_DEFINITIONS_FILENAME,

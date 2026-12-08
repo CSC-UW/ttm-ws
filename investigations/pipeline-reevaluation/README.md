@@ -620,7 +620,11 @@ records relative to itself.
   session's runs side by side (template, autocorrelogram, amplitude over
   time, cross-correlograms); `--renamed main=t45s45_checkbefore_retire`
   reads 48H's renamed `main` from
-  `results_native_48h_checkbefore_main_units.csv`.
+  `results_native_48h_checkbefore_main_units.csv`. Since 2026-12-07 the
+  analyzer stage flags units at 0.6 or more (`ttm.periodic`, from the
+  manifest's `periodicSignals`, with a control at 1.061 times the
+  frequencies); `ttm-sort periodic` flagged 13 units of 48H's `main` and 9
+  of SD1's, those above.
 
 SD1's real sorts are in
 `/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59/sortings_carry/`:

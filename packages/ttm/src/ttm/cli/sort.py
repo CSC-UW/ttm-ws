@@ -17,8 +17,13 @@ Stages, each resumable, in ``<session>/sortings_carry/<run>/``:
             ``multi_unit/cutoffs.csv``) and the carry's refractory-rejected fits in them, the sorting
             with one multi-unit unit per tetrode
             (``sorting_mua/``), the all-spike PC metrics (``pc_metrics.csv``) and the SortingAnalyzer
-            (``analyzer.zarr``); ``analyzer_params.json`` records its parameters (``ttm.analyzer``)
-  all       the five in order
+            (``analyzer.zarr``); ``analyzer_params.json`` records its parameters (``ttm.analyzer``).
+            With the manifest's ``periodicSignals``, each unit's lock to them goes to
+            ``periodic_locks.csv`` (parameters in ``periodic_params.json``) and to the analyzer's unit
+            properties ``is_periodic`` and ``lock_<name>`` (``ttm.periodic``), unless ``--no-periodic``
+  periodic  the same locks for a finished run, added to its analyzer if it has one; not part of
+            ``all``
+  all       binary, seed, carry, export and analyzer in order
 
 ``carry_params.json`` records the parameters, inputs and package versions. Bad periods are read from
 the experiment's ``bad_periods/bad_periods.csv`` when it exists (``ttm-bad-periods``). The manifest's
@@ -68,7 +73,8 @@ def _windows(spec: str | None):
 def main(argv: list[str] | None = None) -> None:
     line_buffered()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("stage", choices=["binary", "seed", "carry", "readmit", "export", "analyzer", "all"])
+    ap.add_argument("stage", choices=["binary", "seed", "carry", "readmit", "export", "analyzer", "periodic",
+                                      "all"])
     add_experiment_args(ap)
     ap.add_argument("--run", default="main", help="run directory name under <session>/sortings_carry/")
     ap.add_argument("--binary", default=None, help="an existing preprocessed binary to sort instead of binary/")
@@ -110,6 +116,8 @@ def main(argv: list[str] | None = None) -> None:
                     help="keep the manifest's badChannels and badTetrodes in the reference and the sort")
     ap.add_argument("--n-jobs", type=int, default=16)
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--no-periodic", action="store_true",
+                    help="leave out the units' locks to the manifest's periodicSignals in the analyzer stage")
     ap.add_argument("--analyzer-workers", type=int, default=24,
                     help="processes for the multi-unit windows and noise levels (one window in memory each)")
     ap.add_argument("--keep-pc-projections", action="store_true",
@@ -222,10 +230,53 @@ def main(argv: list[str] | None = None) -> None:
         cr.export_sorting(run_dir / "carry", run_dir / "sorting", rec.get_sampling_frequency())
 
     if "analyzer" in stages:
-        _analyzer_stage(a, run_dir, binary, drop, bad_path)
+        _analyzer_stage(a, exp, run_dir, binary, drop, bad_path)
+    if "periodic" in stages:
+        _periodic_stage(exp, run_dir)
 
 
-def _analyzer_stage(a, run_dir: pathlib.Path, binary: pathlib.Path, drop: list, bad_path) -> None:
+def _periodic_signals(exp) -> list:
+    from ttm.periodic import PeriodicSignal
+
+    return [PeriodicSignal.from_manifest(e) for e in exp.periodicSignals]
+
+
+def _periodic_locks(exp, run_dir: pathlib.Path, sorting, sorting_path):
+    from ttm import carry as cr
+    from ttm import periodic as pr
+
+    signals = _periodic_signals(exp)
+    params = pr.PeriodicParams()
+    t0 = time.time()
+    locks = pr.periodic_locks(sorting, signals, params)
+    out = pr.write_locks(run_dir, locks, signals, params, sorting=sorting_path, manifest=exp.manifest_path)
+    flagged = locks.index[locks["is_periodic"]].tolist()
+    cr.log(f"periodic locks in {time.time() - t0:.0f} s -> {out}; periodic units: {flagged or 'none'}")
+    return locks, signals
+
+
+def _periodic_stage(exp, run_dir: pathlib.Path) -> None:
+    import spikeinterface as si
+
+    from ttm import carry as cr
+    from ttm.periodic import unit_properties
+
+    if not exp.periodicSignals:
+        raise ValueError(f"{exp.manifest_path} lists no periodicSignals")
+    sorting_path = run_dir / "sorting_mua" if (run_dir / "sorting_mua").exists() else run_dir / "sorting"
+    locks, signals = _periodic_locks(exp, run_dir, si.load(sorting_path), sorting_path)
+    folder = run_dir / "analyzer.zarr"
+    if not folder.exists():
+        return
+    az = si.load_sorting_analyzer(folder, load_extensions=False)
+    if list(az.unit_ids) != list(locks.index):
+        raise ValueError(f"{folder} has other units than {sorting_path}")
+    for key, values in unit_properties(locks, signals).items():
+        az.set_sorting_property(key, values, save=True)
+    cr.log(f"unit properties {list(unit_properties(locks, signals))} added to {folder}")
+
+
+def _analyzer_stage(a, exp, run_dir: pathlib.Path, binary: pathlib.Path, drop: list, bad_path) -> None:
     import pandas as pd
     import spikeinterface as si
 
@@ -271,6 +322,12 @@ def _analyzer_stage(a, run_dir: pathlib.Path, binary: pathlib.Path, drop: list, 
     sorting.save(folder=run_dir / "sorting_mua", overwrite=True)
     sorting = si.load(run_dir / "sorting_mua")
     periods = an.unit_periods(sorting, rec.get_num_frames(), bad)
+    if exp.periodicSignals and not a.no_periodic:
+        from ttm.periodic import unit_properties
+
+        locks, signals = _periodic_locks(exp, run_dir, sorting, run_dir / "sorting_mua")
+        for key, values in unit_properties(locks.reindex(sorting.unit_ids), signals).items():
+            sorting.set_property(key, values)
 
     pc_csv = run_dir / "pc_metrics.csv"
     counts = pd.Series(sorting.count_num_spikes_per_unit(outputs="dict"), name="num_spikes")
