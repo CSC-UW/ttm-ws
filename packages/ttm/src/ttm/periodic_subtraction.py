@@ -8,14 +8,14 @@ subtracts each subtractable signal of the manifest's ``periodicSignals``
 - a signal on the sample clock (``period_samples``): each channel's mean cycle over the block, with
   cycles counted from frame 0, at every cycle;
 - a free-running signal of bursts (``carrier_hz``, ``window_ms``): the block's mean burst at each
-  burst. Bursts are the peaks of the ``carrier_hz`` power of ``detection`` (a recording that keeps that
-  band, such as the raw store), summed over channels and smoothed over ``detect_smooth_ms``, above the
-  median plus ``detect_mad`` times the median absolute deviation and ``min_interval_ms`` apart. A peak
-  is kept when its interval to a neighbouring peak is within ``train_tolerance_ms`` of the signal's
-  periods (``1 / freq_hz``), to both neighbours if its snippet overlaps a bad period. Each burst's
-  snippet of the traces, ``window_ms`` around its peak, is aligned by the shift, up to ``max_shift``
-  samples, at which the band's power smoothed over ``align_smooth_ms`` best matches its mean, in
-  ``align_rounds`` rounds, and the mean burst is subtracted there.
+  burst. Bursts are the peaks of the ``carrier_hz`` power of ``detection`` (a recording that keeps
+  that band, such as the raw store), summed over channels and smoothed over ``detect_smooth_ms``,
+  above the median plus ``detect_mad`` times the median absolute deviation and ``min_interval_ms``
+  apart. A peak is kept when its interval to a neighbouring peak is within ``train_tolerance_ms`` of
+  the signal's periods (``1 / freq_hz``). Each burst's snippet of the traces, ``window_ms`` around its
+  peak, is aligned by the shift, up to ``max_shift`` samples, at which the band's power smoothed over
+  ``align_smooth_ms`` best matches its mean, in ``align_rounds`` rounds, and the mean burst is
+  subtracted there.
 
 Clock signals go first. Each channel's mean cycle and mean burst leave out the cycles and bursts that
 overlap its tetrode's bad periods; the detection power is summed over the channels outside their
@@ -200,7 +200,7 @@ def subtract_bursts(y: np.ndarray, power: np.ndarray, signal: PeriodicSignal, fs
     any_bad = np.zeros(peaks.size, bool)
     for v in in_bad.values():
         any_bad |= v
-    keep = np.where(any_bad, prev & nxt, prev | nxt)
+    keep = prev | nxt
     if keep.sum() < params.min_bursts:
         stats["tetrodes_kept"] = int(tetrodes.size)
         return stats

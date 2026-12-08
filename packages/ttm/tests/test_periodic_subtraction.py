@@ -20,7 +20,7 @@ def _spike():
     return (-80 * np.exp(-((t - 0.0005) / 0.0002) ** 2) + 25 * np.exp(-((t - 0.0009) / 0.0003) ** 2))
 
 
-def _scene(duration_s=25.0, seed=0, artifact=None):
+def _scene(duration_s=25.0, seed=0, artifact=None, skip=()):
     """Noise plus spikes on TT1 (``clean``); the traces to clean, that plus a 300-sample cycle and a
     slow transient at each 20.06 Hz burst; the detection traces, ``clean`` plus a 7.8 kHz burst there.
     ``artifact`` (group, start, end) adds a loud 7.6 kHz tone to both."""
@@ -37,7 +37,7 @@ def _scene(duration_s=25.0, seed=0, artifact=None):
     slow = np.sin(2 * np.pi * 1200 * t) * np.hanning(150)
     amp = rng.uniform(20, 40, N_CH)
     x, det = clean + clock, clean.copy()
-    starts = (np.arange(0.013, duration_s - 0.01, 1 / 20.06) * FS).astype(int)
+    starts = np.delete((np.arange(0.013, duration_s - 0.01, 1 / 20.06) * FS).astype(int), list(skip))
     for a in starts:
         det[a:a + 75] += carrier[:, None] * amp
         x[a:a + 150] += slow[:, None] * amp
@@ -161,3 +161,13 @@ def test_burst_fields_go_together_and_only_with_freq():
     s = PeriodicSignal.from_manifest({"name": "b", "freqHz": [20.04, 20.09], "carrierHz": [7000, 8600],
                                       "windowMs": [2.5, 4]})
     assert s == BURSTS.__class__("b", freq_hz=(20.04, 20.09), carrier_hz=(7000.0, 8600.0), window_ms=(2.5, 4.0))
+
+
+def test_burst_next_to_a_missing_one_inside_a_bad_period_is_subtracted():
+    x, det, _, _, starts = _scene(duration_s=12.0, skip=[100])
+    a = starts[100]
+    bad = {1: [(a - 3000, a + 3000)]}
+    _, stats = ps.subtract_block(x, det, 0, GROUPS, [CLOCK, BURSTS], FS, PARAMS, bad)
+    assert stats["bursts20"]["found"] == starts.size
+    assert stats["bursts20"]["subtracted"] == starts.size
+
