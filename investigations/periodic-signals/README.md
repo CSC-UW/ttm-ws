@@ -73,11 +73,34 @@ Scripts, run from this directory with the workspace's environment
   over a session's first minutes.
 - `block_cost.py EXPERIMENT BLOCK_START_S` times one block's
   preprocessing, store read and subtraction.
+- `inject_check.py EXPERIMENT HOURS OUT_CSV` adds the mean waveforms of
+  `main`'s units on TT4 to TT8 and TT10 to TT12 at random positions
+  around the bursts of a 120 s block, to the traces the stage cleans and
+  to the raw detection traces, and gives each spike's share kept by the
+  stage, how far its burst's subtraction moved, its offset from the burst
+  and its tetrode.
+- `rule_check.py EXPERIMENT RUN BLOCK_START_S...` gives the stage's counts
+  on chosen blocks with its current parameters next to those a finished
+  run wrote to `periodic_subtraction.csv`.
+- `burst_shape.py EXPERIMENT START_S` gives the bursts' mean waveform at
+  1/8 sample on the channel where it is largest: its width, spectral peak
+  and carrier peaks.
+- `temperature_check.py SESSION_DIR RUN UNIT` sets the rate of a unit
+  that is the bursts against the IMU's temperature in 10 min bins.
+- `acquisition_probe.py "LABEL|RECORDING_DIR|START_S"...` reads a minute
+  of a raw Open Ephys acquisition of any subject: the 7 to 8.6 kHz events
+  and their rate, the 300-sample cycle by channel, and with an IMU stream
+  its repeats by lag after the last burst, its timestamps about a line
+  fitted to them, and where the cycle's trough falls against them.
+- `dither_binary.py SRC OUT` writes a copy of an int16 binary with 1
+  count added to or taken from 0.25 of its samples, half each way, for a
+  replicate sort.
 
 Results are in `results/`. `measure_fit_sd1*.csv` came from `measure.py`
 before the two other burst alignments were added, on SD1 blocks at 0.1 and
 2.5 h; `measure_align_*.csv` from the version here, on SD1 at 0.1 h and
-48H at 1 and 24 h, 120 s each.
+48H at 1 and 24 h, 120 s each; `inject_check_48h*.csv` from
+`inject_check.py` on 48H's block at 1 h with seeds 2, 3 and 4.
 
 ## The two signals
 
@@ -114,16 +137,27 @@ derivative, per tetrode, takes TT2 to 48 and TT15 to 51 but keeps as
 little as 0.75 of a spike injected there (0.77 at the 1st percentile), so
 it is not used.
 
-Burst subtraction needs an alignment that a spike cannot pull. Aligned
-over all channels between 300 and 6000 Hz, it kept as little as 0.86 of an
-injected spike. Aligned on the 7 to 8.6 kHz power smoothed over 0.2 ms, it
-keeps 0.998 or more of every injected spike on both recordings
-(`measure_align_*_inject.csv`, 442 on SD1 and 876 on 48H) and removes as
-much: on 48H's blocks at 1 and 24 h, troughs inside bursts go from 126 to
-91 per second on TT4 (88 elsewhere), from 22 to 3.5 on TT14 (1.9), from 25
-to 13 on TT16 (8.8) and from 16 to 9.6 on TT1 (7.5)
-(`measure_align_48h.csv`). The cleaned binaries use the mean cycle and the
-bursts aligned on that power.
+Burst subtraction needs an alignment that a spike can hardly pull.
+Aligned over all channels between 300 and 6000 Hz, it left 0.042 (48H)
+and 0.062 (SD1) of the spikes injected at bursts under 0.99 of their size
+and kept as little as 0.86 of one. Aligned on the 7 to 8.6 kHz power
+smoothed over 0.2 ms, it kept 0.998 or more of every spike injected into
+the traces it cleans (`measure_align_*_inject.csv`, 442 on SD1 and 876
+on 48H) and removes as much: on 48H's blocks at 1 and 24 h, troughs
+inside bursts go from 126 to 91 per second on TT4 (88 elsewhere), from 22
+to 3.5 on TT14 (1.9), from 25 to 13 on TT16 (8.8) and from 16 to 9.6 on
+TT1 (7.5) (`measure_align_48h.csv`). The cleaned binaries use the mean
+cycle and the bursts aligned on that power.
+
+Those injected spikes were not in the detection traces, so they could not
+move the alignment. Added to the raw detection traces too
+(`inject_check.py`, 3,600 spikes in three draws on 48H's block at 1 h),
+they moved the subtraction of 0.020 to 0.022 of their bursts by 1 or 2
+samples. The median spike kept 0.999 of its size and the 1st percentile
+0.995; 0.53 % kept under 0.99 and 0.17 % under 0.95 (0.86 at least), 18
+of those 19 on TT4, whose units are the largest, and all at bursts whose
+subtraction moved. 0.22 % kept over 1.01 (1.11 at most). Spikes on the
+other tetrodes kept 0.987 or more.
 
 On the cleaned binaries the cycle's variation from one cycle to the next
 stays on TT2 and TT15 (64 and 78 troughs a second in the locked part on
@@ -214,11 +248,19 @@ peak removed outside TT9 and 2.7 µV on it); TT3's three units of 88 to
 tetrodes differently: TT4's units 10, 11 and 12 are one cleaned unit
 (unit 10, 835,385 spikes against their 1,106,755), and TT4's multi-unit
 unit has 0.174 M events against 0.073 M; TT8's units 27 and 28 are one
-(cleaned unit 23); TT6 has 3 units against 4 and TT10 4 against 5. The
-cleaning did not change these units' waveforms, and over the whole
-session `main` and `main_t55s50` split TT4, TT6, TT8 and TT10
-differently too
-(`../pipeline-reevaluation/results_native_48h_checkbefore_main_units.csv`).
+(cleaned unit 23); TT6 has 3 units against 4 and TT10 4 against 5. Not
+all of the spikes moved: 0.37 of TT4 unit 10's, 0.56 of TT8 unit 28's and
+0.36 of TT10 unit 37's are in no cleaned unit, its multi-unit unit
+included, and over TT4 to TT12 the cleaned sort has 11.82 M
+spikes in units against 12.73 M in `main`'s units without units 9 and 26,
+7 % fewer, and 0.84 M multi-unit events against 0.70 M. The cleaning did
+not change these units' waveforms. Over the whole session `main` and
+`main_t55s50` split TT4, TT6, TT8 and TT10 differently too
+(`../pipeline-reevaluation/results_native_48h_checkbefore_main_units.csv`),
+but they differ in the seed's thresholds, so they are not a replicate.
+TT14's unit 55 (2,971 spikes) is gone (0.03 of its spikes in any cleaned
+unit), and TT14's multi-unit unit has 35 events against 88,597. TT3's
+multi-unit unit (16,626 events against 37) is flagged periodic.
 On TT16, where `main`'s first units are re-seeded ones that start at
 6.5 h, the cleaned sort has one from the start (unit 53, 34,067 spikes) with the
 template of `main`'s unit 2011 (cosine 0.97). Conjecture: the bursts, 2.2
@@ -240,17 +282,40 @@ The headstage's IMU is a Bosch BNO055, read by the acquisition board at
 window that holds 0.035 of the IMU samples; inside it 0.65 of the
 samples repeat, against 0.006 outside it. On 48H's first 2 h
 (`results/bursts_vs_imu_48h_2h_lags.csv`, 144,319 bursts on the raw
-store without CH22) the same window has 0.54 repeats against 0.072
-outside it, where longer runs of repeats make up most of them. So the
-chip returns its previous output when it is read at one point of the
-burst cycle, and the bursts keep time with the chip's own clock.
+store without CH22) the same window has 0.55 repeats against 0.071
+outside it and holds 0.22 of the repeats; longer runs of repeats make up
+most of the rest. The window is 19 to 21 ms after the burst, not during
+it. So the chip returns its previous output when it is read at one point
+of the burst cycle, and the bursts keep time with the chip's own clock.
 
 The 300-sample cycle keeps time with the board's reads of the chip. On
 `ttm.imu`'s line the IMU samples fall at frame 87.9 of the cycle in 48H,
 61.2 in 48H-2 and 107.7 in SD1, and the cycle's trough on TT15 (60 s of
 `main/binary` at 1 h and at 4 h) at frame 12, 286 and 31 to 32: 75.2 to
 76.7 frames before the IMU sample in all three, and within 8 frames of
-that on TT1 and TT2.
+that on TT1 and TT2. The IMU timestamps themselves sit 29 to 34 frames
+before a line fitted to them for samples read up to 700 frames after a
+burst, and up to 85 frames after it in some later 100 to 200 frame
+windows of the burst cycle (`acquisition_probe.py`), so their floor is
+the steadier mark. In a minute of each of TTM-002's acquisition of
+2026-09-24, TTM-003's three sessions and two of TTM-004's
+(`results/acquisition_probe.txt`), the cycle's trough on the channel
+where it is largest comes 44.3 to 45.2 frames before that floor, against
+74.6 to 79.4 frames before the line.
+
+The same minutes have the bursts at 20.04 to 20.07 Hz, 0.998 to 1.000 of
+their intervals within 2 ms of a period, and the cycle largest on CH22
+(11.1 to 22.1 noise sd peak to peak), with CH20 and CH18 among the five
+largest. In each, 0.65 to 0.94 of the IMU's repeats fall 550 to 650
+frames after a burst, where 0.33 to 0.38 of the samples repeat, against
+0.002 to 0.014 elsewhere. The Calibration acquisition (2.7 min) has all
+of this too, with the cycle at 13.5 to 14.2 sd on CH18, CH20 and CH22,
+0.27 of its IMU samples repeating, and the trough 37.1 frames before the
+floor. TTM-001's acquisition of 2026-05-27, which has
+no IMU stream, has no 20 Hz train: its 7 to 8.6 kHz power peaks 101 ms
+apart (median), and its envelope's spectrum peaks at 19.75 Hz. Its
+300-sample cycle is 1.58 noise sd peak to peak on CH25 and 0.93 or less
+elsewhere, against 0.11 for a 301-sample control.
 
 Bosch's datasheet (BST-BNO055-DS000-18, revision 1.8, section 3.6.3,
 table 3-14) gives the magnetometer's input rate as 20 Hz in the fusion
@@ -260,20 +325,29 @@ forced mode with 15 X/Y and 16 Z repetitions. The chip runs from an
 internal 32 kHz clock unless an external crystal is set up (section
 5.5). The magnetometer's datasheet (BST-BMM150-DS001-05, revision 1.4,
 section 4.2.4) puts a forced measurement at about 145 µs per X/Y
-repetition, 500 µs per Z repetition and 980 µs more. Conjecture: the
-bursts are the chip's magnetometer measurements, whose 15 X/Y
-repetitions would last 2.2 ms at one per 145 µs (6.9 kHz), against the
-bursts' 2.5 ms at 7.7 kHz; the 0.2 to 0.4 % by which the bursts run fast
-of 20 Hz would fit the internal clock, not a crystal; and the cycle is
-the board's reading of the chip, 2.5 ms before the sample's place on
-`ttm.imu`'s line. Averaged over 12,037 bursts of 48H's raw traces
-(high-passed at 300 Hz, median referenced; 10 min at 0.5 h), the burst
-cycle also holds deflections about every 10 ms, with an rms of 0.3 to
-0.5 noise sd 4 to 14 ms and 24 to 48 ms after the burst on TT1, TT4 and
-TT16 against 0.08 to 0.11 from 14 to 24 ms, but no 8 ms train at about 2
-kHz right after the burst, where the Z measurement would be. A few
-minutes recorded with the IMU off, or in a fusion mode without the
-magnetometer (IMU), would test both.
+repetition, 500 µs per Z repetition and 980 µs more; it measures X and Y
+with FlipCore elements and Z with a Hall element (Bosch Sensortec's
+community forum). On 48H at 1 h (`burst_shape.py`, 2,403 bursts, on
+TT14's CH10, where the mean burst is largest at 6.65 noise sd peak to
+peak) the mean burst is flat-topped, 2.06 ms wide at half its envelope's
+height and 2.93 ms at a tenth, with 16 carrier peaks above 0.7 of the
+largest and one at 0.35, most 129 to 133 µs apart, and its spectral peak
+at 7,775 Hz. Over 48H the bursts' rate follows the IMU's temperature
+(`temperature_check.py` on `main`'s burst unit, TT4 unit 9;
+`results/temperature_48h.txt`): in 10 min bins it runs from 20.048 to
+20.071 Hz with the temperature between 31.7 and 37.0 degrees, Pearson
+0.65 and 0.68 for changes over 1 h, 4.1 mHz (200 ppm) per degree, with a
+step down at 34 h that the temperature does not take.
+
+Conjecture: the bursts are the chip's magnetometer measurements, 16 or 17
+carrier cycles at about 130 µs where the datasheets give 15 X/Y
+repetitions at about 145 µs; the 0.2 to 0.4 % by which they run fast of
+20 Hz, and their rate's change with temperature, fit the internal clock
+and not a crystal; and the cycle is the board's reading of the chip,
+which leaves TTM-001's weaker cycle on another channel unexplained. A
+few minutes recorded with the IMU off, or in a fusion mode without the
+magnetometer (IMU), would test both, as would a probe on the BNO055's
+supply during the bursts.
 
 ## In the pipeline
 
@@ -281,12 +355,26 @@ magnetometer (IMU), would test both.
 before they are rounded (`ttm.periodic_subtraction`, since 2026-12-08).
 It is `clean.py` with the bursts aligned on their power, with three
 additions: a burst is kept only if its interval to a neighbouring burst
-is within 2 ms of a period of 20.04 to 20.09 Hz (to both neighbours
-inside a bad period); cycles and bursts that overlap a tetrode's bad
-periods are left out of that tetrode's means; and channels inside their
-tetrode's bad periods are left out of the detection power and its
-threshold. Bursts are found on the store without the manifest's bad
-channels in every session.
+is within 2 ms of a period of 20.04 to 20.09 Hz; cycles and bursts that
+overlap a tetrode's bad periods are left out of that tetrode's means; and
+channels inside their tetrode's bad periods are left out of the detection
+power and its threshold. Bursts are found on the store without the
+manifest's bad channels in every session. A channel with fewer than 500
+cycles outside its tetrode's bad periods in a block, or a tetrode with
+fewer than 50 bursts, keeps the signal there (66adba1; before it, 1
+cycle and 10 bursts), since a mean over N takes 1/N of a spike on one of
+them. Counted from the bad periods, that leaves the cycle in 4 more
+tetrode-blocks of 48H and 2 of 48H-2 and the bursts in 1 more of 48H.
+
+Over SD1 the stage (at 68103d6) found 363,361 bursts, 60 fewer than
+`clean_binary.py`, all in the block that holds the 3 s bad period of all
+tetrodes at 4,747 s, where no channel is left to detect them. It
+subtracted 363,333. Until 77d7358 a burst that overlapped any bad period
+needed both neighbours a period away; in the block at 8,700 s, with a
+bad period on TT13, that left 9 of 1,204 bursts where one neighbour
+leaves 7, and at 12,720 s, with one on TT1, 5 where it leaves 3
+(`rule_check.py`). The peaks left there are 4.5 ms or more off a period
+on both sides.
 
 In 48H's blocks at 1 h and 5 h, which hold no bad period, the stage's
 output differs from `binary_cleaned` by at most 1 count, in 0.24 to 0.26
@@ -346,7 +434,12 @@ SD1 and 0.88 or more on 48H) and leaves the waveforms of the units on
 the other tetrodes as they were. Units locked to the cycle remain on TT1
 and TT15 (and TT2 on SD1) and hold 0.084 (SD1) and 0.12 (48H, 6 h) of
 the cleaned sorts' spikes, so cleaning does not replace the analyzer's
-flag. Differences on the clear tetrodes are of the kind seen between
-other sorts of the same session, with one costly case (TT4 on 48H).
-Since 2026-12-08 the pipeline subtracts both in the binary stage
-(section "In the pipeline").
+flag. What the sorts find on the clear tetrodes is not settled: on 48H's
+TT4 to TT12 the cleaned sort has 7 % fewer spikes in units than `main`,
+with up to 0.56 of a unit's spikes in no cleaned unit, and TT14 lost a
+unit and its multi-unit events. No two sorts of the same binary have
+been compared yet, so how much of that a sort differs by from chance is
+not known. Sorts of copies of SD1's `main/binary` and 48H's first 6 h
+with 1 count of dither (`dither_binary.py`) and `main`'s options give
+that replicate. Since 2026-12-08 the pipeline subtracts both in the
+binary stage (section "In the pipeline").

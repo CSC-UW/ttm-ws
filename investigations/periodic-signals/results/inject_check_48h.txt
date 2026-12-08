@@ -1,0 +1,8 @@
+1200 spikes at 2407 bursts; kept: min 0.9548, 1st percentile 0.9948, median 0.9991, max 1.1068; below 0.99 0.0067, below 0.95 0.0000; subtraction moved at 0.0217 of them
+added to the traces only: min 0.9946, 1st percentile 0.9958
+tetrode  offset  moved     kept  kept_traces_only
+    TT4      27      1 0.954817          0.998424
+    TT4      18      2 0.964022          0.998730
+    TT4      24      1 0.974124          0.999098
+    TT4     -46     -2 0.974423          0.995840
+    TT4     -47     -2 0.979276          0.996305
