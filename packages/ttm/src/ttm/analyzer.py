@@ -456,7 +456,7 @@ def with_multi_unit(sorting, events: dict, *, unit_id_base: int | None = None):
 
 def unit_periods(sorting, n_frames: int, bad_periods: dict) -> np.ndarray:
     """SpikeInterface unit periods: for each unit, the stretches of [0, n_frames) outside its tetrode's
-    bad intervals (single segment)."""
+    bad intervals (single segment); intervals past ``n_frames`` are left out."""
     from spikeinterface.core.base import unit_period_dtype
 
     bad = bad_arrays(bad_periods)
@@ -466,7 +466,7 @@ def unit_periods(sorting, n_frames: int, bad_periods: dict) -> np.ndarray:
         edges = [0]
         if g in bad:
             for s, e in zip(*bad[g]):
-                edges += [max(0, int(s)), min(n_frames, int(e))]
+                edges += [min(n_frames, max(0, int(s))), min(n_frames, int(e))]
         edges.append(n_frames)
         for s, e in zip(edges[::2], edges[1::2]):
             if e > s:

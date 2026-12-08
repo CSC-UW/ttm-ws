@@ -25,6 +25,13 @@ def test_unit_periods_leave_out_each_tetrodes_bad_intervals() -> None:
     assert got == {(0, 0, 1000), (1, 0, 100), (1, 200, 500), (1, 600, 1000)}
 
 
+def test_unit_periods_stay_inside_a_binary_shorter_than_the_bad_intervals() -> None:
+    s = _sorting({0: [10]}, [1])
+    p = an.unit_periods(s, 1000, {1: [(100, 200), (900, 1500), (2000, 2500), (3000, 4000)]})
+    got = {(int(r["start_sample_index"]), int(r["end_sample_index"])) for r in p}
+    assert got == {(0, 100), (200, 900)}
+
+
 def test_with_multi_unit_adds_one_unit_per_tetrode() -> None:
     s = _sorting({0: [10, 50], 1: [20], 2011: [30, 40]}, [0, 0, 1])
     out = an.with_multi_unit(s, {0: np.array([5, 70]), 1: np.array([60]), 2: np.zeros(0, np.int64)})
