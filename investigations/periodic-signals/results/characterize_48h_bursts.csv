@@ -1,0 +1,4 @@
+hours,n_bursts,per_s,share_intervals_48_52ms,median_interval_ms,shift_sd_samples
+1.0,1204,20.067,1.0,49.867,4.6
+24.0,1203,20.05,1.0,49.867,5.084
+47.0,1203,20.05,1.0,49.867,4.955

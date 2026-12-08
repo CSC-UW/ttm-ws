@@ -1,0 +1,104 @@
+---
+title: Removing the clock cycle and the bursts before sorting
+updated: 2026-12-07
+---
+
+# Removing the clock cycle and the bursts before sorting
+
+TTM-003's recordings carry two signals that become sorted units: a
+300-sample (10 ms) cycle on the acquisition clock
+(`docs/reports/2026-10-26_ttm003_bad_periods.md`, section 7) and bursts of
+about 2.5 ms at 7.7 to 7.8 kHz on all tetrodes at 20.04 to 20.08 Hz, not
+locked to the clock
+(`docs/plans/2026-11-22_tetrode_pipeline_reevaluation.md`). Units locked
+to them hold 0.17 to 0.32 of each production sort's spikes, on TT1, TT2
+and TT15, and one unit on TT4 in both 48 h recordings is the bursts
+(`investigations/pipeline-reevaluation/README.md`). Since 2026-12-07 the
+analyzer stage flags such units (`ttm.periodic`). The question here is
+whether the two signals can be subtracted from the sorting binary before
+sorting, without taking from real spikes, and what the sort then finds.
+
+Scripts, run from this directory with the workspace's environment
+(`PYTHONPATH=../../packages/ttm/src`):
+
+- `characterize.py SORTINGS_DIR OUT_DIR HOURS...` measures both signals in
+  60 s blocks of a session's sorting binary (`main/binary`, 300 to 6000 Hz).
+  The bursts are found where the 7 to 8.6 kHz power summed over channels
+  peaks, on `hp/binary` (SD1) or on the raw store without CH22 (48H,
+  `--detect-store`, `--drop`).
+- `clean.py` holds the subtraction. Each channel's mean cycle over a block,
+  counting cycles from frame 0, is subtracted at every cycle. Each burst's
+  snippet (2.5 ms before to 4 ms after its power peak) is aligned to the
+  block's mean burst and the mean burst subtracted there.
+- `measure.py SORTINGS_DIR OUT_CSV HOURS...` compares variants on 120 s
+  blocks: troughs below -4.5 noise per second inside the locked part of the
+  cycle, inside bursts and elsewhere, and how much of injected spikes
+  (templates of units on TT4 to TT8 and TT10 to TT12, at random times, in
+  bursts and in the locked part of the cycle) each variant keeps.
+- `clean_binary.py SRC OUT ...` writes a cleaned binary in 300 s blocks,
+  with `SRC`'s metadata and a `cleaning.json`.
+
+Results are in `results/`. `measure_fit_sd1*.csv` came from `measure.py`
+before the two other burst alignments were added, on SD1 blocks at 0.1 and
+2.5 h; `measure_align_*.csv` from the version here, on SD1 at 0.1 h and
+48H at 1 and 24 h, 120 s each.
+
+## The two signals
+
+On SD1 (`characterize_sd1_*.csv`, blocks at 0.1, 2.5 and 4.9 h) the mean
+cycle has a trough at sample 30 of 3.5 to 4.5 noise sd on TT1, TT2 and
+TT15, ringing to about sample 100 and a second deflection near 78; its
+peak to peak is 4.5 to 6.8 noise sd there and 0.3 to 1.6 on the other
+tetrodes, with the same shape in all three blocks. On TT2 and TT15 the
+variance left after subtracting it, in a 31-sample window at phase 72, is
+2.05 to 2.80 times that 150 samples later, and the first six principal
+components of what is left there hold 0.75 to 0.79 of the excess, so the
+cycle also varies from one cycle to the next. On 48H
+(`characterize_48h_*.csv`, 1, 24 and 47 h) the trough is at sample 12, 6.6
+to 7.2 noise sd peak to peak on TT15, 1.8 to 2.9 on TT1 and TT2, and up to
+2.9 on TT14.
+
+Bursts come at 20.05 to 20.08 per second in every block, with every
+interval between 48 and 52 ms. Between 300 and 6000 Hz each burst is a
+deflection 1.2 ms before its 7 to 8.6 kHz power peak and one 0.9 ms after
+it. On 48H they reach 4.9 to 6.6 noise sd peak to peak on TT4 and 2.2 to
+5.4 on TT1, TT2, TT8, TT15 and TT16 and up to 5.1 on TT14, the same shape
+at 1, 24 and 47 h; on SD1 they reach 1.1 to 2.5 on TT1, TT2, TT4, TT8,
+TT15 and TT16. Conjecture: this is why SD1 has no burst unit on TT4. What
+varies from burst to burst is small against the noise on both.
+
+## What the subtraction leaves and takes
+
+On two SD1 blocks (`measure_fit_sd1.csv`), subtracting the mean cycle
+takes the troughs inside the locked part of the cycle from 70 to 7 per
+second on TT1 (4 elsewhere), from 212 to 64 on TT2 (16 elsewhere) and from
+297 to 71 on TT15 (18 elsewhere), and keeps 0.999 or more of every
+injected spike. A further fit of each cycle to the mean cycle and its time
+derivative, per tetrode, takes TT2 to 48 and TT15 to 51 but keeps as
+little as 0.75 of a spike injected there (0.77 at the 1st percentile), so
+it is not used.
+
+Burst subtraction needs an alignment that a spike cannot pull. Aligned
+over all channels between 300 and 6000 Hz, it kept as little as 0.86 of an
+injected spike. Aligned on the 7 to 8.6 kHz power smoothed over 0.2 ms, it
+keeps 0.998 or more of every injected spike on both recordings
+(`measure_align_*_inject.csv`, 442 on SD1 and 876 on 48H) and removes as
+much: on 48H's blocks at 1 and 24 h, troughs inside bursts go from 126 to
+91 per second on TT4 (88 elsewhere), from 22 to 3.5 on TT14 (1.9), from 25
+to 13 on TT16 (8.8) and from 16 to 9.6 on TT1 (7.5)
+(`measure_align_48h.csv`). The cleaned binaries use the mean cycle and the
+bursts aligned on that power.
+
+On the cleaned binaries the cycle's variation from one cycle to the next
+stays on TT2 and TT15 (64 and 78 troughs a second in the locked part on
+SD1 against 15 and 18 elsewhere, and 55 against 16 on 48H's TT15); units
+that follow it are left to the analyzer's flag.
+
+## Sorts on the cleaned binaries
+
+In progress: SD1 whole (`2026-11-07_09-29-59/sortings_carry/cleaned`) and
+TTM-003-48H's first 6 h (`2026-10-20_09-02-12/sortings_carry/cleaned_6h`),
+each sorted with `ttm-sort all --binary` and the options of its `main`, to
+be compared with `main` (for 48H, `main`'s spikes in the same 6 h: its
+first 12 windows come from the same seed with the same parameters and
+nothing after them).
