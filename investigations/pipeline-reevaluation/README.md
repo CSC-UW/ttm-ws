@@ -1,6 +1,6 @@
 ---
 title: Re-evaluating the tetrode sorting pipeline
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Re-evaluating the tetrode sorting pipeline
@@ -625,6 +625,47 @@ records relative to itself.
   manifest's `periodicSignals`, with a control at 1.061 times the
   frequencies); `ttm-sort periodic` flagged 13 units of 48H's `main` and 9
   of SD1's, those above.
+- TTM-003-48H-2 sorted with the defaults of 2026-12-07 (`ttm-sort all
+  --pulses ... --no-pulse-relax` on `main`'s binary, in
+  `sortings_carry/t45s45_checkbefore_retire`). Its seed kept 76 of 77
+  units and merged them to 63, against `main`'s 40, and its re-seeds added
+  36 units against 15. Over the 96 windows it returns 642 million fits
+  against `main`'s 783 million and accepts 134.3 million spikes against
+  137.2 million (2.1 % fewer). Its matching took 308 min summed over the
+  windows against 560 min, and the carry 12.9 h from launch beside the
+  periodic-signals sorts. `native_48h.py` puts it beside `main`
+  (`results_native_48h2_checkbefore_main_*.csv`). It has 99 sorted units
+  against 55 and 4.77 million multi-unit events against 7.67 million. On
+  the tetrodes with clear units (TT4 to TT8, TT10 to TT12) it has 40 units
+  and 88.6 million spikes against 34 and 93.5 million, 0.91 (TT7, TT8) to
+  0.99 (TT5) of `main`'s per tetrode. 15 of its units there are the same
+  as one of `main`'s, 19 hold 0.5 or more of one, and none is new, while
+  every unit of `main` there has 0.63 or more of its spikes in the new run
+  (TT6's 2004 0.63, TT5's 2010 0.67, the others 0.74 or more). The extra
+  units are splits of `main`'s. TT4's burst unit 5 is the new run's 12 and
+  13 (1.68 and 1.18 million spikes, 0.94 and 0.93 to the bursts, with 0.82
+  and 0.95 of their spikes in 5). TT6's 11 and 2004 are 20 to 23 and 2029
+  (2029 re-seeded after window 72), with templates at cosine 0.87 to 0.97
+  to 11's and ISI violation ratios 0.004 to 0.025; the cross-correlograms
+  of these five pairwise are 0.65 to 1.17 of their level at 10 to 20 ms in
+  the 1 ms bin at zero lag, so none of them is empty there as one cell's
+  autocorrelogram is. TT5 and TT7 each have one unit more, whose best
+  match is the same unit of `main` as another's (7 for 15 and 19, 12 for
+  24 and 25), and TT12 has 7 units against 6. On TT9 it has `main`'s three
+  units, 2024 for 2007 (0.91 of 2024's spikes in 2007). On TT15 it has 14
+  units and 27.9 million spikes against 8 and 26.7 million, on TT1, TT2
+  and TT16 23 units and 10.2 million spikes against 10 and 9.6 million (12
+  of them new, TT1's 2010 and 2021 with 76 and 164 spikes), and on TT3,
+  TT13 and TT14, where `main` has none, 19 units with 0.58 million spikes.
+  30 units were retired in some window and 19 at the end; the 30 hold 0.92
+  million spikes, all on TT1, TT2, TT3, TT13, TT14, TT15 (2027 and 2035)
+  and TT16. `ttm-sort periodic` flags 21 of its sorted units (TT1 1, TT2
+  6, TT4 2, TT15 12; 39.9 million spikes, 0.30 of the sort's), where
+  `main` has 12 at 0.6 or more in `results_periodic_units.csv` (38.1
+  million, 0.28), and TT15's multi-unit unit (0.64 to the cycle). One
+  flagged unit is new: TT2's 5 (1.42 million spikes, snr 5.8, isolation
+  distance 61, 0.66 to the cycle and 0.42 to the bursts) has 0.15 of its
+  spikes in `main`.
 
 SD1's real sorts are in
 `/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59/sortings_carry/`:
