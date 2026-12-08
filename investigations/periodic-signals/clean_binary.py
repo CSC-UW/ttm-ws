@@ -68,7 +68,10 @@ def main(a):
     out.mkdir(parents=True, exist_ok=True)
     for f in src.iterdir():
         if f.name != "traces_cached_seg0.raw":
-            (shutil.copytree if f.is_dir() else shutil.copy2)(f, out / f.name)
+            if f.is_dir():
+                shutil.copytree(f, out / f.name, dirs_exist_ok=True)
+            else:
+                shutil.copy2(f, out / f.name)
     out_raw = out / "traces_cached_seg0.raw"
     np.memmap(out_raw, np.int16, "w+", shape=(end - start, n_ch)).flush()
     det = a.detect_store or a.detect
