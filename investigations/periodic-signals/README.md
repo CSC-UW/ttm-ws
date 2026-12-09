@@ -111,6 +111,10 @@ Scripts, run from this directory with the workspace's environment
   `compare_cleaned.py` side by side per tetrode: the change in unit
   spikes, the share of `main`'s unit spikes in none of the run's units
   and the reverse.
+- `seed_replicates.py OUT_PREFIX REF_RUN RUN...` matches the seed
+  stage's MountainSort5 clusters of several runs on the same first window
+  to a reference run's, lists the pairs of clusters near the seed merge's
+  cosine, and counts each run's units in the seed bank by tetrode.
 
 Results are in `results/`. `measure_fit_sd1*.csv` came from `measure.py`
 before the two other burst alignments were added, on SD1 blocks at 0.1 and
@@ -312,6 +316,57 @@ periods after the end of the 6 h made unit periods outside the binary;
 `ttm.analyzer.unit_periods` was fixed (f414465), the analyzer rebuilt,
 and the first one deleted.
 
+### Replicates
+
+A sort of a copy of `main/binary` with 1 count of dither in 0.25 of its
+samples (`dither_binary.py`, seed 0) and `main`'s options gives how far
+two sorts of one binary differ: `dither_control` for SD1 and
+`dither_control_6h` for 48H's first 6 h. On SD1 the stage's own
+subtraction was sorted too (`subtracted`, `ttm-sort` at 68103d6). Over
+TT4 to TT12, leaving out units flagged periodic (`replicate_summary.py`;
+`results/dither_control_sd1_*.csv`, `results/subtracted_sd1_*.csv`,
+`results/dither_48h6_*.csv`):
+
+| sort against `main` | unit spikes | `main`'s unit spikes in none of its units | `main`'s units with under 0.8 of their spikes in its units |
+|---|---|---|---|
+| SD1 replicate | +1.7 % | 3.6 % | 0 of 32 |
+| SD1 cleaned | -0.6 % | 5.7 % | 2 |
+| SD1 subtracted | -1.6 % | 5.9 % | 2 |
+| 48H 6 h replicate | -0.3 % | 6.1 % | 0 of 40 |
+| 48H 6 h cleaned | -7.2 % | 11.1 % | 5 |
+
+On SD1 the two units are TT5 unit 16 and TT12 unit 41 in both the cleaned
+and the subtracted sort, and the subtracted sort also has three units on
+TT9 against two. All three come from the seed. The seed reads only the
+first 30 min, and a copy of those 30 min without dither gives `main`'s
+seed sort and bank exactly, so four more copies of each of `main/binary`
+and `subtracted/binary`, dithered with seeds 1 to 4, were put through the
+seed stage alone (`seed_replicates.py`,
+`results/seed_replicates_sd1_*.csv`). Units in the seed bank:
+
+| tetrode | `main/binary`: `main`, seed 0, seeds 1 to 4 | `subtracted/binary`: `subtracted`, seeds 1 to 4 |
+|---|---|---|
+| TT4 | 3 4 3 3 4 4 | 3 3 3 4 4 |
+| TT5 | 5 5 4 4 4 5 | 4 5 4 4 4 |
+| TT9 | 2 2 2 3 2 3 | 3 2 3 2 2 |
+| TT10 | 5 5 5 5 5 6 | 5 6 5 6 6 |
+| TT11 | 5 6 5 5 5 4 | 5 5 5 5 5 |
+| TT12 | 5 5 5 4 4 4 | 4 4 4 5 5 |
+
+TT6, TT7 and TT8 have the same units in all eleven. On TT12 the seed's
+merge at shift-cosine 0.95 joins the clusters that are `main`'s units 41
+and 42 at 0.943 to 0.956 on `main/binary` and 0.947 to 0.951 on
+`subtracted/binary`; on TT9 two clusters are at 0.940 to 0.960 and 0.945
+to 0.957. On TT5 the cluster that is unit 16 (3,285 spikes in the 30 min)
+is found in 3 of the 6 seeds of `main/binary` and 1 of the 5 of
+`subtracted/binary`; where it is missing, the cluster of unit 15 has its
+spikes. So on SD1's clear tetrodes the subtracted sort differs from
+`main` as two seeds of one binary do, and which units a sort has there
+turns on dither. SD1's sort ends after 11 windows, before the first
+re-seed (after window 12), so a unit the seed leaves out is not found
+later; re-seeding would add unit 16, whose whitened template is at
+shift-cosine 0.74 or less to the others on TT5, under the 0.8 it needs.
+
 ## Both signals keep time with the headstage IMU
 
 The headstage's IMU is a Bosch BNO055, read by the acquisition board at
@@ -502,9 +557,9 @@ the cleaned sorts' spikes, so cleaning does not replace the analyzer's
 flag. What the sorts find on the clear tetrodes is not settled: on 48H's
 TT4 to TT12 the cleaned sort has 7 % fewer spikes in units than `main`,
 with up to 0.56 of a unit's spikes in no cleaned unit, and TT14 lost a
-unit and its multi-unit events. No two sorts of the same binary have
-been compared yet, so how much of that a sort differs by from chance is
-not known. Sorts of copies of SD1's `main/binary` and 48H's first 6 h
-with 1 count of dither (`dither_binary.py`) and `main`'s options give
-that replicate. Since 2026-12-08 the pipeline subtracts both in the
+unit and its multi-unit events. A sort of a dithered copy of `main`'s
+binary differs from `main` there by about half as much (section
+"Replicates"). On SD1 the cleaned and subtracted sorts differ from
+`main` on the clear tetrodes as the seeds of dithered copies of one
+binary differ from each other. Since 2026-12-08 the pipeline subtracts both in the
 binary stage (section "In the pipeline").
