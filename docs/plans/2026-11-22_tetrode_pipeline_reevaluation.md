@@ -1,6 +1,6 @@
 ---
 title: Re-evaluating the tetrode sorting pipeline
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # Re-evaluating the tetrode sorting pipeline
@@ -616,7 +616,9 @@ Proposals, not yet signed off, apart from those marked signed off.
   leaves the other tetrodes' units' waveforms as they were; units locked
   to the cycle stay on TT1 and TT15 (and TT2 on SD1), with 0.084 and 0.12
   of the spikes. Since 2026-12-08 the binary stage subtracts both
-  (`ttm.periodic_subtraction`); the sorts above predate it.
+  (`ttm.periodic_subtraction`); the sorts above predate it. Signed off
+  2026-12-09: a channel or tetrode keeps the signal in a 60 s block with
+  fewer than 500 cycles or 50 bursts outside its bad periods (66adba1).
 - Template update: no measurable effect over 2 h; one donor's decline
   over 5 h is the case to study, with the 48 h hybrid.
 - Coincident spikes of two units: in excess on SD1 and the hybrid; a rule
