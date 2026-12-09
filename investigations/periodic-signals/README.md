@@ -95,12 +95,25 @@ Scripts, run from this directory with the workspace's environment
 - `dither_binary.py SRC OUT` writes a copy of an int16 binary with 1
   count added to or taken from 0.25 of its samples, half each way, for a
   replicate sort.
+- `robust_align_check.py EXPERIMENT HOURS OUT_PREFIX` aligns the bursts
+  of a 120 s block on the 7 to 8.6 kHz power summed over channels (the
+  stage's alignment), on the median of the tetrodes' own shifts, on the
+  median over tetrodes of their power, or on the sum without the
+  tetrodes whose power at a burst is over 1.5, 2 or 3 times their median,
+  and gives for each what is left in the burst window and what it keeps
+  of the spikes `inject_check.py` adds.
+- `replicate_summary.py OUT_CSV LABEL=PREFIX...` sets runs compared with
+  `compare_cleaned.py` side by side per tetrode: the change in unit
+  spikes, the share of `main`'s unit spikes in none of the run's units
+  and the reverse.
 
 Results are in `results/`. `measure_fit_sd1*.csv` came from `measure.py`
 before the two other burst alignments were added, on SD1 blocks at 0.1 and
 2.5 h; `measure_align_*.csv` from the version here, on SD1 at 0.1 h and
 48H at 1 and 24 h, 120 s each; `inject_check_48h*.csv` from
-`inject_check.py` on 48H's block at 1 h with seeds 2, 3 and 4.
+`inject_check.py` on 48H's block at 1 h with seeds 2, 3 and 4;
+`robust_align_*` from `robust_align_check.py` on 48H at 1 and 24 h and
+SD1 at 2.5 h, seed 2.
 
 ## The two signals
 
@@ -158,6 +171,28 @@ samples. The median spike kept 0.999 of its size and the 1st percentile
 of those 19 on TT4, whose units are the largest, and all at bursts whose
 subtraction moved. 0.22 % kept over 1.01 (1.11 at most). Spikes on the
 other tetrodes kept 0.987 or more.
+
+Alignments that a spike on one tetrode pulls less did not do better
+(`robust_align_check.py`; 1,200 spikes on each of 48H's blocks at 1 and
+24 h and SD1's at 2.5 h, where each tetrode's 7 to 8.6 kHz power at the
+bursts is 19 to 147 times its median). Moving each burst by the median of
+the tetrodes' own shifts, or aligning on the median over tetrodes of
+their power, left fewer spikes under 0.99 at 1 h on 48H (0.17 % and
+0.08 % against 0.67 %, 0.980 and 0.987 at least against 0.955), the same
+or half as many at 24 h (0.50 % and 0.25 % against 0.50 %; 0.956 and
+0.955 at least against 0.939), and 0 and 0.17 % against 0.08 % on SD1.
+Both moved 22 to 45 % of the bursts from where the summed power puts
+them and left more in the burst window on 13 to 16 tetrodes in each
+block, by up to 0.008 noise sd (median of shifts) and 0.016 (median of
+power), the most on TT14 to TT16. Leaving out of the sum, at each burst,
+the tetrodes whose power there is over 2 or 3 times their median left
+none out without spikes added; with them, the rule at 3 times changed
+nothing in any block and the rule at 2 times changed only 48H's block at
+24 h (0.42 % under 0.99 against 0.50 %), so the spikes that moved their
+burst's alignment did not make their tetrode's power stand out. At 1.5
+times it left a tetrode out at 0.5 to 1.4 % of the bursts without spikes
+and 0.58, 0.33 and 0.08 % of the spikes under 0.99. The stage keeps the
+summed power.
 
 On the cleaned binaries the cycle's variation from one cycle to the next
 stays on TT2 and TT15 (64 and 78 troughs a second in the locked part on
