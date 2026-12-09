@@ -1,6 +1,6 @@
 ---
 title: Removing the clock cycle and the bursts before sorting
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # Removing the clock cycle and the bursts before sorting
@@ -92,6 +92,11 @@ Scripts, run from this directory with the workspace's environment
   and their rate, the 300-sample cycle by channel, and with an IMU stream
   its repeats by lag after the last burst, its timestamps about a line
   fitted to them, and where the cycle's trough falls against them.
+- `train_probe.py "LABEL|RECORDING_DIR|START_S"...` finds the same
+  events in a minute of a raw acquisition at any rate: their median
+  interval and how many fall near it, the envelope's spectrum from 5 to
+  25 Hz, and from incoherent means the events' width, spectral peak and
+  the channels where they are largest.
 - `dither_binary.py SRC OUT` writes a copy of an int16 binary with 1
   count added to or taken from 0.25 of its samples, half each way, for a
   replicate sort.
@@ -346,11 +351,30 @@ frames after a burst, where 0.33 to 0.38 of the samples repeat, against
 0.002 to 0.014 elsewhere. The Calibration acquisition (2.7 min) has all
 of this too, with the cycle at 13.5 to 14.2 sd on CH18, CH20 and CH22,
 0.27 of its IMU samples repeating, and the trough 37.1 frames before the
-floor. TTM-001's acquisition of 2026-05-27, which has
-no IMU stream, has no 20 Hz train: its 7 to 8.6 kHz power peaks 101 ms
-apart (median), and its envelope's spectrum peaks at 19.75 Hz. Its
-300-sample cycle is 1.58 noise sd peak to peak on CH25 and 0.93 or less
-elsewhere, against 0.11 for a 301-sample control.
+floor. It was recorded with the headstage on the bench, off the animal,
+after its cable was unplugged and plugged in again so that the chip
+restarted: 30 s still, about 5 s on each of its six faces, then waved in
+a figure-8. Its bursts are there from its first second (`train_probe.py`,
+`results/train_probe.txt`), so the acquisition began after the chip had
+started them. On CH22 they are 4.1 to 4.2 ms wide at half their
+envelope's height, at the same spectral peak, 7,750 Hz, as on CH64 in
+TTM-002 and TTM-003-48H, where they are 1.9 to 2.0 ms wide.
+
+TTM-001's acquisitions have no IMU stream and no 20 Hz train, but a train
+at 9.875 to 9.880 Hz (`train_probe.py`, 60 s of each of the three of
+2026-05-19 and the two of 2026-05-27, and of the first of 2026-05-27 at
+five more times over its 28 h), which is what I remember of that animal.
+0.993 to 1.000 of its intervals are within 2 ms of the median, 101.2 to
+101.3 ms. They spread over 3,035 to 3,041 samples, and over the 28 h the
+rate moves between 9.8747 and 9.8777 Hz, so the train does not keep time
+with the board's samples. Its events are 0.23 to 0.27 ms wide at half
+their envelope's height, with their power's spectral peak at 8,250 Hz
+(125 Hz resolution). The same headstage was on every animal, as far as I
+remember, and TTM-002's acquisition of 2026-09-24, made with the same
+plugin version (1.0.2) as TTM-001's but with the IMU stream, has the
+20.04 Hz train of 1.9 ms bursts. TTM-001's 300-sample cycle is 1.58
+noise sd peak to peak on CH25 and 0.93 or less elsewhere
+(`acquisition_probe.py`), against 0.11 for a 301-sample control.
 
 Bosch's datasheet (BST-BNO055-DS000-18, revision 1.8, section 3.6.3,
 table 3-14) gives the magnetometer's input rate as 20 Hz in the fusion
@@ -379,10 +403,16 @@ carrier cycles at about 130 µs where the datasheets give 15 X/Y
 repetitions at about 145 µs; the 0.2 to 0.4 % by which they run fast of
 20 Hz, and their rate's change with temperature, fit the internal clock
 and not a crystal; and the cycle is the board's reading of the chip,
-which leaves TTM-001's weaker cycle on another channel unexplained. A
-few minutes recorded with the IMU off, or in a fusion mode without the
-magnetometer (IMU), would test both, as would a probe on the BNO055's
-supply during the bursts.
+which leaves TTM-001's weaker cycle on another channel unexplained.
+TTM-001's acquisitions, with the IMU stream off, have neither the 20 Hz
+bursts nor the large cycle on CH22, which fits both, and have instead a
+9.88 Hz train of events a tenth as wide, which fits a chip that measures
+on another schedule when the board does not set it up for fusion; what
+it does at 9.88 Hz is not known. They differ from the later acquisitions
+in animal, implant and date as well, so the test that remains is a few
+minutes on the bench with the IMU stream on and then off, or in a fusion
+mode without the magnetometer (IMU), changing nothing else, or a probe
+on the BNO055's supply during the bursts.
 
 ## In the pipeline
 
