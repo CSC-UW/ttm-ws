@@ -1,6 +1,6 @@
 ---
 title: Data products of a 48 h tetrode recording
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # Data products
@@ -142,7 +142,7 @@ flowchart LR
 | Head movement | `<experiment>/imu_movement.zarr` | Zarr, float32, 50 ms bins, blosc-lz4 | `ttm-imu` | IMU | 24 MB | yes |
 | Figures | `<experiment>/figures/` | PNG | `ttm-swa plot`, `ttm-emg`, `ttm-imu` | the above | 160 MB | regenerable |
 | Bad periods | `<session>/bad_periods/` | CSV table; JSON of its input and thresholds; npz cache of the scan | `ttm-bad-periods` | store (aligned median, lazily), manifest; or a binary | 0.2 MB table, 2 GB cache | the table yes; the cache only to rerun thresholds |
-| Global-median binary | `<session>/sortings_seed42_pcafix/mp_baseline/binary/` | binary, float32 (ADC counts) | `mp_baseline.py` | store | 1.3 TB | only while sortings made on it are in use; the pipeline no longer reads it |
+| Global-median binary | `<session>/sortings_seed42_pcafix/mp_baseline/binary/` | binary, float32 (ADC counts) | `mp_baseline.py` | store | 1.3 TB | only while sortings made on it are in use; the pipeline no longer reads it; TTM-003-48H's was deleted on 2026-12-09 |
 | Aligned-median binary | `<run>/binary/` | binary, int16 (ADC counts, rounded) | `ttm-sort binary` | store, manifest | about 660 GB | while its sorting is analysed or curated; 40 min to rewrite |
 | Wire timing | `<run>/wire_timing.npz` | npz, float64 | `ttm-sort binary` | store | 0.1 MB | yes; the binary is reproducible from it |
 | Seed sort, bank, whitening | `<run>/seed_sort/`, `bank0.npz`, `whitening.npz` | MountainSort5 folder; npz, float32 | `ttm-sort seed` | binary | 20 MB | yes |
@@ -152,7 +152,7 @@ flowchart LR
 | Noise levels, multi-unit events, sorting with them | `<run>/noise_levels.csv`, `<run>/multi_unit/`, `<run>/sorting_mua/` | CSV; npz per window and CSV of cutoffs; SpikeInterface folder (npy) | `ttm-sort analyzer` | binary, sorting, bad periods | 3 KB, 0.2 GB, 3.4 GB | regenerable (10 min, 12 min and 1 min) |
 | SortingAnalyzer | `<run>/analyzer.zarr`, with `pc_metrics.csv`, `periodic_locks.csv` and `periodic_params.json` | Zarr, float32 (uV) | `ttm-sort analyzer` | binary, noise levels, sorting with the multi-unit units, bad periods | 1.2 GB | yes |
 | Viz bundle | `<session>/viz_bundle/` | Zarr, Parquet, JSON | `ttm-viz-bundle` | EMG, head movement, 125 Hz LFP, a sorting | 2.0 GB | regenerable |
-| Investigation products | `<session>/sortings_seed42_pcafix/` (hybrids, arms, the first 6 h binaries, earlier sorts) | various | `investigations/` |  | 1.1 TB besides the two 48 h float32 binaries (global and aligned median, `mp_baseline/` and `mp_aligned/`, 1.3 TB each) | until the user decides |
+| Investigation products | `<session>/sortings_seed42_pcafix/` (hybrids, arms, the first 6 h binaries, earlier sorts) | various | `investigations/` |  | 1.1 TB besides the two 48 h float32 binaries (global and aligned median, `mp_baseline/` and `mp_aligned/`, 1.3 TB each) | until the user decides; TTM-003-48H's were deleted on 2026-12-09 |
 
 Not yet produced: the hypnogram (scored in `ttm-loupe`), quality
 metrics per vigilance state, and the curated sorting.

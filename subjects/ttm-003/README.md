@@ -1,6 +1,6 @@
 ---
 title: Subject TTM-003
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # TTM-003
@@ -110,6 +110,13 @@ kept and the spikes are the new `main`'s: 142.76 M spikes of 111 units
 on all 16 tetrodes. On 2026-12-08 `spikes.parquet` was rebuilt the same
 way, leaving out the 13 units `ttm-sort periodic` flags as locked to the
 clock cycle or the bursts: 113.24 M spikes of 98 units.
+
+On 2026-12-09 the runs `main_noguard`, `main_t55s50` and `t45s45` were
+deleted from `sortings_carry/`, and `sortings_seed42_pcafix/` with them
+(the two 48 h float32 binaries, `mp_baseline/` and `mp_aligned/`, the
+carry bake-off's hybrids and arms, and the earlier sorts). Their
+findings are in `investigations/`; the scripts here that read them no
+longer run on this recording.
 
 `ttm-imu` (`docs/pipeline.md`, step 6) ran on 2026-11-11 on this
 recording and on TTM-003-48H-2, TTM-003-OPTO1, TTM-003-OPTO2 and
