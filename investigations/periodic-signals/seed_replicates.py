@@ -10,6 +10,7 @@ wherever every cluster passed its snr and spike filters.
 Writes OUT_PREFIX_clusters.csv (a run's clusters with their best reference match) and
 OUT_PREFIX_pairs.csv (pairs of a run's clusters on a tetrode with shift-cosine NEAR or more)."""
 import argparse
+import ast
 import dataclasses
 import json
 import pathlib
@@ -24,7 +25,8 @@ def seed_clusters(run_dir: pathlib.Path, groups: list[int]):
     info = json.loads((run_dir / "carry_params.json").read_text())
     known = {f.name for f in dataclasses.fields(cr.CarryParams)}
     P = cr.CarryParams(**{k: v for k, v in info["params"].items() if k in known})
-    rec = cr.open_sorting_recording(info["inputs"]["binary"], info["inputs"].get("dropped_channels", []))
+    drop = info["inputs"].get("dropped_channels", [])
+    rec = cr.open_sorting_recording(info["inputs"]["binary"], ast.literal_eval(drop) if isinstance(drop, str) else drop)
     fs = rec.get_sampling_frequency()
     win0 = rec.frame_slice(0, min(int(P.window_s * fs), rec.get_num_frames()))
     win0.reset_times()

@@ -115,6 +115,12 @@ Scripts, run from this directory with the workspace's environment
   stage's MountainSort5 clusters of several runs on the same first window
   to a reference run's, lists the pairs of clusters near the seed merge's
   cosine, and counts each run's units in the seed bank by tetrode.
+- `seed_cluster_check.py GROUP [--timing C]` sets 48H's seed clusters on
+  one tetrode in `main` and `subtracted` side by side: their mean
+  waveforms on both binaries at the same spike times, what the
+  subtraction removed there, and which of one run's clusters holds the
+  other's spikes; with `--timing`, one of `main`'s clusters against the
+  cycle, the bursts and `main`'s units in window 0.
 
 Results are in `results/`. `measure_fit_sd1*.csv` came from `measure.py`
 before the two other burst alignments were added, on SD1 blocks at 0.1 and
@@ -366,6 +372,52 @@ turns on dither. SD1's sort ends after 11 windows, before the first
 re-seed (after window 12), so a unit the seed leaves out is not found
 later; re-seeding would add unit 16, whose whitened template is at
 shift-cosine 0.74 or less to the others on TT5, under the 0.8 it needs.
+
+On 48H four dithered copies of the first 30 min of each of `main/binary`
+and `subtracted/binary` (the stage's subtraction, `ttm-sort` at 68103d6)
+went through the seed stage alone in the same way
+(`results/seed_replicates_48h_*.csv`). Units in the seed bank, with those
+of the 6 h replicate (seed 0) and of the 6 h cleaned sort:
+
+| tetrode | `main/binary`: `main`, seed 0, seeds 1 to 4 | `subtracted/binary`: `subtracted`, seeds 1 to 4 | `cleaned_6h` |
+|---|---|---|---|
+| TT4 | 5 6 3 3 3 3 | 5 3 5 5 3 | 2 |
+| TT5 | 5 5 5 5 5 3 | 5 5 5 5 5 | 5 |
+| TT6 | 4 3 3 6 4 5 | 4 6 4 3 3 | 3 |
+| TT7 | 4 4 4 4 4 3 | 4 4 4 4 4 | 4 |
+| TT8 | 3 3 3 3 3 3 | 1 1 1 1 1 | 1 |
+| TT10 | 5 5 4 4 5 4 | 4 5 5 4 5 | 4 |
+| TT11 | 5 6 6 5 5 5 | 6 5 5 6 6 | 5 |
+| TT14 | 3 3 3 3 3 3 | 2 2 2 2 2 | 2 |
+
+TT3, TT9, TT12 and TT13 have the same units in all twelve. On TT4 to
+TT7, TT10 and TT11 the five seeds of `subtracted/binary` stay within
+the counts of the six of `main/binary`; on TT4 the other five seeds of
+`main/binary` have 6 (seed 0) or 3 units against `main`'s 5. TT8 and
+TT14 change with the binary in every seed (`seed_cluster_check.py`,
+`results/seed_cluster_check_48h.txt`).
+
+On TT8 one of `main`'s four MountainSort5 clusters (2,297 spikes in the
+30 min, largest on CH39, the channel the subtraction changes most there)
+keeps time with the bursts: 0.67 of its intervals are within 30 frames
+of a multiple of their period (0.04 by chance), 0.68 of its spikes are
+within 5 samples of spikes of TT4's burst unit 9, and at its spike times
+the subtraction removes a mean of up to 161 counts, against 5 or less at
+the other clusters'. It became `main`'s unit 26 (0.74 of that unit's 377
+spikes in window 0 are within 5 samples of the cluster's). The seeds of
+`subtracted/binary` do not have it. The other three clusters have the
+same mean waveforms on both binaries (cosine 0.9999 or more), but
+MountainSort5 divides their spikes differently on `subtracted/binary`: a
+cluster of 6,214 spikes, with 0.13 of cluster 41's and 0.29 of cluster
+43's, is at shift-cosine 0.955 to 0.960 to the clusters that hold the
+rest of 41 and 43, and the seed's merge at 0.95 joins every cluster in
+such a chain, so 41, 42 and 43 become one unit. On `main/binary` 41 and
+42 merge (0.965 to 0.969) and 43 is under 0.93 to both; it is `main`'s
+unit 28, whose spikes the 6 h cleaned sort puts in one unit with unit
+27's. On TT14 the clusters of `main/binary` carry part of the bursts (up
+to 52 counts of mean removed at their spikes, and peaks a quarter lower
+after the subtraction) and those of `subtracted/binary` do not. The full
+`subtracted` sort's first re-seed, after window 12, adds a unit on TT8.
 
 ## Both signals keep time with the headstage IMU
 
