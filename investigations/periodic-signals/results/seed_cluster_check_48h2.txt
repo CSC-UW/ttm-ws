@@ -41,3 +41,30 @@ main's cluster 13: phase in the 300-sample cycle (30 bins) [404, 208, 476, 433, 
   main's unit 2 in window 0: 95 spikes; share of the cluster's in it 0.00; share of its near the cluster's 0.063; largest |mean removed| at its spikes 40.1
   main's unit 12 in window 0: 15695 spikes; share of the cluster's in it 0.76; share of its near the cluster's 0.623; largest |mean removed| at its spikes 357.9
   main's unit 13 in window 0: 14461 spikes; share of the cluster's in it 0.13; share of its near the cluster's 0.115; largest |mean removed| at its spikes 353.6
+
+# seed_cluster_check.py 4 --timing 21 --sortings /nvme/neuropixels/tetrode_data/2026-11-03_09-01-38/sortings_carry
+TT5, channels ['A1_CH63', 'A1_CH61', 'A1_CH59', 'A1_CH57'], first 54000000 frames
+noise on main/binary       [72.6 69.7 72.6 78.6]
+noise on subtracted/binary [72.6 69.7 72.6 77.1]
+rms removed                [3.  3.6 3.6 3.3]
+main's clusters: spikes; peak on main/binary and on subtracted/binary at the same times; cosine of the two means; largest |mean removed|
+  17: 10296; -430 and -429 on A1_CH63; 0.9997; 1.8
+  18: 31508; -485 and -483 on A1_CH61; 0.9999; 1.8
+  19: 36897; -569 and -567 on A1_CH61; 0.9999; 1.8
+  20: 54334; -482 and -481 on A1_CH59; 0.9998; 1.7
+  21: 2832; -469 and -467 on A1_CH57; 0.9998; 1.8
+subtracted's clusters: spikes; peak on main/binary and on subtracted/binary at the same times; cosine of the two means; largest |mean removed|
+  18: 10211; -431 and -430 on A1_CH63; 0.9997; 1.7
+  19: 37436; -567 and -565 on A1_CH61; 0.9999; 1.7
+  20: 31437; -482 and -481 on A1_CH61; 0.9999; 1.7
+  21: 54126; -483 and -481 on A1_CH59; 0.9998; 1.6
+share of each of main's clusters' spikes within 5 samples of each subtracted cluster's
+           18     19     20     21
+    17   0.95   0.00   0.01   0.00
+    18   0.01   0.02   0.95   0.01
+    19   0.00   0.98   0.02   0.00
+    20   0.00   0.00   0.01   0.98
+    21   0.00   0.20   0.00   0.00
+main's cluster 21: phase in the 300-sample cycle (30 bins) [85, 89, 93, 86, 106, 107, 88, 110, 86, 92, 102, 95, 103, 77, 89, 103, 84, 94, 88, 97, 89, 94, 90, 112, 109, 99, 94, 106, 77, 88]
+  median interval 11754 frames; share of intervals within 30 frames of a multiple of the bursts' 1494.8 0.039 (by chance 0.040)
+  main's unit 19 in window 0: 9995 spikes; share of the cluster's in it 0.55; share of its near the cluster's 0.155; largest |mean removed| at its spikes 1.8

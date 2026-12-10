@@ -1,0 +1,17 @@
+# admission_check.py subtracted main TT8, then main subtracted TT8 (48H-2, 2026-11-03_09-01-38/sortings_carry)
+TT8, windows 0 to 11: A accepted 1,151,975, B accepted 1,145,158
+B's accepted with no accepted spike of A: 34,075; A fitted none of them for 345
+A's reasons for the rest: snr or relative floor 25,232, shape 771, refractory 7,727, bad period 0
+their snr in B [4.514 4.54  4.616 5.094 6.187], in A [4.073 4.379 4.461 4.511 5.745] (percentiles 10, 25, 50, 75, 90)
+their cos_pl in B [0.536 0.567 0.606 0.648 0.691], in A [0.494 0.535 0.581 0.629 0.674]
+B's spikes accepted by both: snr [4.748 5.106 5.881 7.243 9.309]
+spikes accepted by both (1,111,083): B minus A snr [-0.16  -0.081 -0.013  0.056  0.135], cos_pl [-0.016 -0.009 -0.003  0.002  0.008]
+share of A's accepted with cos_pl under 0.55: 0.034
+TT8, windows 0 to 11: A accepted 1,145,158, B accepted 1,151,975
+B's accepted with no accepted spike of A: 40,892; A fitted none of them for 436
+A's reasons for the rest: snr or relative floor 31,474, shape 1,644, refractory 7,338, bad period 0
+their snr in B [4.514 4.539 4.608 5.013 5.95 ], in A [4.046 4.373 4.455 4.496 5.42 ] (percentiles 10, 25, 50, 75, 90)
+their cos_pl in B [0.532 0.563 0.6   0.642 0.686], in A [0.487 0.522 0.566 0.611 0.657]
+B's spikes accepted by both: snr [4.757 5.117 5.897 7.259 9.33 ]
+spikes accepted by both (1,111,083): B minus A snr [-0.135 -0.056  0.013  0.081  0.16 ], cos_pl [-0.008 -0.002  0.003  0.009  0.016]
+share of A's accepted with cos_pl under 0.55: 0.037

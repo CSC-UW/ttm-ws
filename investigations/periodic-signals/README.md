@@ -1,6 +1,6 @@
 ---
 title: Removing the clock cycle and the bursts before sorting
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Removing the clock cycle and the bursts before sorting
@@ -524,19 +524,85 @@ intervals within 30 frames of a multiple of the bursts' period), which
 become units 12 and 13, and no seed of `subtracted/binary` has them.
 Leaving those out, and the cluster described next, TT4 has 3 or 4 units
 in every seed of both binaries (`seed_cluster_check.py --sortings`,
-`results/seed_cluster_check_48h2.txt`).
-At the spikes of those two clusters the subtraction leaves a mean
-trough of -109 and -181 on A1_CH64, against -463 and -527 before (noise
-90 to 92). In three of the four dithered seeds of `subtracted/binary`,
-TT4 has a cluster of about 1,575 spikes, 0.60 of them within 5 samples
-of spikes of the second burst cluster, with 0.33 of its intervals within
-30 frames of a multiple of the bursts' period (0.04 by chance) and a
-trough of -453 on A1_CH64 (-501 at the same times before the
-subtraction). So the subtraction leaves part of TT4's bursts on 48H-2,
-and in some seeds the largest of what it leaves makes a cluster. The
-full `subtracted` sort's only TT4 unit locked to the bursts is unit
-2037 (2,591 spikes, re-seeded after window 84, locked at 0.19 against
-0.06 for TT4's other units).
+`results/seed_cluster_check_48h2.txt`). At the spikes of those two
+clusters the subtraction leaves a mean trough of -109 and -181 on
+A1_CH64, against -463 and -527 before (noise 90 to 92). In three of the
+four dithered seeds of `subtracted/binary`, TT4 has a cluster of about
+1,575 spikes, 0.60 of them within 5 samples of spikes of the second
+burst cluster, with 0.33 of its intervals within 30 frames of a multiple
+of the bursts' period (0.04 by chance) and a trough of -453 on A1_CH64
+(-501 at the same times before the subtraction). So the subtraction
+leaves part of TT4's bursts on 48H-2. Conjecture: in those seeds the
+largest of what it leaves makes the cluster; its trough is deeper than
+the mean left at the burst clusters' spikes, so it may also hold spikes
+that coincide with bursts. The full `subtracted` sort's only TT4 unit
+locked to the bursts is unit 2037 (2,591 spikes, re-seeded after window
+84, locked at 0.19 against 0.06 for TT4's other units).
+
+The 48H-2 seed banks were carried through the first 6 h of their
+binaries in the same way (`seedrep/main_s1_6h` to `main_s4_6h`,
+`seedrep/sub_s1_6h` to `sub_s4_6h` and `seedrep/subtracted_6h` under
+`2026-11-03_09-01-38/sortings_carry`, `ttm-sort` at 5216ff0 for the
+carry and 6cebd6c for the export and analyzer, which differ only in
+`investigations/`). Here too a carry from `main`'s own seed bank through
+the frame slice gives `main`'s window 0 exactly (`seedrep/check_main_w00`).
+Over TT4 to TT12, leaving out units flagged periodic
+(`results/seedrep_48h2_6h/`, `results/replicates_48h2_6h.csv`):
+
+| sort against `main` | seed bank | unit spikes | `main`'s unit spikes in none of its units | the same without TT5 | `main`'s units with under 0.8 of their spikes in its units |
+|---|---|---|---|---|---|
+| `main_s1_6h` | `main/binary`, seed 1 | -1.6 % | 7.0 % | 6.6 % | 5 of 35 |
+| `main_s2_6h` | `main/binary`, seed 2 | +1.6 % | 4.7 % | 5.2 % | 1 |
+| `main_s3_6h` | `main/binary`, seed 3 | +0.9 % | 4.5 % | 4.8 % | 2 |
+| `main_s4_6h` | `main/binary`, seed 4 | +1.2 % | 5.2 % | 4.5 % | 2 |
+| `subtracted_6h` | `subtracted/binary`, no dither | -0.1 % | 6.9 % | 6.5 % | 3 |
+| `sub_s1_6h` | `subtracted/binary`, seed 1 | +1.6 % | 6.4 % | 6.0 % | 2 |
+| `sub_s2_6h` | `subtracted/binary`, seed 2 | -0.3 % | 5.7 % | 5.1 % | 2 |
+| `sub_s3_6h` | `subtracted/binary`, seed 3 | +1.4 % | 6.2 % | 5.7 % | 2 |
+| `sub_s4_6h` | `subtracted/binary`, seed 4 | -1.7 % | 6.9 % | 6.6 % | 2 |
+
+`main_s1_6h` is high because its bank has 1 unit on TT6 and 3 on TT7,
+against 4 and 4; 0.41 and 0.12 of `main`'s unit spikes there are in none
+of its units. Against `main_s2_6h` to `main_s4_6h` the five sorts of
+`subtracted/binary` have 1.6 points more on average: 0.66 from TT5, 0.22
+each from TT10 and TT12, where the seed banks of `subtracted/binary`
+have 3 to 6 and 5 to 7 units against 4 or 5 and 6 or 7 for
+`main/binary`, 0.22 from TT4 and 0.13 from TT8. On TT5 `main`'s unit 19
+(256,534 spikes in the 6 h) keeps 0.92 to 0.95 of its spikes in the
+sorts whose bank has 5 units on TT5 and 0.55 to 0.58 in those with 4,
+which are 2 of the 4 other seeds of `main/binary` and all 5 of
+`subtracted/binary`. The unit comes from a MountainSort5 cluster of
+2,832 spikes in the 30 min, largest on A1_CH57. No two of TT5's clusters
+are at a shift-cosine of 0.93 or more in any seed, so where it is
+missing it was never formed rather than merged away, and in
+`subtracted`'s seed 0.20 of its spikes are in another cluster and the
+rest in none. Its intervals are within 30 frames of a multiple of the
+bursts' period no more often than by chance (0.039 against 0.040), its
+spikes are spread evenly over the phase of the 300-sample cycle, the
+subtraction removes a mean of at most 1.8 counts at them, and its mean
+waveform is the same on both binaries (cosine 0.9998;
+`results/seed_cluster_check_48h2.txt`). So it is a cluster that dither
+alone can make or lose, as SD1's TT5 unit 16 was, and five seeds of each
+binary are too few to say whether the subtraction makes it less likely.
+Over the whole session 0.79 of unit 19's 1,756,119 spikes are in the
+full `subtracted` sort's units: 0.47 in the full sort's unit 16, which
+also holds 0.39 of `main`'s unit 15's spikes, and 0.15 in unit 2014,
+which the re-seed after window 24 adds. On TT4 and TT8 every sort of
+`subtracted/binary` has more of `main`'s unit spikes in none of its
+units than any sort of `main/binary` does (TT4 0.063 to 0.070 against
+0.042 to 0.055, TT8 0.027 to 0.031 against 0.012 to 0.018). Without TT4,
+TT5 and TT8 the five sorts of `subtracted/binary` have 5.2 to 7.3 % and
+the four sorts of `main/binary` from other seeds 4.8 to 7.6 %. On TT8
+`main` and the full `subtracted` sort trade spikes at the admission
+floors in windows 0 to 11 (`admission_check.py`,
+`results/admission_check_48h2.txt`): 34,075 of the 1,145,158 spikes
+`main` accepts are within 5 samples of no spike `subtracted` accepts,
+and 40,892 of `subtracted`'s 1,151,975 are within 5 samples of none of
+`main`'s; the other run rejected 25,232 and 31,474 of them at the snr
+floor or the relative floor (`docs/sorting_pipeline.md`, step 5.3.4) and
+7,727 and 7,338 as refractory. In those windows `subtracted` accepts 0.6
+% more TT8 spikes than `main`, so there the spikes it leaves out are
+matched by others it takes in.
 
 ## Both signals keep time with the headstage IMU
 
