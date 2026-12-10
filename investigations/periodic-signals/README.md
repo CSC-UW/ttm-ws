@@ -380,10 +380,11 @@ later; re-seeding would add unit 16, whose whitened template is at
 shift-cosine 0.74 or less to the others on TT5, under the 0.8 it needs.
 
 On 48H four dithered copies of the first 30 min of each of `main/binary`
-and `subtracted/binary` (the stage's subtraction, `ttm-sort` at 68103d6)
+and `subtracted/binary` (the stage's subtraction, written by `ttm-sort`
+at 16497af, whose library differs from 615b25c's only in a docstring)
 went through the seed stage alone in the same way
-(`results/seed_replicates_48h_*.csv`). Units in the seed bank, with those
-of the 6 h replicate (seed 0) and of the 6 h cleaned sort:
+(`results/seed_replicates_48h_*.csv`). Units in the seed bank, with
+those of the 6 h replicate (seed 0) and of the 6 h cleaned sort:
 
 | tetrode | `main/binary`: `main`, seed 0, seeds 1 to 4 | `subtracted/binary`: `subtracted`, seeds 1 to 4 | `cleaned_6h` |
 |---|---|---|---|
@@ -486,6 +487,32 @@ here says which run's TT9 units are right. TT9 has the largest cycle of
 TT4 to TT12, 1.7 noise sd from peak to peak on CH25
 (`results/characterize_48h_channels.csv`). Conjecture: removing it
 raises the shape cosine of TT9's spikes.
+
+On 48H the full `subtracted` sort (its binary written by `ttm-sort` at
+16497af, the carry resumed at 819c4c8 after the server's shutdown, with
+the library unchanged but for docstrings) was compared with `main` over
+the whole session (`results/subtracted_48h_*.csv`). Over TT4 to TT12,
+leaving out units flagged periodic, it has 0.6 % fewer unit spikes than
+`main`, 7.1 % of `main`'s 108.7 M unit spikes are in none of its units
+(8.4 % over the first 6 h), and 6.8 % of its unit spikes are in none of
+`main`'s. Each tetrode gives 0.29 to 1.21 points of the 7.1. Of `main`'s
+51 units, 8 have under 0.8 of their spikes in its units: TT9's unit 32
+(0.74) and 7 units that `main`'s re-seeds added. `main`'s 11 re-seeded
+units on these tetrodes give 0.88 points of the 7.1. It has no unit for
+TT4's burst unit 9 (0.02 of whose spikes are in its units). On TT8 the
+sort still has one unit from the seed (unit 26) where `main` has units
+27 and 28, and the re-seed after window 12 adds unit 2006. The sort's
+unit 26 holds 0.78 of unit 27's spikes and 0.90 of `main`'s unit 26's,
+which in the first 6 h has 11,500 spikes locked to the bursts at 0.50
+and over the session 2,529,281, locked at 0.06. Unit 2006 holds 0.77 of
+unit 28's spikes, and each of `main`'s three keeps 0.91 to 0.93 of its
+spikes in the sort's units. On TT9 the sort's units 27 to 30 have 12 %
+more spikes than `main`'s units 29 to 32 (1,489,019 against 1,324,712),
+as all five 6 h sorts of `subtracted/binary` had. No sort of
+`main/binary` from another seed or dither was run over the whole
+session, so how far two sorts of one binary differ over a whole session,
+where each sort's re-seeds can add units that the other's do not, is not
+measured.
 
 On 48H-2 the full `subtracted` sort (`ttm-sort` at 615b25c, resumed at
 819c4c8 after the server's shutdown, with the library unchanged) was
@@ -785,27 +812,46 @@ to 3.3 s and the subtraction 5.5 to 8.6 s, with 5.2 GB at peak
 ## Outcome
 
 Subtracting each block's mean cycle and its bursts aligned on their 7 to
-8.6 kHz power removes the units that were mostly those signals (TT4's
-burst unit on 48H, and the units locked to the cycle at 0.70 or more on
-SD1 and 0.88 or more on 48H) and leaves the waveforms of the units on
-the other tetrodes as they were. Units locked to the cycle remain on TT1
-and TT15 (and TT2 on SD1) and hold 0.084 (SD1) and 0.12 (48H, 6 h) of
-the cleaned sorts' spikes, so cleaning does not replace the analyzer's
-flag. On the clear tetrodes, TT4 to TT12, the sorts of the subtracted
-binaries differ from `main` about as much as sorts from other seeds of
-`main`'s binary do (section "Replicates"). On SD1 the subtracted sort
-has 5.9 % of `main`'s unit spikes in none of its units, against 3.6 %
-for a replicate, and the seed's merges flip the same way on both
-binaries. On 48H's first 6 h the five sorts of `subtracted/binary`, each
-from a different seed, have 7.0 to 8.9 %, and the five of `main/binary`
-other than `main` have 6.1 to 9.9 %; on both binaries most of that
-spread comes from how many units the seed finds on TT4, TT5 and TT10.
-Two of 48H's clear tetrodes change with the subtraction in every seed.
-On TT8 the seed no longer has the burst cluster that became `main`'s
-unit 26 and joins units 27 and 28 into one, so about half of unit 28's
-spikes are in no unit until the first re-seed, after window 12, adds a
-unit that holds 0.65 of unit 28's spikes. On TT9, whose units' spikes
-sit at the shape floor, the sorts accept 11 to 12 % more spikes. TT14,
-where the bursts are large, has 2 units in the seed against 3. Since
-2026-12-08 the pipeline subtracts both in the binary stage (section "In
-the pipeline").
+8.6 kHz power removes the units locked to those signals (on 48H TT4's
+burst unit and, in the first 6 h, TT8's unit 26, locked to the bursts at
+0.50; on 48H-2 TT4's two burst units; and the units locked to the cycle
+at 0.70 or more on SD1 and 0.88 or more on 48H). On SD1 and 48H the
+other units on TT3 to TT14 keep 0.98 or more of their mean waveforms,
+but for TT3's three units of 88 to 161 spikes on 48H (0.93 to 0.97). On
+48H-2 the subtraction leaves part of TT4's bursts (a mean trough of -109
+and -181 at the burst clusters' spikes, against -463 and -527 before); 3
+of 4 dithered seeds there have a cluster that keeps time with the
+bursts, and the full sort one unit of 2,591 spikes locked to them at
+0.19. Units locked to the cycle remain on TT1 and TT15 (and TT2 on SD1)
+and hold 0.084 (SD1) and 0.12 (48H, 6 h) of the cleaned sorts' spikes,
+so cleaning does not replace the analyzer's flag. On the clear tetrodes,
+TT4 to TT12, the sorts of the subtracted binaries differ from `main`
+about as much as sorts from other seeds of `main`'s binary do (section
+"Replicates"). On SD1 the subtracted sort has 5.9 % of `main`'s unit
+spikes in none of its units, against 3.6 % for a replicate, and the
+seed's merges near its cosine of 0.95 go either way with dither on both
+binaries. Over the first 6 h the five sorts of `subtracted/binary`, each
+from a different seed, have 7.0 to 8.9 % on 48H and 5.7 to 6.9 % on
+48H-2, and the sorts of `main/binary` from other seeds 6.1 to 9.9 %
+(five) and 4.5 to 7.0 % (four). On both binaries most of that spread
+comes from how many units the seed finds on a few tetrodes. Two of 48H's
+clear tetrodes change with the subtraction in all five 6 h sorts of
+`subtracted/binary`. On TT8 the seed no longer has the burst cluster
+that became `main`'s unit 26 and joins units 27 and 28 into one, so
+about half of unit 28's spikes are in no unit until the first re-seed,
+after window 12, adds a unit that holds 0.65 of unit 28's spikes in
+windows 13 to 20. On TT9, whose units' spikes sit at the shape floor,
+the sorts accept 11 to 12 % more spikes. TT14, where the bursts are
+large, has 2 units in the seed against 3. On 48H-2 every subtracted sort
+leaves more of `main`'s unit spikes out on TT4 and TT8 than any sort of
+`main/binary` does (6.3 to 7.0 % against 4.2 to 5.5 %, and 2.7 to 3.1 %
+against 1.2 to 1.8 %), and TT5's unit 19 needs a seed cluster that 3 of
+the 5 seeds of `main/binary` form and none of the 5 of
+`subtracted/binary`, a difference five seeds of each cannot tell from
+chance. Over whole sessions the subtracted sorts have 7.1 % (48H) and
+7.2 % (48H-2) of `main`'s unit spikes in none of their units, and on 48H
+TT8 still has one seed unit for `main`'s units 27 and 28 and TT9 12 %
+more spikes; no replicate of a whole session was sorted, so how far two
+sorts of one binary drift apart over 48 h of re-seeds is not measured.
+Since 2026-12-08 the pipeline subtracts both in the binary stage
+(section "In the pipeline").
