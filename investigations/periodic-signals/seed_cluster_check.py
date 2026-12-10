@@ -1,10 +1,13 @@
-"""The seed stage's MountainSort5 clusters on one tetrode of 48H's first 30 min, in main's seed sort
-and in the subtracted run's: each cluster's mean waveform on both binaries at the same spike times,
+"""The seed stage's MountainSort5 clusters on one tetrode of a session's first 30 min (48H unless
+--sortings names another session's sortings_carry), in main's seed sort and in the subtracted run's: each cluster's mean waveform on both binaries at the same spike times,
 the mean of what the subtraction removed (main/binary minus subtracted/binary) at those times, each
 channel's noise (MAD) on both binaries, and the share of each of main's clusters' spikes within 5
 samples of each subtracted cluster's. With --timing C, cluster C of main's: the phase of its spikes
 in the 300-sample cycle, its intervals against the 20.07 Hz bursts' period, and the units of main's window 0 that hold its spikes.
-~/projects/ttm-ws/.venv/bin/python seed_cluster_check.py GROUP [--timing C]"""
+With --extra RUN C, cluster C of another run's seed sort (a replicate's): its intervals against the bursts'
+period, its mean on both binaries at its spike times, what the subtraction removed there, and the share
+of its spikes within 5 samples of each of main's clusters'.
+~/projects/ttm-ws/.venv/bin/python seed_cluster_check.py GROUP [--timing C] [--extra RUN C ...] [--sortings DIR]"""
 import argparse
 import dataclasses
 import json
@@ -14,6 +17,7 @@ import numpy as np
 import ttm.carry as cr
 
 D = pathlib.Path("/nvme/neuropixels/tetrode_data/2026-10-20_09-02-12/sortings_carry")
+PERIOD = 30000 / 20.07
 
 
 def seed_sort(run):
@@ -48,7 +52,14 @@ def near(t1, t2, tol=5):
     return float((d <= tol).mean())
 
 
+def burst_share(t):
+    iv = np.diff(t)
+    return float(np.mean(np.abs(iv - np.round(iv / PERIOD) * PERIOD) < 30))
+
+
 def main(a):
+    global D
+    D = pathlib.Path(a.sortings)
     wm, sm = seed_sort("main")
     ws, ss = seed_sort("subtracted")
     grp = np.asarray(wm.get_property("group")).astype(int)
@@ -78,10 +89,8 @@ def main(a):
         iv = np.diff(t)
         print(f"main's cluster {a.timing}: phase in the 300-sample cycle (30 bins)",
               np.histogram(t % 300, 30, (0, 300))[0].tolist())
-        period = 30000 / 20.07
-        off = np.abs(iv - np.round(iv / period) * period)
         print(f"  median interval {np.median(iv):.0f} frames; share of intervals within 30 frames of a multiple of "
-              f"the bursts' {period:.1f} {np.mean(off < 30):.3f} (by chance {60 / period:.3f})")
+              f"the bursts' {PERIOD:.1f} {burst_share(t):.3f} (by chance {60 / PERIOD:.3f})")
         z = np.load(D / "main" / "carry" / "spikes_w00.npz")
         acc = z["reason"] == 0
         for u in np.unique(z["unit"][acc]):
@@ -90,10 +99,24 @@ def main(a):
                 print(f"  main's unit {u} in window 0: {len(tu)} spikes; share of the cluster's in it {near(t, tu):.2f}; "
                       f"share of its near the cluster's {near(tu, t):.3f}; largest |mean removed| at its spikes "
                       f"{np.abs(snippets(dX, tu).mean(0)).max():.1f}")
+    for run, c in a.extra or []:
+        _, s = seed_sort(run)
+        t = clusters(s, a.group)[int(c)]
+        Tm, Ts, Td = (snippets(X, t).mean(0) for X in (Xm, Xs, dX))
+        pk = np.unravel_index(np.argmax(np.abs(Ts)), Ts.shape)
+        print(f"{run}'s cluster {c}: {len(t)} spikes; share of intervals within 30 frames of a multiple of the "
+              f"bursts' period {burst_share(t):.3f} (by chance {60 / PERIOD:.3f}); peak {Ts[pk]:.0f} on "
+              f"subtracted/binary and {Tm[pk]:.0f} on main/binary at its times, on {ch[pk[1]]}; largest |mean "
+              f"removed| {np.abs(Td).max():.1f}; share within 5 samples of main's clusters "
+              + ", ".join(f"{u} {near(t, tm):.2f}" for u, tm in cm.items()))
+        print(f"  its mean on subtracted/binary on {ch[pk[1]]}, samples -10 to 29:",
+              np.round(Ts[20:60, pk[1]]).astype(int).tolist())
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("group", type=int, help="tetrode index (TT1 is 0)")
     ap.add_argument("--timing", type=int, default=None, help="one of main's clusters on it")
+    ap.add_argument("--extra", nargs=2, action="append", metavar=("RUN", "C"), help="a cluster of another run")
+    ap.add_argument("--sortings", default=str(D), help="the session's sortings_carry directory")
     main(ap.parse_args())

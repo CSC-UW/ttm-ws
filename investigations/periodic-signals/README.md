@@ -115,12 +115,14 @@ Scripts, run from this directory with the workspace's environment
   stage's MountainSort5 clusters of several runs on the same first window
   to a reference run's, lists the pairs of clusters near the seed merge's
   cosine, and counts each run's units in the seed bank by tetrode.
-- `seed_cluster_check.py GROUP [--timing C]` sets 48H's seed clusters on
-  one tetrode in `main` and `subtracted` side by side: their mean
-  waveforms on both binaries at the same spike times, what the
+- `seed_cluster_check.py GROUP [--timing C] [--extra RUN C] [--sortings
+  DIR]` sets the seed clusters on one tetrode in `main` and `subtracted`
+  side by side (48H's, or another session's with `--sortings`): their
+  mean waveforms on both binaries at the same spike times, what the
   subtraction removed there, and which of one run's clusters holds the
   other's spikes; with `--timing`, one of `main`'s clusters against the
-  cycle, the bursts and `main`'s units in window 0.
+  cycle, the bursts and `main`'s units in window 0; with `--extra`, a
+  cluster of a replicate's seed against the bursts and `main`'s clusters.
 - `admission_check.py RUN_A RUN_B TETRODE [FIRST-LAST]` gives, for the
   spikes one carry accepts on a tetrode and another does not, the other's
   reasons for rejecting them and their snr and shape cosine in each, and
@@ -484,6 +486,57 @@ here says which run's TT9 units are right. TT9 has the largest cycle of
 TT4 to TT12, 1.7 noise sd from peak to peak on CH25
 (`results/characterize_48h_channels.csv`). Conjecture: removing it
 raises the shape cosine of TT9's spikes.
+
+On 48H-2 the full `subtracted` sort (`ttm-sort` at 615b25c, resumed at
+819c4c8 after the server's shutdown, with the library unchanged) was
+compared with `main` over the whole session
+(`results/subtracted_48h2_*.csv`). Over TT4 to TT12, leaving out units
+flagged periodic, it has 0.5 % more unit spikes than `main`, 7.2 % of
+`main`'s unit spikes are in none of its units, and 5 of `main`'s 41
+units have under 0.8 of their spikes in its units (0.58 to 0.80). It has
+no unit for TT4's two burst units, 12 and 13, which are locked to the
+bursts at 0.94 and 0.93. Four dithered copies of the first 30 min of each
+binary went through the seed stage as on 48H
+(`results/seed_replicates_48h2_*.csv`). Units in the seed bank:
+
+| tetrode | `main/binary`: `main`, seeds 1 to 4 | `subtracted/binary`: `subtracted`, seeds 1 to 4 |
+|---|---|---|
+| TT1 | 2 1 5 1 1 | 5 5 3 5 6 |
+| TT2 | 4 4 4 3 4 | 4 4 4 4 5 |
+| TT4 | 5 6 5 6 5 | 3 5 5 5 3 |
+| TT5 | 5 4 5 5 4 | 4 4 4 4 4 |
+| TT6 | 4 1 4 4 4 | 4 4 4 4 4 |
+| TT7 | 4 3 4 4 4 | 4 4 4 4 4 |
+| TT9 | 2 2 3 3 2 | 2 4 2 3 2 |
+| TT10 | 4 4 4 4 5 | 6 5 4 5 3 |
+| TT11 | 6 6 6 5 5 | 5 6 5 6 6 |
+| TT12 | 6 7 7 6 6 | 5 6 6 6 7 |
+| TT15 | 5 5 4 4 3 | 3 2 2 2 3 |
+| TT16 | 3 3 3 3 4 | 2 2 3 3 3 |
+
+TT3, TT8, TT13 and TT14 have the same units in all ten. On TT5 to TT12
+no tetrode changes with the binary in every seed, and the seeds of
+`subtracted/binary` fall outside the range of those of `main/binary`
+only for TT9's 4, TT10's 6 and 3 and TT12's 5, by one unit each. On TT4
+every seed of `main/binary` has one or two clusters of the bursts (in
+`main`'s, two of 12,791 and 15,489 spikes, with 0.98 and 0.95 of their
+intervals within 30 frames of a multiple of the bursts' period), which
+become units 12 and 13, and no seed of `subtracted/binary` has them.
+Leaving those out, and the cluster described next, TT4 has 3 or 4 units
+in every seed of both binaries (`seed_cluster_check.py --sortings`,
+`results/seed_cluster_check_48h2.txt`).
+At the spikes of those two clusters the subtraction leaves a mean
+trough of -109 and -181 on A1_CH64, against -463 and -527 before (noise
+90 to 92). In three of the four dithered seeds of `subtracted/binary`,
+TT4 has a cluster of about 1,575 spikes, 0.60 of them within 5 samples
+of spikes of the second burst cluster, with 0.33 of its intervals within
+30 frames of a multiple of the bursts' period (0.04 by chance) and a
+trough of -453 on A1_CH64 (-501 at the same times before the
+subtraction). So the subtraction leaves part of TT4's bursts on 48H-2,
+and in some seeds the largest of what it leaves makes a cluster. The
+full `subtracted` sort's only TT4 unit locked to the bursts is unit
+2037 (2,591 spikes, re-seeded after window 84, locked at 0.19 against
+0.06 for TT4's other units).
 
 ## Both signals keep time with the headstage IMU
 

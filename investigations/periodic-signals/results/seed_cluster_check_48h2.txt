@@ -1,0 +1,43 @@
+# seed_cluster_check.py 3 --timing 14 --extra seedrep/sub_s1 17 --extra seedrep/sub_s2 16 --extra seedrep/sub_s3 17 --sortings /nvme/neuropixels/tetrode_data/2026-11-03_09-01-38/sortings_carry
+TT4, channels ['A1_CH58', 'A1_CH64', 'A1_CH62', 'A1_CH60'], first 54000000 frames
+noise on main/binary       [74.1 91.9 75.6 68.2]
+noise on subtracted/binary [74.1 90.4 75.6 68.2]
+rms removed                [ 5.8 30.6  5.3  2.7]
+main's clusters: spikes; peak on main/binary and on subtracted/binary at the same times; cosine of the two means; largest |mean removed|
+  11: 37893; -545 and -544 on A1_CH58; 0.9999; 1.6
+  12: 10423; -510 and -508 on A1_CH58; 0.9999; 1.8
+  13: 12791; -463 and -109 on A1_CH64; 0.6414; 354.7
+  14: 15489; -527 and -181 on A1_CH64; 0.6916; 346.1
+  15: 8054; -462 and -461 on A1_CH62; 0.9999; 1.7
+  16: 19754; -454 and -452 on A1_CH60; 0.9998; 2.1
+subtracted's clusters: spikes; peak on main/binary and on subtracted/binary at the same times; cosine of the two means; largest |mean removed|
+  15: 37886; -545 and -543 on A1_CH58; 0.9999; 1.6
+  16: 11447; -506 and -505 on A1_CH60; 0.9999; 1.8
+  17: 20827; -460 and -459 on A1_CH60; 0.9998; 1.7
+share of each of main's clusters' spikes within 5 samples of each subtracted cluster's
+           15     16     17
+    11   0.97   0.02   0.00
+    12   0.06   0.90   0.03
+    13   0.00   0.00   0.00
+    14   0.01   0.00   0.00
+    15   0.00   0.08   0.18
+    16   0.00   0.03   0.92
+main's cluster 14: phase in the 300-sample cycle (30 bins) [576, 372, 524, 566, 353, 619, 318, 635, 375, 641, 528, 375, 540, 289, 645, 459, 566, 428, 492, 544, 519, 563, 548, 543, 514, 519, 512, 518, 816, 592]
+  median interval 2991 frames; share of intervals within 30 frames of a multiple of the bursts' 1494.8 0.945 (by chance 0.040)
+  main's unit 2 in window 0: 95 spikes; share of the cluster's in it 0.00; share of its near the cluster's 0.053; largest |mean removed| at its spikes 40.1
+  main's unit 7 in window 0: 9 spikes; share of the cluster's in it 0.00; share of its near the cluster's 0.111; largest |mean removed| at its spikes 53.1
+  main's unit 12 in window 0: 15695 spikes; share of the cluster's in it 0.12; share of its near the cluster's 0.116; largest |mean removed| at its spikes 357.9
+  main's unit 13 in window 0: 14461 spikes; share of the cluster's in it 0.77; share of its near the cluster's 0.826; largest |mean removed| at its spikes 353.6
+seedrep/sub_s1's cluster 17: 1576 spikes; share of intervals within 30 frames of a multiple of the bursts' period 0.329 (by chance 0.040); peak -453 on subtracted/binary and -501 on main/binary at its times, on A1_CH64; largest |mean removed| 182.6; share within 5 samples of main's clusters 11 0.02, 12 0.00, 13 0.10, 14 0.60, 15 0.01, 16 0.01
+  its mean on subtracted/binary on A1_CH64, samples -10 to 29: [68, 56, 36, 9, -11, -14, -16, -66, -196, -365, -453, -377, -184, -9, 55, 33, 12, 25, 45, 53, 58, 63, 49, 8, -38, -61, -44, 9, 67, 94, 82, 62, 63, 68, 56, 37, 41, 65, 66, 13]
+seedrep/sub_s2's cluster 16: 1579 spikes; share of intervals within 30 frames of a multiple of the bursts' period 0.333 (by chance 0.040); peak -452 on subtracted/binary and -501 on main/binary at its times, on A1_CH64; largest |mean removed| 182.9; share within 5 samples of main's clusters 11 0.02, 12 0.00, 13 0.10, 14 0.60, 15 0.01, 16 0.01
+  its mean on subtracted/binary on A1_CH64, samples -10 to 29: [69, 57, 36, 10, -11, -13, -15, -65, -196, -364, -452, -376, -182, -7, 56, 34, 13, 26, 46, 54, 59, 64, 49, 9, -38, -61, -43, 9, 67, 93, 81, 62, 62, 68, 55, 36, 40, 64, 65, 12]
+seedrep/sub_s3's cluster 17: 1570 spikes; share of intervals within 30 frames of a multiple of the bursts' period 0.326 (by chance 0.040); peak -453 on subtracted/binary and -501 on main/binary at its times, on A1_CH64; largest |mean removed| 182.6; share within 5 samples of main's clusters 11 0.02, 12 0.00, 13 0.10, 14 0.60, 15 0.01, 16 0.01
+  its mean on subtracted/binary on A1_CH64, samples -10 to 29: [68, 57, 36, 10, -11, -14, -17, -67, -197, -365, -453, -377, -183, -8, 55, 34, 13, 26, 46, 53, 58, 63, 49, 9, -37, -60, -42, 10, 68, 94, 82, 62, 62, 68, 56, 36, 40, 64, 64, 11]
+
+# seed_cluster_check.py 3 --timing 13 --sortings /nvme/neuropixels/tetrode_data/2026-11-03_09-01-38/sortings_carry (from main's cluster 13 on)
+main's cluster 13: phase in the 300-sample cycle (30 bins) [404, 208, 476, 433, 295, 502, 261, 668, 329, 487, 499, 400, 583, 276, 572, 371, 476, 295, 396, 442, 415, 422, 446, 434, 453, 452, 415, 356, 484, 541]
+  median interval 2992 frames; share of intervals within 30 frames of a multiple of the bursts' 1494.8 0.984 (by chance 0.040)
+  main's unit 2 in window 0: 95 spikes; share of the cluster's in it 0.00; share of its near the cluster's 0.063; largest |mean removed| at its spikes 40.1
+  main's unit 12 in window 0: 15695 spikes; share of the cluster's in it 0.76; share of its near the cluster's 0.623; largest |mean removed| at its spikes 357.9
+  main's unit 13 in window 0: 14461 spikes; share of the cluster's in it 0.13; share of its near the cluster's 0.115; largest |mean removed| at its spikes 353.6
