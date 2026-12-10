@@ -18,6 +18,13 @@ analyzer stage flags such units (`ttm.periodic`). The question here is
 whether the two signals can be subtracted from the sorting binary before
 sorting, without taking from real spikes, and what the sort then finds.
 
+On 2026-12-10 the sorts of the subtracted binaries became each session's
+`sortings_carry/main`, and the runs called `main` here were renamed
+`main_nosub`; this README names the runs as they were before. The run
+directories `seedrep`, `dither_control`, `dither_control_6h` and
+`cleaned_6h` were deleted the same day, after their results were written
+to `results/`.
+
 Scripts, run from this directory with the workspace's environment
 (`PYTHONPATH=../../packages/ttm/src`):
 
@@ -100,6 +107,11 @@ Scripts, run from this directory with the workspace's environment
 - `dither_binary.py SRC OUT` writes a copy of an int16 binary with 1
   count added to or taken from 0.25 of its samples, half each way, for a
   replicate sort.
+- `dither_recording.py SRC OUT_JSON` writes a SpikeInterface JSON that
+  reads an int16 binary with the same dither added as it is read, the
+  same for any chunking, so that a whole session can be sorted as a
+  replicate without a copy (`ttm-sort`'s stages with `--binary OUT_JSON`
+  and this directory on `PYTHONPATH`).
 - `robust_align_check.py EXPERIMENT HOURS OUT_PREFIX` aligns the bursts
   of a 120 s block on the 7 to 8.6 kHz power summed over channels (the
   stage's alignment), on the median of the tetrodes' own shifts, on the

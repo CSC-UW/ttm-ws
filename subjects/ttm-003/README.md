@@ -1,6 +1,6 @@
 ---
 title: Subject TTM-003
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # TTM-003
@@ -117,6 +117,20 @@ deleted from `sortings_carry/`, and `sortings_seed42_pcafix/` with them
 carry bake-off's hybrids and arms, and the earlier sorts). Their
 findings are in `investigations/`; the scripts here that read them no
 longer run on this recording.
+
+On 2026-12-10 `sortings_carry/main` was renamed `main_nosub`, and `main`
+became the run sorted with the periodic signals subtracted in the binary
+stage (the `ttm-sort` default since 2026-12-08; its binary was written
+at 16497af, whose library is 615b25c's) and the same pulse table: 129.61
+M spikes in 102 units on all 16 tetrodes, and 118 units with the 16
+multi-unit units (6.66 M events). Its comparison with `main_nosub` is in
+`investigations/periodic-signals/README.md`. The paths recorded in both
+runs were rewritten to their new names, so each run's analyzer reads its
+own binary. The same day `spikes.parquet` was rebuilt from the new
+`main` as on 2026-12-08, leaving out the 10 units `ttm-sort periodic`
+flags: 113.05 M spikes of 92 units. The investigation runs `seedrep`,
+`dither_control_6h` and `cleaned_6h`, on `/nvme` and linked from
+`sortings_carry/`, were deleted; their results are in that README.
 
 `ttm-imu` (`docs/pipeline.md`, step 6) ran on 2026-11-11 on this
 recording and on TTM-003-48H-2, TTM-003-OPTO1, TTM-003-OPTO2 and
@@ -308,6 +322,18 @@ units), had its `spikes.parquet` rebuilt on 2026-12-08 from `main`
 without the 21 units `ttm-sort periodic` flags: 94.36 M spikes of 78
 units.
 
+On 2026-12-10 `sortings_carry/main` was renamed `main_nosub`, and `main`
+became the run sorted with the periodic signals subtracted in the binary
+stage (`ttm-sort` at 615b25c), with the same pulse table and
+`--no-pulse-relax`: 117.88 M spikes in 99 units on all 16 tetrodes, and
+115 units with the 16 multi-unit units (5.21 M events). The paths
+recorded in both runs were rewritten to their new names, and those of
+`main_t55s50`, `main_noguard` and `main_stockguard`, which were sorted
+on the binary that is now `main_nosub`'s, to that binary.
+`spikes.parquet` was rebuilt from the new `main` without the 19 units
+`ttm-sort periodic` flags: 94.96 M spikes of 80 units. `seedrep` was
+deleted.
+
 ## The sleep deprivation recording
 
 `TTM-003-SD1` (`2026-11-07_09-29-59`, 5.03 h) holds only recording2 of
@@ -364,3 +390,18 @@ events). The comparison of the two, and the units of each that lock to the
 `investigations/pipeline-reevaluation/README.md`. On 2026-12-08 the viz
 bundle's `spikes.parquet` was rebuilt from `main` without the 9 units
 `ttm-sort periodic` flags: 8.56 M spikes of 45 units.
+
+On 2026-12-10 `sortings_carry/main` was renamed `main_nosub`, and `main`
+became the run sorted with the periodic signals subtracted in the binary
+stage (`ttm-sort` at 68103d6), with the same pulse table and
+`--no-pulse-relax`: 10,232,382 spikes in 55 units on all 16 tetrodes,
+and 71 units with the 16 multi-unit units (344,207 events). The paths
+recorded in both runs were rewritten to their new names, and those of
+`main_t55s50`, `peel`, `seed_ms5-t45`, `seed_ms5-t45s45`,
+`t45_peel_cos0` and `t45s45_peel_cos0`, which were sorted on the binary
+that is now `main_nosub`'s, to that binary; `main_t55s50/binary`, a link
+to `../main/binary`, now links to `../main_nosub/binary`. The binary of
+`cleaned` (`binary_cleaned`) is gone, so its analyzer cannot load its
+recording. `spikes.parquet` was rebuilt from the new `main` without the
+6 units `ttm-sort periodic` flags: 9.37 M spikes of 49 units. `seedrep`
+and `dither_control` were deleted.

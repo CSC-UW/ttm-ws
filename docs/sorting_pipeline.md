@@ -1,6 +1,6 @@
 ---
 title: Spike sorting pipeline for 48 h tetrode recordings
-updated: 2026-12-08
+updated: 2026-12-10
 status: needs_verification
 ---
 
@@ -23,14 +23,16 @@ sustained responder keeps firing through the pulse.
 - Tetrodes are TT1 to TT16. Channels keep their acquisition names (CH1
   to CH64; TT1 is CH34, CH36, CH38, CH40). A sorting's `group` property
   is the tetrode index from 0 (group 0 is TT1).
-- Sortings: since 2026-11-09 each recording's `sortings_carry/main` is its
-  run with the guard (step 5) and the circus-omp fix (step 5.2), and since
-  2026-12-07 TTM-003-48H's and TTM-003-SD1's, and since 2026-12-08
-  TTM-003-48H-2's, are their runs with the seed at 4.5, check before
-  picking and retirement (steps 4 to 6), the ones before them being
-  `main_t55s50`. Counts below from TTM-003-48H's and
-  TTM-003-48H-2's sortings were made on earlier runs, mostly the first
-  (now `main_noguard` in both), unless the passage says otherwise; the
+- Sortings: each recording's `sortings_carry/main` has been its run
+  with the guard (step 5) and the circus-omp fix (step 5.2) since
+  2026-11-09. From 2026-12-07 for TTM-003-48H and TTM-003-SD1, and
+  from 2026-12-08 for TTM-003-48H-2, it was the run that also had the
+  seed at 4.5, check before picking and retirement (steps 4 to 6), the
+  run before being `main_t55s50`. Since 2026-12-10 it is the run that
+  also subtracts the periodic signals (step 2), the run before being
+  `main_nosub`. Counts below from TTM-003-48H's and TTM-003-48H-2's
+  sortings were made on earlier runs, mostly the first (now
+  `main_noguard` in both), unless the passage says otherwise; the
   linked studies name the run.
 - Manifest: the per-recording TOML file in `subjects/<id>/experiments/`
   that names the session and lists its bad channels and tetrodes, the
