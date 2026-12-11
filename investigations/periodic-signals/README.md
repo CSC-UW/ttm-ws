@@ -1,6 +1,6 @@
 ---
 title: Removing the clock cycle and the bursts before sorting
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # Removing the clock cycle and the bursts before sorting
@@ -502,7 +502,7 @@ raises the shape cosine of TT9's spikes.
 
 On 48H the full `subtracted` sort (its binary written by `ttm-sort` at
 16497af, the carry resumed at 819c4c8 after the server's shutdown, with
-the library unchanged but for docstrings) was compared with `main` over
+the library unchanged) was compared with `main` over
 the whole session (`results/subtracted_48h_*.csv`). Over TT4 to TT12,
 leaving out units flagged periodic, it has 0.6 % fewer unit spikes than
 `main`, 7.1 % of `main`'s 108.7 M unit spikes are in none of its units
@@ -520,22 +520,56 @@ and over the session 2,529,281, locked at 0.06. Unit 2006 holds 0.77 of
 unit 28's spikes, and each of `main`'s three keeps 0.91 to 0.93 of its
 spikes in the sort's units. On TT9 the sort's units 27 to 30 have 12 %
 more spikes than `main`'s units 29 to 32 (1,489,019 against 1,324,712),
-as all five 6 h sorts of `subtracted/binary` had. No sort of
-`main/binary` from another seed or dither was run over the whole
-session, so how far two sorts of one binary differ over a whole session,
-where each sort's re-seeds can add units that the other's do not, is not
-measured.
+as all five 6 h sorts of `subtracted/binary` had.
+
+A replicate of 48H's whole session, `dither_full`, was sorted from
+`subtracted/binary` read through `dither_recording.py`'s dither (seed 0,
+a different draw from `dither_binary.py`'s), with `subtracted`'s options
+(`ttm-sort`'s seed stage at 53679e4 and the later stages at f432f79,
+with the same library as `subtracted`'s at 16497af). It was compared
+with `subtracted` (`results/dither_full_48h_*.csv`) and with `main`
+(`results/dither_full_vs_main_48h_*.csv`) over the whole session; these
+files were written after the runs were renamed, so their `main` is
+`subtracted` here and their `main_nosub` is `main`.
+`results/replicates_48h_full.csv` holds the three comparisons by
+tetrode. Over TT4 to TT12, leaving out units flagged periodic, the
+replicate has 0.7 % fewer unit spikes than `subtracted`, 7.3 % of
+`subtracted`'s unit spikes are in none of its units (against 7.1 % of
+`main`'s in none of `subtracted`'s), and 6.81 % of its unit spikes are
+in none of `subtracted`'s. This one sort of `subtracted/binary` with
+dither thus differs from `subtracted` about as much as `subtracted`
+differs from `main`. Against `main` the replicate has 6.75 % of `main`'s
+unit spikes in none of its units. Of `subtracted`'s 45 units, 6 have
+under 0.8 of their spikes in the replicate's units: four seed units of
+1.7 to 3.1 M spikes (TT4's unit 11 at 0.78, TT5's 16 at 0.69, and TT11's
+35 and 39 at 0.79 and 0.77) and two re-seeded units of 645 and 930
+spikes. `subtracted`'s 6 re-seeded units on these tetrodes give 0.50
+points of the 7.3. TT5 and TT11 give 1.54 and 1.88 points, against 0.83
+and 1.21 of the 7.1 between `main` and `subtracted`: the replicate's
+seed has 4 units on TT5 where `subtracted`'s has 5, and 4 on TT11 where
+it has 6. On TT8 the two sorts of `subtracted/binary` agree (0.41
+points; `subtracted`'s units 26 and 2006 keep 0.98 and 0.94 of their
+spikes in the replicate's units), though their seeds differ: the
+replicate has two units from the seed on TT8, which over the session
+hold 0.90 of `main`'s unit 26's spikes and 0.72 of unit 27's, and 0.86
+of unit 28's. Against `main` the replicate's TT8 gives 1.15 points, as
+`subtracted`'s does (1.14). On TT9 the replicate's units 28 to 31 (each
+matched to one of `main`'s units 29 to 32) have 1,468,130 spikes, 10.8 %
+more than `main`'s four, and `subtracted`'s units 27 to 30 keep 0.85 to
+0.90 of their spikes in the replicate's units. On both tetrodes the two
+sorts of `subtracted/binary` change from `main` alike; one replicate is
+one draw of dither, not the spread of such sorts.
 
 On 48H-2 the full `subtracted` sort (`ttm-sort` at 615b25c, resumed at
-819c4c8 after the server's shutdown, with the library unchanged) was
-compared with `main` over the whole session
+819c4c8 after the server's shutdown, with the library unchanged but for
+its module docstring) was compared with `main` over the whole session
 (`results/subtracted_48h2_*.csv`). Over TT4 to TT12, leaving out units
 flagged periodic, it has 0.5 % more unit spikes than `main`, 7.2 % of
 `main`'s unit spikes are in none of its units, and 5 of `main`'s 41
 units have under 0.8 of their spikes in its units (0.58 to 0.80). It has
 no unit for TT4's two burst units, 12 and 13, which are locked to the
-bursts at 0.94 and 0.93. Four dithered copies of the first 30 min of each
-binary went through the seed stage as on 48H
+bursts at 0.94 and 0.93. Four dithered copies of the first 30 min of
+each binary went through the seed stage as on 48H
 (`results/seed_replicates_48h2_*.csv`). Units in the seed bank:
 
 | tetrode | `main/binary`: `main`, seeds 1 to 4 | `subtracted/binary`: `subtracted`, seeds 1 to 4 |
@@ -861,9 +895,13 @@ against 1.2 to 1.8 %), and TT5's unit 19 needs a seed cluster that 3 of
 the 5 seeds of `main/binary` form and none of the 5 of
 `subtracted/binary`, a difference five seeds of each cannot tell from
 chance. Over whole sessions the subtracted sorts have 7.1 % (48H) and
-7.2 % (48H-2) of `main`'s unit spikes in none of their units, and on 48H
-TT8 still has one seed unit for `main`'s units 27 and 28 and TT9 12 %
-more spikes; no replicate of a whole session was sorted, so how far two
-sorts of one binary drift apart over 48 h of re-seeds is not measured.
+7.2 % (48H-2) of `main`'s unit spikes in none of their units. One sort
+of 48H's `subtracted/binary` with dither has 7.3 % of `subtracted`'s in
+none of its units, so it differs from `subtracted` about as much as
+`subtracted` differs from `main`. It differs from `subtracted` most on
+TT5 and TT11, where its seed has fewer units. It changes from `main` on
+TT8 and TT9 as `subtracted` does: on TT8 one unit holds most of `main`'s
+units 26 and 27, and on TT9 the four units matched to `main`'s units 29
+to 32 have 11 % (replicate) and 12 % (`subtracted`) more spikes.
 Since 2026-12-08 the pipeline subtracts both in the binary stage
 (section "In the pipeline").

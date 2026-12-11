@@ -1,6 +1,6 @@
 ---
 title: Subject TTM-003
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # TTM-003
@@ -121,9 +121,10 @@ longer run on this recording.
 On 2026-12-10 `sortings_carry/main` was renamed `main_nosub`, and `main`
 became the run sorted with the periodic signals subtracted in the binary
 stage (the `ttm-sort` default since 2026-12-08; its binary was written
-at 16497af, whose library is 615b25c's) and the same pulse table: 129.61
-M spikes in 102 units on all 16 tetrodes, and 118 units with the 16
-multi-unit units (6.66 M events). Its comparison with `main_nosub` is in
+at 16497af, whose library differs from 615b25c's only in a module
+docstring) and the same pulse table: 129.61 M spikes in 102 units on all
+16 tetrodes, and 118 units with the 16 multi-unit units (6.66 M events).
+Its comparison with `main_nosub` is in
 `investigations/periodic-signals/README.md`. The paths recorded in both
 runs were rewritten to their new names, so each run's analyzer reads its
 own binary. The same day `spikes.parquet` was rebuilt from the new
@@ -131,6 +132,14 @@ own binary. The same day `spikes.parquet` was rebuilt from the new
 flags: 113.05 M spikes of 92 units. The investigation runs `seedrep`,
 `dither_control_6h` and `cleaned_6h`, on `/nvme` and linked from
 `sortings_carry/`, were deleted; their results are in that README.
+
+`sortings_carry/dither_full`, a link to
+`/nvme/neuropixels/tetrode_data/ssd-raid0_overflow/2026-10-20_09-02-12/dither_full`
+(60 GB), is a sort of `main/binary` with 1 count added to or taken from
+0.25 of its samples as they are read, run on 2026-12-10 and 11 as a
+replicate of the whole session
+(`investigations/periodic-signals/README.md`). Its analyzer loads its
+recording only with `investigations/periodic-signals` on `PYTHONPATH`.
 
 `ttm-imu` (`docs/pipeline.md`, step 6) ran on 2026-11-11 on this
 recording and on TTM-003-48H-2, TTM-003-OPTO1, TTM-003-OPTO2 and
