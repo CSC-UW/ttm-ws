@@ -558,7 +558,8 @@ matched to one of `main`'s units 29 to 32) have 1,468,130 spikes, 10.8 %
 more than `main`'s four, and `subtracted`'s units 27 to 30 keep 0.85 to
 0.90 of their spikes in the replicate's units. On both tetrodes the two
 sorts of `subtracted/binary` change from `main` alike; one replicate is
-one draw of dither, not the spread of such sorts.
+one draw of dither, not the spread of such sorts. The run directory was
+deleted on 2026-12-11.
 
 On 48H-2 the full `subtracted` sort (`ttm-sort` at 615b25c, resumed at
 819c4c8 after the server's shutdown, with the library unchanged but for

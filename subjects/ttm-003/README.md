@@ -133,13 +133,11 @@ flags: 113.05 M spikes of 92 units. The investigation runs `seedrep`,
 `dither_control_6h` and `cleaned_6h`, on `/nvme` and linked from
 `sortings_carry/`, were deleted; their results are in that README.
 
-`sortings_carry/dither_full`, a link to
-`/nvme/neuropixels/tetrode_data/ssd-raid0_overflow/2026-10-20_09-02-12/dither_full`
-(60 GB), is a sort of `main/binary` with 1 count added to or taken from
-0.25 of its samples as they are read, run on 2026-12-10 and 11 as a
-replicate of the whole session
-(`investigations/periodic-signals/README.md`). Its analyzer loads its
-recording only with `investigations/periodic-signals` on `PYTHONPATH`.
+`sortings_carry/dither_full`, a sort of `main/binary` with 1 count added
+to or taken from 0.25 of its samples as they were read, was run on
+2026-12-10 and 11 as a replicate of the whole session and deleted on
+2026-12-11 after its comparisons with `main` and `main_nosub` were
+written (`investigations/periodic-signals/README.md`).
 
 `ttm-imu` (`docs/pipeline.md`, step 6) ran on 2026-11-11 on this
 recording and on TTM-003-48H-2, TTM-003-OPTO1, TTM-003-OPTO2 and
