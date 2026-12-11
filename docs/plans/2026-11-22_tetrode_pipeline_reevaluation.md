@@ -1,6 +1,6 @@
 ---
 title: Re-evaluating the tetrode sorting pipeline
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Re-evaluating the tetrode sorting pipeline
@@ -602,23 +602,31 @@ Proposals, not yet signed off, apart from those marked signed off.
   real units. No unit loses more than 0.008 of found. The 4.5 seed with
   floor 4.5, peel and no shape floor stays ahead, with 14 units at found
   0.8 and false 0.1 against production's 10.
-- Periodic signals: signed off 2026-12-07, the analyzer stage flags units
-  locked at 0.6 or more to the 100 Hz cycle on the clock or to the 20.07
-  Hz bursts (`ttm.periodic`, from the manifest's `periodicSignals`), and
-  the viz bundles leave them out. The signals stay in the recording. The
-  flagged units are on TT1, TT2 and TT15 in every sort and on TT4 in both
-  48 h recordings, and those on the cycle hold 0.17 to 0.32 of each sort's
-  spikes; TT4's other units in TTM-003-48H have 0.80 to 0.88 as many
-  spikes within 1.5 ms of the burst unit's spikes as at 20 to 40 ms.
-  Subtracting them before sorting (`investigations/periodic-signals/`,
-  SD1 and TTM-003-48H's first 6 h) removes TT4's burst unit and the units
-  locked to the cycle at 0.70 or more on SD1 and 0.88 or more on 48H, and
-  leaves the other tetrodes' units' waveforms as they were; units locked
-  to the cycle stay on TT1 and TT15 (and TT2 on SD1), with 0.084 and 0.12
-  of the spikes. Since 2026-12-08 the binary stage subtracts both
+- Periodic signals: signed off 2026-12-07, the analyzer stage flags
+  units locked at 0.6 or more to the 100 Hz cycle on the clock or to the
+  20.07 Hz bursts (`ttm.periodic`, from the manifest's
+  `periodicSignals`), and the viz bundles leave them out. The signals
+  stay in the recording. The flagged units are on TT1, TT2 and TT15 in
+  every sort and on TT4 in both 48 h recordings, and those on the cycle
+  hold 0.17 to 0.32 of each sort's spikes; TT4's other units in
+  TTM-003-48H have 0.80 to 0.88 as many spikes within 1.5 ms of the
+  burst unit's spikes as at 20 to 40 ms. Subtracting them before sorting
+  (`investigations/periodic-signals/`, SD1 and TTM-003-48H's first 6 h)
+  removes TT4's burst unit and the units locked to the cycle at 0.70 or
+  more on SD1 and 0.88 or more on 48H, and leaves the other tetrodes'
+  units' waveforms as they were; units locked to the cycle stay on TT1
+  and TT15 (and TT2 on SD1), with 0.084 and 0.12 of the spikes. Since
+  2026-12-08 the binary stage subtracts both
   (`ttm.periodic_subtraction`); the sorts above predate it. Signed off
-  2026-12-09: a channel or tetrode keeps the signal in a 60 s block with
-  fewer than 500 cycles or 50 bursts outside its bad periods (66adba1).
+  2026-12-10: the `main` runs of TTM-003-48H, TTM-003-48H-2 and
+  TTM-003-SD1 are their sorts of the subtracted binaries. Over TT4 to
+  TT12 of TTM-003-48H's whole session it has 7.1 % of the unsubtracted
+  sort's unit spikes in none of its units, and a sort of the same
+  subtracted binary with dither has 7.3 % of its unit spikes in none of
+  the replicate's; TT8 and TT9 change alike in both subtracted sorts.
+  Signed off 2026-12-09: a channel or tetrode keeps the signal in a 60 s
+  block with fewer than 500 cycles or 50 bursts outside its bad periods
+  (66adba1).
 - Template update: no measurable effect over 2 h; one donor's decline
   over 5 h is the case to study, with the 48 h hybrid.
 - Coincident spikes of two units: in excess on SD1 and the hybrid; a rule
