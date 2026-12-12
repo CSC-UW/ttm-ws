@@ -1,0 +1,25 @@
+TTM-001-48H: window 2.5 ms before, 4.0 ms after; 64 channels
+t = 1 h: the subtraction found 592 bursts, subtracted 592, left 0 tetrodes as they were; 592 events measured
+  clock only: energy ratio median 1.053, max 1.267 (CH51 1.27, CH33 1.26, CH17 1.23); mean peak to peak median 0.47, max 1.79 sd (CH64 1.79, CH19 1.54, CH21 1.49)
+  clock and train: energy ratio median 1.031, max 1.257 (CH51 1.26, CH33 1.25, CH63 1.13); mean peak to peak median 0.08, max 0.13 sd (CH61 0.13, CH59 0.12, CH27 0.11)
+  changed by the train's subtraction: 594 spans of 6.50 to 6.50 ms, starting -2.57 to -2.47 ms from the nearest event, 0 more than 10 ms from every event; largest change 1.25 sd
+  largest |mean| over channels (sd), clock only, 0.5 ms bins from -5 ms: 0.13 0.16 0.17 0.16 0.22 0.25 0.14 0.16 0.18 1.20 0.59 0.38 0.57 0.19 0.26 0.14 0.15 0.14 0.24 0.16
+  clock cycle peak to peak before: median 0.15, max 1.32 sd (CH25 1.32, CH27 0.74, CH39 0.58); after: max 0.008 sd
+t = 12 h: the subtraction found 593 bursts, subtracted 593, left 0 tetrodes as they were; 592 events measured
+  clock only: energy ratio median 1.024, max 1.416 (CH33 1.42, CH59 1.19, CH62 1.16); mean peak to peak median 0.56, max 1.16 sd (CH24 1.16, CH18 1.16, CH4 1.11)
+  clock and train: energy ratio median 1.001, max 1.401 (CH33 1.40, CH59 1.16, CH62 1.15); mean peak to peak median 0.10, max 0.16 sd (CH53 0.16, CH38 0.15, CH59 0.15)
+  changed by the train's subtraction: 595 spans of 6.50 to 6.50 ms, starting -2.53 to -2.47 ms from the nearest event, 0 more than 10 ms from every event; largest change 0.81 sd
+  largest |mean| over channels (sd), clock only, 0.5 ms bins from -5 ms: 0.14 0.12 0.15 0.17 0.16 0.18 0.15 0.20 0.23 0.80 0.44 0.26 0.36 0.15 0.12 0.13 0.16 0.14 0.17 0.28
+  clock cycle peak to peak before: median 0.16, max 1.50 sd (CH25 1.50, CH27 0.97, CH39 0.47); after: max 0.008 sd
+t = 26 h: the subtraction found 596 bursts, subtracted 593, left 0 tetrodes as they were; 592 events measured
+  clock only: energy ratio median 1.031, max 1.182 (CH6 1.18, CH1 1.15, CH8 1.15); mean peak to peak median 0.51, max 1.64 sd (CH19 1.64, CH17 1.53, CH21 1.48)
+  clock and train: energy ratio median 0.998, max 1.174 (CH6 1.17, CH1 1.14, CH8 1.11); mean peak to peak median 0.08, max 0.13 sd (CH60 0.13, CH26 0.13, CH32 0.12)
+  changed by the train's subtraction: 595 spans of 6.50 to 6.50 ms, starting -2.57 to -2.47 ms from the nearest event, 0 more than 10 ms from every event; largest change 1.05 sd
+  largest |mean| over channels (sd), clock only, 0.5 ms bins from -5 ms: 0.16 0.18 0.21 0.14 0.15 0.15 0.18 0.18 0.20 0.98 0.66 0.27 0.42 0.20 0.20 0.22 0.20 0.13 0.18 0.17
+  clock cycle peak to peak before: median 0.17, max 1.27 sd (CH25 1.27, CH27 0.85, CH39 0.70); after: max 0.009 sd
+t = 40 h: the subtraction found 596 bursts, subtracted 593, left 0 tetrodes as they were; 587 events measured
+  clock only: energy ratio median 1.009, max 1.147 (CH4 1.15, CH37 1.12, CH18 1.11); mean peak to peak median 0.41, max 1.91 sd (CH19 1.91, CH23 1.47, CH17 1.43)
+  clock and train: energy ratio median 0.994, max 1.144 (CH4 1.14, CH37 1.11, CH2 1.09); mean peak to peak median 0.09, max 0.20 sd (CH27 0.20, CH58 0.15, CH19 0.15)
+  changed by the train's subtraction: 594 spans of 6.50 to 6.50 ms, starting -2.53 to 98.83 ms from the nearest event, 4 more than 10 ms from every event; largest change 1.32 sd
+  largest |mean| over channels (sd), clock only, 0.5 ms bins from -5 ms: 0.15 0.17 0.21 0.17 0.21 0.17 0.18 0.19 0.22 1.26 0.65 0.24 0.59 0.17 0.14 0.16 0.17 0.18 0.19 0.17
+  clock cycle peak to peak before: median 0.16, max 1.55 sd (CH25 1.55, CH27 0.83, CH39 0.46); after: max 0.011 sd
