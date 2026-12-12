@@ -1,0 +1,54 @@
+== 0.5h /Volumes/tetrode/TTM2/2026-09-24_09-03-22/Record Node 102/experiment1/recording1
+   48.23 h, plugin 1.0.2, IMU stream True, block 1800-1860 s
+   1203 peaks (20.05/s); median interval 49.93 ms, 1.000 within 2 ms of it, rate from those 20.0409 Hz
+   envelope spectrum 5-25 Hz, largest peaks: 20.033 Hz (133998 x median), 15.750 Hz (22 x median)
+   burst power over median, largest: [('CH64', 105.7), ('CH17', 59.8), ('CH62', 59.0), ('CH19', 55.1), ('CH23', 53.4), ('CH22', 53.3)]; median over channels 25.9
+   on CH64: width 1.93 ms at half, 2.60 ms at a tenth; spectral peak 7750 Hz (resolution 125 Hz)
+== 6h /Volumes/tetrode/TTM2/2026-09-24_09-03-22/Record Node 102/experiment1/recording1
+   48.23 h, plugin 1.0.2, IMU stream True, block 21600-21660 s
+   1203 peaks (20.05/s); median interval 49.93 ms, 1.000 within 2 ms of it, rate from those 20.0460 Hz
+   envelope spectrum 5-25 Hz, largest peaks: 20.050 Hz (239359 x median), 19.817 Hz (22 x median)
+   burst power over median, largest: [('CH64', 103.7), ('CH22', 57.6), ('CH17', 57.5), ('CH23', 55.7), ('CH11', 51.5), ('CH19', 49.6)]; median over channels 27.6
+   on CH64: width 2.00 ms at half, 2.57 ms at a tenth; spectral peak 7750 Hz (resolution 125 Hz)
+== 12h /Volumes/tetrode/TTM2/2026-09-24_09-03-22/Record Node 102/experiment1/recording1
+   48.23 h, plugin 1.0.2, IMU stream True, block 43200-43260 s
+   1203 peaks (20.05/s); median interval 49.90 ms, 1.000 within 2 ms of it, rate from those 20.0418 Hz
+   envelope spectrum 5-25 Hz, largest peaks: 20.050 Hz (273957 x median), 19.967 Hz (49 x median)
+   burst power over median, largest: [('CH64', 84.1), ('CH23', 62.0), ('CH17', 55.9), ('CH11', 52.8), ('CH52', 51.2), ('CH19', 50.7)]; median over channels 26.5
+   on CH64: width 2.00 ms at half, 2.57 ms at a tenth; spectral peak 7750 Hz (resolution 125 Hz)
+== 18h /Volumes/tetrode/TTM2/2026-09-24_09-03-22/Record Node 102/experiment1/recording1
+   48.23 h, plugin 1.0.2, IMU stream True, block 64800-64860 s
+   1203 peaks (20.05/s); median interval 49.93 ms, 1.000 within 2 ms of it, rate from those 20.0415 Hz
+   envelope spectrum 5-25 Hz, largest peaks: 20.033 Hz (233159 x median), 19.983 Hz (229 x median)
+   burst power over median, largest: [('CH64', 69.2), ('CH17', 61.1), ('CH23', 58.0), ('CH52', 57.1), ('CH11', 56.5), ('CH19', 55.9)]; median over channels 29.5
+   on CH64: width 2.00 ms at half, 2.57 ms at a tenth; spectral peak 7750 Hz (resolution 125 Hz)
+== 24h /Volumes/tetrode/TTM2/2026-09-24_09-03-22/Record Node 102/experiment1/recording1
+   48.23 h, plugin 1.0.2, IMU stream True, block 86400-86460 s
+   1202 peaks (20.03/s); median interval 49.93 ms, 1.000 within 2 ms of it, rate from those 20.0390 Hz
+   envelope spectrum 5-25 Hz, largest peaks: 20.033 Hz (246939 x median), 20.150 Hz (46 x median)
+   burst power over median, largest: [('CH11', 69.6), ('CH17', 64.6), ('CH23', 61.4), ('CH52', 57.9), ('CH64', 57.2), ('CH19', 57.1)]; median over channels 30.5
+   on CH11: width 2.00 ms at half, 2.53 ms at a tenth; spectral peak 7750 Hz (resolution 125 Hz)
+== 30h /Volumes/tetrode/TTM2/2026-09-24_09-03-22/Record Node 102/experiment1/recording1
+   48.23 h, plugin 1.0.2, IMU stream True, block 108000-108060 s
+   1203 peaks (20.05/s); median interval 49.93 ms, 1.000 within 2 ms of it, rate from those 20.0462 Hz
+   envelope spectrum 5-25 Hz, largest peaks: 20.050 Hz (265326 x median), 24.417 Hz (24 x median)
+   burst power over median, largest: [('CH11', 64.5), ('CH17', 63.7), ('CH23', 61.8), ('CH19', 61.0), ('CH21', 57.8), ('CH52', 57.6)]; median over channels 28.2
+   on CH11: width 2.03 ms at half, 2.57 ms at a tenth; spectral peak 7750 Hz (resolution 125 Hz)
+== 36h /Volumes/tetrode/TTM2/2026-09-24_09-03-22/Record Node 102/experiment1/recording1
+   48.23 h, plugin 1.0.2, IMU stream True, block 129600-129660 s
+   1202 peaks (20.03/s); median interval 49.93 ms, 1.000 within 2 ms of it, rate from those 20.0356 Hz
+   envelope spectrum 5-25 Hz, largest peaks: 20.033 Hz (307878 x median), 19.850 Hz (15 x median)
+   burst power over median, largest: [('CH64', 69.9), ('CH19', 62.5), ('CH17', 61.3), ('CH23', 59.9), ('CH21', 57.0), ('CH11', 54.7)]; median over channels 28.3
+   on CH64: width 2.00 ms at half, 2.57 ms at a tenth; spectral peak 7750 Hz (resolution 125 Hz)
+== 42h /Volumes/tetrode/TTM2/2026-09-24_09-03-22/Record Node 102/experiment1/recording1
+   48.23 h, plugin 1.0.2, IMU stream True, block 151200-151260 s
+   1201 peaks (20.02/s); median interval 49.97 ms, 0.998 within 2 ms of it, rate from those 20.0207 Hz
+   envelope spectrum 5-25 Hz, largest peaks: 20.017 Hz (20726 x median), 19.917 Hz (113 x median)
+   burst power over median, largest: [('CH10', 1003.3), ('CH14', 529.4), ('CH64', 73.0), ('CH38', 69.5), ('CH28', 66.2), ('CH16', 64.0)]; median over channels 36.5
+   on CH10: width 4.37 ms at half, 8.00 ms at a tenth; spectral peak 7250 Hz (resolution 125 Hz)
+== 47.5h /Volumes/tetrode/TTM2/2026-09-24_09-03-22/Record Node 102/experiment1/recording1
+   48.23 h, plugin 1.0.2, IMU stream True, block 171000-171060 s
+   1203 peaks (20.05/s); median interval 49.90 ms, 1.000 within 2 ms of it, rate from those 20.0465 Hz
+   envelope spectrum 5-25 Hz, largest peaks: 20.050 Hz (246254 x median), 19.817 Hz (37 x median)
+   burst power over median, largest: [('CH19', 71.0), ('CH11', 68.0), ('CH17', 67.0), ('CH23', 59.8), ('CH21', 58.0), ('CH52', 55.3)]; median over channels 27.6
+   on CH19: width 2.00 ms at half, 2.57 ms at a tenth; spectral peak 7750 Hz (resolution 125 Hz)

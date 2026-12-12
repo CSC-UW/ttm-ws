@@ -9,3 +9,22 @@ novel_objects_end = "2026-09-25T14:00:00"
 badChannels = ["CH22"]
 
 badTetrodes = []
+# ttm-emg's tetrodes: TT5, TT8 and TT12, on the odd-channel half, as on
+# TTM-003. TT1, TT3, TT4 and TT16, on the even-channel half, are flagged
+# together in this session for 5 to 13 min at a time (from 51427, 98437,
+# 146992, 148209 and 150915 s in bad_periods/bad_periods.csv).
+emgTetrodes = ["TT5", "TT8", "TT12"]
+
+# Signals units lock to (ttm-sort analyzer flags them; ttm.periodic) and that
+# ttm-sort's binary stage subtracts (ttm.periodic_subtraction).
+[[periodicSignals]]
+name = "clock100"
+periodSamples = 300
+note = "A 300-sample cycle on the acquisition clock, 14.0 noise sd peak to peak on CH22 (the bad channel) and 2.7 to 4.6 on CH40, CH20, CH18 and CH25 in 60 s at 1 h (investigations/periodic-signals/results/acquisition_probe.txt), as on TTM-003."
+
+[[periodicSignals]]
+name = "bursts20"
+freqHz = [20.01, 20.06]
+carrierHz = [7000, 8600]
+windowMs = [2.5, 4.0]
+note = "Bursts of about 2 ms at 7.75 kHz on all tetrodes, free-running at 20.021 to 20.047 Hz in 60 s at nine times over the session (subjects/ttm-002/results/train_probe_2026-09-24_09-03-22.txt, investigations/periodic-signals/train_probe.py)."
