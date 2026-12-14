@@ -11,3 +11,19 @@ badChannels = []
 badTetrodes = []
 # ttm-emg's tetrodes, chosen for TTM-001 (the library's default until 2026-11-09).
 emgTetrodes = ["TT1", "TT8", "TT16"]
+
+# Signals units lock to (ttm-sort analyzer flags them; ttm.periodic) and that
+# ttm-sort's binary stage subtracts (ttm.periodic_subtraction). Subtracting
+# the train was chosen by Graham Findlay on 2026-12-14, after
+# subjects/ttm-001/results/train_subtraction_test_2026-05-27_09-07-52.txt.
+[[periodicSignals]]
+name = "clock100"
+periodSamples = 300
+note = "A 300-sample cycle on the acquisition clock, 1.58 noise sd peak to peak on CH25 and 0.93 or less elsewhere in 60 s at 1 h (investigations/periodic-signals/results/acquisition_probe.txt), against 0.11 for a 301-sample control."
+
+[[periodicSignals]]
+name = "train988"
+freqHz = [9.87, 9.885]
+carrierHz = [7000, 9500]
+windowMs = [2.5, 4.0]
+note = "Events 0.23 to 0.27 ms wide at 8.25 kHz, free-running at 9.8747 to 9.8777 Hz (investigations/periodic-signals/README.md). In 60 s blocks at 1, 12, 26 and 40 h the subtraction removes 592 or 593 of them and their mean in the sorting band falls from 0.41 to 0.56 noise sd peak to peak (median channel) to 0.08 to 0.10 (subjects/ttm-001/results/train_subtraction_test_2026-05-27_09-07-52.txt)."
