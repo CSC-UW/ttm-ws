@@ -1,6 +1,6 @@
 ---
 title: Subject TTM-002
-updated: 2026-12-11
+updated: 2026-12-14
 ---
 
 # TTM-002
@@ -49,3 +49,32 @@ gives 20.04 to 20.09 Hz, so TTM-002's `freqHz` is set lower, 20.01 to
 20.06 Hz. The 42 h block falls in one of TT14's bad periods (151020 to
 151374 s), and there the burst-triggered 5 to 12 kHz power is largest on
 two of its wires, CH10 and CH14, at 1003 and 529 times their median.
+
+The 625 Hz and 125 Hz LFPs, the SWA stores, the IMU stores and
+`synthetic_emg_methods.zarr` (TT5, TT8 and TT12: CH63, CH39 and CH1) were
+made on 2026-12-11 and 2026-12-14.
+
+`sortings_carry/main` is `ttm-sort all --run main` at 473c546, run from
+2026-12-11 to 2026-12-12 with no pulse table. The binary stage subtracted
+3,479,231 of the 3,479,261 bursts found and the 300-sample cycle; 42 of
+its 2894 blocks left some channels or tetrodes as they were. The seed
+sort gave 89 units, 68 after the snr floor and merging. The export holds
+163.25 M spikes of 140 units over 97 windows. 97 units have 1000 spikes
+or more, on all 16 tetrodes; 39 have none and 4 have 115 to 137. Unit
+2064 is flagged as periodic (`periodic_locks.csv`). The binary takes
+612 GB and the run 669 GB.
+
+Of the empty units, 34 were added by the re-seed after window 84 (151200
+to 153000 s). Its MountainSort5 sort runs on the whole window, and TT14 is
+inside bad periods for 342 s of it: the sort found 94 clusters on TT14, 93
+of them with most of their spikes in those periods. The carry rejects
+fits inside bad periods, and in windows 85, 86, 87 and 90 these units
+took 0 to 7 of the 6.9 to 8.3 M fits per window. The other 5 were added by the
+re-seed after window 96, the last window, so they were never matched.
+Windows 28, 54 and 81 to 84 hold the spans where the even-channel
+tetrodes are flagged together and have 9.9 to 15.5 M fits, against 5.2 to
+8.3 M in the others, with 17,926 to 1,979,279 of them over the amplitude
+guard.
+
+`viz_bundle/` was built on 2026-12-14 with `ttm-viz-bundle
+--sortings-subdir sortings_carry --sorting main --sorting-folder sorting`.
