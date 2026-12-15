@@ -12,7 +12,8 @@ binary (``ttm.sorting.preprocess_for_sorting``):
   rule inside laser pulses for units that fire through them, and each
   template blended toward the mean of its window's clean lead spikes.
   Every ``reseed_every`` windows a MountainSort5 sort of the window adds
-  units unlike any carried on their tetrode. Each window writes its spikes
+  units unlike any carried on their tetrode, from the next window on (so
+  not after the recording's last window). Each window writes its spikes
   and banks, so a run resumes at the first window without them.
 - ``readmit_carry``: the admission of a finished carry replayed on its saved fits with other
   pulse-rule parameters, which reach the templates (and so the matching) only through the template
@@ -842,7 +843,7 @@ def run_carry(binary, W: np.ndarray, bank0: Bank, out_dir: pathlib.Path, *, para
         extra = dict(noise=noise_arr, noise_groups=np.array(groups), sustained=sustained)
         acc = arrays["reason"] == 0
         _record_matched(history, bank.ids, matched, arrays["unit"][acc])
-        if params.reseed_every and w > 0 and w % params.reseed_every == 0:
+        if params.reseed_every and w > 0 and w % params.reseed_every == 0 and b < n_frames:
             newbank = reseed(plain, rec, newbank, a, b, reseed_dir / f"reseed_w{w}", params, n_jobs=n_jobs,
                              bad_periods=bad_periods)
             n_used = np.r_[n_used, np.zeros(len(newbank.ids) - len(n_used), np.int64)]

@@ -668,8 +668,9 @@ Studies: [`docs/reports/2026-10-29_ttm003_carry_bakeoff.md`](reports/2026-10-29_
 
 ## 6. Re-seeding
 
-- After windows 12, 24, ..., 84: MountainSort5 as in step 4 on that
-  window, bad intervals included in what it sorts, keeping clusters with
+- After every twelfth window (12, 24, ..., 84 in 48 h) except the
+  recording's last: MountainSort5 as in step 4 on that window, bad
+  intervals included in what it sorts, keeping clusters with
   template snr 4.5 or more (5.0 before 2026-12-07) and 100 spikes or
   more; step 4's merge is not applied. Here the snr is taken on the
   whitened window, templates and noise alike, and the noise still leaves
@@ -690,6 +691,11 @@ than the seed's 0.95 merge, so a new cell whose template is within
 cosine 0.8 of a carried unit's is not added. The interval and the bar
 were not tuned. On TTM-003-48H the seed gave 62 units and the seven
 re-seeds added 49 (`main`; `main_t55s50`, at 5.5 and 5.0, 45 and 16).
+
+Until 2026-12-15 a re-seed also followed the recording's last window
+when its index was a multiple of 12. Its units were never matched:
+TTM-001-48H and TTM-002-48H, whose last window is 96, have five empty
+units apiece from it.
 
 </details>
 

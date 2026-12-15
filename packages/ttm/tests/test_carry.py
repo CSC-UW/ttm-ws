@@ -501,3 +501,22 @@ def test_a_window_with_every_unit_retired_matches_nothing(tmp_path) -> None:
         assert np.load(out / f"spikes_w{w:02d}.npz")["frame"].size == 0
         assert not np.load(out / f"bankin_w{w:02d}.npz")["matched"].any()
     np.testing.assert_array_equal(np.load(out / "bank_w02.npz")["T"], np.load(out / "bank_w00.npz")["T"])
+
+
+def test_no_reseed_after_the_last_window(tmp_path, monkeypatch) -> None:
+    path, rec, bank = _binary(tmp_path)
+    params = dataclasses.replace(P, window_s=2.0, whiten_s=2.0, reseed_every=1, rebuild_min_accepted=20,
+                                 rebuild_min_selected=10, rel_min_lead=10, retire_min_accepted=0)
+    W = cr.whitening_matrix(rec, params)
+    bank_w = bank.whitened(W, np.asarray(rec.get_property("group")).astype(int))
+    starts = []
+
+    def fake_reseed(plain, whitened, b, a, *args, **kwargs):
+        starts.append(a)
+        return b
+
+    monkeypatch.setattr(cr, "reseed", fake_reseed)
+    cr.run_carry(path, W, bank_w, tmp_path / "carry", params=params, n_jobs=1, workers=1)
+    win = int(params.window_s * FS)
+    assert rec.get_num_frames() == 4 * win
+    assert starts == [1 * win, 2 * win]
