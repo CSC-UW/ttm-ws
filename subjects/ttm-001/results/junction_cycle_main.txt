@@ -1,0 +1,11 @@
+/nvme/neuropixels/tetrode_data/2026-05-27_09-07-52/sortings_carry/main/binary: spans of 51597 frames (1.72 s)
+second experiment's part of the junction block, period 300: peak to peak / noise sd median 0.51, max 1.67 on CH25
+second experiment's part of the junction block, period 301: peak to peak / noise sd median 0.47, max 0.81 on CH64
+last 1.72 s of the first experiment, period 300: peak to peak / noise sd median 0.47, max 0.82 on CH4
+last 1.72 s of the first experiment, period 301: peak to peak / noise sd median 0.46, max 0.66 on CH26
+first 1.72 s of the next block, period 300: peak to peak / noise sd median 0.48, max 0.73 on CH61
+first 1.72 s of the next block, period 301: peak to peak / noise sd median 0.46, max 0.66 on CH4
+1.72 s from 30 s into the next block, period 300: peak to peak / noise sd median 0.45, max 0.63 on CH3
+1.72 s from 30 s into the next block, period 301: peak to peak / noise sd median 0.50, max 0.78 on CH64
+first 1.72 s of block 1600, period 300: peak to peak / noise sd median 0.47, max 0.70 on CH53
+first 1.72 s of block 1600, period 301: peak to peak / noise sd median 0.47, max 0.70 on CH20

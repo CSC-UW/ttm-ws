@@ -1,0 +1,6 @@
+/nvme/neuropixels/tetrode_data/2026-05-27_09-07-52/sortings_carry/main/sorting: 109 units, 1800 s bins aligned to frame 3025748403
+adjacent pairs: 95, log-rate r median 0.971, 5th percentile 0.876
+pair across the junction: r 0.947, 28 lowest of 95; 90 units active on both sides, rate ratio median 1.02 (5th to 95th percentile 0.68 to 1.53)
+active before the junction only: []
+active after the junction only: []
+five lowest pairs (h from the start of the store at the bin edge between them, r): [(30.52, 0.689), (18.52, 0.795), (12.52, 0.811), (42.52, 0.856), (6.52, 0.861)]

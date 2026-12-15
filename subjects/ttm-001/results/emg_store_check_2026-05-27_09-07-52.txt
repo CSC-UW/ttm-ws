@@ -1,0 +1,9 @@
+channels (tetrodes ['TT1', 'TT8', 'TT16']): ['CH40', 'CH39', 'CH26']
+WINDOW run: experiment1, 30 min from 10.0 h
+store: /nvme/neuropixels/tetrode_data/TTM-001/TTM-001-48H/synthetic_emg_methods.zarr, attributes {}
+current code: tetrodes ['TT1', 'TT8', 'TT16'], channels ['CH40', 'CH39', 'CH26']
+window 36000.00 to 37800.00 s: 36000 samples now, 36000 stored
+largest difference between the time coordinates: 0.0387 s
+per_window: r = 0.99994, largest |difference| 0.0772, median now 0.5919, stored 0.5919
+global: r = 0.99991, largest |difference| 0.266, median now 0.4388, stored 0.4118
+global z-scores each channel over the span it is given: this window here, each recorded segment in the store.
