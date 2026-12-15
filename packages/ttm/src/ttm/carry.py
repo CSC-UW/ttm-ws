@@ -5,7 +5,8 @@ binary (``ttm.sorting.preprocess_for_sorting``):
 
 - ``whitening_matrix``: one 4 x 4 ZCA block per tetrode from the first
   ``whiten_s`` seconds, samples near threshold crossings left out.
-- ``seed_bank``: MountainSort5 on the first window, units with enough snr and
+- ``seed_bank``: MountainSort5 on the first window, each tetrode's bad
+  periods cut out (``seed_cut_bad_periods``), units with enough snr and
   spikes, near-identical units of a tetrode merged.
 - ``run_carry``: per window, circus-omp on each tetrode's whitened channels
   with only its templates, admission of each fit in noise units, a relaxed
@@ -57,6 +58,10 @@ class CarryParams:
     the mean MAD / 0.6745 of every ``seed_noise_chunk_s`` chunk of the window clear of the tetrode's
     bad periods (``channel_noise``). None is SpikeInterface's default draw of 20 random chunks, unseeded,
     which runs before 2026-11-06 used.
+
+    With ``seed_cut_bad_periods``, the seed and re-seed sorts read each tetrode's window with its bad
+    periods cut out (``sort_window``); without it, as in runs before 2026-12-15, they read the bad
+    periods as recorded.
 
     A fit whose matched amplitude is over ``amp_guard`` (in template units) is scored, admitted and
     subtracted in the template update at ``amp_guard_to`` instead; circus-omp gives such amplitudes when
@@ -124,6 +129,7 @@ class CarryParams:
     max_shift_samples: int = 10
     template_seed: int = 0
     seed_noise_chunk_s: float | None = 0.5
+    seed_cut_bad_periods: bool = True
 
     def to_dict(self) -> dict:
         return dataclasses.asdict(self)
@@ -256,7 +262,7 @@ def channel_noise(recording, bad_periods: dict | None = None, *, chunk_s: float 
     the ``chunk_s`` chunks of a grid from frame 0 that do not overlap its tetrode's bad periods
     (``{group: [(start, end), ...]}`` in the window's frames), of the chunk's MAD / 0.6745. The rule of
     ``ttm.analyzer.chunk_noise_levels`` with every chunk, on a recording object, so a whitened window
-    works too."""
+    works too. A tetrode with no such chunk gets NaN."""
     from joblib import Parallel, delayed
 
     fs = recording.get_sampling_frequency()
@@ -281,9 +287,7 @@ def channel_noise(recording, bad_periods: dict | None = None, *, chunk_s: float 
             s_, e_ = np.array(sorted(iv), np.int64).T
             i0 = np.searchsorted(e_, starts, "right")
             clear = ~((i0 < s_.size) & (s_[np.minimum(i0, s_.size - 1)] < starts + length))
-        if not clear.any():
-            raise ValueError(f"no chunk of group {g} clear of its bad periods")
-        noise[groups == g] = m[clear][:, groups == g].mean(axis=0)
+        noise[groups == g] = m[clear][:, groups == g].mean(axis=0) if clear.any() else np.nan
     return noise
 
 
@@ -362,23 +366,118 @@ def dedup_units(sorting, recording, *, cosine_min: float, max_shift_samples: int
     return merged
 
 
-def sort_window(recording, sort_dir: pathlib.Path, params: CarryParams):
-    """MountainSort5 (``ttm.tracking.sort_chunk``) of ``recording``, or the sort already in ``sort_dir``.
+def clean_stretches(n_frames: int, periods) -> np.ndarray:
+    """The (start, end) frames of [0, ``n_frames``) outside ``periods``, an (n, 2) int64 array."""
+    out, s0 = [], 0
+    for s, e in sorted(periods):
+        if min(s, n_frames) > s0:
+            out.append((s0, min(s, n_frames)))
+        s0 = max(s0, e)
+    if s0 < n_frames:
+        out.append((s0, n_frames))
+    return np.array(out, dtype=np.int64).reshape(-1, 2)
 
-    Returns an in-memory sorting with int64 ids and the ``group`` property.
+
+def _uncut(sorting, stretches: np.ndarray):
+    """``sorting`` of ``stretches`` joined end to end, with its frames mapped back to the window's."""
+    cum = np.r_[0, np.cumsum(stretches[:, 1] - stretches[:, 0])]
+    trains = {}
+    for u in sorting.unit_ids:
+        f = sorting.get_unit_spike_train(u)
+        k = np.searchsorted(cum, f, side="right") - 1
+        trains[u] = stretches[k, 0] + (f - cum[k])
+    return si.NumpySorting.from_unit_dict([trains], sampling_frequency=sorting.get_sampling_frequency())
+
+
+def _clear_chunks(n_frames: int, periods, length: int) -> int:
+    """The number of ``length``-frame chunks of ``channel_noise``'s grid that do not overlap ``periods``."""
+    starts = np.arange(n_frames // length, dtype=np.int64) * length
+    clear = np.ones(starts.size, bool)
+    for s, e in periods:
+        clear &= ~((starts < e) & (starts + length > s))
+    return int(clear.sum())
+
+
+def _sort_cut(recording, sort_dir: pathlib.Path, params: CarryParams, bad_periods: dict) -> None:
+    """MountainSort5 as ``ttm.tracking.sort_chunk`` into ``sort_dir/by_group/<group>``, each tetrode in
+    ``bad_periods`` on its stretches clear of them joined end to end, which are written to
+    ``sort_dir/clean_stretches/<group>.npy``. A tetrode with no ``seed_noise_chunk_s`` chunk of
+    ``channel_noise``'s grid clear of them, whose clusters would have no snr, is left out. The sorts are
+    made in ``by_group_partial`` and renamed when all are done, so a run stopped during them sorts again."""
+    import shutil
+
+    import spikeinterface.sorters as ss
+
+    from ttm.tracking import ms5_params
+
+    fs = recording.get_sampling_frequency()
+    partial = sort_dir / "by_group_partial"
+    if partial.exists():
+        shutil.rmtree(partial)
+    (sort_dir / "clean_stretches").mkdir(parents=True, exist_ok=True)
+    partial.mkdir()
+    jobs = []
+    for g, rec in recording.split_by("group").items():
+        g = int(g)
+        if bad_periods.get(g):
+            n = rec.get_num_frames()
+            st = clean_stretches(n, bad_periods[g])
+            np.save(sort_dir / "clean_stretches" / f"{g}.npy", st)
+            if not len(st):
+                log(f"group {g} left out of the sort: bad throughout the window")
+                continue
+            if params.seed_noise_chunk_s and not _clear_chunks(n, bad_periods[g], round(params.seed_noise_chunk_s * fs)):
+                log(f"group {g} left out of the sort: no clear {params.seed_noise_chunk_s} s chunk for its noise")
+                continue
+            rec = si.concatenate_recordings([rec.frame_slice(int(a), int(b)) for a, b in st])
+        jobs.append(dict(sorter_name="mountainsort5", recording=rec, folder=partial / str(g), verbose=False,
+                         **ms5_params(rec.get_num_frames() / fs, whitening_seed=params.whitening_seed,
+                                      detect_threshold=params.detect_threshold)))
+    if jobs:
+        ss.run_sorter_jobs(jobs, engine="joblib", engine_kwargs={"n_jobs": 5})
+    partial.rename(sort_dir / "by_group")
+
+
+def sort_window(recording, sort_dir: pathlib.Path, params: CarryParams, *, bad_periods: dict | None = None):
+    """MountainSort5 (``ttm.tracking.sort_chunk``) of ``recording``, or the sort already in ``sort_dir``.
+    With ``params.seed_cut_bad_periods``, each tetrode with ``bad_periods`` (``{group: [(start, end), ...]}``
+    in the window's frames) is sorted on the rest of the window, and one bad throughout it, or without a
+    clear chunk for its noise, is left out (``_sort_cut``). With ``bad_periods``, a sort read from
+    ``sort_dir`` must have been made under the same ``seed_cut_bad_periods`` and, if cut, on the same
+    bad periods.
+
+    Returns an in-memory sorting with int64 ids and the ``group`` property, or None if every tetrode
+    was left out.
     """
     import spikeinterface.sorters as ss
 
     from ttm.tracking import sort_chunk, to_int_numpy_sorting
 
     sort_dir = pathlib.Path(sort_dir)
-    if (sort_dir / "by_group").exists():
+    by_group, cut_dir = sort_dir / "by_group", sort_dir / "clean_stretches"
+    if not by_group.exists() and params.seed_cut_bad_periods and bad_periods:
+        _sort_cut(recording, sort_dir, params, bad_periods)
+    if by_group.exists():
+        if bad_periods:
+            if cut_dir.exists() != bool(params.seed_cut_bad_periods):
+                raise ValueError(f"{sort_dir} was sorted {'with' if cut_dir.exists() else 'without'} bad periods "
+                                 f"cut out, against seed_cut_bad_periods={params.seed_cut_bad_periods}")
+            if cut_dir.exists() and recording is not None:
+                n = recording.get_num_frames()
+                rgroups = set(np.asarray(recording.get_property("group")).astype(int).tolist())
+                want = {g for g in rgroups if bad_periods.get(g)}
+                saved = {int(p.stem) for p in cut_dir.glob("*.npy")}
+                if saved != want or any(not np.array_equal(np.load(cut_dir / f"{g}.npy"),
+                                                           clean_stretches(n, bad_periods[g])) for g in want):
+                    raise ValueError(f"{sort_dir} was cut on other bad periods")
         parts = []
-        for g in sorted(int(p.name) for p in (sort_dir / "by_group").iterdir()):
-            sg = ss.read_sorter_folder(sort_dir / "by_group" / str(g), register_recording=False)
+        for g in sorted(int(p.name) for p in by_group.iterdir()):
+            sg = ss.read_sorter_folder(by_group / str(g), register_recording=False)
+            if (cut_dir / f"{g}.npy").exists():
+                sg = _uncut(sg, np.load(cut_dir / f"{g}.npy"))
             sg.set_property("group", np.full(sg.get_num_units(), g))
             parts.append(sg)
-        return to_int_numpy_sorting(si.aggregate_units(parts))
+        return to_int_numpy_sorting(si.aggregate_units(parts)) if parts else None
     return to_int_numpy_sorting(sort_chunk(recording, sort_dir, whitening_seed=params.whitening_seed,
                                            detect_threshold=params.detect_threshold))
 
@@ -393,12 +492,15 @@ def _seed_noise(window, params: CarryParams, bad_periods, a: int, b: int, n_jobs
 def seed_bank(recording, sort_dir: pathlib.Path, params: CarryParams = CarryParams(), *, n_jobs: int = 32,
               bad_periods: dict | None = None) -> Bank:
     """The starting bank (plain, not whitened) from MountainSort5 on the first window of ``recording``;
-    ``bad_periods`` (absolute frames) are left out of the snr's noise."""
+    ``bad_periods`` (absolute frames) are left out of the snr's noise, and with
+    ``params.seed_cut_bad_periods`` cut out of the sort (``sort_window``)."""
     fs = recording.get_sampling_frequency()
     b = min(int(params.window_s * fs), recording.get_num_frames())
     win0 = recording.frame_slice(0, b)
     win0.reset_times()
-    ref0 = sort_window(win0, sort_dir, params)
+    ref0 = sort_window(win0, sort_dir, params, bad_periods=window_bad_periods(bad_periods, 0, b))
+    if ref0 is None:
+        raise ValueError("every tetrode is bad throughout the seed window")
     noise = _seed_noise(win0, params, bad_periods, 0, b, n_jobs)
     _, snr = unit_templates(ref0, win0, n_jobs=n_jobs, with_snr=True, seed=params.template_seed, noise=noise)
     nsp = np.array([len(ref0.get_unit_spike_train(u)) for u in ref0.unit_ids])
@@ -416,17 +518,22 @@ def seed_bank(recording, sort_dir: pathlib.Path, params: CarryParams = CarryPara
 
 def reseed(plain, whitened, bank: Bank, a: int, b: int, sort_dir: pathlib.Path, params: CarryParams, *,
            n_jobs: int, bad_periods: dict | None = None) -> Bank:
-    """``bank`` plus every cluster of a MountainSort5 sort of frames [a, b) of ``plain`` with snr
-    ``seed_min_snr`` or more (on the whitened window, ``bad_periods`` left out of its noise) and
-    ``seed_min_spikes`` or more whose whitened template has shift-cosine under ``reseed_add_cos`` to
-    every template of its tetrode (ids from 2000 up)."""
+    """``bank`` plus every cluster of a MountainSort5 sort of frames [a, b) of ``plain`` (``sort_window``,
+    ``bad_periods`` cut out with ``params.seed_cut_bad_periods``) with snr ``seed_min_snr`` or more (on
+    the whitened window, ``bad_periods`` left out of its noise) and ``seed_min_spikes`` or more whose
+    whitened template has shift-cosine under ``reseed_add_cos`` to every template of its tetrode (ids
+    from 2000 up)."""
     from ttm.tracking import cosine_from_templates
 
     win_p = plain.frame_slice(a, b)
     win_p.reset_times()
     win_w = whitened.frame_slice(a, b)
     win_w.reset_times()
-    rs = sort_window(win_p, sort_dir, params)
+    rs = sort_window(win_p, sort_dir, params, bad_periods=window_bad_periods(bad_periods, a, b))
+    if rs is None:
+        log(f"reseed after window {a // int(params.window_s * plain.get_sampling_frequency())}: "
+            f"every tetrode bad throughout")
+        return bank
     noise = _seed_noise(win_w, params, bad_periods, a, b, n_jobs)
     dense, snr = unit_templates(rs, win_w, n_jobs=n_jobs, with_snr=True, seed=params.template_seed, noise=noise)
     groups = np.asarray(whitened.get_property("group")).astype(int)
@@ -435,7 +542,7 @@ def reseed(plain, whitened, bank: Bank, a: int, b: int, sort_dir: pathlib.Path, 
     next_id = max(2000, int(bank.ids.max()) + 1)
     added = []
     for j, cu in enumerate(rs.unit_ids):
-        if snr[j] < params.seed_min_snr or len(rs.get_unit_spike_train(cu)) < params.seed_min_spikes:
+        if not snr[j] >= params.seed_min_snr or len(rs.get_unit_spike_train(cu)) < params.seed_min_spikes:
             continue
         g = rgrp[j]
         t = dense[j][:, groups == g]
@@ -937,9 +1044,11 @@ def _params_dict(d: dict) -> dict:
     the exclusion and the relaxed span, with the pulse rule on, the sustained-response test's
     parameters were named ``driven_*``, and the seed snr used SpikeInterface's own noise draw. Before
     2026-11-07 the carry had no amplitude guard. Before 2026-12-03 circus-omp selected under its lower
-    bound and no unit was retired."""
+    bound and no unit was retired. Before 2026-12-15 the seed and re-seed sorts read bad periods as
+    recorded."""
     d = {(f"sustained_{k[7:]}" if k.startswith("driven_") else k): v for k, v in d.items()}
     d.setdefault("seed_noise_chunk_s", None)
+    d.setdefault("seed_cut_bad_periods", False)
     d.setdefault("gated_selection", False)
     if "retire_min_accepted" not in d:
         d.update(retire_min_accepted=0, retire_windows=CarryParams.retire_windows,

@@ -1,0 +1,8 @@
+bad s per group: {0: 288, 2: 292, 3: 209, 12: 87, 13: 342, 14: 156, 15: 307}
+bank before the re-seed: 88 units; the run added 47
+validate group 13: rebuilt 94 units, run 94, identical trains True
+validate group 1: rebuilt 5 units, run 5, identical trains True
+A: 175 clusters; added 47; per group added {0: 1, 2: 2, 3: 2, 9: 1, 11: 1, 12: 6, 13: 31, 14: 2, 15: 1}; clusters per bad group {0: 2, 2: 3, 3: 8, 12: 7, 13: 94, 14: 4, 15: 2}
+B: 111 clusters; added 11; per group added {2: 2, 9: 1, 11: 1, 12: 1, 13: 3, 14: 2, 15: 1}; clusters per bad group {0: 7, 2: 7, 3: 10, 12: 14, 13: 7, 14: 6, 15: 5}
+C: 83 clusters; added 11; per group added {0: 1, 9: 1, 11: 1, 12: 4, 13: 1, 14: 2, 15: 1}; clusters per bad group {0: 2, 2: 3, 3: 8, 12: 6, 13: 3, 14: 4, 15: 2}
+run's additions per group: {0: 1, 2: 2, 3: 2, 9: 1, 11: 1, 12: 6, 13: 31, 14: 2, 15: 1}

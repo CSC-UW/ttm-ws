@@ -1,0 +1,4 @@
+/nvme/neuropixels/tetrode_data/2026-05-27_09-07-52/sortings_carry/main/ttm-sort.log
+[05:19:30] reseed after window 96: +5 units [(2028, 1, 0.772), (2029, 2, 0.798), (2030, 2, 0.741), (2031, 3, 0.548), (2032, 4, 0.769)]
+/nvme/neuropixels/tetrode_data/2026-09-24_09-03-22/sortings_carry/main/ttm-sort.log
+[09:34:35] reseed after window 96: +5 units [(2067, 4, 0.788), (2068, 7, 0.269), (2069, 9, 0.743), (2070, 9, 0.798), (2071, 14, 0.726)]

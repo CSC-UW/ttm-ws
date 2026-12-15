@@ -1,0 +1,14 @@
+A cluster 68 (run unit 2027): 32065 events, 28673 clear of bad periods
+  trough minus reported time (samples), percentiles 5/25/50/75/95: [-11.  10.  10.  18.  18.]
+  peak at the trough in MS5's whitening: median 7.24, fraction over 4.5 1.000
+B's TT13 events outside the replaced stretches: 134266, peak median 7.29
+B's sort keeps 27888 of the 28673 with a trough within 0.3 ms (539 by reported time within 0.3 ms)
+D's sort keeps 27170 of the 28673 with a trough within 0.3 ms (684 by reported time within 0.3 ms)
+  B cluster 28: 13567 of 2027's events, 26454 events outside bad periods
+  B cluster 29: 5102 of 2027's events, 18420 events outside bad periods
+  B cluster 32: 3971 of 2027's events, 8028 events outside bad periods
+  B cluster 30: 3180 of 2027's events, 9970 events outside bad periods
+  D cluster 2: 13441 of 2027's events, 26778 events outside bad periods
+  D cluster 3: 4448 of 2027's events, 15986 events outside bad periods
+  D cluster 4: 4255 of 2027's events, 8650 events outside bad periods
+  D cluster 7: 3006 of 2027's events, 9518 events outside bad periods

@@ -1,0 +1,7 @@
+group 0:   288 s bad; clean-data noise after whitening: as is 0.642, masked 0.806, cut out 0.837; masked W vs as is: 0.3103
+group 2:   292 s bad; clean-data noise after whitening: as is 0.888, masked 0.897, cut out 0.927; masked W vs as is: 0.7190
+group 3:   209 s bad; clean-data noise after whitening: as is 0.711, masked 0.790, cut out 0.847; masked W vs as is: 0.8058
+group 12:    87 s bad; clean-data noise after whitening: as is 0.813, masked 0.813, cut out 0.801; masked W vs as is: 0.0000
+group 13:   342 s bad; clean-data noise after whitening: as is 0.562, masked 0.846, cut out 0.946; masked W vs as is: 0.8494
+group 14:   156 s bad; clean-data noise after whitening: as is 0.834, masked 0.826, cut out 0.849; masked W vs as is: 0.1507
+group 15:   307 s bad; clean-data noise after whitening: as is 0.883, masked 0.902, cut out 0.957; masked W vs as is: 0.7375

@@ -1,0 +1,9 @@
+unit 2024 (group 3):  B: cos 0.852 to cluster 18 (n 1149, snr 17.55, best cos to bank 0.952) -> in bank  C: cos 0.865 to cluster 14 (n 1183, snr 17.48, best cos to bank 0.949) -> in bank
+unit 2027 (group 12):  B: cos 0.694 to cluster 28 (n 26471, snr 7.66, best cos to bank 0.969) -> in bank  C: cos 0.993 to cluster 68 (n 28673, snr 6.97, best cos to bank 0.689) -> added
+unit 2030 (group 12):  B: cos 0.524 to cluster 28 (n 26471, snr 7.66, best cos to bank 0.969) -> in bank  C: cos 0.650 to cluster 71 (n 441, snr 6.60, best cos to bank 0.788) -> added
+unit 2031 (group 12):  B: cos 0.617 to cluster 28 (n 26471, snr 7.66, best cos to bank 0.969) -> in bank  C: cos 0.711 to cluster 72 (n 1897, snr 9.82, best cos to bank 0.842) -> in bank
+unit 2050 (group 13):  B: cos 0.784 to cluster 39 (n 35083, snr 5.04, best cos to bank 0.965) -> in bank  C: cos 0.832 to cluster 127 (n 26740, snr 5.40, best cos to bank 0.958) -> in bank
+unit 2026 (group 11):  B: tetrode as in A (no bad periods)  C: cos 1.000 to cluster 66 (n 2377, snr 14.05, best cos to bank 0.790) -> added
+unit 2029 (group 12):  B: cos 0.965 to cluster 33 (n 5870, snr 7.37, best cos to bank 0.589) -> added  C: cos 0.982 to cluster 70 (n 5622, snr 8.29, best cos to bank 0.708) -> added
+unit 2064 (group 14):  B: cos 0.908 to cluster 47 (n 2995, snr 5.32, best cos to bank 0.738) -> added  C: cos 0.908 to cluster 170 (n 3739, snr 5.50, best cos to bank 0.727) -> added
+unit 2065 (group 14):  B: cos 0.993 to cluster 50 (n 21206, snr 7.78, best cos to bank 0.747) -> added  C: cos 0.997 to cluster 172 (n 12598, snr 9.00, best cos to bank 0.760) -> added

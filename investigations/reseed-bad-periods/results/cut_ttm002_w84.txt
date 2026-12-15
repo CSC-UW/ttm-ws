@@ -1,0 +1,9 @@
+D per masked tetrode: clusters, events: {0: (5, 119797), 2: (2, 10553), 3: (11, 107815), 12: (12, 131160), 13: (2, 87280), 14: (3, 54516), 15: (1, 31294)}
+D events within 1 ms of a junction (on either side): 6
+D added: [{'new_id': 2020.0, 'group': 9, 'n': 230, 'snr': 4.853, 'best_cos': 0.658}, {'new_id': 2021.0, 'group': 11, 'n': 2377, 'snr': 14.101, 'best_cos': 0.79}, {'new_id': 2022.0, 'group': 2, 'n': 5568, 'snr': 6.047, 'best_cos': 0.737}, {'new_id': 2023.0, 'group': 12, 'n': 4838, 'snr': 7.82, 'best_cos': 0.594}, {'new_id': 2024.0, 'group': 14, 'n': 5484, 'snr': 5.538, 'best_cos': 0.741}, {'new_id': 2025.0, 'group': 14, 'n': 26494, 'snr': 7.032, 'best_cos': 0.755}]
+D 2020 group 9: nearest additions {'run': '2025 (1.000)', 'B': '2020 (1.000)', 'C': '2021 (1.000)'}
+D 2021 group 11: nearest additions {'run': '2026 (1.000)', 'B': '2021 (1.000)', 'C': '2022 (1.000)'}
+D 2022 group 2: nearest additions {'run': '2022 (0.132)', 'B': '2022 (0.995)', 'C': '-1 (nan)'}
+D 2023 group 12: nearest additions {'run': '2029 (0.970)', 'B': '2024 (0.995)', 'C': '2024 (0.971)'}
+D 2024 group 14: nearest additions {'run': '2064 (0.871)', 'B': '2028 (0.922)', 'C': '2028 (0.969)'}
+D 2025 group 14: nearest additions {'run': '2065 (0.990)', 'B': '2029 (0.997)', 'C': '2029 (0.995)'}

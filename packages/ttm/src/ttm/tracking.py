@@ -215,15 +215,17 @@ def sort_chunk(
         engine="joblib",
         engine_kwargs={"n_jobs": sort_n_jobs},
         verbose=False,
-        scheme="2",
-        filter=False,
-        whiten=True,
-        whitening_seed=whitening_seed,
-        scheme2_training_duration_sec=float(scheme2_training_duration_sec),
-        scheme2_training_recording_sampling_mode="uniform",
-        detect_threshold=detect_threshold,
-        detect_sign=detect_sign,
+        **ms5_params(scheme2_training_duration_sec, whitening_seed=whitening_seed,
+                     detect_threshold=detect_threshold, detect_sign=detect_sign),
     )
+
+
+def ms5_params(training_s: float, *, whitening_seed: int = 42, detect_threshold: float = 5.5,
+               detect_sign: int = -1) -> dict:
+    """MountainSort5's parameters in ``sort_chunk``, training on ``training_s`` seconds."""
+    return dict(scheme="2", filter=False, whiten=True, whitening_seed=whitening_seed,
+                scheme2_training_duration_sec=float(training_s), scheme2_training_recording_sampling_mode="uniform",
+                detect_threshold=detect_threshold, detect_sign=detect_sign)
 
 
 def sort_chunk_ks4(

@@ -1,0 +1,2 @@
+[15:15:19] w00: 2,298,445 accepted of 8,271,583 fits (0 guarded); sustained []; retired []; 93/94 templates re-estimated; match 3.0 min, total 4.0 min
+[15:18:50] w01: 1,852,299 accepted of 6,846,017 fits (0 guarded); sustained []; retired []; 93/94 templates re-estimated; match 2.6 min, total 3.5 min

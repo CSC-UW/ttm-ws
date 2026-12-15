@@ -401,7 +401,11 @@ sections 6 and 10.
   of MountainSort5's own whitened data (5.5 before 2026-12-07), negative
   peaks, the random sample for MountainSort5's whitening drawn with seed
   42; other parameters at the defaults of MountainSort5 0.5.9. It reads
-  the preprocessed binary, bad periods included.
+  the preprocessed binary. A tetrode with bad periods in the window is
+  sorted on its stretches clear of them, joined end to end, and the
+  spike frames are mapped back (`ttm.carry.sort_window`); a tetrode bad
+  throughout the window is left out. Runs started before 2026-12-15 read
+  the bad periods as recorded (`seed_cut_bad_periods` in `CarryParams`).
 - Templates: the mean of up to 500 randomly chosen spikes (seeded) of
   each unit, from the preprocessed binary (not whitened), on its
   tetrode's wires. Step 5 whitens them (T W).
@@ -455,9 +459,34 @@ noise as with the draw it was made with. On the two windows timed, the
 chunked noise took 9 s (TTM-003-48H-2's window 0) and 11 s (its window
 12, whitened).
 
+Bad periods are cut out because step 5 drops fits inside them, so a
+unit made from a cluster inside them accepts no spike. TTM-002-48H's
+re-seed after window 84, with 87 to 342 s of bad periods on seven
+tetrodes, added 47 units as recorded, 34 of which have no spike in the
+run. With the bad periods cut out the same re-seed adds 6: the two it
+also adds as recorded on tetrodes without bad periods, and four with
+templates like four of the 11 added by a version with the bad periods
+replaced by white noise (shift-cosine 0.92 to 1.00). On three of the
+seven tetrodes the bad periods as recorded raised MountainSort5's
+threshold, through its own whitening, to 1.19 to 1.68 times its level
+with them cut out, in units of the noise outside them. Replacing them
+with white noise makes MountainSort5 cluster the noise (clusters of
+3,473 to 11,112 events, none passing the snr floor) and adds two units
+shaped like the empty ones. Dropping the bad-period spikes from the
+clusters after the sort adds three units from the empty units'
+clusters, with 110 to 269 spikes left, and keeps one unit of the run
+(98,227 spikes) whose events the cut sort puts in clusters like units
+already carried. On TTM-003-48H's re-seed after window 48 the run's two
+additions owe their admission to the few spikes their clusters had in
+bad periods; with the bad periods cut out the re-seed adds four other
+units, one of which accepts 106 spikes with 42 refractory rejects over
+the next two windows. The comparison was made on re-seeds; the seed
+reads its window by the same rule.
+
 Studies: [`investigations/spike-sorting/`](../investigations/spike-sorting/README.md),
 [`investigations/pipeline-reevaluation/`](../investigations/pipeline-reevaluation/README.md)
-and its `template_hybrid/README.md`.
+and its `template_hybrid/README.md`, and
+[`investigations/reseed-bad-periods/`](../investigations/reseed-bad-periods/README.md).
 
 </details>
 
@@ -670,11 +699,10 @@ Studies: [`docs/reports/2026-10-29_ttm003_carry_bakeoff.md`](reports/2026-10-29_
 
 - After every twelfth window (12, 24, ..., 84 in 48 h) except the
   recording's last: MountainSort5 as in step 4 on that window, bad
-  intervals included in what it sorts, keeping clusters with
-  template snr 4.5 or more (5.0 before 2026-12-07) and 100 spikes or
-  more; step 4's merge is not applied. Here the snr is taken on the
-  whitened window, templates and noise alike, and the noise still leaves
-  bad intervals out.
+  periods cut out as in step 4, keeping clusters with template snr 4.5
+  or more (5.0 before 2026-12-07) and 100 spikes or more; step 4's merge
+  is not applied. Here the snr is taken on the whitened window, templates
+  and noise alike, and the noise leaves bad periods out.
 - In MountainSort5's order, a cluster joins the bank if its whitened
   template's cosine (best shift up to 10 samples) to every template on
   its tetrode, including clusters just added, is under 0.8. New units are numbered from 2000 (seed units

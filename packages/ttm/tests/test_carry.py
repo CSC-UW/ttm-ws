@@ -1,4 +1,5 @@
 import dataclasses
+import pathlib
 
 import numpy as np
 import pytest
@@ -520,3 +521,95 @@ def test_no_reseed_after_the_last_window(tmp_path, monkeypatch) -> None:
     win = int(params.window_s * FS)
     assert rec.get_num_frames() == 4 * win
     assert starts == [1 * win, 2 * win]
+
+
+def test_seed_sorts_cut_out_bad_periods(tmp_path, monkeypatch) -> None:
+    import spikeinterface.sorters as ss
+    import ttm.tracking as tr
+
+    rng = np.random.default_rng(5)
+    x = rng.normal(size=(60_000, 12)).astype(np.float32)
+    rec = si.NumpyRecording(x, sampling_frequency=FS)
+    rec.set_property("group", np.repeat([0, 1, 2], 4))
+    bad = {0: [(30_000, 33_000)], 2: [(0, 60_000)]}
+    np.testing.assert_array_equal(cr.clean_stretches(100, [(10, 20), (15, 30), (90, 120)]), [[0, 10], [30, 90]])
+    np.testing.assert_array_equal(cr.clean_stretches(100, [(90, 120), (130, 140)]), [[0, 90]])
+    assert cr.clean_stretches(100, [(0, 100)]).shape == (0, 2)
+    assert np.isnan(cr.channel_noise(rec, bad, n_jobs=2)[8:]).all()
+    jobs = {}
+
+    def fake_jobs(job_list, **kwargs):
+        for j in job_list:
+            jobs[int(pathlib.Path(j["folder"]).name)] = j
+            pathlib.Path(j["folder"]).mkdir(parents=True)
+
+    def fake_read(folder, **kwargs):
+        return si.NumpySorting.from_unit_dict([{7: np.array([100, 29_999, 30_000, 40_000])}], sampling_frequency=FS)
+
+    monkeypatch.setattr(ss, "run_sorter_jobs", fake_jobs)
+    monkeypatch.setattr(ss, "read_sorter_folder", fake_read)
+    out = cr.sort_window(rec, tmp_path / "cut", P, bad_periods=bad)
+    assert sorted(jobs) == [0, 1]
+    np.testing.assert_array_equal(jobs[0]["recording"].get_traces(), np.r_[x[:30_000, :4], x[33_000:, :4]])
+    assert jobs[1]["recording"].get_num_frames() == 60_000
+    assert jobs[0]["scheme2_training_duration_sec"] == 57_000 / FS
+    groups = np.asarray(out.get_property("group"))
+    np.testing.assert_array_equal(out.get_unit_spike_train(out.unit_ids[groups == 0][0]), [100, 29_999, 33_000, 43_000])
+    np.testing.assert_array_equal(out.get_unit_spike_train(out.unit_ids[groups == 1][0]), [100, 29_999, 30_000, 40_000])
+    assert sorted(p.name for p in (tmp_path / "cut" / "clean_stretches").iterdir()) == ["0.npy", "2.npy"]
+    assert not (tmp_path / "cut" / "by_group_partial").exists()
+    with pytest.raises(ValueError, match="sorted with bad periods cut out"):
+        cr.sort_window(rec, tmp_path / "cut", dataclasses.replace(P, seed_cut_bad_periods=False), bad_periods=bad)
+    with pytest.raises(ValueError, match="other bad periods"):
+        cr.sort_window(rec, tmp_path / "cut", P, bad_periods={0: [(30_000, 34_000)], 2: [(0, 60_000)]})
+    (tmp_path / "old" / "by_group" / "0").mkdir(parents=True)
+    with pytest.raises(ValueError, match="sorted without bad periods cut out"):
+        cr.sort_window(rec, tmp_path / "old", P, bad_periods=bad)
+    jobs.clear()
+    assert cr.sort_window(rec, tmp_path / "none", P, bad_periods={g: [(0, 60_000)] for g in range(3)}) is None
+    assert not jobs
+    cr.sort_window(rec, tmp_path / "short", P, bad_periods={0: [(10_000, 60_000)], 1: [(45_000, 60_000)]})
+    assert sorted(jobs) == [1, 2]
+
+    def crash(job_list, **kwargs):
+        pathlib.Path(job_list[0]["folder"]).mkdir(parents=True)
+        raise RuntimeError("stopped")
+
+    monkeypatch.setattr(ss, "run_sorter_jobs", crash)
+    with pytest.raises(RuntimeError):
+        cr.sort_window(rec, tmp_path / "crash", P, bad_periods=bad)
+    assert not (tmp_path / "crash" / "by_group").exists()
+    monkeypatch.setattr(ss, "run_sorter_jobs", fake_jobs)
+    jobs.clear()
+    cr.sort_window(rec, tmp_path / "crash", P, bad_periods=bad)
+    assert sorted(jobs) == [0, 1]
+    assert sorted(p.name for p in (tmp_path / "crash" / "by_group").iterdir()) == ["0", "1"]
+    assert not (tmp_path / "crash" / "by_group_partial").exists()
+    seen = []
+
+    def fake_sort_chunk(recording, out_dir, **kwargs):
+        seen.append(recording)
+        s = si.NumpySorting.from_unit_dict([{0: np.array([10, 20])}], sampling_frequency=FS)
+        s.set_property("group", np.array([0]))
+        return s
+
+    monkeypatch.setattr(tr, "sort_chunk", fake_sort_chunk)
+    cr.sort_window(rec, tmp_path / "plain", dataclasses.replace(P, seed_cut_bad_periods=False), bad_periods=bad)
+    assert seen[-1] is rec
+
+
+def test_seed_and_reseed_without_a_sorted_tetrode(tmp_path, monkeypatch) -> None:
+    rng = np.random.default_rng(6)
+    rec = si.NumpyRecording(rng.normal(size=(60_000, 4)).astype(np.float32), sampling_frequency=FS)
+    rec.set_property("group", np.zeros(4, int))
+    monkeypatch.setattr(cr, "sort_window", lambda *a, **k: None)
+    with pytest.raises(ValueError, match="bad throughout the seed window"):
+        cr.seed_bank(rec, tmp_path / "seed", P, n_jobs=1)
+    bank = cr.Bank(np.array([0]), np.array([0]), rng.normal(size=(1, 90, 4)))
+    assert cr.reseed(rec, rec, bank, 0, 60_000, tmp_path / "rs", P, n_jobs=1) is bank
+    one = si.NumpySorting.from_unit_dict([{5: np.arange(200) * 200 + 100}], sampling_frequency=FS)
+    one.set_property("group", np.array([0]))
+    monkeypatch.setattr(cr, "sort_window", lambda *a, **k: one)
+    monkeypatch.setattr(cr, "_seed_noise", lambda *a, **k: None)
+    monkeypatch.setattr(cr, "unit_templates", lambda *a, **k: (rng.normal(size=(1, 90, 4)), np.array([np.nan])))
+    assert cr.reseed(rec, rec, bank, 0, 60_000, tmp_path / "rs", P, n_jobs=1).ids.tolist() == [0]

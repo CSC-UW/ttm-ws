@@ -1,0 +1,40 @@
+/nvme/neuropixels/tetrode_data/2026-05-27_09-07-52/sortings_carry/main
+  window 0 (seed): none
+  window 12: none
+  window 24: none
+  window 36: none
+  window 48: none
+  window 60: none
+  window 72: none
+  window 84: none
+  window 96: none
+/nvme/neuropixels/tetrode_data/2026-09-24_09-03-22/sortings_carry/main
+  window 0 (seed): none
+  window 12: none
+  window 24: none
+  window 36: none
+  window 48: none
+  window 60: none
+  window 72: none
+  window 84: {'TT1': 288.0, 'TT3': 292.0, 'TT4': 209.0, 'TT13': 87.0, 'TT14': 342.0, 'TT15': 156.0, 'TT16': 307.0}
+  window 96: none
+/nvme/neuropixels/tetrode_data/2026-10-20_09-02-12/sortings_carry/main
+  window 0 (seed): {'TT3': 9.0, 'TT15': 3.0}
+  window 12: {'TT3': 15.0, 'TT15': 6.0}
+  window 24: {'TT3': 12.0, 'TT7': 3.0, 'TT8': 3.0, 'TT15': 12.0}
+  window 36: {'TT4': 3.0, 'TT5': 3.0, 'TT7': 3.0, 'TT8': 5.0}
+  window 48: {'TT1': 9.0, 'TT2': 6.0, 'TT3': 21.0, 'TT4': 9.0, 'TT5': 6.0, 'TT6': 9.0, 'TT7': 9.0, 'TT8': 9.0, 'TT9': 9.0, 'TT10': 9.0, 'TT11': 6.0, 'TT12': 6.0, 'TT13': 9.0, 'TT14': 21.0, 'TT15': 21.0, 'TT16': 9.0}
+  window 60: {'TT3': 18.0, 'TT14': 18.0, 'TT15': 18.0}
+  window 72: {'TT3': 6.0, 'TT14': 6.0, 'TT15': 6.0}
+  window 84: {'TT3': 18.0, 'TT14': 18.0, 'TT15': 18.0}
+/nvme/neuropixels/tetrode_data/2026-11-03_09-01-38/sortings_carry/main
+  window 0 (seed): none
+  window 12: none
+  window 24: none
+  window 36: none
+  window 48: none
+  window 60: {'TT16': 6.0}
+  window 72: none
+  window 84: none
+/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59/sortings_carry/main
+  window 0 (seed): {'TT13': 3.0, 'TT14': 3.0}

@@ -1,0 +1,9 @@
+[13:55:35] w49: 1,157,519 accepted of 7,634,296 fits (3,903 guarded); sustained []; retired []; 69/84 templates re-estimated; match 3.2 min, total 4.2 min
+[13:59:26] w50: 1,227,508 accepted of 8,449,490 fits (3,862 guarded); sustained []; retired []; 69/84 templates re-estimated; match 2.8 min, total 3.9 min
+[14:03:00] w49: 1,156,368 accepted of 7,673,498 fits (3,938 guarded); sustained []; retired []; 69/84 templates re-estimated; match 2.6 min, total 3.6 min
+[14:06:47] w50: 1,226,511 accepted of 8,495,982 fits (3,898 guarded); sustained []; retired []; 69/84 templates re-estimated; match 2.7 min, total 3.8 min
+[14:10:24] w49: 1,155,641 accepted of 7,616,631 fits (3,925 guarded); sustained []; retired []; 67/82 templates re-estimated; match 2.6 min, total 3.6 min
+[14:14:13] w50: 1,225,276 accepted of 8,429,410 fits (3,956 guarded); sustained []; retired []; 67/82 templates re-estimated; match 2.8 min, total 3.8 min
+A's window 49 equals the run's: False (7634296 and 6166699 fits)
+the run: [18:17:23] w49: 1,155,369 accepted of 6,166,699 fits (2,274 guarded); sustained []; retired [4, 5, 6, 7, 48, 49, 51, 200
+the run: [18:21:19] w50: 1,224,806 accepted of 6,849,781 fits (2,537 guarded); sustained []; retired [4, 5, 6, 7, 48, 49, 51, 200
