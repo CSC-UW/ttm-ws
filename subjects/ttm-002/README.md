@@ -1,6 +1,6 @@
 ---
 title: Subject TTM-002
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # TTM-002
@@ -61,8 +61,12 @@ its 2894 blocks left some channels or tetrodes as they were. The seed
 sort gave 89 units, 68 after the snr floor and merging. The export holds
 163.25 M spikes of 140 units over 97 windows. 97 units have 1000 spikes
 or more, on all 16 tetrodes; 39 have none and 4 have 115 to 137. Unit
-2064 is flagged as periodic (`periodic_locks.csv`). The binary takes
-612 GB and the run 669 GB.
+2064 is flagged as periodic (`periodic_locks.csv`). The run took
+669 GB, 612 GB of it the binary. The binary was deleted on 2026-12-15
+to free `/ssd-raid0`, leaving 57 GB. The analyzer reads its traces from
+it, so viewing traces or computing new waveform extensions needs
+`ttm-sort binary --run main` to write a new one first (not compared with
+the deleted one).
 
 Of the empty units, 34 were added by the re-seed after window 84 (151200
 to 153000 s). Its MountainSort5 sort runs on the whole window, and TT14 is

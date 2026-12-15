@@ -101,7 +101,11 @@ spikes of 109 units over 97 windows. The 5 units added by the re-seed
 after window 96, the last window, have no spikes, as on TTM-002. The
 other 104 have at least 53,000 spikes each, and each tetrode has 4 to 10
 of them. No unit is flagged as periodic (`periodic_locks.csv` in the
-run). The run takes 683 GB, 622 GB of it the binary.
+run). The run took 683 GB, 622 GB of it the binary. The binary was
+deleted on 2026-12-15 to free `/ssd-raid0`, leaving 61 GB. The analyzer
+reads its traces from it, so viewing traces or computing new waveform
+extensions needs `ttm-sort binary --run main` to write a new one first
+(not compared with the deleted one).
 
 Units persist across the junction. In 30 min bins aligned to it, the
 log rates of the 90 units active in both bins next to it correlate at
