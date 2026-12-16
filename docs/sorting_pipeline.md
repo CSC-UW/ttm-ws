@@ -1,6 +1,6 @@
 ---
 title: Spike sorting pipeline for 48 h tetrode recordings
-updated: 2026-12-10
+updated: 2026-12-16
 status: needs_verification
 ---
 
@@ -406,17 +406,21 @@ sections 6 and 10.
   spike frames are mapped back (`ttm.carry.sort_window`); a tetrode bad
   throughout the window is left out. Runs started before 2026-12-15 read
   the bad periods as recorded (`seed_cut_bad_periods` in `CarryParams`).
-- Templates: the mean of up to 500 randomly chosen spikes (seeded) of
-  each unit, from the preprocessed binary (not whitened), on its
-  tetrode's wires. Step 5 whitens them (T W).
+- Templates: the mean of every spike of each unit in the window, from
+  the preprocessed binary (not whitened), on its tetrode's wires; the
+  snr below is read on the wire where that mean's negative peak is
+  largest. Step 5 whitens them (T W). Runs started before f92c627
+  (2026-12-16) took up to 500 spikes per unit at random, and 100 for the
+  wire
+  (`template_max_spikes` in `CarryParams`).
 - Units with template snr 4.5 or more (5.0 before 2026-12-07) and 100
-  spikes or more are kept (TTM-003-48H: 75 of 81 in `main`; 53 of 59 in
+  spikes or more are kept (TTM-003-48H: 73 of 78 in `main`; 53 of 59 in
   `main_t55s50`, at 5.5 and 5.0).
 - Units of one tetrode whose templates have cosine 0.95 or more (at the
   best shift up to 10 samples) are merged: their spike trains are
   pooled, spikes within 0.3 ms of each other counted once, merging is
   transitive, and the merged unit's template is recomputed (TTM-003-48H:
-  62 units after merging; `main_t55s50` 45).
+  58 units after merging; `main_t55s50` 45).
 
 <details>
 <summary>Why</summary>
@@ -480,8 +484,42 @@ already carried. On TTM-003-48H's re-seed after window 48 the run's two
 additions owe their admission to the few spikes their clusters had in
 bad periods; with the bad periods cut out the re-seed adds four other
 units, one of which accepts 106 spikes with 42 refractory rejects over
-the next two windows. The comparison was made on re-seeds; the seed
-reads its window by the same rule.
+the next two windows. The comparison was made on re-seeds, with
+templates from 500 random spikes; the seed reads its window by the same
+rule.
+
+Templates come from every spike because SpikeInterface draws each random
+sample, of 500 spikes for the template and of 100 for the snr's wire,
+from its own generator, unit after unit, so a change in one tetrode's
+clusters changed the samples, and so the templates and snr, of the
+units after it with more spikes than a sample takes. Cutting 9 s of bad
+periods out of TT3 and 3 s out of TT15 in TTM-003-48H's seed window
+left MountainSort5's clusters on the other 14 tetrodes unchanged, spike
+for spike, yet changed the seed templates of TT4 to TT12 and TT16 as
+well, and removed from the bank one of TT4's five units and TT16's only
+one; in TTM-003-SD1, cutting 3 s out of TT13 and TT14 changed TT15's
+and TT16's. With every spike, the cut changes TT3 and TT15 in
+TTM-003-48H and leaves the other tetrodes' templates as they were. The
+draw alone also decided a merge: two of TT10's clusters in
+TTM-003-48H-2's seed window have template cosine 0.9499 with the draw
+its `main` run was made with, so they were not merged, 0.9578 with a
+draw over TT10's clusters alone, and 0.9555 with every spike. On the
+seed sorts of the `main` runs of 2026-12-10, every spike gives the same
+58 seed units in TTM-003-48H (template cosine 0.991 to 1.000 to those
+made with the draw, median 0.9987) and 59 in TTM-003-48H-2 against 60
+(that merge; the rest 0.987 to 1.000); on a seed sort of TTM-003-SD1
+with its bad periods cut out, it gives the same 55 as `main` (0.992 to
+1.000). Rebuilt from the `main` runs' re-seed sorts, the re-seeds add
+41 units to TTM-003-48H against 44 and 38 to TTM-003-48H-2 against 39.
+The four clusters admitted only with the draw have cosine 0.783 to
+0.795 to a template of their tetrode with the draw and 0.802 to 0.895
+with every spike; in `main` three became units flagged periodic and
+one a TT1 unit of 8,416 spikes with ISI-violation ratio 0.81. Building a
+seed bank from its MountainSort5 sort took 38 to 56 s and up to 2.0 GB
+with every spike, against 13 to 15 s and 1.0 GB with 500, and a
+re-seed from its MountainSort5 sort 27 to 38 s against 21 to 28 s, on
+a loaded machine
+([`investigations/seed-template-sampling/`](../investigations/seed-template-sampling/README.md)).
 
 Studies: [`investigations/spike-sorting/`](../investigations/spike-sorting/README.md),
 [`investigations/pipeline-reevaluation/`](../investigations/pipeline-reevaluation/README.md)
@@ -702,7 +740,8 @@ Studies: [`docs/reports/2026-10-29_ttm003_carry_bakeoff.md`](reports/2026-10-29_
   periods cut out as in step 4, keeping clusters with template snr 4.5
   or more (5.0 before 2026-12-07) and 100 spikes or more; step 4's merge
   is not applied. Here the snr is taken on the whitened window, templates
-  and noise alike, and the noise leaves bad periods out.
+  (every spike, as in step 4) and noise alike, and the noise leaves bad
+  periods out.
 - In MountainSort5's order, a cluster joins the bank if its whitened
   template's cosine (best shift up to 10 samples) to every template on
   its tetrode, including clusters just added, is under 0.8. New units are numbered from 2000 (seed units
@@ -717,8 +756,8 @@ Re-seeding adds them without disturbing the units already carried, and
 the 0.8 bar keeps a drifted copy of a carried unit out. It is stricter
 than the seed's 0.95 merge, so a new cell whose template is within
 cosine 0.8 of a carried unit's is not added. The interval and the bar
-were not tuned. On TTM-003-48H the seed gave 62 units and the seven
-re-seeds added 49 (`main`; `main_t55s50`, at 5.5 and 5.0, 45 and 16).
+were not tuned. On TTM-003-48H the seed gave 58 units and the seven
+re-seeds added 44 (`main`; `main_t55s50`, at 5.5 and 5.0, 45 and 16).
 
 Until 2026-12-15 a re-seed also followed the recording's last window
 when its index was a multiple of 12. Its units were never matched:

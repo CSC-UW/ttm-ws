@@ -1,0 +1,13 @@
+## seed banks rebuilt from a seed sort, 500 random spikes then every spike (time and peak memory of cr.seed_bank alone)
+[17:52:49] seed: 78 units -> 73 with snr >= 4.5 and >= 100 spikes -> 58 after merging at cosine 0.95
+/tmp/claude-295375638/s/662177834774/scratchpad/checks/allspikes/t_h48_500.npz: 13 s, max RSS 1.0 GB
+[17:53:29] seed: 78 units -> 73 with snr >= 4.5 and >= 100 spikes -> 58 after merging at cosine 0.95
+/tmp/claude-295375638/s/662177834774/scratchpad/checks/allspikes/t_h48_all.npz: 38 s, max RSS 2.0 GB
+[17:53:48] seed: 75 units -> 72 with snr >= 4.5 and >= 100 spikes -> 60 after merging at cosine 0.95
+/tmp/claude-295375638/s/662177834774/scratchpad/checks/allspikes/t_h48_2_500.npz: 15 s, max RSS 1.0 GB
+[17:54:33] seed: 75 units -> 72 with snr >= 4.5 and >= 100 spikes -> 59 after merging at cosine 0.95
+/tmp/claude-295375638/s/662177834774/scratchpad/checks/allspikes/t_h48_2_all.npz: 42 s, max RSS 1.8 GB
+[17:54:51] seed: 69 units -> 69 with snr >= 4.5 and >= 100 spikes -> 55 after merging at cosine 0.95
+/tmp/claude-295375638/s/662177834774/scratchpad/checks/allspikes/t_sd1_500.npz: 15 s, max RSS 1.0 GB
+[17:55:51] seed: 69 units -> 69 with snr >= 4.5 and >= 100 spikes -> 55 after merging at cosine 0.95
+/tmp/claude-295375638/s/662177834774/scratchpad/checks/allspikes/t_sd1_all.npz: 56 s, max RSS 1.7 GB

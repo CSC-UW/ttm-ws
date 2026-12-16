@@ -1,0 +1,4 @@
+## TTM-003-48H's window 48 (bad periods on every tetrode, sorted with them in): spikes inside bad periods
+w48 TT13 cluster 39: 1145 spikes, 45 (3.9%) inside the tetrode's bad periods, which cover 9 s of the window
+w48 TT15 cluster 41: 5071 spikes, 57 (1.1%) inside the tetrode's bad periods, which cover 21 s of the window
+w48 TT15 cluster 42: 9486 spikes, 118 (1.2%) inside the tetrode's bad periods, which cover 21 s of the window

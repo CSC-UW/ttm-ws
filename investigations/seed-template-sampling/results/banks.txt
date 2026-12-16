@@ -1,0 +1,31 @@
+TTM-003-48H, 500-spike rebuild from main's seed sort equals main's bank0.npz: True
+TTM-003-48H, 500-spike rebuild from the cut seed sort equals the cut run's bank0.npz: True
+## 500 random spikes: bad periods cut out vs main
+TTM-003-48H
+identical: ['TT1', 'TT2', 'TT13', 'TT14']
+different: ['TT3 (4 -> 4 units)', 'TT4 (5 -> 4 units)', 'TT5 (5 -> 5 units)', 'TT6 (4 -> 4 units)', 'TT7 (4 -> 4 units)', 'TT8 (1 -> 1 units)', 'TT9 (4 -> 4 units)', 'TT10 (4 -> 4 units)', 'TT11 (6 -> 6 units)', 'TT12 (6 -> 6 units)', 'TT15 (4 -> 4 units)', 'TT16 (1 -> 0 units)']
+TTM-003-SD1
+identical: ['TT1', 'TT2', 'TT3', 'TT4', 'TT5', 'TT6', 'TT7', 'TT8', 'TT9', 'TT10', 'TT11', 'TT12']
+different: ['TT13 (1 -> 1 units)', 'TT14 (4 -> 4 units)', 'TT15 (5 -> 5 units)', 'TT16 (1 -> 1 units)']
+## every spike: bad periods cut out vs not
+TTM-003-48H
+identical: ['TT1', 'TT2', 'TT4', 'TT5', 'TT6', 'TT7', 'TT8', 'TT9', 'TT10', 'TT11', 'TT12', 'TT13', 'TT14', 'TT16']
+different: ['TT3 (4 -> 4 units)', 'TT15 (4 -> 4 units)']
+## units matched by shift-cosine (0.9 or more, greedy), A vs B
+TTM-003-48H, every spike alone (main vs every spike, main's seed sort): A 58 units, B 58; matched 58 (cosine median 0.9987, min 0.991, max 1.0000); only in A 0, only in B 0
+
+TTM-003-48H, 500 random spikes, cut (main vs the cut seed sort): A 58 units, B 56; matched 55 (cosine median 0.9977, min 0.956, max 1.0000); only in A 3, only in B 1
+  TT3: 4 -> 4, matched 3 (min cos 0.999), only in A [7], only in B [7]
+  TT4: 5 -> 4, matched 4 (min cos 0.988), only in A [11], only in B []
+  TT15: 4 -> 4, matched 4 (min cos 0.956), only in A [], only in B []
+  TT16: 1 -> 0, matched 0 (min cos nan), only in A [57], only in B []
+TTM-003-48H, the new seed (main vs every spike, cut seed sort): A 58 units, B 58; matched 57 (cosine median 0.9987, min 0.957, max 1.0000); only in A 1, only in B 1
+  TT3: 4 -> 4, matched 3 (min cos 0.999), only in A [7], only in B [7]
+  TT15: 4 -> 4, matched 4 (min cos 0.957), only in A [], only in B []
+TTM-003-48H-2 (main vs every spike, main's seed sort; no bad periods in window 0): A 60 units, B 59; matched 59 (cosine median 0.9992, min 0.987, max 1.0000); only in A 1, only in B 0
+  TT10: 6 -> 5, matched 5 (min cos 0.987), only in A [35], only in B []
+TTM-003-SD1, 500 random spikes, cut (main vs the cut seed sort): A 55 units, B 55; matched 55 (cosine median 1.0000, min 0.988, max 1.0000); only in A 0, only in B 0
+  TT13: 1 -> 1, matched 1 (min cos 0.990), only in A [], only in B []
+  TT14: 4 -> 4, matched 4 (min cos 0.988), only in A [], only in B []
+TTM-003-SD1, the new seed (main vs every spike, cut seed sort): A 55 units, B 55; matched 55 (cosine median 0.9990, min 0.992, max 1.0000); only in A 0, only in B 0
+

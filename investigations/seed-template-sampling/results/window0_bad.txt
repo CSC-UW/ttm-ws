@@ -1,0 +1,4 @@
+## seconds of bad periods per tetrode in window 0
+/nvme/neuropixels/tetrode_data/2026-10-20_09-02-12 {'TT15': 3.0, 'TT3': 9.0}
+/nvme/neuropixels/tetrode_data/2026-11-03_09-01-38 none
+/nvme/neuropixels/tetrode_data/2026-11-07_09-29-59 {'TT13': 3.0, 'TT14': 3.0}

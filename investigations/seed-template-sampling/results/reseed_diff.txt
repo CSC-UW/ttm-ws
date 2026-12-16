@@ -1,0 +1,31 @@
+## clusters of the re-seeds whose admission differs, as reseed_rebuild.py found (500 random / every spike)
+TTM-003-48H
+w36
+  TT15 cluster 60: 3045 spikes; snr 5.48 / 5.37; best cosine 0.682 / 0.684; admitted True / True  (500 random / every spike)
+  TT15 cluster 61: 4529 spikes; snr 7.63 / 7.64; best cosine 0.905 / 0.905; admitted False / False  (500 random / every spike)
+  TT15 cluster 62: 520 spikes; snr 6.58 / 6.59; best cosine 0.847 / 0.847; admitted False / False  (500 random / every spike)
+  TT15 cluster 63: 6063 spikes; snr 6.09 / 6.06; best cosine 0.794 / 0.803; admitted True / False  (500 random / every spike)
+  TT15 cluster 64: 457 spikes; snr 5.72 / 5.72; best cosine 0.892 / 0.892; admitted False / False  (500 random / every spike)
+  TT15 cluster 65: 2425 spikes; snr 6.04 / 5.93; best cosine 0.859 / 0.867; admitted False / False  (500 random / every spike)
+w48
+  TT13 cluster 39: 1145 spikes; snr 5.59 / 6.41; best cosine 0.757 / 0.794; admitted True / True  (500 random / every spike)
+  TT15 cluster 41: 5071 spikes; snr 7.76 / 7.58; best cosine 0.883 / 0.912; admitted False / False  (500 random / every spike)
+  TT15 cluster 42: 9486 spikes; snr 6.10 / 5.26; best cosine 0.783 / 0.895; admitted True / False  (500 random / every spike)
+w72
+  TT1 cluster 0: 1409 spikes; snr 5.07 / 5.09; best cosine 0.795 / 0.802; admitted True / False  (500 random / every spike)
+  TT1 cluster 1: 3500 spikes; snr 4.34 / 4.28; best cosine 0.906 / 0.904; admitted False / False  (500 random / every spike)
+TTM-003-48H-2
+w72
+  TT2 cluster 4: 270 spikes; snr 4.78 / 4.78; best cosine 0.980 / 0.980; admitted False / False  (500 random / every spike)
+  TT2 cluster 5: 252 spikes; snr 4.88 / 4.88; best cosine 0.879 / 0.879; admitted False / False  (500 random / every spike)
+  TT2 cluster 6: 4322 spikes; snr 5.21 / 5.22; best cosine 0.889 / 0.894; admitted False / False  (500 random / every spike)
+  TT2 cluster 7: 856 spikes; snr 5.25 / 5.25; best cosine 0.922 / 0.923; admitted False / False  (500 random / every spike)
+  TT2 cluster 8: 556 spikes; snr 5.11 / 5.11; best cosine 0.933 / 0.934; admitted False / False  (500 random / every spike)
+  TT2 cluster 9: 2052 spikes; snr 5.14 / 5.15; best cosine 0.788 / 0.802; admitted True / False  (500 random / every spike)
+## the units main admitted from those clusters (its log: TTM-003-48H w36 2023, w48 2024 and 2025, w72 2035;
+## TTM-003-48H-2 w72 2034), in main's analyzer
+2023 TT15: num_spikes 1306613, firing_rate 7.66, snr 3.67, isi_violations_ratio 0.084, presence_ratio 0.615 | is_mua False, is_periodic True, lock_bursts20 0.4817975001642128, lock_clock100 0.835743423250272, main_channel_id CH20
+2024 TT13: num_spikes 42754, firing_rate 0.248, snr 2.4, isi_violations_ratio 0.0314, presence_ratio 0.484 | is_mua False, is_periodic False, lock_bursts20 0.15950726268190815, lock_clock100 0.06509053466604642, main_channel_id CH4
+2025 TT15: num_spikes 761621, firing_rate 4.47, snr 2.74, isi_violations_ratio 0.0912, presence_ratio 0.489 | is_mua False, is_periodic True, lock_bursts20 0.4535922051936003, lock_clock100 0.7519654739944819, main_channel_id CH20
+2035 TT1: num_spikes 8416, firing_rate 0.049, snr 4.46, isi_violations_ratio 0.808, presence_ratio 0.24 | is_mua False, is_periodic False, lock_bursts20 0.2435165317342675, lock_clock100 0.5975553951932917, main_channel_id CH40
+2034 TT2: num_spikes 15668, firing_rate 0.0907, snr 4.81, isi_violations_ratio 0.704, presence_ratio 0.239 | is_mua False, is_periodic True, lock_bursts20 0.41398149042212873, lock_clock100 0.722526536054889, main_channel_id A1_CH42

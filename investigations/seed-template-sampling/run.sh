@@ -1,0 +1,85 @@
+#!/bin/bash
+# As run on tononi-2 on 2026-12-16 with ttm-ws at f92c627 (the last block at 685f3d8, which changed only a docstring).
+# OUT and SD1CUT are scratch directories (not kept): the rebuilt banks, and TTM-003-SD1's cut seed sort and bank.
+# Two cut seed sorts were made before this study, at 2114195 (templates from 500 random spikes then):
+# - TTM-003-48H's by `ttm-sort all --run cut`, stopped after the seed: $R/cut/seed_sort and its bank $R/cut/bank0.npz.
+#   cut/ was deleted after this script ran; $R/resort/seed_sort (ttm-sort at f92c627) holds the same clusters
+#   (results/seed_clusters.txt).
+# - TTM-003-SD1's by `sd1_seed.py $SD1 $SD1CUT A1_CH22`: $SD1CUT/seed_sort and its bank $SD1CUT/bank0_cut.npz.
+set -e
+OUT=/tmp/claude-295375638/s/662177834774/scratchpad/checks/allspikes
+SD1CUT=/tmp/claude-295375638/s/662177834774/scratchpad/checks/sd1
+D=/nvme/neuropixels/tetrode_data
+R=$D/2026-10-20_09-02-12/sortings_carry; H2=$D/2026-11-03_09-01-38/sortings_carry/main; SD1=$D/2026-11-07_09-29-59/sortings_carry/main
+PY="nice -n 19 env PYTHONPATH=/Users/gfindlay@ad.wisc.edu/projects/ttm-ws/packages/ttm/src /Users/gfindlay@ad.wisc.edu/projects/ttm-ws/.venv/bin/python"
+cd "$(dirname "$0")"
+{
+  echo "## seconds of bad periods per tetrode in window 0"
+  $PY window0_bad.py $D/2026-10-20_09-02-12 $D/2026-11-03_09-01-38 $D/2026-11-07_09-29-59
+} > results/window0_bad.txt 2>&1
+{
+  echo "## MountainSort5 seed clusters, TTM-003-48H: main vs bad periods cut out (cut, at 2114195)"
+  $PY seed_clusters.py $R/main/seed_sort $R/cut/seed_sort
+  echo "## cut (at 2114195) vs resort (at f92c627)"
+  $PY seed_clusters.py $R/cut/seed_sort $R/resort/seed_sort
+} 2>&1 | grep -v "Warning\|warn" > results/seed_clusters.txt
+{
+  echo "## seed banks rebuilt from a seed sort (time and peak memory of cr.seed_bank alone; MountainSort5 not rerun)"
+  $PY rebuild_seed.py $R/main $R/main/seed_sort 0 CH22 $OUT/h48_nocut_500.npz 500
+  $PY rebuild_seed.py $R/main $R/main/seed_sort 0 CH22 $OUT/h48_nocut_all.npz
+  $PY rebuild_seed.py $R/main $R/cut/seed_sort 1 CH22 $OUT/h48_cut_500.npz 500
+  $PY rebuild_seed.py $R/main $R/cut/seed_sort 1 CH22 $OUT/h48_cut_all.npz
+  $PY rebuild_seed.py $H2 $H2/seed_sort 1 A1_CH22 $OUT/h48_2_all.npz
+  $PY rebuild_seed.py $SD1 $SD1CUT/seed_sort 1 A1_CH22 $OUT/sd1_cut_all.npz
+} 2>&1 | grep -v "it/s\|Warning\|warn" > results/rebuild.txt
+SAME='import sys, numpy as np; from ttm import carry as cr; a, b = cr.Bank.load(sys.argv[1]), cr.Bank.load(sys.argv[2]); print(sys.argv[3], all(np.array_equal(getattr(a, k), getattr(b, k)) for k in ("ids", "group", "T")))'
+{
+  $PY -c "$SAME" $R/main/bank0.npz $OUT/h48_nocut_500.npz "TTM-003-48H, 500-spike rebuild from main's seed sort equals main's bank0.npz:"
+  $PY -c "$SAME" $R/cut/bank0.npz $OUT/h48_cut_500.npz "TTM-003-48H, 500-spike rebuild from the cut seed sort equals the cut run's bank0.npz:"
+  echo "## 500 random spikes: bad periods cut out vs main"
+  echo "TTM-003-48H"; $PY same_tetrodes.py $R/main/bank0.npz $OUT/h48_cut_500.npz
+  echo "TTM-003-SD1"; $PY same_tetrodes.py $SD1/bank0.npz $SD1CUT/bank0_cut.npz
+  echo "## every spike: bad periods cut out vs not"
+  echo "TTM-003-48H"; $PY same_tetrodes.py $OUT/h48_nocut_all.npz $OUT/h48_cut_all.npz
+  echo "## units matched by shift-cosine (0.9 or more, greedy), A vs B"
+  $PY compare_banks.py "TTM-003-48H, every spike alone (main vs every spike, main's seed sort)" $R/main/bank0.npz $OUT/h48_nocut_all.npz
+  $PY compare_banks.py "TTM-003-48H, 500 random spikes, cut (main vs the cut seed sort)" $R/main/bank0.npz $OUT/h48_cut_500.npz
+  $PY compare_banks.py "TTM-003-48H, the new seed (main vs every spike, cut seed sort)" $R/main/bank0.npz $OUT/h48_cut_all.npz
+  $PY compare_banks.py "TTM-003-48H-2 (main vs every spike, main's seed sort; no bad periods in window 0)" $H2/bank0.npz $OUT/h48_2_all.npz
+  $PY compare_banks.py "TTM-003-SD1, 500 random spikes, cut (main vs the cut seed sort)" $SD1/bank0.npz $SD1CUT/bank0_cut.npz
+  $PY compare_banks.py "TTM-003-SD1, the new seed (main vs every spike, cut seed sort)" $SD1/bank0.npz $OUT/sd1_cut_all.npz
+} 2>&1 | grep -v "Warning\|warn" > results/banks.txt
+$PY tt10_merge.py 2>&1 | grep -v "it/s\|Warning\|warn" > results/tt10_merge.txt
+{
+  echo "## re-seeds rebuilt from the main runs' re-seed sorts, bad periods as the runs read them"
+  echo "TTM-003-48H"; $PY reseed_rebuild.py $R/main CH22 12,24,36,48,60,72,84
+  echo "TTM-003-48H-2"; $PY reseed_rebuild.py $H2 A1_CH22 12,24,36,48,60,72,84
+} 2>&1 | grep "^w\|^TTM\|^##\|Error\|Traceback" > results/reseeds.txt
+{
+  echo "## clusters of the re-seeds whose admission differs, as reseed_rebuild.py found (500 random / every spike)"
+  echo "TTM-003-48H"; $PY reseed_diff.py $R/main CH22 36:15 48:13,15 72:1
+  echo "TTM-003-48H-2"; $PY reseed_diff.py $H2 A1_CH22 72:2
+  echo "## the units main admitted from those clusters (its log: TTM-003-48H w36 2023, w48 2024 and 2025, w72 2035;"
+  echo "## TTM-003-48H-2 w72 2034), in main's analyzer"
+  $PY unit_fate.py $R/main 2023 2024 2025 2035
+  $PY unit_fate.py $H2 2034
+} 2>&1 | grep "^w\|^  TT\|^TTM\|^##\|^20\|Error\|Traceback" > results/reseed_diff.txt
+{
+  echo "## TTM-003-48H's window 48 (bad periods on every tetrode, sorted with them in): spikes inside bad periods"
+  $PY bad_share.py $R/main CH22 48 39 41 42
+} 2>&1 | grep "^w\|^##\|Error\|Traceback" > results/bad_share.txt
+# Added after cut/ was deleted: the re-sort's seed bank, TTM-003-SD1's seed clusters, and seed-bank timings
+# paired by session (each rebuild once, one after another, while the re-sort and another lab pipeline ran).
+{
+  $PY -c "$SAME" $R/resort/bank0.npz $OUT/h48_cut_all.npz "TTM-003-48H, the re-sort's bank0.npz equals the every-spike rebuild from the cut seed sort:"
+  echo "## MountainSort5 seed clusters, TTM-003-SD1: main vs bad periods cut out (at 2114195)"
+  $PY seed_clusters.py $SD1/seed_sort $SD1CUT/seed_sort
+} 2>&1 | grep -v "Warning\|warn" > results/added.txt
+{
+  echo "## seed banks rebuilt from a seed sort, 500 random spikes then every spike (time and peak memory of cr.seed_bank alone)"
+  for args in "$R/main $R/main/seed_sort 0 CH22 $OUT/t_h48" "$H2 $H2/seed_sort 0 A1_CH22 $OUT/t_h48_2" "$SD1 $SD1CUT/seed_sort 1 A1_CH22 $OUT/t_sd1"; do
+    set -- $args
+    $PY rebuild_seed.py $1 $2 $3 $4 $5_500.npz 500
+    $PY rebuild_seed.py $1 $2 $3 $4 $5_all.npz
+  done
+} 2>&1 | grep -v "it/s\|Warning\|warn" > results/timing.txt

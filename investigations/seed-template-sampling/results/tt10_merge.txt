@@ -1,0 +1,3 @@
+max_spikes=500, all units passing the floors: TT10 pairs at 0.94 or more [(40, 41, 0.97636), (44, 45, 0.97255), (46, 47, 0.94986), (40, 46, 0.94844)]
+max_spikes=None, all units passing the floors: TT10 pairs at 0.94 or more [(40, 41, 0.97815), (44, 45, 0.97388), (46, 47, 0.95551), (40, 46, 0.94997)]
+max_spikes=500, TT10's clusters alone: [(40, 41, 0.97612), (44, 45, 0.97476), (46, 47, 0.95779), (40, 46, 0.94873)]
