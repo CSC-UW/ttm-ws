@@ -294,6 +294,36 @@ def test_seed_snr_divides_by_the_given_noise() -> None:
     np.testing.assert_array_equal(snr1, again)
 
 
+def test_seed_templates_use_every_spike_and_each_tetrode_only_its_own() -> None:
+    from probeinterface import Probe
+
+    f0, f1 = np.arange(1000, 290_000, 250), np.arange(1100, 290_000, 300)
+    x = np.c_[_tetrode(frames=f0, amps=np.full(f0.size, 6.0), T=_template(0), seed=1),
+              _tetrode(frames=f1, amps=np.full(f1.size, 6.0), T=_template(1), seed=2)]
+    rec = si.NumpyRecording(x, sampling_frequency=FS)
+    probe = Probe(ndim=2)
+    pos = np.array([[0, 0], [20, 0], [0, 20], [20, 20]], float)
+    probe.set_contacts(positions=np.r_[pos, pos + 500], shapes="circle", shape_params={"radius": 5})
+    probe.set_device_channel_indices(np.arange(8))
+    rec.set_probe(probe, in_place=True)
+    rec.set_property("group", np.repeat([0, 1], 4))
+
+    def sorting(split):
+        s = si.NumpySorting.from_unit_dict([{0: f0[:split], 1: f0[split:], 2: f1}], FS)
+        s.set_property("group", np.array([0, 0, 1]))
+        return s
+
+    dense, snr = cr.unit_templates(sorting(600), rec, n_jobs=1, noise=np.ones(8))
+    exact = np.stack([x[t - P.nbefore:t + P.nafter, 4:] for t in f1]).mean(axis=0)
+    np.testing.assert_allclose(dense[2][:, 4:], exact, rtol=1e-5, atol=1e-5)
+    other, snr_other = cr.unit_templates(sorting(300), rec, n_jobs=1, noise=np.ones(8))
+    np.testing.assert_array_equal(other[2], dense[2])
+    assert snr_other[2] == snr[2]
+    capped, _ = cr.unit_templates(sorting(600), rec, n_jobs=1, noise=np.ones(8), max_spikes=500)
+    assert not np.array_equal(capped[2], dense[2])
+    assert P.template_max_spikes is None and cr._params_dict({})["template_max_spikes"] == 500
+
+
 def test_run_info_refuses_other_parameters(tmp_path) -> None:
     path = tmp_path / "carry_params.json"
     cr.write_run_info(path, P, binary="b")

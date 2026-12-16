@@ -486,7 +486,7 @@ def group_main_channel_indices(
     sparsity_mask: np.ndarray,
     *,
     peak_sign: str = "neg",
-    num_spikes: int = 100,
+    num_spikes: int | None = 100,
     ms_before: float = 1.0,
     ms_after: float = 2.5,
     seed: int = 0,
@@ -500,7 +500,10 @@ def group_main_channel_indices(
     another tetrode (small units, noisy wires) trips that check, so the
     extremum is taken within the mask here. Templates come from up to
     ``num_spikes`` random spikes per unit, as SpikeInterface's own estimate
-    does. A unit with no usable spikes gets its first allowed channel.
+    does (one generator for all units in turn), or with ``num_spikes`` None
+    from every spike at least ``max(ms_before, ms_after)`` from the
+    recording's ends. A unit with no usable spikes gets its first allowed
+    channel.
     """
     from spikeinterface.core.sorting_tools import random_spikes_selection
     from spikeinterface.core.waveform_tools import estimate_templates_with_accumulator
@@ -509,8 +512,14 @@ def group_main_channel_indices(
     nbefore = int(round(ms_before * fs / 1000))
     nafter = int(round(ms_after * fs / 1000))
     num_samples = [recording.get_num_samples(i) for i in range(recording.get_num_segments())]
-    idx = random_spikes_selection(sorting, num_samples, method="uniform", max_spikes_per_unit=num_spikes,
-                                  margin_size=max(nbefore, nafter), seed=seed)
+    margin = max(nbefore, nafter)
+    if num_spikes is None:
+        sv = sorting.to_spike_vector()
+        n = np.asarray(num_samples)[sv["segment_index"]]
+        idx = np.flatnonzero((sv["sample_index"] >= margin) & (sv["sample_index"] < n - margin))
+    else:
+        idx = random_spikes_selection(sorting, num_samples, method="uniform", max_spikes_per_unit=num_spikes,
+                                      margin_size=margin, seed=seed)
     spikes = sorting.to_spike_vector()[idx]
     templates = estimate_templates_with_accumulator(
         recording, spikes, sorting.unit_ids, nbefore, nafter, return_in_uV=False,
@@ -530,16 +539,19 @@ def group_main_channel_indices(
     return main
 
 
-def create_group_sparse_analyzer(sorting, recording, *, n_jobs: int = 1, seed: int = 0, **kwargs):
+def create_group_sparse_analyzer(sorting, recording, *, n_jobs: int = 1, seed: int = 0,
+                                 main_channel_spikes: int | None = 100, **kwargs):
     """``si.create_sorting_analyzer`` with every unit sparse to its tetrode's channels.
 
     Sparsity comes from the ``group`` property shared by the sorting and the
     recording; the main channels are estimated within each unit's tetrode
-    (:func:`group_main_channel_indices`). ``kwargs`` go to
+    (:func:`group_main_channel_indices`, from ``main_channel_spikes`` random
+    spikes per unit, or every spike with None). ``kwargs`` go to
     ``create_sorting_analyzer`` (``format``, ``folder``, ``return_in_uV``, ...).
     """
     from spikeinterface.core import ChannelSparsity
 
     sparsity = ChannelSparsity.from_property(sorting, recording, by_property="group")
-    main = group_main_channel_indices(recording, sorting, sparsity.mask, seed=seed, n_jobs=n_jobs)
+    main = group_main_channel_indices(recording, sorting, sparsity.mask, num_spikes=main_channel_spikes, seed=seed,
+                                      n_jobs=n_jobs)
     return si.create_sorting_analyzer(sorting, recording, sparsity=sparsity, main_channel_indices=main, **kwargs)

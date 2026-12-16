@@ -100,7 +100,7 @@ def main() -> None:
         from ttm.tracking import sort_chunk, to_int_numpy_sorting
         sorting = to_int_numpy_sorting(sort_chunk(win, out_dir, whitening_seed=42, detect_threshold=5.5,
                                                   scheme2_training_duration_sec=a.train_s, sort_n_jobs=16))
-    dense, snr = cr.unit_templates(sorting, win, n_jobs=32, with_snr=True, seed=0)
+    dense, snr = cr.unit_templates(sorting, win, n_jobs=32, with_snr=True, seed=0, max_spikes=500)
     nsp = np.array([len(sorting.get_unit_spike_train(u)) for u in sorting.unit_ids])
     keep = (snr >= 5) & (nsp >= 100)
     groups = np.asarray(sorting.get_property("group")).astype(int)

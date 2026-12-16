@@ -63,6 +63,13 @@ class CarryParams:
     periods cut out (``sort_window``); without it, as in runs before 2026-12-15, they read the bad
     periods as recorded.
 
+    The seed and re-seed templates are each cluster's mean over every one of its spikes in the sorted
+    window, and the snr is read on the channel where that mean is largest (``template_max_spikes``
+    None). A number takes that many spikes per cluster at random instead, and 100 for the channel, as
+    runs before 2026-12-16 did (500). Both draws take every cluster's spikes from one generator seeded
+    with ``template_seed``, cluster after cluster, so a change in one tetrode's clusters changes the
+    draws, and so the templates and snr, of the clusters after it that have more spikes than that.
+
     A fit whose matched amplitude is over ``amp_guard`` (in template units) is scored, admitted and
     subtracted in the template update at ``amp_guard_to`` instead; circus-omp gives such amplitudes when
     it selects an atom it already holds (``docs/plans/2026-11-07_spikeinterface_circus_omp_pr.md``).
@@ -128,6 +135,7 @@ class CarryParams:
     reseed_add_cos: float = 0.8
     max_shift_samples: int = 10
     template_seed: int = 0
+    template_max_spikes: int | None = None
     seed_noise_chunk_s: float | None = 0.5
     seed_cut_bad_periods: bool = True
 
@@ -301,18 +309,24 @@ def window_bad_periods(bad_periods: dict | None, a: int, b: int) -> dict:
     return out
 
 
-def unit_templates(sorting, recording, *, n_jobs: int = 16, with_snr: bool = True, seed: int = 0, noise=None):
+def unit_templates(sorting, recording, *, n_jobs: int = 16, with_snr: bool = True, seed: int = 0, noise=None,
+                   max_spikes: int | None = None):
     """Dense (n_units, 90, n_channels) templates (1 ms before, 2 ms after, raw units) of each unit on
-    its tetrode, and each unit's snr (None without ``with_snr``), from a group-sparse in-memory analyzer
-    with seeded spike sampling. ``noise`` (per channel, in the recording's units) sets the snr's
-    denominator; without it SpikeInterface draws its own, unseeded."""
+    its tetrode, and each unit's snr (None without ``with_snr``), from a group-sparse in-memory analyzer.
+    Each template, and the main channel its snr is read on, come from every spike of its unit, or with
+    ``max_spikes`` from that many and 100 drawn at random (seeded with ``seed``, one generator for all
+    units in turn, so each unit's draw depends on the spike counts of the units before it). ``noise``
+    (per channel, in the recording's units) sets the snr's denominator; without it SpikeInterface draws
+    its own, unseeded."""
     from spikeinterface.core.template_tools import get_dense_templates_array
 
     from ttm.sorting import create_group_sparse_analyzer
 
-    az = create_group_sparse_analyzer(sorting, recording, format="memory", return_in_uV=False, seed=seed)
+    az = create_group_sparse_analyzer(sorting, recording, format="memory", return_in_uV=False, seed=seed,
+                                      main_channel_spikes=None if max_spikes is None else 100)
     nl = {} if noise is None else {"random_slices_kwargs": {"num_chunks_per_segment": 1, "seed": seed}}
-    az.compute({"random_spikes": {"seed": seed}, "waveforms": {"ms_before": 1.0, "ms_after": 2.0},
+    spikes = {"method": "all"} if max_spikes is None else {"max_spikes_per_unit": max_spikes, "seed": seed}
+    az.compute({"random_spikes": spikes, "waveforms": {"ms_before": 1.0, "ms_after": 2.0},
                 "templates": {}, "noise_levels": nl}, n_jobs=n_jobs)
     if noise is not None:
         az.get_extension("noise_levels").set_data("noise_levels", np.asarray(noise, np.float32))
@@ -324,15 +338,16 @@ def unit_templates(sorting, recording, *, n_jobs: int = 16, with_snr: bool = Tru
 
 
 def dedup_units(sorting, recording, *, cosine_min: float, max_shift_samples: int = 10, coincidence_ms: float = 0.3,
-                seed: int = 0):
-    """Units of one tetrode whose templates have shift-cosine ``cosine_min`` or more merged (union-find).
+                seed: int = 0, max_spikes: int | None = None):
+    """Units of one tetrode whose templates (``unit_templates``) have shift-cosine ``cosine_min`` or more
+    merged (union-find).
 
     Merged trains are unioned with spikes closer than ``coincidence_ms`` collapsed. Returns a
     ``NumpySorting`` with ids 0..n-1 and the ``group`` property.
     """
     from ttm.tracking import _UnionFind, cosine_from_templates
 
-    dense, _ = unit_templates(sorting, recording, with_snr=False, seed=seed)
+    dense, _ = unit_templates(sorting, recording, with_snr=False, seed=seed, max_spikes=max_spikes)
     rgroups = np.asarray(recording.get_property("group")).astype(int)
     uids = list(sorting.unit_ids)
     groups = np.asarray(sorting.get_property("group")).astype(int)
@@ -502,12 +517,15 @@ def seed_bank(recording, sort_dir: pathlib.Path, params: CarryParams = CarryPara
     if ref0 is None:
         raise ValueError("every tetrode is bad throughout the seed window")
     noise = _seed_noise(win0, params, bad_periods, 0, b, n_jobs)
-    _, snr = unit_templates(ref0, win0, n_jobs=n_jobs, with_snr=True, seed=params.template_seed, noise=noise)
+    _, snr = unit_templates(ref0, win0, n_jobs=n_jobs, with_snr=True, seed=params.template_seed, noise=noise,
+                            max_spikes=params.template_max_spikes)
     nsp = np.array([len(ref0.get_unit_spike_train(u)) for u in ref0.unit_ids])
     conf = np.asarray(ref0.unit_ids)[(snr >= params.seed_min_snr) & (nsp >= params.seed_min_spikes)]
     seed = dedup_units(ref0.select_units(conf), win0, cosine_min=params.seed_dedup_cos,
-                       max_shift_samples=params.max_shift_samples, seed=params.template_seed)
-    dense, _ = unit_templates(seed, win0, n_jobs=n_jobs, with_snr=False, seed=params.template_seed)
+                       max_shift_samples=params.max_shift_samples, seed=params.template_seed,
+                       max_spikes=params.template_max_spikes)
+    dense, _ = unit_templates(seed, win0, n_jobs=n_jobs, with_snr=False, seed=params.template_seed,
+                              max_spikes=params.template_max_spikes)
     groups = np.asarray(seed.get_property("group")).astype(int)
     width = max(_n_channels(recording).values())
     T = np.stack([_pad(dense[i][:, cp.tetrode_channel_indices(recording, g)], width) for i, g in enumerate(groups)])
@@ -535,7 +553,8 @@ def reseed(plain, whitened, bank: Bank, a: int, b: int, sort_dir: pathlib.Path, 
             f"every tetrode bad throughout")
         return bank
     noise = _seed_noise(win_w, params, bad_periods, a, b, n_jobs)
-    dense, snr = unit_templates(rs, win_w, n_jobs=n_jobs, with_snr=True, seed=params.template_seed, noise=noise)
+    dense, snr = unit_templates(rs, win_w, n_jobs=n_jobs, with_snr=True, seed=params.template_seed, noise=noise,
+                                max_spikes=params.template_max_spikes)
     groups = np.asarray(whitened.get_property("group")).astype(int)
     rgrp = np.asarray(rs.get_property("group")).astype(int)
     out = bank.copy()
@@ -1045,10 +1064,12 @@ def _params_dict(d: dict) -> dict:
     parameters were named ``driven_*``, and the seed snr used SpikeInterface's own noise draw. Before
     2026-11-07 the carry had no amplitude guard. Before 2026-12-03 circus-omp selected under its lower
     bound and no unit was retired. Before 2026-12-15 the seed and re-seed sorts read bad periods as
-    recorded."""
+    recorded. Before 2026-12-16 the seed and re-seed templates were the mean of 500 random spikes per
+    cluster."""
     d = {(f"sustained_{k[7:]}" if k.startswith("driven_") else k): v for k, v in d.items()}
     d.setdefault("seed_noise_chunk_s", None)
     d.setdefault("seed_cut_bad_periods", False)
+    d.setdefault("template_max_spikes", 500)
     d.setdefault("gated_selection", False)
     if "retire_min_accepted" not in d:
         d.update(retire_min_accepted=0, retire_windows=CarryParams.retire_windows,
