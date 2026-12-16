@@ -1,6 +1,6 @@
 ---
 title: Subject TTM-003
-updated: 2026-12-11
+updated: 2026-12-16
 ---
 
 # TTM-003
@@ -15,6 +15,20 @@ stimulation. Raw acquisitions: `/Volumes/tetrode/TTM3/<session>/`.
 | `TTM-003-48H` | `2026-10-20_09-02-12` | 47.98 h, 44 laser trains: 20 blocks every 2 h from 8.15 h, four earlier blocks, manual tests near 8 h |
 | `TTM-003-48H-2` | `2026-11-03_09-01-38` | 47.97 h, 145 laser trains of 20 pulses, one every 20 min |
 | `TTM-003-SD1` | `2026-11-07_09-29-59` | 5.03 h during a sleep deprivation, 480 laser pulses and 480 shams in its first and last hour |
+
+## Hypnograms
+
+TTM-003-48H and TTM-003-48H-2 were scored by hand in `ttm-loupe`. The
+originals are in the raw acquisitions' folders,
+`/Volumes/tetrode/TTM3/2026-10-20_09-02-12/48H-Hypnogram-YawenYang.csv`
+and `/Volumes/tetrode/TTM3/2026-11-03_09-01-38/48H-2-Hypnogram-YawenYang.csv`;
+read-only copies are in `TTM-003/<experiment>/hypnograms/` under
+`data_root`. Each row is a bout: `start_s`, `label`, `end_s`, `note`, in
+seconds from the recording's first sample. TTM-003-48H's labels are
+NREM, REM and Wake, with 157 s unscored at 138,465 s. TTM-003-48H-2's
+add one bout labelled AWK (20 s) and 21 labelled MA (0.5 to 2.8 s), with
+69 s unscored. In both, the first bout starts about 0.2 s before the
+recording and the last ends up to 8 s after it.
 
 ## The 48 h recording
 

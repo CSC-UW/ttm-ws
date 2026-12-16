@@ -1,6 +1,6 @@
 ---
 title: Data products of a 48 h tetrode recording
-updated: 2026-12-09
+updated: 2026-12-16
 ---
 
 # Data products
@@ -35,6 +35,7 @@ flowchart LR
         RAW["<b>Open Ephys session</b><br/>binary, int16<br/>697 GB<br/>acquisition"]:::src
         MAN["<b>manifest</b><br/>TOML<br/>a few KB<br/>by hand"]:::src
         PUL["<b>laser pulse table</b><br/>CSV<br/>under 1 MB<br/>subject script"]:::src
+        HYP["<b>hypnogram</b><br/>CSV<br/>113 KB<br/>by hand in ttm-loupe"]:::src
     end
 
     subgraph SES["session directory"]
@@ -67,7 +68,6 @@ flowchart LR
     end
 
     subgraph NEXT["after sorting"]
-        HYP["<b>hypnogram</b><br/>table<br/>under 1 MB<br/>not yet made"]:::plan
         MET["<b>metrics per state</b><br/>table<br/>under 1 MB<br/>not yet made"]:::plan
         CUR["<b>curated sorting</b><br/>SpikeInterface folder<br/>about 3 GB<br/>not yet made"]:::plan
     end
@@ -131,6 +131,7 @@ flowchart LR
 | Open Ephys session | archive `SUBJECT/<session>/` | binary, int16 (0.195 uV per bit) | acquisition |  | 697 GB | yes, the original |
 | Manifest | `subjects/<id>/experiments/<NAME>.toml` | TOML | by hand |  | a few KB | yes, in git |
 | Laser pulse table | `subjects/<id>/results/` | CSV | subject script (TTM-003: `laser_pulses.py`) | session TTL events | under 1 MB | yes, in git |
+| Hypnogram | archive `SUBJECT/<session>/` (the original), `<experiment>/hypnograms/` (a read-only copy) | CSV: `start_s`, `label`, `end_s`, `note`, in seconds from the recording's first sample | by hand in `ttm-loupe` | viz bundle | 113 KB | yes, the original |
 | Zarr store | `<session>/<session>.blosc-zstd.zarr` | Zarr, int16, blosc-zstd (lossless) | `ttm-convert` | session | 355 GB | yes; every product below starts here |
 | Slice table | `<session>/slice_table.csv` | CSV | `ttm-convert` | session | under 1 KB | yes |
 | Experiment params | `<experiment>/experiment_params.json` | JSON | `ttm-experiment-params` | manifest, slice table | 2 KB | yes; rewritten when the manifest changes |
@@ -154,5 +155,6 @@ flowchart LR
 | Viz bundle | `<session>/viz_bundle/` | Zarr, Parquet, JSON | `ttm-viz-bundle` | EMG, head movement, 125 Hz LFP, a sorting | 2.0 GB | regenerable |
 | Investigation products | `<session>/sortings_seed42_pcafix/` (hybrids, arms, the first 6 h binaries, earlier sorts) | various | `investigations/` |  | 1.1 TB besides the two 48 h float32 binaries (global and aligned median, `mp_baseline/` and `mp_aligned/`, 1.3 TB each) | until the user decides; TTM-003-48H's were deleted on 2026-12-09 |
 
-Not yet produced: the hypnogram (scored in `ttm-loupe`), quality
-metrics per vigilance state, and the curated sorting.
+Not yet produced: quality metrics per vigilance state and the curated
+sorting. A hypnogram exists only for experiments that have been scored:
+TTM-003-48H and TTM-003-48H-2.
