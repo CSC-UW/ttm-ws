@@ -64,11 +64,12 @@ class CarryParams:
     periods as recorded.
 
     The seed and re-seed templates are each cluster's mean over every one of its spikes in the sorted
-    window, and the snr is read on the channel where that mean is largest (``template_max_spikes``
-    None). A number takes that many spikes per cluster at random instead, and 100 for the channel, as
-    runs before 2026-12-16 did (500). Both draws take every cluster's spikes from one generator seeded
-    with ``template_seed``, cluster after cluster, so a change in one tetrode's clusters changes the
-    draws, and so the templates and snr, of the clusters after it that have more spikes than that.
+    window, and the snr is read on the channel where that mean's negative peak is largest
+    (``template_max_spikes`` None). A number takes that many spikes per cluster at random instead, and
+    100 for the channel, as runs before 2026-12-16 did (500). Each of the two draws takes every
+    cluster's spikes from one generator seeded with ``template_seed``, cluster after cluster, so a
+    change in one tetrode's clusters changes the draws, and so the templates and snr, of the clusters
+    after it that have more spikes than the draw takes.
 
     A fit whose matched amplitude is over ``amp_guard`` (in template units) is scored, admitted and
     subtracted in the template update at ``amp_guard_to`` instead; circus-omp gives such amplitudes when
