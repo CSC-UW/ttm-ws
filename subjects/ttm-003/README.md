@@ -1,6 +1,6 @@
 ---
 title: Subject TTM-003
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # TTM-003
@@ -152,6 +152,20 @@ to or taken from 0.25 of its samples as they were read, was run on
 2026-12-10 and 11 as a replicate of the whole session and deleted on
 2026-12-11 after its comparisons with `main` and `main_nosub` were
 written (`investigations/periodic-signals/README.md`).
+
+On 2026-12-17 `sortings_carry/main` was renamed `main_pre_2026-12-16`,
+and `main` became the run sorted again from its binary (a hard link to
+the same file) with `ttm-sort` at f92c627, which cuts bad periods out of
+the seed and re-seed sorts and takes their templates from every spike
+(`docs/sorting_pipeline.md`, step 4): 58 seed units and 44 from
+re-seeds, 130.41 M spikes in 102 units on all 16 tetrodes, and 118
+units with the 16 multi-unit units (6.64 M events). Its comparison with
+`main_pre_2026-12-16` is in
+`investigations/seed-template-sampling/README.md`. The paths recorded
+in both runs were rewritten to their new names. The same day
+`spikes.parquet` was rebuilt from the new `main` as on 2026-12-08,
+leaving out the 12 units `ttm-sort periodic` flags: 113.31 M spikes of
+90 units.
 
 `ttm-imu` (`docs/pipeline.md`, step 6) ran on 2026-11-11 on this
 recording and on TTM-003-48H-2, TTM-003-OPTO1, TTM-003-OPTO2 and
