@@ -414,7 +414,7 @@ sections 6 and 10.
   wire
   (`template_max_spikes` in `CarryParams`).
 - Units with template snr 4.5 or more (5.0 before 2026-12-07) and 100
-  spikes or more are kept (TTM-003-48H: 73 of 78 in `main`; 53 of 59 in
+  spikes or more are kept (TTM-003-48H: 71 of 74 in `main`; 53 of 59 in
   `main_t55s50`, at 5.5 and 5.0).
 - Units of one tetrode whose templates have cosine 0.95 or more (at the
   best shift up to 10 samples) are merged: their spike trains are
