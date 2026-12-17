@@ -83,3 +83,10 @@ $PY tt10_merge.py 2>&1 | grep -v "it/s\|Warning\|warn" > results/tt10_merge.txt
     $PY rebuild_seed.py $1 $2 $3 $4 $5_all.npz
   done
 } 2>&1 | grep -v "it/s\|Warning\|warn" > results/timing.txt
+# The re-sorts (sortings_carry/resort, ttm-sort at f92c627) against main, with ../periodic-signals/'s
+# compare_cleaned.py over the whole session, beside the whole-session replicate dither_full of main.
+P=../periodic-signals
+$PY $P/compare_cleaned.py $R/main $R/resort results/resort_vs_main_48h
+$PY $P/replicate_summary.py results/resort_48h_summary.csv resort=results/resort_vs_main_48h dither_full=$P/results/dither_full_48h
+{ echo "## TTM-003-48H re-sort, TT7"; $PY pair_check.py $R/resort 24.5 24 25 2027
+  echo "## TTM-003-48H main, TT7"; $PY pair_check.py $R/main 24.5 24 25; } 2>&1 | grep -v -i "warn" > results/resort_48h_tt7.txt

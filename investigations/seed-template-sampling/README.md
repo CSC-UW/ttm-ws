@@ -1,6 +1,6 @@
 ---
 title: Random spikes in the seed templates
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # Random spikes in the seed templates
@@ -128,6 +128,38 @@ re-seed templates, and the channel their snr is read on, come from
 every spike of the window. Runs whose `carry_params.json` has no
 `template_max_spikes` read it as 500, so they resume as made.
 
+## The re-sorts
+
+Each `main` run is sorted again with the pipeline as it now is
+(`sortings_carry/resort`, `ttm-sort` at f92c627: bad periods cut out of
+the seed and re-seed sorts, their templates from every spike) and
+compared with `main` over the whole session by
+`../periodic-signals/compare_cleaned.py`. `replicate_summary.py` sets
+each comparison beside that of `dither_full`, a whole-session sort of
+TTM-003-48H's `main` binary with 1 count of dither, which gives how far
+two sorts of one binary differ (`../periodic-signals/README.md`).
+
+TTM-003-48H (`results/resort_vs_main_48h_*.csv`,
+`results/resort_48h_summary.csv`): 58 seed units and 44 from re-seeds,
+as in `main`. Over TT4 to TT12, leaving out units flagged periodic, the
+re-sort has 0.17 % more unit spikes than `main`, 3.3 % of `main`'s unit
+spikes are in none of its units and 3.5 % of its unit spikes are in none
+of `main`'s; for `dither_full` these are -0.7 %, 7.3 % and 6.8 %. One of
+`main`'s 45 units there keeps under 0.8 of its spikes in the re-sort's
+units (TT4's re-seeded unit 2036, 930 spikes), against 6 for
+`dither_full`. The re-sort has one unit more there, on TT7: unit 2027,
+added by the re-seed after window 48, whose sort now leaves out that
+window's bad periods. It has 317,027 spikes from 24.5 h on; 59 % of
+them are in `main`'s unit 25 and 24 % in none of `main`'s units. Its
+template has shift-cosine 0.950 to unit 25's and 0.928 to unit 24's,
+its ISI-violation ratio is 0.020 against 0.008 to 0.012 for the other
+TT7 units, and its cross-correlograms with units 24 and 25 have the
+shape of `main`'s pair 24 and 25: a notch within 0.25 ms of zero lag and
+no trough beyond it (`results/resort_48h_tt7.txt`). Whether it is a
+cell of its own is open. On TT3, where no spikes were seen during the
+recording, seed unit 7 changed with the cut: 16,739 spikes against
+2,613, ISI-violation ratio 1.2.
+
 ## Files
 
 - `rebuild_seed.py`: a seed bank rebuilt from a seed sort on disk.
@@ -148,4 +180,6 @@ every spike of the window. Runs whose `carry_params.json` has no
   analyzer.
 - `bad_share.py`: share of a re-seed cluster's spikes inside bad
   periods.
+- `pair_check.py`: template cosines and cross-correlograms of units
+  on one tetrode.
 - `run.sh`: the commands as run.
