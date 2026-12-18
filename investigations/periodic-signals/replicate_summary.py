@@ -33,6 +33,7 @@ def summarize(units):
                      "new": float(((1 - o.any_held) * o.spikes).sum() / os_) if os_ else np.nan,
                      "change_np": ons / mns - 1 if mns else np.nan,
                      "main_lost_np": float(((1 - mn.any_held) * mn.spikes).sum() / mns) if mns else np.nan,
+                     "new_np": float(((1 - on.any_held) * on.spikes).sum() / ons) if ons else np.nan,
                      "main_units_under_0.8": int((m.any_held < 0.8).sum()),
                      "units_under_0.8": int((o.any_held < 0.8).sum())})
     return pd.DataFrame(rows)
@@ -45,7 +46,7 @@ def main():
     df.round(5).to_csv(out, index=False)
     pd.set_option("display.width", 250)
     pd.set_option("display.max_rows", 500)
-    for col in ("change", "change_np", "main_lost", "main_lost_np", "new"):
+    for col in ("change", "change_np", "main_lost", "main_lost_np", "new", "new_np"):
         print(col)
         print(df.pivot(index="tetrode", columns="comparison", values=col)
               .reindex(df.tetrode.drop_duplicates()).round(3).to_string())

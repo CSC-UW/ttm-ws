@@ -8,19 +8,21 @@ updated: 2026-12-18
 ## Setting
 
 `ttm-sort`'s seed (`docs/sorting_pipeline.md`, step 4) sorts the first
-1800 s window with MountainSort5, takes each cluster's template and
-snr, keeps clusters with snr 4.5 or more and 100 spikes or more, and
-merges clusters of a tetrode whose templates have shift-cosine 0.95 or
-more (the cosine at the best shift up to 10 samples). Each re-seed
-(step 6) takes templates and snr the same way. Until f92c627 a template
-was the mean of up to 500 spikes of its cluster drawn at random
-(`ttm.carry.unit_templates`), and the snr was read on the channel where
-the negative peak of the mean of up to 100 random spikes was largest
-(`ttm.sorting.group_main_channel_indices`). SpikeInterface draws each
-of the two samples from its own generator, seeded once, which takes
-every cluster's sample in turn in the order of the sorting, tetrode by
-tetrode. A cluster with no more spikes than the sample size takes them
-all.
+1800 s window with MountainSort5, takes each cluster's template and snr,
+keeps clusters with snr 4.5 or more and 100 spikes or more, and merges
+clusters of a tetrode whose templates have shift-cosine 0.95 or more
+(the cosine at the best shift up to 10 samples). Each re-seed (step 6)
+takes templates and snr the same way and adds a cluster that passes the
+floors when its template's shift-cosine to every template on its
+tetrode, those the re-seed has just added included, is under 0.8 (the
+bar below). Until f92c627 a template was the mean of up to 500 spikes of
+its cluster drawn at random (`ttm.carry.unit_templates`), and the snr
+was read on the channel where the negative peak of the mean of up to 100
+random spikes was largest (`ttm.sorting.group_main_channel_indices`).
+SpikeInterface draws each of the two samples from its own generator,
+seeded once, which takes every cluster's sample in turn in the order of
+the sorting, tetrode by tetrode. A cluster with no more spikes than the
+sample size takes them all.
 
 The question came up when the seed of TTM-003-48H was sorted again with
 its bad periods cut out (`seed_cut_bad_periods`, since 2026-12-15): 9 s
@@ -144,8 +146,8 @@ far two sorts of one binary differ (`../periodic-signals/README.md`).
 A re-sort's re-seeds start from its own bank, so their counts need not
 be those of `results/reseeds.txt`, which rebuilt each re-seed on
 `main`'s bank. After its comparison a re-sort is renamed `main` and the
-run it was compared with `main_pre_2026-12-16`
-(`subjects/ttm-003/README.md`); `main` below is the run it was compared
+run it was compared with `main_pre_2026-12-16` (the subject's
+`README.md` in `subjects/`); `main` below is the run it was compared
 with.
 
 TTM-003-48H (`results/resort_vs_main_48h_*.csv`,
@@ -226,6 +228,50 @@ against 150 in the re-sort (2038), whose template has shift-cosine
 0.795 to 2031's; 49 % of `main`'s 2037's spikes are in the re-sort's
 2031. Whether other retired units, once matched again, drift onto
 other spikes as 2003 did here was not checked, in this run or others.
+
+TTM-002-48H (`results/resort_vs_main_ttm002_48h_*.csv`,
+`results/resort_ttm002_48h_summary.csv`,
+`results/resort_ttm002_48h.txt`): the seed window and the re-seed
+windows up to 72 have no bad periods, and MountainSort5's clusters in
+them are those of `main` on every tetrode. Both runs keep 68 seed units.
+`main` added 72 units at re-seeds and the re-sort 27. The re-seed after
+window 84, with 87 to 342 s of bad periods on seven tetrodes, added 47
+in `main`, 34 of which accept no spike, and 6 in the re-sort, as many as
+`docs/sorting_pipeline.md` (step 4) reports for this re-seed rebuilt
+with the bad periods cut out. `main` also re-seeded after its last
+window, as the pipeline did until 2026-12-15 (step 6), adding 5 units
+that accept no spike. So `main` has 101 units with spikes and the
+re-sort 95. Over all 16 tetrodes (the summary's row "all"), leaving out
+units flagged periodic, the re-sort has 0.24 % more unit spikes than
+`main`, 4.2 % of `main`'s unit spikes are in none of its units and 4.5 %
+of its unit spikes are in none of `main`'s. No replicate of this session
+was sorted; for `dither_full`, on TTM-003-48H, these are -0.7 %, 7.9 %
+and 7.5 % over its 16 tetrodes. Nine of `main`'s 101 units keep under
+0.8 of their spikes in the re-sort's units, seven of them added after
+window 84, and six of the re-sort's 95 in `main`'s. The 13 units `main`
+added after window 84 that accept spikes hold 344,643 spikes, 0.2 % of
+its unit spikes.
+
+The re-seeds after windows 48 and 72 find the same clusters in both
+runs; which of them join the bank differs through the clusters'
+templates (500 random spikes in `main`, every spike in the re-sort) and
+the banks they are compared with. After window 48 `main`'s template of a
+TT5 cluster has best shift-cosine 0.797 to `main`'s unit 25, so `main`
+adds it, as 2005 (668,225 spikes, 34 % of them in the re-sort's unit 25
+and 30 % in none of the re-sort's units), and 0.800 to the re-sort's
+unit 25; the re-sort does not add it. The re-sort adds a TT4 cluster, as
+2004, whose template has shift-cosine 0.788 to the re-sort's unit 23 and
+0.814 to `main`'s; `main` does not add it. (`main`'s 2004 is another TT4
+cluster, which is the re-sort's 2005, shift-cosine 0.999.) After window
+72 the re-sort adds a TT15 unit, 2020 (292,688 spikes, flagged
+periodic), whose template has shift-cosine 0.711 to the re-sort's unit
+2012 and 0.791 to `main`'s; `main` adds none there. 44 % of the spikes
+of `main`'s unit 2012 are in the re-sort's 2020, and unit 2012's snr in
+the run's analyzer (step 8) is 2.98 in `main` against 4.59 in the
+re-sort. Of the other tetrodes, TT16 changes most (12.7 % of `main`'s
+unit spikes in none of the re-sort's units; `main`'s TT16 units have
+analyzer snr 3.8 to 6.1), then TT2 (7.9 %) and TT14 (7.0 %), with the
+spikes they change spread over their units.
 
 ## Files
 

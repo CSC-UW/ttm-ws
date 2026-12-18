@@ -114,3 +114,22 @@ $PY $P/replicate_summary.py results/resort_48h2_summary.csv resort=results/resor
   echo "## TT4 units in 3 h blocks"
   $PY unit_windows.py $S/main $S/resort 13,14,15,2003,2013,2037 2003,2031,2038 6
 } 2>&1 | grep -v -i "warn" > results/resort_48h2_tt4.txt
+# TTM-002-48H's re-sort against main, under the names they had then (once renamed, resort is main and main is
+# main_pre_2026-12-16). replicate_summary.py's row "all" and column new_np were added on 2026-12-18 and
+# results/resort_48h_summary.csv and results/resort_48h2_summary.csv written again with them.
+S=$D/2026-09-24_09-03-22/sortings_carry
+$PY $P/compare_cleaned.py $S/main $S/resort results/resort_vs_main_ttm002_48h
+$PY $P/replicate_summary.py results/resort_ttm002_48h_summary.csv resort=results/resort_vs_main_ttm002_48h
+{ echo "## re-seeds as logged"
+  for r in main resort; do echo "$r"; grep -E "seed: |reseed after window" $S/$r/ttm-sort.log | sed 's/^\[[0-9:]*\] //'; done
+  echo "## seconds of bad periods per tetrode in the seed and re-seed windows"
+  $PY window_bad.py $D/2026-09-24_09-03-22 0,12,24,36,48,60,72,84,96
+  echo "## MountainSort5 seed clusters, main vs resort (tetrodes identical, of 16)"
+  $PY seed_clusters.py $S/main/seed_sort $S/resort/seed_sort | grep -c "identical True"
+  echo "## MountainSort5 re-seed clusters, main vs resort (every tetrode that differs)"
+  for w in 12 24 36 48 60 72 84; do echo "w$w"; $PY seed_clusters.py $S/main/reseed_sorts/reseed_w$w $S/resort/reseed_sorts/reseed_w$w | grep "False" | cut -c1-120; done
+  echo "## banks after re-seeds 48 (TT5, TT4) and 72 (TT15)"
+  $PY bank_compare.py $S/resort $S/main 48 4 2005
+  $PY bank_compare.py $S/main $S/resort 48 3 2004
+  $PY bank_compare.py $S/main $S/resort 72 14 2020
+} 2>&1 | grep -v -i "warn" > results/resort_ttm002_48h.txt
