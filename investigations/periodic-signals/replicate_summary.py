@@ -5,7 +5,8 @@ the other, so that a run sorted from a changed binary can be set against a repli
 from main's binary with dither_binary.py's 1 count of dither). The columns ending in _np leave out
 each run's units flagged periodic, which a subtraction is meant to remove.
 ~/projects/ttm-ws/.venv/bin/python replicate_summary.py OUT_CSV LABEL=PREFIX [LABEL=PREFIX ...]
-PREFIX is compare_cleaned.py's OUT_PREFIX; the rows for TT4 to TT12 together are tetrode "TT4-12"."""
+PREFIX is compare_cleaned.py's OUT_PREFIX; the rows for TT4 to TT12 together are tetrode "TT4-12", and
+those for every tetrode together "all"."""
 import sys
 
 import numpy as np
@@ -19,8 +20,9 @@ def summarize(units):
     main_name = "main" if "main" in runs else runs[0]
     other = next(r for r in runs if r != main_name)
     rows = []
-    for tet in sorted(set(units.tetrode), key=lambda t: int(t[2:])) + ["TT4-12"]:
-        sel = units.tetrode.isin(CLEAR) if tet == "TT4-12" else units.tetrode == tet
+    for tet in sorted(set(units.tetrode), key=lambda t: int(t[2:])) + ["TT4-12", "all"]:
+        sel = (units.tetrode.isin(CLEAR) if tet == "TT4-12" else units.tetrode.notna() if tet == "all"
+               else units.tetrode == tet)
         m, o = units[sel & (units.run == main_name)], units[sel & (units.run == other)]
         ms, os_ = m.spikes.sum(), o.spikes.sum()
         mn, on = m[~m.is_periodic.astype(bool)], o[~o.is_periodic.astype(bool)]

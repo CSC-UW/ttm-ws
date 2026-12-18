@@ -6,7 +6,8 @@ The cleaned binary starts at main's frame 0 and covers all of main's binary or i
 carry windows and window templates after the cleaned binary's last frame are left out, and so are main's units
 with no spike before it. Columns as in ../pipeline-reevaluation/native_48h.py, computed over that span, and
 per unit the locks of ttm.periodic.unit_locks with the signals and parameters of main's periodic_params.json.
-Main's quality metrics are its analyzer's, over its whole binary.
+Main's quality metrics are its analyzer's, over its whole binary. A main sorted without a pulse table has
+in_pulse and onset NaN.
 Writes OUT_PREFIX_tetrodes.csv and OUT_PREFIX_units.csv.
 """
 import json
@@ -46,8 +47,11 @@ def main():
     pj = json.load(open(pathlib.Path(main_dir) / "periodic_params.json"))
     signals = [PeriodicSignal(**s) for s in pj["signals"]]
     params = PeriodicParams(**pj["params"])
-    pp = pathlib.Path(A["inp"]["pulses"])
-    on, off = cr.read_pulses(pp if pp.is_absolute() else ROOT / pp, fs)
+    if A["inp"]["pulses"] != "None":
+        pp = pathlib.Path(A["inp"]["pulses"])
+        on, off = cr.read_pulses(pp if pp.is_absolute() else ROOT / pp, fs)
+    else:
+        on = off = np.zeros(0, np.int64)
     keep = off < n
     on, off = on[keep], off[keep]
     bad = cr.read_bad_periods(A["inp"]["bad_periods"], fs) if A["inp"]["bad_periods"] != "None" else {}
