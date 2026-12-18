@@ -468,30 +468,31 @@ noise as with the draw it was made with. On the two windows timed, the
 chunked noise took 9 s (TTM-003-48H-2's window 0) and 11 s (its window
 12, whitened).
 
-Bad periods are cut out because step 5 drops fits inside them, so a
-unit made from a cluster inside them accepts no spike. TTM-002-48H's
-re-seed after window 84, with 87 to 342 s of bad periods on seven
-tetrodes, added 47 units as recorded, 34 of which have no spike in the
-run. With the bad periods cut out the same re-seed adds 6: the two it
-also adds as recorded on tetrodes without bad periods, and four with
-templates like four of the 11 added by a version with the bad periods
-replaced by white noise (shift-cosine 0.92 to 1.00). On three of the
-seven tetrodes the bad periods as recorded raised MountainSort5's
-threshold, through its own whitening, to 1.19 to 1.68 times its level
-with them cut out, in units of the noise outside them. Replacing them
-with white noise makes MountainSort5 cluster the noise (clusters of
-3,473 to 11,112 events, none passing the snr floor) and adds two units
-shaped like the empty ones. Dropping the bad-period spikes from the
-clusters after the sort adds three units from the empty units'
-clusters, with 110 to 269 spikes left, and keeps one unit of the run
-(98,227 spikes) whose events the cut sort puts in clusters like units
-already carried. On TTM-003-48H's re-seed after window 48 the run's two
-additions owe their admission to the few spikes their clusters had in
-bad periods; with the bad periods cut out the re-seed adds four other
-units, one of which accepts 106 spikes with 42 refractory rejects over
-the next two windows. The comparison was made on re-seeds, with
-templates from 500 random spikes; the seed reads its window by the same
-rule.
+Bad periods are cut out because step 5 drops fits inside them, so a unit
+made from a cluster inside them accepts no spike. TTM-002-48H's re-seed
+after window 84, with 87 to 342 s of bad periods on seven tetrodes,
+added 47 units as recorded, 34 of which have no spike in the run (now
+`main_pre_2026-12-16`). With the bad periods cut out the same re-seed
+adds 6: the two it also adds as recorded on tetrodes without bad
+periods, and four with templates like four of the 11 added by a version
+with the bad periods replaced by white noise (shift-cosine 0.92 to
+1.00). The run's re-sort, now `main`, also adds 6 units there, on TT3,
+TT10, TT12, TT13 and TT15 (two). On three of the seven tetrodes the bad
+periods as recorded raised MountainSort5's threshold, through its own
+whitening, to 1.19 to 1.68 times its level with them cut out, in units
+of the noise outside them. Replacing them with white noise makes
+MountainSort5 cluster the noise (clusters of 3,473 to 11,112 events,
+none passing the snr floor) and adds two units shaped like the empty
+ones. Dropping the bad-period spikes from the clusters after the sort
+adds three units from the empty units' clusters, with 110 to 269 spikes
+left, and keeps one unit of `main_pre_2026-12-16` (98,227 spikes) whose
+events the cut sort puts in clusters like units already carried. On
+TTM-003-48H's re-seed after window 48 the run's two additions owe their
+admission to the few spikes their clusters had in bad periods; with the
+bad periods cut out the re-seed adds four other units, one of which
+accepts 106 spikes with 42 refractory rejects over the next two windows.
+The comparison was made on re-seeds, with templates from 500 random
+spikes; the seed reads its window by the same rule.
 
 Templates come from every spike because SpikeInterface draws each random
 sample, of 500 spikes for the template and of 100 for the snr's wire,
@@ -766,8 +767,10 @@ re-seeds added 44 (`main`; `main_t55s50`, at 5.5 and 5.0, 45 and 16).
 
 Until 2026-12-15 a re-seed also followed the recording's last window
 when its index was a multiple of 12. Its units were never matched:
-TTM-001-48H and TTM-002-48H, whose last window is 96, have five empty
-units apiece from it.
+the runs of TTM-001-48H and TTM-002-48H made before then, whose last
+window is 96, have five empty units apiece from it (TTM-001-48H's
+`main`; TTM-002-48H's `main_pre_2026-12-16`, named `main` until
+2026-12-18).
 
 </details>
 

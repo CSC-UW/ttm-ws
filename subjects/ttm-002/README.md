@@ -1,6 +1,6 @@
 ---
 title: Subject TTM-002
-updated: 2026-12-15
+updated: 2026-12-18
 ---
 
 # TTM-002
@@ -54,19 +54,20 @@ The 625 Hz and 125 Hz LFPs, the SWA stores, the IMU stores and
 `synthetic_emg_methods.zarr` (TT5, TT8 and TT12: CH63, CH39 and CH1) were
 made on 2026-12-11 and 2026-12-14.
 
-`sortings_carry/main` is `ttm-sort all --run main` at 473c546, run from
-2026-12-11 to 2026-12-12 with no pulse table. The binary stage subtracted
-3,479,231 of the 3,479,261 bursts found and the 300-sample cycle; 42 of
-its 2894 blocks left some channels or tetrodes as they were. The seed
-sort gave 89 units, 68 after the snr floor and merging. The export holds
-163.25 M spikes of 140 units over 97 windows. 97 units have 1000 spikes
-or more, on all 16 tetrodes; 39 have none and 4 have 115 to 137. Unit
-2064 is flagged as periodic (`periodic_locks.csv`). The run took
-669 GB, 612 GB of it the binary. The binary was deleted on 2026-12-15
-to free `/ssd-raid0`, leaving 57 GB. The analyzer reads its traces from
-it, so viewing traces or computing new waveform extensions needs
-`ttm-sort binary --run main` to write a new one first (not compared with
-the deleted one).
+`sortings_carry/main_pre_2026-12-16`, named `main` until 2026-12-18, is
+`ttm-sort all --run main` at 473c546, run from 2026-12-11 to 2026-12-12
+with no pulse table. The binary stage subtracted 3,479,231 of the
+3,479,261 bursts found and the 300-sample cycle; 42 of its 2894 blocks
+left some channels or tetrodes as they were. The seed sort gave 89
+units, 68 after the snr floor and merging. The export holds 163.25 M
+spikes of 140 units over 97 windows. 97 units have 1000 spikes or more,
+on all 16 tetrodes; 39 have none and 4 have 115 to 137. Unit 2064 is
+flagged as periodic (`periodic_locks.csv`). The run took 669 GB, 612 GB
+of it the binary. The binary was deleted on 2026-12-15 to free
+`/ssd-raid0`, leaving 57 GB. The analyzer reads its traces from it, so
+viewing traces or computing new waveform extensions needs `ttm-sort
+binary --run main_pre_2026-12-16` to write a new one first (not compared
+with the deleted one).
 
 Of the empty units, 34 were added by the re-seed after window 84 (151200
 to 153000 s). Its MountainSort5 sort runs on the whole window, and TT14 is
@@ -80,5 +81,27 @@ tetrodes are flagged together and have 9.9 to 15.5 M fits, against 5.2 to
 8.3 M in the others, with 17,926 to 1,979,279 of them over the amplitude
 guard.
 
+On 2026-12-18 `sortings_carry/main` was renamed `main_pre_2026-12-16`,
+named for the day the re-sorts at f92c627 began, and
+`sortings_carry/resort`, made by `ttm-sort all --run resort` at f92c627
+from 2026-12-17 to 2026-12-18 with no pulse table, was renamed `main`.
+The code at f92c627 cuts bad periods out of the seed and re-seed sorts,
+takes each unit's template from all its spikes in the window, and does
+not re-seed after the last window (`docs/sorting_pipeline.md`, steps 4
+and 6). The run's binary stage, run again from the store, subtracted the
+same 3,479,231 of 3,479,261 bursts. The seed sort kept 68 units, as
+before, and re-seeds added 27. The export holds 163.90 M spikes of 95
+units, none empty, on all 16 tetrodes, against 163.25 M of 140 units in
+`main_pre_2026-12-16`; the 16 multi-unit units, one per tetrode in
+`sorting_mua/` (`docs/sorting_pipeline.md`, step 8), hold 8.68 M more
+events. Unit 2020 is flagged as periodic. The run takes 668 GB, 612 GB
+of it the binary. Its comparison with `main_pre_2026-12-16` is in
+`investigations/seed-template-sampling/README.md`. The paths recorded in
+both runs were rewritten to their new names.
+
 `viz_bundle/` was built on 2026-12-14 with `ttm-viz-bundle
---sortings-subdir sortings_carry --sorting main --sorting-folder sorting`.
+--sortings-subdir sortings_carry --sorting main --sorting-folder
+sorting`, from the run then named `main`. On 2026-12-18 its
+`spikes.parquet`, the only part taken from a sorting, was rebuilt with
+the same command from the new `main`, leaving out unit 2020 as flagged
+periodic: 163.60 M spikes of 94 units.

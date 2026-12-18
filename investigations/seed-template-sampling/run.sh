@@ -114,7 +114,7 @@ $PY $P/replicate_summary.py results/resort_48h2_summary.csv resort=results/resor
   echo "## TT4 units in 3 h blocks"
   $PY unit_windows.py $S/main $S/resort 13,14,15,2003,2013,2037 2003,2031,2038 6
 } 2>&1 | grep -v -i "warn" > results/resort_48h2_tt4.txt
-# TTM-002-48H's re-sort against main, under the names they had then (once renamed, resort is main and main is
+# TTM-002-48H's re-sort against main, under the names they had then (since 2026-12-18 resort is main and main is
 # main_pre_2026-12-16). replicate_summary.py's row "all" and column new_np were added on 2026-12-18 and
 # results/resort_48h_summary.csv and results/resort_48h2_summary.csv written again with them.
 S=$D/2026-09-24_09-03-22/sortings_carry
