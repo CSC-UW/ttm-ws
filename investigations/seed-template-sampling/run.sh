@@ -1,5 +1,9 @@
 #!/bin/bash
-# As run on tononi-2 on 2026-12-16 with ttm-ws at f92c627 (the last block at 685f3d8, which changed only a docstring).
+# As run on tononi-2 with the library at f92c627 (685f3d8 and later change only a docstring): the blocks up to
+# "Added after cut/ was deleted" on 2026-12-16, the TTM-003-48H re-sort block on 2026-12-17, the TTM-003-48H-2
+# block on 2026-12-17 and 18. Paths are as they were then: on 2026-12-17 TTM-003-48H's main was renamed
+# main_pre_2026-12-16 and its resort main (subjects/ttm-003/README.md), so $R/main and $R/resort above now are
+# $R/main_pre_2026-12-16 and $R/main.
 # OUT and SD1CUT are scratch directories (not kept): the rebuilt banks, and TTM-003-SD1's cut seed sort and bank.
 # Two cut seed sorts were made before this study, at 2114195 (templates from 500 random spikes then):
 # - TTM-003-48H's by `ttm-sort all --run cut`, stopped after the seed: $R/cut/seed_sort and its bank $R/cut/bank0.npz.
@@ -90,3 +94,21 @@ $PY $P/compare_cleaned.py $R/main $R/resort results/resort_vs_main_48h
 $PY $P/replicate_summary.py results/resort_48h_summary.csv resort=results/resort_vs_main_48h dither_full=$P/results/dither_full_48h
 { echo "## TTM-003-48H re-sort, TT7"; $PY pair_check.py $R/resort 24.5 24 25 2027
   echo "## TTM-003-48H main, TT7"; $PY pair_check.py $R/main 24.5 24 25; } 2>&1 | grep -v -i "warn" > results/resort_48h_tt7.txt
+# TTM-003-48H-2's re-sort against main, while they had these names (once promoted: main_pre_2026-12-16 and main).
+S=$D/2026-11-03_09-01-38/sortings_carry
+$PY $P/compare_cleaned.py $S/main $S/resort results/resort_vs_main_48h2
+$PY $P/replicate_summary.py results/resort_48h2_summary.csv resort=results/resort_vs_main_48h2
+{ echo "## seconds of bad periods per tetrode in the re-seed windows"
+  $PY window_bad.py $D/2026-11-03_09-01-38 12,24,36,48,60,72,84
+  echo "## MountainSort5 re-seed clusters, main vs resort (TT4 and every tetrode that differs)"
+  for w in 12 24 36 48 60 72 84; do echo "w$w"; $PY seed_clusters.py $S/main/reseed_sorts/reseed_w$w $S/resort/reseed_sorts/reseed_w$w | grep "TT4:\|False"; done
+  echo "## TT4 banks after re-seeds 60 and 84"
+  $PY bank_compare.py $S/main $S/resort 60 3 2031
+  $PY bank_compare.py $S/main $S/resort 84 3 2038
+  echo "## TT4 unit 2003's carried template, main vs resort"
+  $PY unit_track.py $S/main $S/resort 2003 12
+  echo "## TT4 unit 2003's accepted spikes in single windows, resort against main's TT4 units"
+  for w in 36 37 38 42; do $PY window_overlap.py $S/main $S/resort $w 2003 13,14,15,2003,2013; done
+  echo "## TT4 units in 3 h blocks"
+  $PY unit_windows.py $S/main $S/resort 13,14,15,2003,2013,2037 2003,2031,2038 6
+} 2>&1 | grep -v -i "warn" > results/resort_48h2_tt4.txt

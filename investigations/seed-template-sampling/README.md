@@ -1,6 +1,6 @@
 ---
 title: Random spikes in the seed templates
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # Random spikes in the seed templates
@@ -134,10 +134,19 @@ Each `main` run is sorted again with the pipeline as it now is
 (`sortings_carry/resort`, `ttm-sort` at f92c627: bad periods cut out of
 the seed and re-seed sorts, their templates from every spike) and
 compared with `main` over the whole session by
-`../periodic-signals/compare_cleaned.py`. `replicate_summary.py` sets
-each comparison beside that of `dither_full`, a whole-session sort of
-TTM-003-48H's `main` binary with 1 count of dither, which gives how far
-two sorts of one binary differ (`../periodic-signals/README.md`).
+`../periodic-signals/compare_cleaned.py`, in which a spike is in a unit
+of the other run when one of that unit's spikes is within 5 samples of
+it, at the lag that best aligns the two units, and "in none of its
+units" counts the multi-unit unit as one of them. `replicate_summary.py`
+sets each comparison beside that of `dither_full`, a whole-session sort
+of TTM-003-48H's `main` binary with 1 count of dither, which gives how
+far two sorts of one binary differ (`../periodic-signals/README.md`).
+A re-sort's re-seeds start from its own bank, so their counts need not
+be those of `results/reseeds.txt`, which rebuilt each re-seed on
+`main`'s bank. After its comparison a re-sort is renamed `main` and the
+run it was compared with `main_pre_2026-12-16`
+(`subjects/ttm-003/README.md`); `main` below is the run it was compared
+with.
 
 TTM-003-48H (`results/resort_vs_main_48h_*.csv`,
 `results/resort_48h_summary.csv`): 58 seed units and 44 from re-seeds,
@@ -160,13 +169,72 @@ cell of its own is open. On TT3, where no spikes were seen during the
 recording, seed unit 7 changed with the cut: 16,739 spikes against
 2,613, ISI-violation ratio 1.2.
 
+TTM-003-48H-2 (`results/resort_vs_main_48h2_*.csv`,
+`results/resort_48h2_summary.csv`, `results/resort_48h2_tt4.txt`): 59
+seed units against 60, by TT10's merge above, and 40 from re-seeds
+against 39. MountainSort5's re-seed clusters are those of `main` on
+every tetrode in every re-seed window but TT16 in window 60, which has
+6 s of bad periods, so the other differences between the re-seeds come
+from the banks they start from. No whole-session replicate of this
+session was sorted. Over TT4 to TT12, leaving out units flagged
+periodic, the re-sort has 0.44 % fewer unit spikes than `main`, 4.7 % of
+`main`'s unit spikes are in none of its units and 4.3 % of its unit
+spikes are in none of `main`'s. Two of `main`'s 41 units there keep
+under 0.8 of their spikes in the re-sort's units, TT4's re-seeded unit
+2037 (0.72, 2,591 spikes) and TT6's unit 23 (0.79), and three of the
+re-sort's 41 keep under 0.8 in `main`'s, all on TT4: 2003 (0.77), 2031
+(0.74) and 2038 (0.77). TT10's seed units 35 and 36, which the merge
+above joins, have 79 and 70 % of their spikes in the re-sort's unit 35
+alone and 91 and 86 % in its units. TT4 has one unit more in the
+re-sort (below). On TT1 and TT2, where 9 and 8 of `main`'s 10 units
+keep under 0.8 of their spikes in the re-sort's, both runs add the
+same number of units, at different re-seeds: the re-sort adds a TT1
+and a TT2 unit after window 36, where `main` adds none, and one TT2
+unit after window 48, where `main` adds one TT1 and two TT2 units. Both
+add a TT2 unit after window 72, `main`'s 2034 (best shift-cosine 0.788
+to its tetrode's templates) and the re-sort's 2035 (0.693).
+
+TT4's extra unit comes from the carry's retirement
+(`docs/sorting_pipeline.md`, step 5): a unit that accepted under 100
+spikes in each of the last 2 windows it was matched in is left out of
+the matching, with its template unchanged, until a window whose index is
+a multiple of 6, where every unit is matched. TT4's unit 2003, added by
+the re-seed after window 12, has 39,232 spikes in `main` in windows 13
+to 17 and under 150 in each 3 h from window 24 to 59; both runs retire
+it from window 26. In window 36, `main`'s 2003 accepted 99 spikes and
+the re-sort's 113, 90 of them within 5 samples of `main`'s 2003's;
+their templates had shift-cosine 0.999 before that window. So the
+re-sort's 2003 stayed in the matching, while `main`'s was matched only
+in windows 42, 48 and 54 (86, 82 and 92 spikes) until window 60. In
+windows 37 and 38 the re-sort's 2003 accepted 109 and 185 spikes, 92
+and 155 of them within 5 samples of no spike `main` accepted for its
+TT4 units. Its template, blended toward the spikes it accepts, has
+shift-cosine 0.38 to `main`'s 2003's by window 61 and over 0.95 again
+from window 83. Of the re-sort's 2003's spikes in each 3 h
+from window 42 to 77, 35 to 43 % are in `main`'s unit 2013, 13 to 29 %
+in unit 15 and 27 to 47 % in none of `main`'s six TT4 units (its TT4
+multi-unit unit not counted). Both runs' re-seeds after window 60 have
+the same TT4 clusters. The re-sort's template of one of them has
+shift-cosine 0.969 to `main`'s 2003's template, over the bar of 0.8,
+and at most 0.391 to the re-sort's TT4 templates, so only the re-sort
+adds it, as 2031: 92,052 spikes, ISI-violation ratio 0.22. From
+window 60 to 77, 53 to 65 % of 2031's spikes are in `main`'s 2003, and
+from window 78 on, 26 to 41 % of 2031's and 31 to 55 % of the
+re-sort's 2003's. TT4's last re-seeded unit has the same template in
+both runs (shift-cosine 0.994) and 2,591 spikes in `main` (2037)
+against 150 in the re-sort (2038), whose template has shift-cosine
+0.795 to 2031's; 49 % of `main`'s 2037's spikes are in the re-sort's
+2031. Whether other retired units, once matched again, drift onto
+other spikes as 2003 did here was not checked, in this run or others.
+
 ## Files
 
 - `rebuild_seed.py`: a seed bank rebuilt from a seed sort on disk.
 - `sd1_seed.py`: TTM-003-SD1's cut seed sort and its bank.
 - `window0_bad.py`: seconds of bad periods per tetrode in the seed
   window.
-- `seed_clusters.py`: two seed sorts' clusters compared per tetrode.
+- `seed_clusters.py`: two seed or re-seed sorts' clusters compared per
+  tetrode.
 - `same_tetrodes.py`: tetrodes whose templates are bit-identical in two
   banks.
 - `compare_banks.py`: units of two banks matched per tetrode by
@@ -182,4 +250,13 @@ recording, seed unit 7 changed with the cut: 16,739 spikes against
   periods.
 - `pair_check.py`: template cosines and cross-correlograms of units
   on one tetrode.
+- `window_bad.py`: seconds of bad periods per tetrode in given windows.
+- `bank_compare.py`: one tetrode's templates in two runs' banks after a
+  re-seed.
+- `unit_track.py`: a unit's accepted spikes and carried template in two
+  runs, window by window.
+- `unit_windows.py`: units of two runs in blocks of windows, and the
+  share of one run's spikes in the other's units.
+- `window_overlap.py`: one window's accepted spikes of a unit in one
+  run against those of units in another.
 - `run.sh`: the commands as run.
