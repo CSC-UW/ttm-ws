@@ -1,6 +1,6 @@
 ---
 title: Subject TTM-003
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # TTM-003
@@ -154,15 +154,16 @@ to or taken from 0.25 of its samples as they were read, was run on
 written (`investigations/periodic-signals/README.md`).
 
 On 2026-12-17 `sortings_carry/main` was renamed `main_pre_2026-12-16`,
-and `main` became the run sorted again from its binary (a hard link to
-the same file) with `ttm-sort` at f92c627, which cuts bad periods out of
-the seed and re-seed sorts and takes their templates from every spike
-(`docs/sorting_pipeline.md`, step 4): 58 seed units and 44 from
-re-seeds, 130.41 M spikes in 102 units on all 16 tetrodes, and 118
+for the day the re-sorts at f92c627 began. `ttm-sort` at f92c627 cuts
+bad periods out of the seed and re-seed sorts and takes each unit's
+template from all its spikes in the window (`docs/sorting_pipeline.md`,
+steps 4 and 6). The new `main` is its sort of `main_pre_2026-12-16`'s
+binary (its `binary/` is a hard link to that file): 58 seed units and 44
+from re-seeds, 130.41 M spikes in 102 units on all 16 tetrodes, and 118
 units with the 16 multi-unit units (6.64 M events). Its comparison with
 `main_pre_2026-12-16` is in
-`investigations/seed-template-sampling/README.md`. The paths recorded
-in both runs were rewritten to their new names. The same day
+`investigations/seed-template-sampling/README.md`. The paths recorded in
+both runs were rewritten to their new names. The same day
 `spikes.parquet` was rebuilt from the new `main` as on 2026-12-08,
 leaving out the 12 units `ttm-sort periodic` flags: 113.31 M spikes of
 90 units.
@@ -368,6 +369,20 @@ on the binary that is now `main_nosub`'s, to that binary.
 `spikes.parquet` was rebuilt from the new `main` without the 19 units
 `ttm-sort periodic` flags: 94.96 M spikes of 80 units. `seedrep` was
 deleted.
+
+On 2026-12-18 `sortings_carry/main` was renamed `main_pre_2026-12-16`,
+and the new `main` is a sort of its binary (its `binary/` is a hard link
+to that file) with `ttm-sort` at f92c627, as on TTM-003-48H ("The 48 h
+recording"), with the same pulse table and `--no-pulse-relax`: 59 seed
+units and 40 from re-seeds, 117.56 M spikes in 99 units on all 16
+tetrodes, and 115 units with the 16 multi-unit units (5.27 M events).
+Its comparison with `main_pre_2026-12-16` is in
+`investigations/seed-template-sampling/README.md`. The paths recorded in
+both runs were rewritten to their new names. The same day
+`spikes.parquet` was rebuilt from the new `main` without the 20 units of
+`main/sorting` that `ttm-sort periodic` flags (it flags 21; the other is
+TT15's multi-unit unit, which `spikes.parquet` does not hold): 94.56 M
+spikes of 79 units.
 
 ## The sleep deprivation recording
 

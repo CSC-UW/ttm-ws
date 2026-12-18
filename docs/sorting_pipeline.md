@@ -1,6 +1,6 @@
 ---
 title: Spike sorting pipeline for 48 h tetrode recordings
-updated: 2026-12-16
+updated: 2026-12-18
 status: needs_verification
 ---
 
@@ -28,11 +28,16 @@ sustained responder keeps firing through the pulse.
   2026-11-09. From 2026-12-07 for TTM-003-48H and TTM-003-SD1, and
   from 2026-12-08 for TTM-003-48H-2, it was the run that also had the
   seed at 4.5, check before picking and retirement (steps 4 to 6), the
-  run before being `main_t55s50`. Since 2026-12-10 it is the run that
+  run before being `main_t55s50`. From 2026-12-10 it was the run that
   also subtracts the periodic signals (step 2), the run before being
-  `main_nosub`. Counts below from TTM-003-48H's and TTM-003-48H-2's
-  sortings were made on earlier runs, mostly the first (now
-  `main_noguard` in both), unless the passage says otherwise; the
+  `main_nosub`; for TTM-003-SD1 it still is. Since 2026-12-17 for
+  TTM-003-48H and 2026-12-18 for TTM-003-48H-2 it is a new sort of that
+  run's binary with bad periods cut out of the seed and re-seed sorts
+  and each unit's template taken from all its spikes in the window
+  (steps 4 and 6), the run before being `main_pre_2026-12-16`. Counts
+  below from TTM-003-48H's and TTM-003-48H-2's sortings were made on
+  earlier runs, mostly the first (named `main_noguard`; TTM-003-48H's
+  was deleted on 2026-12-09), unless the passage says otherwise; the
   linked studies name the run.
 - Manifest: the per-recording TOML file in `subjects/<id>/experiments/`
   that names the session and lists its bad channels and tetrodes, the
