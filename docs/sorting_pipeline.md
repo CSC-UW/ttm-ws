@@ -13,7 +13,7 @@ made them, for readers who want the alternatives tested and the details.
 
 ## Setup and terms
 
-The recordings are from rats with 16 tetrodes (64 channels) sampled at
+The recordings are from mice with 16 tetrodes (64 channels) sampled at
 30 kHz for about 48 h. Some recordings include optogenetic stimulation:
 in TTM-003-48H, 207 ms light pulses at 1 Hz, in trains of 58 to 60
 pulses, every 2 h. A light-driven cell is a unit whose firing rises
