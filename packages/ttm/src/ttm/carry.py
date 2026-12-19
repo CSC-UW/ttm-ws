@@ -162,6 +162,19 @@ def read_pulses(path, fs: float) -> tuple[np.ndarray, np.ndarray]:
     return (p.onset_s.to_numpy() * fs).astype(np.int64), (p.offset_s.to_numpy() * fs).astype(np.int64)
 
 
+def read_noise_scale(path) -> dict[tuple[int, int], float]:
+    """``{(window, group): factor}`` from a CSV with ``window``, ``group`` and ``scale`` (other
+    columns are ignored), for ``run_carry``'s ``noise_scale``."""
+    import pandas as pd
+
+    t = pd.read_csv(path)
+    if t.duplicated(["window", "group"]).any():
+        raise ValueError(f"{path}: more than one row for a window and group")
+    if not (np.isfinite(t.scale) & (t.scale > 0)).all():
+        raise ValueError(f"{path}: a scale that is not a positive number")
+    return {(int(w), int(g)): float(x) for w, g, x in zip(t.window, t.group, t.scale)}
+
+
 def read_bad_periods(path, fs: float) -> dict[int, list[tuple[int, int]]]:
     """``{group: [(start_frame, end_frame), ...]}`` from a ``ttm-bad-periods`` table."""
     from ttm.bad_periods import group_intervals, read_table
@@ -864,8 +877,8 @@ def _record_matched(history: dict[int, list[int]], ids: np.ndarray, matched: np.
 
 def run_carry(binary, W: np.ndarray, bank0: Bank, out_dir: pathlib.Path, *, params: CarryParams = CarryParams(),
               windows: range | None = None, pulses=None, bad_periods: dict | None = None,
-              reseed_dir: pathlib.Path | None = None, drop_channel_ids=(), n_jobs: int = 16,
-              workers: int = 8) -> None:
+              reseed_dir: pathlib.Path | None = None, drop_channel_ids=(), noise_scale: dict | None = None,
+              n_jobs: int = 16, workers: int = 8) -> None:
     """Carry ``bank0`` (whitened templates) over the windows of the binary at ``binary`` whitened with ``W``.
 
     ``drop_channel_ids`` are left out of the binary before whitening (``W`` is over the channels that
@@ -878,6 +891,11 @@ def run_carry(binary, W: np.ndarray, bank0: Bank, out_dir: pathlib.Path, *, para
     ``bank_wNN.npz`` (the bank after the rebuild and any re-seed). A window whose spikes and bank exist
     is skipped and its bank read, so a run resumes. Re-seed sorts go to ``reseed_dir/reseed_w<w>``
     (default ``out_dir/reseed_sorts``) and are read from there when present.
+
+    With ``noise_scale`` (``{(window, group): factor}``, as ``read_noise_scale`` reads it), each
+    unit's noise is its ``window_noise`` times its tetrode's factor for the window, in the snr and in
+    the matching's amplitude bounds alike, and ``bankin_wNN.npz`` also keeps the unscaled noise as
+    ``sigma_window``. It must hold a factor for every window carried and every tetrode with a channel.
     """
     from joblib import Parallel, delayed
 
@@ -892,6 +910,11 @@ def run_carry(binary, W: np.ndarray, bank0: Bank, out_dir: pathlib.Path, *, para
     n_frames = rec.get_num_frames()
     if windows is None:
         windows = range(int(np.ceil(n_frames / win_frames)))
+    if noise_scale is not None:
+        missing = [(w, g) for w in windows for g in sorted(nch) if (w, g) not in noise_scale]
+        if missing:
+            raise ValueError(f"noise_scale has no factor for (window, group) {missing[:4]}"
+                             f"{f' and {len(missing) - 4} more' if len(missing) > 4 else ''}")
     bad_periods = bad_periods or {}
     bank = bank0.select_groups(nch)
     if len(bank.ids) < len(bank0.ids):
@@ -913,6 +936,10 @@ def run_carry(binary, W: np.ndarray, bank0: Bank, out_dir: pathlib.Path, *, para
         sigma = np.zeros(len(bank.ids))
         for g, s in zip(groups, sig):
             sigma[bank.group == g] = s
+        unscaled = {}
+        if noise_scale is not None:
+            unscaled["sigma_window"] = sigma.copy()
+            sigma = sigma * np.array([noise_scale[(w, int(g))] for g in bank.group])
         win = rec.frame_slice(a, b)
         retired = retired_units(bank.ids, history, w, params)
         matched = ~retired
@@ -962,7 +989,7 @@ def run_carry(binary, W: np.ndarray, bank0: Bank, out_dir: pathlib.Path, *, para
         arrays = {k: np.concatenate(v) for k, v in cols.items()}
         o = np.argsort(arrays["frame"], kind="stable")
         np.savez(f_sp, **{k: v[o] for k, v in arrays.items()})
-        bank.save(out_dir / f"bankin_w{w:02d}.npz", sigma=sigma, matched=matched)
+        bank.save(out_dir / f"bankin_w{w:02d}.npz", sigma=sigma, matched=matched, **unscaled)
         sustained = np.array(sorted(sustained), np.int64)
         noise_arr = np.full((len(groups), bank.T.shape[2]), np.nan)
         for i, g in enumerate(groups):

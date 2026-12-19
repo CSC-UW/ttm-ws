@@ -108,6 +108,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--whitening", default=None, help="whitening npz (key W) instead of whitening.npz")
     ap.add_argument("--reseed-sorts", default=None, help="directory of re-seed sorts instead of reseed_sorts/")
     ap.add_argument("--windows", default=None, help="carry only windows A-B (inclusive)")
+    ap.add_argument("--noise-scale", default=None,
+                    help="CSV (window, group, scale) of factors on each unit's window noise in the carry")
     ap.add_argument("--binary-dtype", choices=["int16", "float32"], default="int16",
                     help="sample type of the binary stage's output")
     ap.add_argument("--freq-max", type=_freq_max, default=6000.0,
@@ -180,7 +182,8 @@ def main(argv: list[str] | None = None) -> None:
                           periodic_subtraction=(", ".join(s.name for s in subtract) or "none") if not a.binary
                           else "as given",
                           bad_periods=bad_path, pulses=a.pulses, bank=bank_path, whitening=whitening,
-                          reseed_sorts=a.reseed_sorts or run_dir / "reseed_sorts")
+                          reseed_sorts=a.reseed_sorts or run_dir / "reseed_sorts",
+                          **({"noise_scale": a.noise_scale} if a.noise_scale else {}))
 
     if "binary" in stages and not (binary / "binary.json").exists():
         from ttm.sorting import estimate_recording_wire_timing, preprocess_for_sorting, quantize_int16
@@ -240,7 +243,7 @@ def main(argv: list[str] | None = None) -> None:
                f"bad periods {'none' if bad_path is None else bad_path}")
         cr.run_carry(binary, W, bank, run_dir / "carry", params=params, windows=_windows(a.windows), pulses=pulses,
                      bad_periods=bad, reseed_dir=a.reseed_sorts or run_dir / "reseed_sorts", drop_channel_ids=drop,
-                     n_jobs=a.n_jobs,
+                     noise_scale=cr.read_noise_scale(a.noise_scale) if a.noise_scale else None, n_jobs=a.n_jobs,
                      workers=a.workers)
 
     if "readmit" in stages:

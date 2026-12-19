@@ -643,3 +643,36 @@ def test_seed_and_reseed_without_a_sorted_tetrode(tmp_path, monkeypatch) -> None
     monkeypatch.setattr(cr, "_seed_noise", lambda *a, **k: None)
     monkeypatch.setattr(cr, "unit_templates", lambda *a, **k: (rng.normal(size=(1, 90, 4)), np.array([np.nan])))
     assert cr.reseed(rec, rec, bank, 0, 60_000, tmp_path / "rs", P, n_jobs=1).ids.tolist() == [0]
+
+
+def test_noise_scale_multiplies_each_tetrodes_window_noise(tmp_path) -> None:
+    path, rec, bank = _binary(tmp_path)
+    params = dataclasses.replace(P, window_s=2.0, whiten_s=2.0, reseed_every=0, rebuild_min_accepted=20,
+                                 rebuild_min_selected=10, rel_min_lead=10, retire_min_accepted=0)
+    W = cr.whitening_matrix(rec, params)
+    bank_w = bank.whitened(W, np.asarray(rec.get_property("group")).astype(int))
+    run = {"params": params, "windows": range(2), "n_jobs": 1, "workers": 1}
+    with pytest.raises(ValueError, match=r"no factor for \(window, group\) \[\(1, 1\)\]"):
+        cr.run_carry(path, W, bank_w, tmp_path / "short", noise_scale={(0, 0): 1.0, (0, 1): 1.0, (1, 0): 1.0}, **run)
+    assert not (tmp_path / "short" / "spikes_w00.npz").exists()
+    cr.run_carry(path, W, bank_w, tmp_path / "plain", **run)
+    csv = tmp_path / "scale.csv"
+    csv.write_text("window,group,scale,note\n0,0,1.0,x\n0,1,1.0,x\n1,0,0.5,x\n1,1,2.0,x\n")
+    cr.run_carry(path, W, bank_w, tmp_path / "scaled", noise_scale=cr.read_noise_scale(csv), **run)
+    for k in ("frame", "unit", "snr", "reason"):
+        np.testing.assert_array_equal(np.load(tmp_path / "plain" / "spikes_w00.npz")[k],
+                                      np.load(tmp_path / "scaled" / "spikes_w00.npz")[k])
+    plain, scaled = np.load(tmp_path / "plain" / "bankin_w01.npz"), np.load(tmp_path / "scaled" / "bankin_w01.npz")
+    assert "sigma_window" not in plain.files
+    np.testing.assert_allclose(scaled["sigma_window"], plain["sigma"])
+    np.testing.assert_allclose(scaled["sigma"], plain["sigma"] * np.array([0.5, 2.0]))
+
+
+def test_read_noise_scale_refuses_duplicate_and_non_positive_rows(tmp_path) -> None:
+    f = tmp_path / "scale.csv"
+    f.write_text("window,group,scale\n0,1,0.9\n0,1,0.8\n")
+    with pytest.raises(ValueError, match="more than one row"):
+        cr.read_noise_scale(f)
+    f.write_text("window,group,scale\n0,1,0.9\n0,2,0\n")
+    with pytest.raises(ValueError, match="not a positive number"):
+        cr.read_noise_scale(f)
