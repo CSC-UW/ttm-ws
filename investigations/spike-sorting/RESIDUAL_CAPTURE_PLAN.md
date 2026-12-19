@@ -1,6 +1,6 @@
 ---
 title: Residual-capture plan — recover SUA dropout + extract MUA from the matching-pursuit residual
-updated: 2026-06-19
+updated: 2026-12-18
 ---
 
 # Residual-capture plan
@@ -25,6 +25,11 @@ Two hard constraints from the user:
   cross-unit assignment), not coverage alone.
 - **No circular use of brain state.** ON/OFF and sleep state are *outputs* of the sorting pipeline, so they
   must not be foundational *inputs*. State is admissible only as **downstream validation**.
+
+On 2026-12-18 the user withdrew the second constraint and does not recall giving it. Sleep state may be
+used as an input to sorting, and doing so may even be a desirable innovation. It is not clear that the
+constraint held even for the question it was applied to here, telling neural events from noise among
+the unclaimed events.
 
 ## 2. What we measured (self-contained background)
 
