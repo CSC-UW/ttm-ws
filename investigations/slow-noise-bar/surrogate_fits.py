@@ -17,11 +17,12 @@ leaves its reference at 1. --check first replays every given window's saved fits
 bar and counts the reasons that differ from the saved ones.
 
 Usage: surrogate_fits.py RUN SCALE_CSV PIECES.csv OUT.csv [--tetrodes 4 ... 12] [--seconds 60]
-    [--seed 0] [--jobs 9] [--check]
+    [--seed 0] [--jobs 9] [--check] [--traces native negated phase] [--times TIMES.npz]
 OUT.csv: per piece, tetrode, unit, trace and bar: fits and fits by reason, the bar's sigma, the
 unit's sigma on the native piece itself (sigma_piece, mf_noise over its SECONDS, spikes included, as
 window_noise measures a window), the same on this trace (sigma_trace) with the projection's standard
 deviation (sd_trace), and the unit's amplitude reference.
+TIMES.npz (--times): every accepted fit's window, tetrode, trace, bar, unit and frame in the store.
 """
 import argparse
 import ast
@@ -112,7 +113,7 @@ def check(z, bankin, ref, params, *, fs, a, n_frames, pulses, bad):
     return int((r != z["reason"]).sum())
 
 
-def one(run, w, off, tt, sigmas, refs, seconds, seed):
+def one(run, w, off, tt, sigmas, refs, seconds, seed, traces=("native", "negated", "phase"), times=False):
     params, inp, drop = setup(run)
     _, rec = cr._open(inp["binary"], np.load(inp["whitening"])["W"], drop)
     fs = rec.get_sampling_frequency()
@@ -130,8 +131,12 @@ def one(run, w, off, tt, sigmas, refs, seconds, seed):
     ids = np.asarray(rec.channel_ids)[cp.tetrode_channel_indices(rec, tt - 1)]
     rng = np.random.default_rng([seed, w, tt])
     p = dataclasses.replace(params, rel_min_lead=10 ** 12)
-    rows = []
-    for trace, x in (("native", x0), ("negated", -x0), ("phase", phase_surrogate(x0, rng))):
+    rows, kept = [], []
+    versions = {"native": lambda: x0, "negated": lambda: -x0, "phase": lambda: phase_surrogate(x0, rng)}
+    for trace in ("native", "negated", "phase"):
+        if trace not in traces:
+            continue
+        x = versions[trace]()
         sigma_trace, sd_trace = projection_spread(x, T)
         if trace == "native":
             sigma_piece = sigma_trace
@@ -160,7 +165,10 @@ def one(run, w, off, tt, sigmas, refs, seconds, seed):
                                  sigma_piece=float(sigma_piece[j]), sigma_trace=float(sigma_trace[j]),
                                  sd_trace=float(sd_trace[j]), amp_ref=float(ref[j]), fits=int(m.sum()),
                                  **{name: int(np.sum(m & (reason == r))) for r, name in REASONS.items()}))
-    return rows
+            acc = reason == 0
+            kept.append(dict(window=w, tetrode=tt, trace=trace, bar=bar, unit=bank.ids[lab[acc]],
+                             frame=fl[acc] + a))
+    return (rows, kept) if times else rows
 
 
 def main():
@@ -174,6 +182,8 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--jobs", type=int, default=9)
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--traces", nargs="+", default=["native", "negated", "phase"])
+    ap.add_argument("--times")
     args = ap.parse_args()
     params, inp, drop = setup(args.run)
     rec = cr.open_sorting_recording(inp["binary"], drop)
@@ -194,10 +204,18 @@ def main():
         if args.check:
             print(f"w{w:02d}: {check(z, zb, refs['main'], params, n_frames=min(wf, n_total - w * wf), **kw)} "
                   f"of {z['reason'].size:,} saved reasons differ", flush=True)
-        jobs += [delayed(one)(args.run, w, float(pc.offset_s), tt, sigmas, refs, args.seconds, args.seed)
+        jobs += [delayed(one)(args.run, w, float(pc.offset_s), tt, sigmas, refs, args.seconds, args.seed,
+                              tuple(args.traces), bool(args.times))
                  for tt in args.tetrodes]
-    rows = Parallel(n_jobs=args.jobs)(jobs)
+    out = Parallel(n_jobs=args.jobs)(jobs)
+    rows = [part[0] for part in out] if args.times else out
     pd.DataFrame([r for part in rows for r in part]).to_csv(args.out, index=False)
+    if args.times:
+        kept = [k for part in out for k in part[1]]
+        n = np.array([k["frame"].size for k in kept], np.int64)
+        np.savez(args.times, **{c: np.repeat([k[c] for k in kept], n) for c in ("window", "tetrode", "trace", "bar")},
+                 unit=np.concatenate([k["unit"] for k in kept]).astype(np.int64),
+                 frame=np.concatenate([k["frame"] for k in kept]).astype(np.int64))
 
 
 if __name__ == "__main__":

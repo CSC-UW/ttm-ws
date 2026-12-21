@@ -1,5 +1,5 @@
 #!/bin/bash
-# The slow noise bar on TTM-003-48H, as run on 2026-12-18 on tononi-2.
+# The slow noise bar on TTM-003-48H, as run on 2026-12-18 and 2026-12-21 on tononi-2.
 set -euo pipefail
 PY="nice -n 19 env PYTHONPATH=/Users/gfindlay@ad.wisc.edu/projects/ttm-ws/packages/ttm/src /Users/gfindlay@ad.wisc.edu/projects/ttm-ws/.venv/bin/python"
 S=/nvme/neuropixels/tetrode_data/2026-10-20_09-02-12/sortings_carry
@@ -21,3 +21,30 @@ $PY surrogate_fits.py $S/main $SCALE results/pieces_48h.csv results/surrogates_4
 $PY piece_agreement.py $S/main results/pieces_48h.csv results/surrogates_48h.csv results/piece_agreement_48h.csv
 $PY summarize.py results/pieces_48h.csv results/surrogates_48h.csv results/surrogates_48h_summary.csv
 $PY effective_bar.py results/pieces_48h.csv results/surrogates_48h.csv results/effective_bar_48h.csv
+
+# The real carry (2026-12-21). noisescale_slow12h is `ttm-sort carry --noise-scale` with the table above, run
+# on 2026-12-18 and 19 (its ttm-sort.log); its analyzer stage ran on 2026-12-21. main here is the run named
+# main on 2026-12-21, the one the table and the pieces above were made on.
+R=$S/noisescale_slow12h
+$PY ../periodic-signals/compare_cleaned.py $S/main $R results/carry_vs_main_48h
+$PY ../periodic-signals/replicate_summary.py results/carry_48h_summary.csv \
+    slow12h=results/carry_vs_main_48h dither_full=../periodic-signals/results/dither_full_48h
+
+# Cross-tetrode coincidences of the units' spikes by scored state: the run's, main's, the run's alone,
+# main's alone, and the shared ones.
+$PY cross_tetrode.py $R $S/main /Volumes/tetrode/TTM3/2026-10-20_09-02-12/48H-Hypnogram-YawenYang.csv \
+    results/cross_tetrode_48h
+
+# Native and negated fits, with their frames, on a 60 s piece of each deprivation window and of ten
+# windows of spontaneous wake, at main's bar and the table's; their cross-tetrode correlation beside the
+# runs' spikes in the same pieces. The frames (162 MB) stay out of the repository.
+ARGS=""
+for w in $(seq 48 57); do ARGS="$ARGS NOD.Wake:Wake:$w"; done
+for w in 3 10 16 22 28 34 64 72 80 87; do ARGS="$ARGS Spont.Wake:Wake:$w"; done
+$PY pick_pieces.py /Volumes/tetrode/TTM3/2026-10-20_09-02-12/48H-Hypnogram-YawenYang.csv \
+    ../../subjects/ttm-003/results/laser_pulses_2026-10-20_09-02-12.csv \
+    /nvme/neuropixels/tetrode_data/2026-10-20_09-02-12/bad_periods/bad_periods.csv results/wake_pieces_48h.csv $ARGS
+TIMES=/tmp/claude-295375638/s/662177834774/scratchpad/wake_fit_times_48h.npz
+$PY surrogate_fits.py $S/main $SCALE results/wake_pieces_48h.csv results/wake_fits_48h.csv \
+    --traces native negated --times $TIMES
+$PY wake_coincidence.py results/wake_pieces_48h.csv $TIMES $R $S/main results/wake_coincidence_48h.csv

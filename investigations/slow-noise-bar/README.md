@@ -1,6 +1,6 @@
 ---
 title: A slow noise level for the carry's snr floor
-updated: 2026-12-18
+updated: 2026-12-21
 ---
 
 # A slow noise level for the carry's snr floor
@@ -186,20 +186,147 @@ with a sorted spike within 0.5 ms rose from 0.38 to 0.58.
 ## The real carry
 
 `<session>/sortings_carry/noisescale_slow12h` is a carry of TTM-003-48H on `main`'s
-binary, whitening, seed bank and the MountainSort5 sorts of `main`'s re-seeds
-(step 6). Its sigma is multiplied by the factor table (`ttm-sort carry
---noise-scale`, ttm-ws 1b1f482). The table is rand-rem-ws's
-`results/scale_table_TTM-003-48H.csv`, copied into the run as `noise_scale.csv`.
-All other parameters, the pulse table and the bad periods are `main`'s. It started
-on 2026-12-18 at 22:25 CST. Its results are not part of this note as of 2026-12-18,
-so the second question is open.
+binary, whitening, seed bank and the MountainSort5 sorts of `main`'s re-seeds (step
+6). Its sigma is multiplied by the factor table (`ttm-sort carry --noise-scale`,
+ttm-ws 1b1f482). The table is rand-rem-ws's `results/scale_table_TTM-003-48H.csv`,
+copied into the run as `noise_scale.csv`. All other parameters, the pulse table and
+the bad periods are `main`'s. It ran from 2026-12-18 at 22:25 CST to 2026-12-19 at
+09:57, and its analyzer stage on 2026-12-21. It holds 134.37 M spikes of 103 units,
+against `main`'s 130.41 M of 102.
+
+rand-rem-ws c0120a1 (`investigations/ttm-noise-timescales/realrun.py`) compares the
+run with `main` and with its replay of admission on `main`'s saved fits at the slow
+floor. In all 96 windows each unit's sigma in the run is its window noise, measured
+as `main`'s is, times its tetrode's factor (8,211 unit-windows, largest difference
+2.2e-16). By their bank templates, 102 of the run's 103 units map onto units of
+`main`, one onto each of the 43 units that study keeps for its analyses
+(`unit_table_kept` there, a filter on isolation and on each state's rate). On TT4 to
+TT12 `main` accepts 108.27 M spikes, the replay 110.21 M and the run 111.22 M. In
+that study's terms:
+- the share of the crossings at 5 to 5.5 times the fixed level with a sorted spike
+  within 0.5 ms is 0.73, 0.74, 0.64 and 0.38 in NREM, REM, spontaneous wake and the
+  deprivation in `main`, 0.71, 0.71, 0.67 and 0.58 in the replay, and 0.70, 0.70,
+  0.67 and 0.62 in the run;
+- in log2, the kept units' summed rate in REM over spontaneous wake is +0.28 in
+  `main`, +0.11 in the replay and +0.06 in the run, against −0.04 for the crossings
+  at 5 times; in the deprivation over spontaneous wake it is −0.27, +0.08 and +0.18,
+  against +0.25;
+- the kept units together fire 545 spikes per second in the deprivation in `main`
+  and 786 in the run, and 672 and 704 in spontaneous wake.
+
+`compare_cleaned.py` (`../periodic-signals`) matches the two runs' unit spikes: a
+spike is in a unit of the other run when one of that unit's spikes is within 5
+samples of it, at the lag that best aligns the two units, and "in none of its units"
+counts the multi-unit unit as one of them (`results/carry_vs_main_48h_*.csv`, and
+`results/carry_48h_summary.csv` from `replicate_summary.py`). On TT4 to TT12 the run
+has 2.7 % more unit spikes than `main`; 8.1 % of `main`'s are in none of the run's
+units and 10.4 % of the run's in none of `main`'s. `dither_full` is a whole-session
+sort of the binary that `main_pre_2026-12-16` (the run named `main` before
+2026-12-17) was sorted from, read with 1 count of dither; `main` and this run use
+the same binary. Against `main_pre_2026-12-16`, these figures are −0.7 %, 7.3 % and
+6.8 % for `dither_full` (`../periodic-signals/README.md`). That sort ran its own
+seed and re-seed sorts, which this run takes from `main`. On TT4 to TT12, 42 of
+`main`'s 46 units have a best match in the run with −3.6 to +9.4 % of their spikes.
+TT9's units 27 and 30, whose snr in `main`'s analyzer (the template's peak over the
+channel's noise) is 4.0 and 3.1, gain 12 and 22 %. On TT4 to TT12, three of `main`'s
+units and five of the run's keep under 0.8 of their spikes in the other's units,
+against six and four for `dither_full`.
+
+Two units of `main` added at the re-seed after window 36, TT4's 2023 and TT9's 2024,
+have 792 and 668 spikes and no spike in 46 and 47 of their 59 windows. In the run
+they are 2022 and 2023, with 129,048 and 46,928 spikes and no spike in 19 and 12
+windows. 30 and 21 % of those spikes are in `main`'s unit 9 on TT4 and unit 29 on
+TT9, and 31 and 50 % in none of `main`'s units. 65 and 53 % of them fall in windows
+87 to 95, where the factor on TT4 and TT9 is 0.86 to 1.07, and 4 and 1 % in the
+deprivation; how the run came to them was not traced.
+
+In the deprivation the spikes the run adds correlate across tetrodes. In
+rand-rem-ws's terms, the mean r of 100 ms counts over pairs of units on different
+tetrodes is 0.070 in `main`, 0.082 in the replay and 0.094 in the run, and with
+local snr (each fit's snr against the noise of its own 10 s piece) of 5.5 or more
+0.051, 0.052 and 0.055. Two readings were open there: small real spikes of a cortex
+that synchronizes during the deprivation's exploration, or false fits on a
+background that moves together on all tetrodes.
+
+`cross_tetrode.py` takes the spikes of the units on TT4 to TT12 that `ttm-sort
+periodic` does not flag (it flags none there) and splits them into those both runs
+have (a spike of the other run's units on the same tetrode within 5 samples), those
+only the run has and those only `main` has (`results/cross_tetrode_48h_r.csv`,
+`results/cross_tetrode_48h_ccg.csv`). In the deprivation's 17,906 s of scored wake
+`main` has 9.71 M spikes and the run 14.02 M; 4.35 M are the run's alone and 0.20 M
+`main`'s alone. The cross-correlograms, summed over the 36 pairs of tetrodes and
+taken over chance, have no peak in the 0.2 ms bin around zero lag: in 19 of the 20
+sets and states that bin is 0.04 to 0.16 below the mean of its neighbours from 0.1
+to 0.5 ms, and in the other 0.007 above. In the deprivation the run's spikes alone
+are at 1.19 times chance from 0.1 to 1 ms, 1.16 from 1 to 2 ms and 1.12 from 20 to
+50 ms, and the shared spikes at 1.19, 1.15 and 1.11. So the added spikes have the
+shared spikes' small excess at lags under 2 ms and no more, and beyond it rise and
+fall together across tetrodes over more than 50 ms. Conjecture: a transient fitted
+on all tetrodes would give the added spikes a larger excess within about 1 ms of
+zero lag than the shared spikes have.
+
+`surrogate_fits.py` ran with `--traces native negated --times` on a 60 s piece of
+each deprivation window (48 to 57) and of ten windows of spontaneous wake (3, 10,
+16, 22, 28, 34, 64, 72, 80 and 87), chosen as above (`results/wake_pieces_48h.csv`).
+`wake_coincidence.py` counts each tetrode's accepted fits in 20 and 100 ms bins,
+takes out each piece's mean, and gives the mean over the 36 pairs of TT4 to TT12 of
+the counts' r (`results/wake_coincidence_48h.csv`). The added fits are those
+accepted at the slow floor with no fit accepted at `main`'s floor on the same
+tetrode within 5 samples. At `main`'s floor the native pieces give `main`'s spikes
+back: 58.79 fits per tetrode-second in the deprivation against `main`'s 58.80 spikes
+there, with the same r. The added fits come close to the run's spikes alone: 25.1
+per tetrode-second against 26.4, at r 0.047 and 0.051 in 20 ms bins and 0.159 and
+0.169 in 100 ms bins.
+
+In the deprivation pieces, fits per tetrode-second and r over pairs of tetrodes:
+
+| fits | per tetrode-second | r, 20 ms | r, 100 ms |
+| --- | --- | --- | --- |
+| native, `main`'s floor | 58.8 | 0.099 | 0.226 |
+| native, slow floor | 83.9 | 0.132 | 0.290 |
+| native, added | 25.1 | 0.047 | 0.159 |
+| negated, `main`'s floor | 11.4 | 0.071 | 0.188 |
+| negated, slow floor | 23.8 | 0.104 | 0.257 |
+| negated, added | 13.2 | 0.060 | 0.182 |
+
+The standard errors over pairs are 0.004 to 0.017, but they treat the 36 pairs as
+independent, and pairs share tetrodes, so they understate the uncertainty. On the
+negated traces the slow floor adds 13.2 fits per tetrode-second, about half as many
+as on the native traces, and they correlate across tetrodes at least as much as the
+native traces' added fits (0.060 against 0.047 in 20 ms bins, 0.182 against 0.159 in
+100 ms bins). In the spontaneous wake pieces it adds 6.5 on the native traces and
+3.9 on the negated, at r 0.032 in 20 ms bins for both and 0.118 and 0.110 in 100 ms
+bins. A fit on a negated trace is not a spike of its template's sign, but the
+negated traces hold every cell's spikes upside down, the units' own included. Fits
+that are not the units' spikes therefore correlate across tetrodes at least as much
+as the added spikes do, and that correlation is no evidence that the added spikes
+are the units' spikes. Whether what drives it is cells firing together, present
+inverted in the negated traces, or a background of another origin, these pieces do
+not say. Conjecture: if the negated traces' added fits count the false ones among
+the native traces' added fits, about half of the deprivation's added spikes are
+false.
+
+So in a real carry the factor moves the share of crossings with a sorted spike the
+same way as the replay, as far or further in each state, and the two rate ratios
+above further toward the crossings'. On TT4 to TT12 it leaves more of each run's
+unit spikes outside the other's units than two sorts of one binary do (8.1 and 10.4
+% against 7.3 and 6.8 %), most on TT9 and in the two re-seed units above, while
+fewer units keep under 0.8 (three and five against six and four). In the deprivation
+it adds 44 % to TT4 to TT12's unit spikes, and their correlation across tetrodes
+does not say whether they are the units' spikes. The defaults are unchanged.
 
 ## Files
 
 - `run.sh`: the commands as run.
 - `pick_pieces.py`: the pieces.
 - `surrogate_fits.py`: fits and admissions on the pieces and their surrogates, with
-  `--check`.
+  `--check`, and with `--times` every accepted fit's frame.
 - `piece_agreement.py`: the native pieces' fits at `main`'s floor beside `main`'s.
 - `summarize.py`, `effective_bar.py`: the tables above.
-- `results/`: their outputs.
+- `cross_tetrode.py`: cross-tetrode correlograms and binned r of two runs' spikes
+  by state.
+- `wake_coincidence.py`: the same r for the wake pieces' fits and for the runs'
+  spikes in those pieces.
+- `results/`: the outputs of these scripts and of `../periodic-signals`'s
+  `compare_cleaned.py` and `replicate_summary.py`. The frames of the wake pieces'
+  fits (162 MB) are not kept in the repository; `run.sh` writes them again.
