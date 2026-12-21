@@ -1,10 +1,12 @@
 #!/bin/bash
-# As run on tononi-2 with the library at f92c627 (685f3d8 and later change only a docstring): the blocks up to and
-# including the one headed "Added after cut/ was deleted" on 2026-12-16, the TTM-003-48H re-sort block on
-# 2026-12-17, the TTM-003-48H-2 block on 2026-12-17 and 18. Paths are as they were then. On 2026-12-17 TTM-003-48H's
-# main was renamed main_pre_2026-12-16 and its resort main, and on 2026-12-18 TTM-003-48H-2's main and resort were
-# renamed the same way (subjects/ttm-003/README.md), so those two sessions' main and resort below are now
-# main_pre_2026-12-16 and main; TTM-003-SD1's main ($SD1) keeps its name.
+# As run on tononi-2 with the library at f92c627 (685f3d8 changes only a docstring, and 1b1f482, in the library
+# when the TTM-001-48H and TTM-003-SD1 blocks ran, adds a carry option none of these scripts uses): the blocks up to
+# and including the one headed "Added after cut/ was deleted" on 2026-12-16, the TTM-003-48H re-sort block on
+# 2026-12-17, the TTM-003-48H-2 block on 2026-12-17 and 18, the TTM-002-48H block on 2026-12-18, the TTM-001-48H
+# block on 2026-12-19 and the TTM-003-SD1 block on 2026-12-21. Paths are as they were then. On 2026-12-17 TTM-003-48H's main was
+# renamed main_pre_2026-12-16 and its resort main, on 2026-12-18 TTM-003-48H-2's and TTM-002-48H's, and on 2026-12-21
+# TTM-001-48H's and TTM-003-SD1's (subjects/<id>/README.md), so main and resort below are now main_pre_2026-12-16
+# and main.
 # OUT and SD1CUT are scratch directories (not kept): the rebuilt banks, and TTM-003-SD1's cut seed sort and bank.
 # Two cut seed sorts were made before this study, at 2114195 (templates from 500 random spikes then):
 # - TTM-003-48H's by `ttm-sort all --run cut`, stopped after the seed: $R/cut/seed_sort and its bank $R/cut/bank0.npz.
@@ -133,3 +135,77 @@ $PY $P/replicate_summary.py results/resort_ttm002_48h_summary.csv resort=results
   $PY bank_compare.py $S/main $S/resort 48 3 2004
   $PY bank_compare.py $S/main $S/resort 72 14 2020
 } 2>&1 | grep -v -i "warn" > results/resort_ttm002_48h.txt
+# TTM-001-48H's re-sort against main, under the names they had then (since 2026-12-21 resort is main and main is
+# main_pre_2026-12-16). Its main has no binary (deleted on 2026-12-15), so main's seed bank and re-seeds are rebuilt
+# on the re-sort's (built again by ttm-sort at f92c627), through $V, a scratch directory (not kept) of links to
+# main's files and the re-sort's binary.
+S=$D/2026-05-27_09-07-52/sortings_carry
+V=/tmp/claude-295375638/s/662177834774/scratchpad/checks/ttm001_main_view
+mkdir -p $V; ln -sfn $S/resort/binary $V/binary
+for f in whitening.npz carry_params.json carry ttm-sort.log reseed_sorts; do ln -sfn $S/main/$f $V/$f; done
+$PY $P/compare_cleaned.py $S/main $S/resort results/resort_vs_main_ttm001_48h
+$PY $P/replicate_summary.py results/resort_ttm001_48h_summary.csv resort=results/resort_vs_main_ttm001_48h
+{ echo "## re-seeds as logged"
+  for r in main resort; do echo "$r"; grep -E "seed: |reseed after window" $S/$r/ttm-sort.log | sed 's/^\[[0-9:]*\] //'; done
+  echo "## seconds of bad periods per tetrode in the seed and re-seed windows"
+  $PY window_bad.py $D/2026-05-27_09-07-52 0,12,24,36,48,60,72,84,96
+  echo "## MountainSort5 seed and re-seed clusters, main vs resort (tetrodes identical, of 16)"
+  echo "w0 $($PY seed_clusters.py $S/main/seed_sort $S/resort/seed_sort | grep -c "identical True")"
+  for w in 12 24 36 48 60 72 84; do echo "w$w $($PY seed_clusters.py $S/main/reseed_sorts/reseed_w$w $S/resort/reseed_sorts/reseed_w$w | grep -c "identical True")"; done
+  echo "## seed banks rebuilt on the re-sort's binary from main's seed sort, 500 random spikes against main's bank,"
+  echo "## and from the re-sort's seed sort, every spike against the re-sort's bank"
+  $PY rebuild_seed.py $V $S/main/seed_sort 1 none $OUT/ttm001_main_500.npz 500
+  $PY same_tetrodes.py $OUT/ttm001_main_500.npz $S/main/bank0.npz
+  $PY rebuild_seed.py $S/resort $S/resort/seed_sort 1 none $OUT/ttm001_resort_all.npz
+  $PY same_tetrodes.py $OUT/ttm001_resort_all.npz $S/resort/bank0.npz
+  echo "## the seed's merge cosines on TT4, TT5 and TT11"
+  $PY merge_pairs.py $S/resort $S/resort/seed_sort 4,5,11
+  echo "## the spikes of main's TT4 unit 15, TT5 unit 21 and TT11 unit 50 in the re-sort's units, in 6 h blocks"
+  $PY unit_windows.py $S/resort $S/main 14,15,2000,2003,2004,2014 15 12
+  $PY unit_windows.py $S/resort $S/main 16,17,18,19,2019,2025 21 12
+  $PY unit_windows.py $S/resort $S/main 46,47,48,2011 50 12
+  echo "## TT1 units 0, 2001 and 2002 in 3 h blocks, and unit 0's carried template"
+  $PY unit_windows.py $S/main $S/resort 0,2001,2002 0,2002 6
+  $PY unit_track.py $S/main $S/resort 0 24
+  echo "## re-seeds on the tetrodes where one run adds a unit the other does not, on each run's bank"
+  echo "main"; $PY reseed_diff.py $V none 24:1,12 36:10,12 48:1,12 72:12 84:15,16
+  echo "resort"; $PY reseed_diff.py $S/resort none 24:1,12 36:10,12 48:1,12 72:12 84:15,16
+  echo "## banks after the re-seeds that add a unit in one run only"
+  $PY bank_compare.py $S/resort $S/main 24 0 2001
+  $PY bank_compare.py $S/resort $S/main 24 11 2006
+  $PY bank_compare.py $S/main $S/resort 36 9 2010
+  $PY bank_compare.py $S/main $S/resort 36 11 2012
+  $PY bank_compare.py $S/main $S/resort 48 0 2013
+  $PY bank_compare.py $S/resort $S/main 48 11 2013
+  $PY bank_compare.py $S/main $S/resort 72 11 2027
+  $PY bank_compare.py $S/main $S/resort 84 14 2031
+  $PY bank_compare.py $S/resort $S/main 84 15 2027
+} 2>&1 | grep -v -i "warn\|it/s" > results/resort_ttm001_48h.txt
+# Added on 2026-12-21, after the rename.
+{ echo "## whitening, main_pre_2026-12-16 (main above) vs main (resort above)"
+  cmp $S/main_pre_2026-12-16/whitening.npz $S/main/whitening.npz && echo "whitening.npz identical"
+  echo "## periodic subtraction table, main_pre_2026-12-16 vs main"
+  cmp $S/main_pre_2026-12-16/periodic_subtraction.csv $S/main/periodic_subtraction.csv && echo "periodic_subtraction.csv identical"
+} >> results/resort_ttm001_48h.txt
+# TTM-003-SD1's re-sort against main, under the names they had then (since 2026-12-21 resort is main and main is
+# main_pre_2026-12-16). The re-sort built the binary again.
+S=$D/2026-11-07_09-29-59/sortings_carry
+$PY $P/compare_cleaned.py $S/main $S/resort results/resort_vs_main_sd1
+$PY $P/replicate_summary.py results/resort_sd1_summary.csv resort=results/resort_vs_main_sd1
+{ echo "## seeds as logged"
+  for r in main resort; do echo "$r"; grep -E "seed: |reseed after window" $S/$r/ttm-sort.log | sed 's/^\[[0-9:]*\] //'; done
+  echo "## periodic subtraction tables, main vs resort (rows that differ)"
+  diff $S/main/periodic_subtraction.csv $S/resort/periodic_subtraction.csv || true
+  echo "## binaries, main vs resort, in 60 s blocks"
+  $PY binary_diff.py $S/main/binary $S/resort/binary
+  echo "## whitening and wire timing, main vs resort"
+  cmp $S/main/whitening.npz $S/resort/whitening.npz && echo "whitening.npz identical"
+  cmp $S/main/wire_timing.npz $S/resort/wire_timing.npz && echo "wire_timing.npz identical"
+  echo "## MountainSort5 seed clusters, main vs resort"
+  $PY seed_clusters.py $S/main/seed_sort $S/resort/seed_sort
+  echo "## the cut seed sort above vs resort (tetrodes identical, of 16)"
+  $PY seed_clusters.py $SD1CUT/seed_sort $S/resort/seed_sort | grep -c "identical True"
+  echo "## the re-sort's bank against the every-spike bank rebuilt from the cut seed sort above, and against main's"
+  $PY same_tetrodes.py $OUT/sd1_cut_all.npz $S/resort/bank0.npz
+  $PY compare_banks.py "TTM-003-SD1, main vs resort" $S/main/bank0.npz $S/resort/bank0.npz
+} 2>&1 | grep -v -i "warn" > results/resort_sd1.txt

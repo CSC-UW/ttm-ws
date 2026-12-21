@@ -1,6 +1,6 @@
 ---
 title: Random spikes in the seed templates
-updated: 2026-12-18
+updated: 2026-12-21
 ---
 
 # Random spikes in the seed templates
@@ -273,6 +273,132 @@ unit spikes in none of the re-sort's units; `main`'s TT16 units have
 analyzer snr 3.8 to 6.1), then TT2 (7.9 %) and TT14 (7.0 %), with the
 spikes they change spread over their units.
 
+TTM-001-48H (`results/resort_vs_main_ttm001_48h_*.csv`,
+`results/resort_ttm001_48h_summary.csv`,
+`results/resort_ttm001_48h.txt`): `main` was sorted at def4050, and the
+library changed between then and f92c627 only by the three fixes the
+re-sorts were made for: the bad periods cut out, the templates from
+every spike, and no re-seed after the last window. No tetrode has bad
+periods in the seed window or in a re-seed window, and MountainSort5's
+clusters in each are those of `main` on every tetrode. `main`'s binary
+was deleted on 2026-12-15 and the re-sort built it again. The re-sort's
+whitening file and its table of periodic subtraction are byte-identical
+to `main`'s, and `main`'s seed bank, rebuilt on the re-sort's binary
+from `main`'s seed sort with 500 random spikes, has templates
+bit-identical to `main`'s. As far as the rebuilt binary can be checked,
+the two runs differ by the template rule (500 random spikes or every
+spike), and by `main`'s re-seed after its last window, whose 5 units
+accept no spike. `main` has 104 units with spikes and the re-sort 105,
+and neither has a unit flagged periodic. Over all 16 tetrodes, leaving
+out units flagged periodic (none here), the re-sort has 0.02 % fewer
+unit spikes than `main`, 3.5 % of `main`'s unit spikes are in none of
+its units and 3.5 % of its unit spikes are in none of `main`'s. No
+replicate of this session was sorted; for `dither_full`, over
+TTM-003-48H's 16 tetrodes, these are -0.7 %, 7.9 % and 7.5 %. Three of
+`main`'s units keep under 0.8 of their spikes in the re-sort's units and
+three of the re-sort's in `main`'s, all six added at re-seeds.
+
+The seed keeps 76 units in `main` and 73 in the re-sort. Three pairs of
+seed clusters just under the merge bar of 0.95 with 500 random spikes
+reach it with every spike: on TT4 (shift-cosine 0.9499 with 500 random
+spikes, 0.9519 with every spike), TT5 (0.9499, 0.9531) and TT11 (0.9478,
+0.9521). Each time a later re-seed of the re-sort adds a unit whose
+spikes are mostly those of one of the two units `main` keeps apart: on
+TT4 after window 12 (unit 2000, 89 % of its spikes in `main`'s unit 15),
+on TT11 after window 36 (2011, 92 % in `main`'s 50) and on TT5 after
+window 72 (2025, 93 % in `main`'s 21). Until then the re-sort has no
+unit of its own for these spikes. In each 6 h block before the re-seed,
+53 to 62 % of the spikes of `main`'s TT4 unit 15 and TT11 unit 50 are in
+the re-sort's unit holding the merged pair (14 and 46) and 18 to 38 % in
+none of the re-sort's units of the tetrode (its multi-unit unit not
+counted). The spikes of `main`'s TT5 unit 21 are mostly in the re-sort's
+unit 19 in windows 0 to 11 (63 %) and in its unit 16 in windows 48 to 71
+(76 to 79 %). From windows 24, 48 and 84 on (TT4, TT11 and TT5), 79 to
+98 % of the spikes of each of these three `main` units per 6 h block are
+in the unit the re-sort added. In the seed window the merged pairs have
+shift-cosine 0.95 or more; the clusters the re-seeds add have best
+shift-cosine 0.698 (TT4), 0.772 (TT11) and 0.784 (TT5) to their
+tetrode's carried templates (each unit's template as the carry has
+blended it toward its accepted spikes, window by window). Which of the
+two, the merge or the split, is right for these cells was not checked.
+
+Of the units added at re-seeds, 23 in each run form pairs with a unit of
+the other run added at the same re-seed on the same tetrode, each unit
+of a pair being the other's best match in the other run. 21 of these
+pairs share 80 to 98 % of each one's spikes. TT4's pair after window 48
+(`main`'s 2011, the re-sort's 2014) shares 42 and 39 %, and TT1's pair
+after window 24 (2002 in both) comes from different clusters (below).
+`reseed_diff.py`, run on each run's bank (on the re-sort's binary for
+`main`), gives the best shift-cosines behind the admissions that differ.
+On one bank or both, four of them change with the template rule, each
+within 0.01 of the re-seed bar of 0.8: a TT1 and a TT12 cluster after
+window 24 that `main` adds as 2002 and 2006 (0.798 and 0.795 with 500
+random spikes, 0.806 and 0.805 with every spike, on `main`'s bank, and
+within 0.003 of these on the re-sort's), a TT10 cluster after window 36
+that the re-sort adds as 2010 (0.802 and 0.799 on `main`'s bank) and a
+TT1 cluster after window 48 that the re-sort adds as 2013 (0.810 and
+0.799 on its own bank). The others follow from banks that already
+differ: on each bank, either rule puts them on the same side of the bar
+(the values below are with every spike). The TT12 cluster the re-sort
+adds after window 36, as 2012, has 0.787 to its bank and 0.810 to
+`main`'s, through `main`'s 2006. The TT12 cluster `main` adds after
+window 48, as 2013 (0.661), has 0.909 to the re-sort's bank, through the
+re-sort's 2012; after window 72 the re-sort adds a TT12 cluster, as
+2027, whose template has shift-cosine 0.953 to `main`'s unit 2013's
+template. After window 84 the re-sort adds a TT15 cluster of 318 spikes,
+as 2031 (0.793 to its bank, 0.815 to `main`'s), and `main` a TT16
+cluster, as 2027 (0.793 to its bank, 0.840 to the re-sort's). Both runs
+add two TT4 units after window 24 and one after window 48; `main`'s 2004
+and 2011 and the re-sort's 2004 and 2014 keep under 0.6 of their spikes
+in any one unit of the other run, and three of the four have analyzer
+snr under 4.
+
+On TT1 both runs add cluster 1 of the re-seed after window 24 (`main`'s
+2001, the re-sort's 2002), and `main` also adds cluster 8, the window 24
+TT1 cluster whose admission changes with the rule (above), as 2002. In
+windows 25 to 35, 57 to 61 % of the re-sort's 2002's spikes per 3 h
+block are in `main`'s 2001 and 36 to 37 % in `main`'s 2002; from window
+36 on, 79 to 98 % are in `main`'s 2002. In `main`, unit 2001's carried
+template moves toward that of seed unit 0: it is unit 0's nearest
+template from window 55, at shift-cosine 0.891, rising to 0.948 in
+window 60. From window 60 on, 76 to 99 % of the spikes of the re-sort's
+unit 0 per 3 h block are in `main`'s 2001. From window 57 to 95,
+`main`'s unit 0 accepts 4,102 to 21,143 spikes per window against 16,449
+to 36,510 for the re-sort's, while `main`'s unit 0's template moves away
+from that of the re-sort's unit 0 (shift-cosine 0.75 by window 93).
+
+TTM-003-SD1 (`results/resort_vs_main_sd1_*.csv`,
+`results/resort_sd1_summary.csv`, `results/resort_sd1.txt`): the session
+has 11 windows, so neither run re-seeds (the first re-seed follows
+window 12). `main` was sorted at 68103d6, before 77d7358 and 66adba1
+changed how the binary stage subtracts periodic signals, so the re-sort
+built the binary again. The two binaries differ in 2 of their 302 blocks
+of 60 s, at 8,700 s and 12,720 s (windows 4 and 7), where the re-sort
+subtracted 2 more of the 1,204 bursts of the 20 Hz periodic signal
+(`bursts20`) found in each of those blocks; their whitening files are
+byte-identical. The re-sort's seed clusters are those of `main` on the
+14 tetrodes without bad periods in the seed window, and those of the cut
+seed sort above on all 16. Its bank's templates are bit-identical to
+those of the every-spike bank rebuilt from that sort: 55 units, matched
+to `main`'s at shift-cosine 0.992 to 1.000. Both runs have 55 units,
+each of which has the unit with its own id in the other run as its best
+match, and the same six are flagged periodic (two each on TT1, TT2 and
+TT15). Over TT4 to TT12 the re-sort has 0.02 % more unit spikes than
+`main`, 2.2 % of `main`'s unit spikes are in none of its units and 2.2 %
+of its unit spikes are in none of `main`'s, and every unit there keeps
+0.90 or more of its spikes in the other run's units. No replicate of
+this session was sorted; for `dither_full`, over TTM-003-48H's TT4 to
+TT12, these are -0.7 %, 7.3 % and 6.8 %. Over all 16 tetrodes, two units
+in each run keep under 0.8 of their spikes in the other's units: TT2's
+unit 7, flagged periodic (0.775 in `main`, 0.798 in the re-sort), and
+TT14's unit 45 (0.766 and 0.794; 2,274 and 2,213 spikes, ISI-violation
+ratio 5.8 and 1.2). TT13 and TT14, the two tetrodes whose seed clusters
+the cut changed, change the most: 6.4 and 13.3 % of `main`'s unit spikes
+there are in none of the re-sort's units, and 12.6 and 13.3 % the other
+way. Whether the cut is the cause was not checked. The re-sort's log
+names f92c627; the library then also held 1b1f482, which adds a carry
+option the run did not use.
+
 ## Files
 
 - `rebuild_seed.py`: a seed bank rebuilt from a seed sort on disk.
@@ -305,4 +431,8 @@ spikes they change spread over their units.
   share of one run's spikes in the other's units.
 - `window_overlap.py`: one window's accepted spikes of a unit in one
   run against those of units in another.
+- `merge_pairs.py`: the seed's merge cosines on given tetrodes, with
+  500 random spikes and with every spike.
+- `binary_diff.py`: two binaries of one session compared in 60 s
+  blocks.
 - `run.sh`: the commands as run.

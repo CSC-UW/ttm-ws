@@ -1,0 +1,45 @@
+## seeds as logged
+main
+seed: 69 units -> 69 with snr >= 4.5 and >= 100 spikes -> 55 after merging at cosine 0.95
+resort
+seed: 69 units -> 69 with snr >= 4.5 and >= 100 spikes -> 55 after merging at cosine 0.95
+## periodic subtraction tables, main vs resort (rows that differ)
+147c147
+< 261000000,0,1204,1195,31062.418805710317,0
+---
+> 261000000,0,1204,1197,31062.418805710317,0
+214c214
+< 381600000,0,1204,1199,31821.418355199934,0
+---
+> 381600000,0,1204,1201,31821.418355199934,0
+## binaries, main vs resort, in 60 s blocks
+block at frame 261000000 (8700 s): 911148 samples differ on 63 channels, largest 129 counts
+block at frame 381600000 (12720 s): 692666 samples differ on 63 channels, largest 134 counts
+2 of 302 blocks of 60 s differ; 543231250 frames, 63 channels
+## whitening and wire timing, main vs resort
+whitening.npz identical
+wire_timing.npz identical
+## MountainSort5 seed clusters, main vs resort
+TT1: clusters 5 and 5, spikes 5658 and 5658, identical True; cluster sizes [320, 380, 1492, 1605, 1861]
+TT2: clusters 5 and 5, spikes 9056 and 9056, identical True; cluster sizes [364, 615, 1405, 2408, 4264]
+TT3: clusters 4 and 4, spikes 1582 and 1582, identical True; cluster sizes [259, 310, 313, 700]
+TT4: clusters 3 and 3, spikes 113410 and 113410, identical True; cluster sizes [20260, 27872, 65278]
+TT5: clusters 4 and 4, spikes 86975 and 86975, identical True; cluster sizes [7281, 8064, 20811, 50819]
+TT6: clusters 4 and 4, spikes 14373 and 14373, identical True; cluster sizes [2083, 2614, 3332, 6344]
+TT7: clusters 6 and 6, spikes 41029 and 41029, identical True; cluster sizes [1936, 2911, 4625, 8015, 10885, 12657]
+TT8: clusters 1 and 1, spikes 16492 and 16492, identical True; cluster sizes [16492]
+TT9: clusters 4 and 4, spikes 28340 and 28340, identical True; cluster sizes [1149, 6746, 8284, 12161]
+TT10: clusters 9 and 9, spikes 60890 and 60890, identical True; cluster sizes [4036, 4263, 5839, 5904, 6952, 7106, 7643, 9014, 10133]
+TT11: clusters 7 and 7, spikes 76838 and 76838, identical True; cluster sizes [1226, 1587, 6511, 10823, 14411, 18021, 24259]
+TT12: clusters 6 and 6, spikes 67526 and 67526, identical True; cluster sizes [5440, 9150, 10713, 10737, 15726, 15760]
+TT13: clusters 1 and 1, spikes 1391 and 1150, identical False; cluster sizes [1391]
+TT14: clusters 4 and 4, spikes 2295 and 2088, identical False; cluster sizes [321, 325, 520, 1129]
+TT15: clusters 5 and 5, spikes 16826 and 16826, identical True; cluster sizes [493, 742, 4344, 5071, 6176]
+TT16: clusters 1 and 1, spikes 1871 and 1871, identical True; cluster sizes [1871]
+## the cut seed sort above vs resort (tetrodes identical, of 16)
+16
+## the re-sort's bank against the every-spike bank rebuilt from the cut seed sort above, and against main's
+identical: ['TT1', 'TT2', 'TT3', 'TT4', 'TT5', 'TT6', 'TT7', 'TT8', 'TT9', 'TT10', 'TT11', 'TT12', 'TT13', 'TT14', 'TT15', 'TT16']
+different: []
+TTM-003-SD1, main vs resort: A 55 units, B 55; matched 55 (cosine median 0.9990, min 0.992, max 1.0000); only in A 0, only in B 0
+
