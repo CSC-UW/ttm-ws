@@ -1,6 +1,6 @@
 ---
 title: Spike sorting pipeline for 48 h tetrode recordings
-updated: 2026-12-18
+updated: 2026-12-21
 status: needs_verification
 ---
 
@@ -30,11 +30,18 @@ sustained responder keeps firing through the pulse.
   seed at 4.5, check before picking and retirement (steps 4 to 6), the
   run before being `main_t55s50`. From 2026-12-10 it was the run that
   also subtracts the periodic signals (step 2), the run before being
-  `main_nosub`; for TTM-003-SD1 it still is. Since 2026-12-17 for
-  TTM-003-48H and 2026-12-18 for TTM-003-48H-2 it is a new sort of that
-  run's binary with bad periods cut out of the seed and re-seed sorts
-  and each unit's template taken from all its spikes in the window
-  (steps 4 and 6), the run before being `main_pre_2026-12-16`. Counts
+  `main_nosub`. Since 2026-12-17 for TTM-003-48H, 2026-12-18 for
+  TTM-003-48H-2 and 2026-12-21 for TTM-003-SD1 it is a new sort with bad
+  periods cut out of the seed and re-seed sorts, each unit's template
+  taken from all its spikes in the window and no re-seed after the last
+  window (steps 4 and 6), the run before being `main_pre_2026-12-16`.
+  The new sorts of TTM-003-48H and TTM-003-48H-2 use the previous run's
+  binary. TTM-003-SD1's built its binary again, because the binary stage
+  changed after the previous run was made (step 2). TTM-002-48H's and
+  TTM-001-48H's `main`, first sorted on 2026-12-11 and 2026-12-14, were
+  replaced the same way on 2026-12-18 and 2026-12-21. Their binaries,
+  deleted on 2026-12-15, were built again by an unchanged binary stage.
+  Counts
   below from TTM-003-48H's and TTM-003-48H-2's sortings were made on
   earlier runs, mostly the first (named `main_noguard`; TTM-003-48H's
   was deleted on 2026-12-09), unless the passage says otherwise; the
@@ -768,9 +775,9 @@ re-seeds added 44 (`main`; `main_t55s50`, at 5.5 and 5.0, 45 and 16).
 Until 2026-12-15 a re-seed also followed the recording's last window
 when its index was a multiple of 12. Its units were never matched:
 the runs of TTM-001-48H and TTM-002-48H made before then, whose last
-window is 96, have five empty units apiece from it (TTM-001-48H's
-`main`; TTM-002-48H's `main_pre_2026-12-16`, named `main` until
-2026-12-18).
+window is 96, have five empty units apiece from it (each session's
+`main_pre_2026-12-16`, named `main` until 2026-12-21 for TTM-001-48H
+and 2026-12-18 for TTM-002-48H).
 
 </details>
 

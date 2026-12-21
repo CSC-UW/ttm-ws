@@ -1,6 +1,6 @@
 ---
 title: Subject TTM-003
-updated: 2026-12-18
+updated: 2026-12-21
 ---
 
 # TTM-003
@@ -455,3 +455,30 @@ to `../main/binary`, now links to `../main_nosub/binary`. The binary of
 recording. `spikes.parquet` was rebuilt from the new `main` without the
 6 units `ttm-sort periodic` flags: 9.37 M spikes of 49 units. `seedrep`
 and `dither_control` were deleted.
+
+On 2026-12-21 `sortings_carry/main` was renamed `main_pre_2026-12-16`
+and `sortings_carry/resort` was renamed `main`. The new `main` is
+`ttm-sort all --run resort` at f92c627, run on 2026-12-19 with the same
+pulse table and `--no-pulse-relax`, as on TTM-003-48H ("The 48 h
+recording"). The library also held 1b1f482, the opt-in `--noise-scale`,
+which the run does not use. Unlike on TTM-003-48H, the run built the
+binary again, since `main_pre_2026-12-16`'s was made at 68103d6, before
+77d7358 kept a burst with one neighbour in its train inside bad periods
+and 66adba1 took each block's mean cycle over 500 cycles and its mean
+burst over 50 (`docs/sorting_pipeline.md`, step 2). The two binaries
+differ in 2 of their 302 blocks of 60 s. The seed sort kept 55 units,
+and the recording's 11 windows leave no re-seed. The new `main` has
+10,238,628 spikes in 55 units on all 16 tetrodes, and 71 units with the
+16 multi-unit units (342,310 events). Its comparison with
+`main_pre_2026-12-16` is in
+`investigations/seed-template-sampling/README.md`. The paths recorded in
+both runs were rewritten to their new names. `main_t55s50`'s analyzer
+parameters still named its sorting `main/sorting`, from before
+2026-12-07, when it was `main`, and now name `main_t55s50/sorting`. The
+records of their inputs before a rename that `main_t55s50` and `peel`
+keep (`inputs_before_rename`) still say `main` for what is now
+`main_t55s50`. Both runs keep their binaries, 64 GB each. The same day
+`spikes.parquet` was rebuilt from the new `main` without the 6 units of
+`main/sorting` that `ttm-sort periodic` flags (it flags 7; the other is
+TT15's multi-unit unit, which `spikes.parquet` does not hold): 9.38 M
+spikes of 49 units.

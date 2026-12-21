@@ -1,6 +1,6 @@
 ---
 title: Subject TTM-001
-updated: 2026-12-15
+updated: 2026-12-21
 ---
 
 # TTM-001
@@ -72,9 +72,10 @@ the experiments on their time axes, at 100858.28 s.
 concatenated store, with no gap: from frame 3,025,748,403 on, session
 time is frames / 30 kHz plus 57.6579 s (`slice_table.csv`, `gap_s`).
 
-`sortings_carry/main` is `ttm-sort all --run main` at def4050, run from
-2026-12-14 to 2026-12-15 with no pulse table. `sortings_carry` is a
-symlink to `/ssd-raid0/neuropixels/tetrode_data/2026-05-27_09-07-52/sortings_carry`;
+`sortings_carry/main_pre_2026-12-16`, named `main` until 2026-12-21, is
+`ttm-sort all --run main` at def4050, run from 2026-12-14 to 2026-12-15
+with no pulse table. `sortings_carry` is a symlink to
+`/ssd-raid0/neuropixels/tetrode_data/2026-05-27_09-07-52/sortings_carry`;
 the stores stay on `/nvme`. The binary stage works in 60 s blocks
 (`periodic_subtraction.csv` in the run) and subtracted the 300-sample
 cycle on every channel of all 2898. It subtracts a burst of the train
@@ -104,19 +105,46 @@ of them. No unit is flagged as periodic (`periodic_locks.csv` in the
 run). The run took 683 GB, 622 GB of it the binary. The binary was
 deleted on 2026-12-15 to free `/ssd-raid0`, leaving 61 GB. The analyzer
 reads its traces from it, so viewing traces or computing new waveform
-extensions needs `ttm-sort binary --run main` to write a new one first
-(not compared with the deleted one).
+extensions needs `ttm-sort binary --run main_pre_2026-12-16` to write a
+new one first. The re-sort below built its binary again with an
+unchanged binary stage; its `periodic_subtraction.csv` and
+`whitening.npz` are byte-identical to this run's.
 
-Units persist across the junction. In 30 min bins aligned to it, the
-log rates of the 90 units active in both bins next to it correlate at
-r = 0.947, the 28th lowest of 95 adjacent pairs (median 0.971), and no
-unit is active in only one of those two bins (`scripts/boundary_rates.py`,
-`results/boundary_rates_main.txt`). The five lowest pairs straddle 6.52,
-12.52, 18.52, 30.52 and 42.52 h of the store, each 58 s after units
-added by a re-seed start. Re-seeded units start at 6.5, 12.5, 18.5,
-24.5, 30.5, 36.5 and 42.5 h.
+Units persist across the junction. In 30 min bins aligned to it, in the
+run then named `main`, the log rates of the 90 units active in both bins
+next to it correlate at r = 0.947, the 28th lowest of 95 adjacent pairs
+(median 0.971), and no unit is active in only one of those two bins
+(`scripts/boundary_rates.py`, `results/boundary_rates_main.txt`). The
+five lowest pairs straddle 6.52, 12.52, 18.52, 30.52 and 42.52 h of the
+store, each 58 s after units added by a re-seed start. Re-seeded units
+start at 6.5, 12.5, 18.5, 24.5, 30.5, 36.5 and 42.5 h.
+
+On 2026-12-21 `sortings_carry/main` was renamed `main_pre_2026-12-16`,
+named for the day the re-sorts at f92c627 began, and
+`sortings_carry/resort`, made by `ttm-sort all --run resort` at f92c627
+from 2026-12-18 to 2026-12-19 with no pulse table, was renamed `main`.
+The code at f92c627 cuts bad periods out of the seed and re-seed sorts,
+takes each unit's template from all its spikes in the window, and does
+not re-seed after the last window (`docs/sorting_pipeline.md`, steps 4
+and 6). The run's binary stage, run again from the store, subtracted the
+same 1,716,395 bursts. The seed sort kept 73 units, against 76, and the
+seven re-seeds added 32, against 28; `main_pre_2026-12-16`'s eighth
+re-seed, after the last window, added 5 units with no spikes. No seed or
+re-seed window has bad periods, so the 3 seed units fewer come from the
+templates: with every spike, three more pairs of clusters reach the
+merge bar of 0.95. The export holds 195.43 M spikes of 105 units, none
+empty, on all 16 tetrodes, against 195.47 M of 109 units (104 with
+spikes) in `main_pre_2026-12-16`; the 16 multi-unit units, one per
+tetrode in `sorting_mua/` (`docs/sorting_pipeline.md`, step 8), hold
+6.96 M more events. No unit is flagged as periodic. The run takes 682
+GB, 622 GB of it the binary. Its comparison with `main_pre_2026-12-16`
+is in `investigations/seed-template-sampling/README.md`. The paths
+recorded in both runs were rewritten to their new names.
 
 `viz_bundle/` was built on 2026-12-15 with `ttm-viz-bundle
---sortings-subdir sortings_carry --sorting main --sorting-folder sorting`
-(104 units, no IMU). The bundle of `blosc-43200s-train3600s` from
-2026-06-11 is kept as `viz_bundle_blosc-43200s-train3600s_2026-06-11/`.
+--sortings-subdir sortings_carry --sorting main --sorting-folder
+sorting` (104 units, no IMU), from the run then named `main`. On
+2026-12-21 its `spikes.parquet`, the only part taken from a sorting, was
+rebuilt with the same command from the new `main`: 195.43 M spikes of
+105 units. The bundle of `blosc-43200s-train3600s` from 2026-06-11 is
+kept as `viz_bundle_blosc-43200s-train3600s_2026-06-11/`.
