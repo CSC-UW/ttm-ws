@@ -1,6 +1,6 @@
 ---
 title: A slow noise level for the carry's snr floor
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # A slow noise level for the carry's snr floor
@@ -404,52 +404,95 @@ pieces (4.95 to 5.41), which are not among the ten.
 Across the 40 pieces at `main`'s floor, the donors' new fits per template-second
 have a Spearman correlation of −0.71 with the floor in the piece's noise and of 0.92
 with the units' accepted fits per unit-second, and the floor and the units' fits
-correlate at −0.83. At equal floors the kinds differ. NREM's pieces in windows 3, 16
-and 64, at 4.37 to 4.79 times their noise, give 0.69 to 1.26 new fits per
-template-second. The deprivation's ten pieces, at 4.32 to 4.86, give 0.24 to 0.43,
-and spontaneous wake's in windows 28, 72 and 87, at 4.36 to 4.60, give 0.31 to 0.48.
-Those NREM pieces also have more of the units' fits (15.3 to 17.1 per unit-second,
-against 10.0 to 14.1 in the deprivation and 11.3 to 12.9 in those spontaneous wake
-pieces). Conjecture: the heavier tails of NREM's native traces, found on the two NREM
-pieces of "Fits on surrogates by state", and the higher rates make the difference.
+correlate at −0.83. The REM, spontaneous wake and deprivation pieces lie near one
+curve at each floor: a straight line fitted to the natural logarithm of those 30
+pieces' donors' new fits against the floor in the piece's noise leaves residuals
+with a standard deviation of 0.10 to 0.11, and the three kinds' median residuals put
+them at 0.97 to 1.05 times the curve. At `main`'s floor the curve puts REM's donors'
+new fits at 1.34 times spontaneous wake's from their floors in their own noise (3.78
+against 3.99), and they are 1.35 times. At the slow floor it gives 1.09, against
+1.21. A line on the logarithm of the units' accepted fits per unit-second fits the
+same 30 pieces about as well at the slow floor (residual standard deviation 0.098
+against the floor's 0.104), and less well at `main`'s floor (0.161 against 0.107).
+NREM's pieces lie a median 3.7 times over the curve at `main`'s floor and 2.4 times
+at the slow floor, but beyond the floors the curve was fitted on (3.46 to 4.86 at
+`main`'s floor, 3.46 to 4.30 at the slow floor), except three NREM pieces at
+`main`'s floor. Those three, in windows 3, 16 and 64, at 4.37 to 4.79 times their
+noise, give 0.69 to 1.26 new fits per template-second, against 0.24 to 0.43 for the
+deprivation's ten pieces at 4.32 to 4.86 and 0.31 to 0.48 for spontaneous wake's in
+windows 28, 72 and 87 at 4.36 to 4.60. They also have more of the units' fits (15.3
+to 17.1 per unit-second, against 10.0 to 14.1 in the deprivation and 11.3 to 12.9 in
+those spontaneous wake pieces). Conjecture: the heavier tails of NREM's native
+traces, found on the two NREM pieces of "Fits on surrogates by state", and the
+higher rates make the difference.
 
 At `main`'s floor the highest band's donors give 2.5 to 4.2 times as many new fits
 per template-second as the lowest band's (piece by piece, medians over the pieces of
 each kind). 41 to 45 % of the donors' accepted fits are held, and with the donors
 added the units accept 2.7 to 3.9 % fewer fits than alone.
 
-The units' added fits are those accepted at the slow floor with no fit accepted at
-`main`'s floor within 5 samples on the tetrode. Their snr, against the sigma of the
-slow floor, is mostly near the floor, like that of the donors' new fits (pooled over
-the pieces of each kind, `results/foreign_48h_snr.csv`). Under snr 5 are 0.53 of the
-units' added fits in the deprivation and 0.46 to 0.68 in the other kinds, and 0.45
-to 0.50 of the donors' new fits at the slow floor. At snr 6 or more, in the
-deprivation at the slow floor, are 0.06 of the units' added fits and 0.16 of the
-donors' new fits; in REM, 0.19 and 0.11. Gaussian noise, at each kind's median slow
-floor in the piece's noise (3.94 to 5.11), would put 0.85 to 0.96 of its values over
-that floor under snr 5.
+By the donor's cosine to the tetrode in each window, pooled over the donor-pieces
+(one donor in one piece) of each kind (`results/foreign_48h_cos.csv`), new fits per
+template-second at `main`'s floor are 0.09 to 0.60 under 0.5, and 1.25 to 2.16 from
+0.8 to 0.95 in NREM, REM and spontaneous wake (75 donor-pieces; the deprivation has
+none over 0.8). Those are 8 to 11 % of the units' median accepted fits per
+unit-second at `main`'s floor in the same kind (13.7 to 19.8). The rise is not
+steady: the bin from 0.85 to 0.95 is no higher than that from 0.8 to 0.85 in any of
+the three kinds (10 or 11 donor-pieces in each), and the bin from 0.7 to 0.8 is
+lower than that from 0.6 to 0.7 in NREM, REM and the deprivation. So the trend
+cannot be followed toward a unit's own shape. Conjecture: a donor closer to a unit
+than about 0.9 would also start to take that unit's spikes.
+
+The donors' new fits include fits the donors also had at `main`'s floor, so they are
+set beside the units' added fits through the donors' added fits. The units' added
+fits are those accepted at the slow floor with no fit of the units accepted at
+`main`'s floor within 5 samples on the tetrode. The donors' added fits are their new
+fits at the slow floor with no fit of the donors or the units accepted at `main`'s
+floor within 5 samples in the run with the donors (`results/foreign_48h_added.csv`
+and `results/foreign_48h_snr.csv`, pooled over the pieces of each kind). Against the
+slow floor's sigma, `main`'s floor is an snr of 4.5 over the factor of the fit's
+window and tetrode: 5.4 at 0.84, the median factor of the deprivation's added fits.
+In the deprivation 0.83 of the units' added fits and 0.82 of the donors' score under
+`main`'s floor, each against its own factor. The units' added fits score a little
+higher than the donors' in every kind. Under snr 5 are 0.53 of the units' and 0.61
+of the donors' in the deprivation, 0.68 and 0.75 in NREM, 0.46 and 0.65 in REM, and
+0.61 and 0.68 in spontaneous wake. At snr 6 or more are 0.06 and 0.06 in the
+deprivation and 0.19 and 0.05 in REM. Where the factor is over 1 the slow floor lies
+above `main`'s, so a fit it accepts there has an snr over `main`'s floor. In REM,
+with a median factor of 1.08, 0.13 of the units' added fits score under `main`'s
+floor. The others were lost at `main`'s floor to another rule of admission, or are
+fits that matching at that floor did not make; which of the two was not traced.
+Gaussian noise, at each kind's median slow floor in the piece's noise (3.94 to
+5.11), would put 0.85 to 0.96 of its values over that floor under snr 5.
 
 In the deprivation, from `main`'s floor to the slow floor, the donors' new fits rise
 by a median 0.45 per template-second (0.40 to 0.47) and the highest band's by 0.78
 (0.73 to 0.83). The units add 5.34 fits per unit-second (4.52 to 5.66) and drop 0.14
-per unit-second, 1.2 % of their accepted fits at `main`'s floor. Conjecture: if a
-unit's fits that are not its cell's spikes came at a donor's rate of new fits, the
-rise would make 9 % of the deprivation's added fits false (15 % from the highest band
-alone), against about half from the negated traces. At `main`'s floor 3.0 % of the
+per unit-second, 1.2 % of their accepted fits at `main`'s floor. In REM the units'
+accepted fits fall by a median 2.43 per unit-second (1.15 to 2.69; the medians of
+their dropped and added fits are 2.56 and 0.22), and the donors' new fits by 0.32
+per template-second (0.14 to 0.45). Piece by piece, the donors' change per
+template-second is 9 % of the units' per unit-second in the deprivation (8.5 to 9.1
+%) and 14 % in REM (13 to 17 %). Conjecture: if a unit's fits that are not its
+cell's spikes came at a donor's rate of new fits, 9 % of the deprivation's added
+fits would be false (15 % from the highest band alone), against about half from the
+negated traces. In REM, 14 % of the units' net fall at the slow floor would be false
+fits, and the rest spikes of the units' cells. At `main`'s floor 3.0 % of the
 deprivation's fits would be false, against a fifth. At the shares above, such fits
 would move the units' REM over spontaneous wake rate ratio by about 0.01 in log2,
 against `main`'s +0.28 and the crossings' −0.04 (rand-rem-ws dea5499). Conjecture
-also: the donors' figure is low, since their new fits rise with their cosine to the
-tetrode's units, and a unit's own template is likely closer than a donor's to the
-events it is fitted on. The negated traces' figure includes fits on other cells'
-spikes upside down, which the native traces do not hold. Neither control counts a
-unit's false fits on the native traces.
+also: the donors' figure is low, since the donors of the highest band have 2.5 to
+4.2 times the new fits of the lowest band's, and a unit's own template is likely
+closer than a donor's to the events it is fitted on. The negated traces' figure
+includes fits on other cells' spikes upside down, which the native traces do not
+hold. Neither control counts a unit's false fits on the native traces.
 
 So a template that belongs to none of a tetrode's units has new fits on the native
-traces (accepted, with no accepted fit of the units within 5 samples) at rates within
-1.27 times of each other in the four kinds at the slow floor, and at 4.0 to 4.6 % of
-a unit's rate. At `main`'s floor the kinds' rates differ by 2.8 times and the share
-is 3.0 to 5.1 %.
+traces (accepted, with no accepted fit of the units within 5 samples) at rates
+within 1.27 times of each other in the four kinds at the slow floor, and at 4.0 to
+4.6 % of a unit's rate. At `main`'s floor the kinds' rates differ by 2.8 times and
+the share is 3.0 to 5.1 %. Outside NREM, the kinds' rates lie near one curve of the
+floor in each piece's own noise at each floor.
 
 ## Files
 
@@ -465,8 +508,9 @@ is 3.0 to 5.1 %.
   spikes in those pieces.
 - `foreign_fits.py`: fits of the pieces with templates from other tetrodes added to
   each tetrode's units.
-- `foreign_summary.py`: their rates by piece and kind, and the snr of the donors' new
-  fits and the units' added fits.
+- `foreign_summary.py`: their rates by piece and kind, the snr of the donors' new
+  fits and of the units' and the donors' added fits, and the donors' new fits by
+  cosine.
 - `results/`: the outputs of these scripts and of `../periodic-signals`'s
   `compare_cleaned.py` and `replicate_summary.py`. The frames of the wake pieces'
   fits (162 MB) and of the fits with templates from other tetrodes (558 MB) are not

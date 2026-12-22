@@ -61,4 +61,4 @@ $PY -c "import pandas as pd; pd.concat([pd.read_csv('results/sleep_pieces_48h.cs
 FOREIGN=/tmp/claude-295375638/s/662177834774/scratchpad/foreign_48h
 $PY foreign_fits.py $S/main $SCALE results/state_pieces_48h.csv $FOREIGN
 cp ${FOREIGN}.csv ${FOREIGN}_donors.csv results/
-$PY foreign_summary.py results/state_pieces_48h.csv $FOREIGN results/foreign_48h
+$PY foreign_summary.py results/state_pieces_48h.csv $FOREIGN results/foreign_48h $SCALE

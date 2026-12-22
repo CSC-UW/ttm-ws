@@ -9,12 +9,17 @@ Per piece and bar:
   converse), and its loss to the donors (accepted with the bank alone minus accepted with them);
 - the median over the bank's units and over the donors of the bar in the piece's own noise.
 Per state, the median over its pieces with the 25th and 75th percentiles, and the min and max.
-Then the snr of the donors' new fits and of the bank's added fits, pooled by state and bar, in bins.
+Then the snr of the donors' new fits, of the bank's added fits and of the donors' added new fits
+(new at the table's bar, with no fit of the donors or the bank accepted at the run's bar within 5
+samples in the run with the donors), pooled by state and bar, in bins. With SCALE_CSV, the same sets' shares under snr 5,
+at 6 or more and under the run's bar in the table bar's snr (4.5 over the window's and tetrode's
+factor). And the donors' new fits per template-second by their cosine to the tetrode in the
+window, in bins, by state and bar.
 
-Usage: foreign_summary.py PIECES.csv OUT_PREFIX RESULTS_PREFIX
-Pieces are told apart by their span (one window may hold two). Reads OUT_PREFIX.csv and
-OUT_PREFIX_times.npz; writes RESULTS_PREFIX_pieces.csv,
-RESULTS_PREFIX_states.csv and RESULTS_PREFIX_snr.csv.
+Usage: foreign_summary.py PIECES.csv OUT_PREFIX RESULTS_PREFIX [SCALE_CSV]
+Pieces are told apart by their span (one window may hold more than one). Reads OUT_PREFIX.csv and
+OUT_PREFIX_times.npz; writes RESULTS_PREFIX_pieces.csv, RESULTS_PREFIX_states.csv,
+RESULTS_PREFIX_snr.csv, RESULTS_PREFIX_cos.csv and, with SCALE_CSV, RESULTS_PREFIX_added.csv.
 """
 import sys
 
@@ -24,6 +29,7 @@ import pandas as pd
 MATCH = 5
 FS = 30000.0
 SNR_BINS = [4.5, 5.0, 5.5, 6.0, 7.0, 8.0, np.inf]
+COS_BINS = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.85, 0.95]
 
 
 def near(t, other):
@@ -37,6 +43,7 @@ def near(t, other):
 
 def main():
     pieces_in, src, dst = sys.argv[1], sys.argv[2], sys.argv[3]
+    scale_csv = sys.argv[4] if len(sys.argv) > 4 else None
     pc = pd.read_csv(pieces_in).reset_index(names="piece")
     d = pd.read_csv(f"{src}.csv").merge(pc[["window", "offset_s", "piece"]], on=["window", "offset_s"])
     z = np.load(f"{src}_times.npz")
@@ -49,12 +56,15 @@ def main():
     kind = pc.set_index("piece")["kind"]
     window = pc.set_index("piece")["window"]
 
-    added, dropped = [], []
+    added, dropped, d_added = [], [], []
     for (w, tt), g in t[t.run == "bank"].groupby(["piece", "tetrode"]):
         tm, tb = g[g.bar == "main"], g[g.bar == "table"]
         added.append(tb[~near(tb.frame.to_numpy(), np.sort(tm.frame.to_numpy()))])
         dropped.append(tm[~near(tm.frame.to_numpy(), np.sort(tb.frame.to_numpy()))])
-    added, dropped = pd.concat(added), pd.concat(dropped)
+    for (w, tt), g in t[t.run == "foreign"].groupby(["piece", "tetrode"]):
+        tm, tb = g[g.bar == "main"], g[(g.bar == "table") & (g.unit < 0) & ~g.held.astype(bool)]
+        d_added.append(tb[~near(tb.frame.to_numpy(), np.sort(tm.frame.to_numpy()))])
+    added, dropped, d_added = pd.concat(added), pd.concat(dropped), pd.concat(d_added)
 
     rows = []
     for (w, bar), g in d.groupby(["piece", "bar"]):
@@ -94,12 +104,33 @@ def main():
 
     snr = []
     new = t[(t.run == "foreign") & (t.unit < 0) & ~t.held.astype(bool)]
-    for name, s in (("donor_new", new), ("bank_added", added.assign(bar="table"))):
+    sets = (("donor_new", new), ("bank_added", added.assign(bar="table")), ("donor_added", d_added))
+    for name, s in sets:
         for (w_kind, bar), g in s.assign(kind=s.piece.map(kind)).groupby(["kind", "bar"]):
             h = np.histogram(g.snr, SNR_BINS)[0]
             snr += [dict(set=name, kind=w_kind, bar=bar, lo=lo, hi=hi, fits=int(n), share=n / max(h.sum(), 1))
                     for lo, hi, n in zip(SNR_BINS[:-1], SNR_BINS[1:], h)]
     pd.DataFrame(snr).to_csv(f"{dst}_snr.csv", index=False)
+
+    if scale_csv:
+        sc = pd.read_csv(scale_csv)
+        factor = {(int(w), int(g) + 1): s for w, g, s in zip(sc.window, sc.group, sc.scale)}
+        rows = []
+        for name, s in sets:
+            s = s[s.bar == "table"]
+            for k, g in s.assign(kind=s.piece.map(kind)).groupby("kind"):
+                f = np.array([factor[(int(w), int(tt))] for w, tt in zip(g.window, g.tetrode)])
+                rows.append(dict(set=name, kind=k, fits=len(g), under_5=float(np.mean(g.snr < 5)),
+                                 at_6_or_more=float(np.mean(g.snr >= 6)),
+                                 under_run_bar=float(np.mean(g.snr < 4.5 / f)), median_factor=float(np.median(f))))
+        pd.DataFrame(rows).to_csv(f"{dst}_added.csv", index=False)
+
+    don_rows = d[(d.run == "foreign") & (d.unit < 0)].assign(
+        cos_bin=lambda x: pd.cut(x.cos, COS_BINS).astype(str))
+    cos = don_rows.groupby(["kind", "bar", "cos_bin"]).agg(donor_pieces=("new", "size"), new=("new", "sum"),
+                                                          seconds=("seconds", "sum")).reset_index()
+    cos["new_per_template_s"] = cos.new / cos.seconds
+    cos.to_csv(f"{dst}_cos.csv", index=False)
 
 
 if __name__ == "__main__":
