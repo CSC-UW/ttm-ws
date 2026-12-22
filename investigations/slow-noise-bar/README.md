@@ -482,12 +482,12 @@ deprivation's fits would be false, against a fifth. At the shares above, such fi
 would move the units' REM over spontaneous wake rate ratio by about 0.01 in log2,
 against `main`'s +0.28 and the crossings' −0.04 (rand-rem-ws dea5499). At the shares
 of the donors over 0.8 in cosine (pooled, 9.3, 10.7 and 10.0 % in NREM, REM and
-spontaneous wake) the ratio would move by about 0.01 as well. Conjecture also: the donors'
-figure is low, since the donors of the highest band have 2.5 to 4.2 times the new
-fits of the lowest band's, and a unit's own template is likely closer than a donor's
-to the events it is fitted on. The negated traces' figure includes fits on other
-cells' spikes upside down, which the native traces do not hold. Neither control
-counts a unit's false fits on the native traces.
+spontaneous wake) the ratio would move by about 0.01 as well. Conjecture also: the
+donors' figure is low, since the donors of the highest band have 2.5 to 4.2 times
+the new fits of the lowest band's, and a unit's own template is likely closer than a
+donor's to the events it is fitted on. The negated traces' figure includes fits on
+other cells' spikes upside down, which the native traces do not hold. Neither
+control counts a unit's false fits on the native traces.
 
 So a template that belongs to none of a tetrode's units has new fits on the native
 traces (accepted, with no accepted fit of the units within 5 samples) at rates
