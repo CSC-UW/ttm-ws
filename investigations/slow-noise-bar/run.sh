@@ -48,3 +48,17 @@ TIMES=/tmp/claude-295375638/s/662177834774/scratchpad/wake_fit_times_48h.npz
 $PY surrogate_fits.py $S/main $SCALE results/wake_pieces_48h.csv results/wake_fits_48h.csv \
     --traces native negated --times $TIMES
 $PY wake_coincidence.py results/wake_pieces_48h.csv $TIMES $R $S/main results/wake_coincidence_48h.csv
+
+# Foreign templates (2026-12-21): ten 60 s pieces per state, the wake pieces above with NREM and REM
+# pieces in ten windows each; on each of TT4 to TT12, main's bank alone and with one template from
+# another tetrode per cosine band, at main's bar and the table's. The fits' frames (in the scratch
+# directory below) stay out of the repository.
+ARGS="NREM:NREM:3 REM:REM:4 NREM:NREM:10 REM:REM:11 NREM:NREM:16 REM:REM:18 NREM:NREM:22 REM:REM:27 NREM:NREM:34 REM:REM:38 NREM:NREM:41 REM:REM:42 NREM:NREM:64 REM:REM:64 REM:REM:71 NREM:NREM:72 REM:REM:79 NREM:NREM:80 REM:REM:86 NREM:NREM:90"
+$PY pick_pieces.py /Volumes/tetrode/TTM3/2026-10-20_09-02-12/48H-Hypnogram-YawenYang.csv \
+    ../../subjects/ttm-003/results/laser_pulses_2026-10-20_09-02-12.csv \
+    /nvme/neuropixels/tetrode_data/2026-10-20_09-02-12/bad_periods/bad_periods.csv results/sleep_pieces_48h.csv $ARGS
+$PY -c "import pandas as pd; pd.concat([pd.read_csv('results/sleep_pieces_48h.csv'), pd.read_csv('results/wake_pieces_48h.csv')]).to_csv('results/state_pieces_48h.csv', index=False)"
+FOREIGN=/tmp/claude-295375638/s/662177834774/scratchpad/foreign_48h
+$PY foreign_fits.py $S/main $SCALE results/state_pieces_48h.csv $FOREIGN
+cp ${FOREIGN}.csv ${FOREIGN}_donors.csv results/
+$PY foreign_summary.py results/state_pieces_48h.csv $FOREIGN results/foreign_48h
