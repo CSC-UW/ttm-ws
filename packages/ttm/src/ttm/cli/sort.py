@@ -11,6 +11,8 @@ Stages, each resumable, in ``<session>/sortings_carry/<run>/``:
             its wire timing to ``wire_timing.npz``
   seed      MountainSort5 on window 0 (``seed_sort/``), the starting bank ``bank0.npz``, and the
             whitening ``whitening.npz``
+  noise-scale  the factors ``--slow-noise`` puts on the carry's window noise (``noise_scale.csv``), from
+            the starting bank's templates over the whole recording (``ttm.slow_noise``)
   carry     the windows (``carry/spikes_wNN.npz``, ``bank_wNN.npz``), re-seed sorts in ``reseed_sorts/``
   readmit   admission replayed on a finished carry's saved fits with the pulse rule's current
             parameters and the carry's own pulse table and bad periods (``ttm.carry.readmit_carry``);
@@ -26,7 +28,8 @@ Stages, each resumable, in ``<session>/sortings_carry/<run>/``:
             properties ``is_periodic`` and ``lock_<name>`` (``ttm.periodic``), unless ``--no-periodic``
   periodic  the same locks for a finished run, added to its analyzer if it has one; not part of
             ``all``
-  all       binary, seed, carry, export and analyzer in order
+  all       binary, seed, carry, export and analyzer in order, with noise-scale before carry under
+            ``--slow-noise``
 
 ``carry_params.json`` records the parameters, inputs and package versions. Bad periods are read from
 the experiment's ``bad_periods/bad_periods.csv`` when it exists (``ttm-bad-periods``). The manifest's
@@ -43,7 +46,9 @@ times the template are scored, admitted and subtracted at 1 (``CarryParams.amp_g
 are left out of the matching until a probe window (``CarryParams.retire_min_accepted``), unless
 ``--no-retire``; both are off in runs before 2026-12-03. The seed and re-seed sorts detect at 4.5 and
 keep units of template snr 4.5 or more (``--detect-threshold``, ``--seed-min-snr``; 5.5 and 5.0 in runs
-before 2026-12-07).
+before 2026-12-07). With ``--slow-noise``, the carry's noise per window and tetrode is moved to a level
+that changes over hours, by the factors of the noise-scale stage; ``--noise-scale`` reads the factors
+from a CSV instead. Without either, each window's own noise is used.
 
 Example: ttm-sort all --subject TTM-003 --experiment TTM-003-48H --pulses PULSES.csv
          ttm-sort all --subject TTM-003 --experiment TTM-003-48H-2 --pulses PULSES.csv --no-pulse-relax
@@ -76,8 +81,8 @@ def _windows(spec: str | None):
 def main(argv: list[str] | None = None) -> None:
     line_buffered()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("stage", choices=["binary", "seed", "carry", "readmit", "export", "analyzer", "periodic",
-                                      "all"])
+    ap.add_argument("stage", choices=["binary", "seed", "noise-scale", "carry", "readmit", "export", "analyzer",
+                                      "periodic", "all"])
     add_experiment_args(ap)
     ap.add_argument("--run", default="main", help="run directory name under <session>/sortings_carry/")
     ap.add_argument("--binary", default=None, help="an existing preprocessed binary to sort instead of binary/")
@@ -108,8 +113,12 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--whitening", default=None, help="whitening npz (key W) instead of whitening.npz")
     ap.add_argument("--reseed-sorts", default=None, help="directory of re-seed sorts instead of reseed_sorts/")
     ap.add_argument("--windows", default=None, help="carry only windows A-B (inclusive)")
-    ap.add_argument("--noise-scale", default=None,
-                    help="CSV (window, group, scale) of factors on each unit's window noise in the carry")
+    scale = ap.add_mutually_exclusive_group()
+    scale.add_argument("--slow-noise", action="store_true",
+                       help="carry with the noise-scale stage's factors on each unit's window noise, "
+                            "making them first if the run has none")
+    scale.add_argument("--noise-scale", default=None,
+                       help="CSV (window, group, scale) of factors on each unit's window noise in the carry")
     ap.add_argument("--binary-dtype", choices=["int16", "float32"], default="int16",
                     help="sample type of the binary stage's output")
     ap.add_argument("--freq-max", type=_freq_max, default=6000.0,
@@ -173,6 +182,9 @@ def main(argv: list[str] | None = None) -> None:
         diff = cr.record_readmit(run_dir / "carry_params.json", params)
         cr.log(f"readmit with {diff or 'no change'}")
     stages = ["binary", "seed", "carry", "export", "analyzer"] if a.stage == "all" else [a.stage]
+    if a.slow_noise and "carry" in stages:
+        stages.insert(stages.index("carry"), "noise-scale")
+    noise_scale = run_dir / "noise_scale.csv" if a.slow_noise else a.noise_scale
     subtract = [] if a.no_subtract_periodic else [s for s in _periodic_signals(exp) if s.subtractable]
     if a.stage != "readmit" and set(stages) & {"binary", "seed", "carry"}:
         cr.write_run_info(run_dir / "carry_params.json", params, store=exp.store_path(), binary=binary,
@@ -183,7 +195,7 @@ def main(argv: list[str] | None = None) -> None:
                           else "as given",
                           bad_periods=bad_path, pulses=a.pulses, bank=bank_path, whitening=whitening,
                           reseed_sorts=a.reseed_sorts or run_dir / "reseed_sorts",
-                          **({"noise_scale": a.noise_scale} if a.noise_scale else {}))
+                          **({"noise_scale": noise_scale} if noise_scale else {}))
 
     if "binary" in stages and not (binary / "binary.json").exists():
         from ttm.sorting import estimate_recording_wire_timing, preprocess_for_sorting, quantize_int16
@@ -231,20 +243,31 @@ def main(argv: list[str] | None = None) -> None:
             cr.seed_bank(rec, run_dir / "seed_sort", params, bad_periods=bad).save(bank_path)
             cr.log(f"seed bank -> {bank_path}")
 
-    if "carry" in stages:
+    if {"noise-scale", "carry"} & set(stages):
         rec = cr.open_sorting_recording(binary, drop)
         W = np.load(whitening)["W"]
         groups = np.asarray(rec.get_property("group")).astype(int)
         bank = cr.Bank.load(bank_path).whitened(W, groups)
         fs = rec.get_sampling_frequency()
-        pulses = cr.read_pulses(a.pulses, fs) if a.pulses else None
         bad = cr.read_bad_periods(bad_path, fs) if bad_path is not None else {}
+
+    if "noise-scale" in stages:
+        from ttm.slow_noise import make_noise_scale
+
+        make_noise_scale(run_dir, binary, W, bank, bad_periods=bad, carry_params=params, drop_channel_ids=drop,
+                         n_jobs=a.n_jobs, inputs={"binary": binary, "bank": bank_path, "whitening": whitening,
+                                                  "bad_periods": bad_path, "dropped_channels": [str(c) for c in drop]})
+
+    if "carry" in stages:
+        pulses = cr.read_pulses(a.pulses, fs) if a.pulses else None
         cr.log(f"carry {len(bank.ids)} units; pulses {0 if pulses is None else pulses[0].size}; "
                f"bad periods {'none' if bad_path is None else bad_path}")
         cr.run_carry(binary, W, bank, run_dir / "carry", params=params, windows=_windows(a.windows), pulses=pulses,
                      bad_periods=bad, reseed_dir=a.reseed_sorts or run_dir / "reseed_sorts", drop_channel_ids=drop,
-                     noise_scale=cr.read_noise_scale(a.noise_scale) if a.noise_scale else None, n_jobs=a.n_jobs,
+                     noise_scale=cr.read_noise_scale(noise_scale) if noise_scale else None, n_jobs=a.n_jobs,
                      workers=a.workers)
+        if noise_scale:
+            cr.record_input(run_dir / "carry_params.json", "noise_scale", noise_scale)
 
     if "readmit" in stages:
         rec = cr.open_sorting_recording(binary, drop)

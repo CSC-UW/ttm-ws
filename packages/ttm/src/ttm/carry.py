@@ -896,6 +896,7 @@ def run_carry(binary, W: np.ndarray, bank0: Bank, out_dir: pathlib.Path, *, para
     unit's noise is its ``window_noise`` times its tetrode's factor for the window, in the snr and in
     the matching's amplitude bounds alike, and ``bankin_wNN.npz`` also keeps the unscaled noise as
     ``sigma_window``. It must hold a factor for every window carried and every tetrode with a channel.
+    A finished window that was carried with other factors is refused.
     """
     from joblib import Parallel, delayed
 
@@ -925,6 +926,9 @@ def run_carry(binary, W: np.ndarray, bank0: Bank, out_dir: pathlib.Path, *, para
         if f_sp.exists() and f_bk.exists():
             z, zb = np.load(f_sp), np.load(out_dir / f"bankin_w{w:02d}.npz")
             matched = zb["matched"] if "matched" in zb.files else np.ones(len(zb["ids"]), bool)
+            want = 1.0 if noise_scale is None else np.array([noise_scale[(w, int(g))] for g in zb["group"]])
+            if not np.allclose(zb["sigma"], (zb["sigma_window"] if "sigma_window" in zb.files else zb["sigma"]) * want):
+                raise ValueError(f"{f_sp} was carried with another noise_scale; use another run directory")
             _record_matched(history, zb["ids"], matched, z["unit"][z["reason"] == 0])
             bank = Bank.load(f_bk)
             continue
@@ -1144,6 +1148,15 @@ def package_versions(names) -> dict:
         commit = json.loads(dist.read_text("direct_url.json") or "{}").get("vcs_info", {}).get("commit_id")
         versions[name] = f"{dist.version}+git.{commit[:9]}" if commit else dist.version
     return versions
+
+
+def record_input(path: pathlib.Path, name: str, value) -> None:
+    """Set one input in ``carry_params.json``, which a stage run earlier without it may have written."""
+    path = pathlib.Path(path)
+    info = json.loads(path.read_text())
+    if info["inputs"].get(name) != str(value):
+        info["inputs"][name] = str(value)
+        path.write_text(json.dumps(info, indent=2) + "\n")
 
 
 def write_run_info(path: pathlib.Path, params: CarryParams, **inputs) -> None:
