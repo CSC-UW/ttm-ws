@@ -1,6 +1,6 @@
 ---
 title: Spike sorting pipeline for 48 h tetrode recordings
-updated: 2026-12-21
+updated: 2026-12-25
 status: needs_verification
 ---
 
@@ -149,7 +149,8 @@ ttm-sort all --subject TTM-003 --experiment TTM-003-48H \
   `analyzer` stage reuses what it finds), and run `analyzer`.
 - `ttm-sort` writes to `<session>/sortings_carry/<run>/` (`--run`,
   default `main`). Its stages (`binary`, `seed`, `carry`, `export`,
-  `analyzer`) can be run one at a time. `--binary` sorts an existing preprocessed binary
+  `analyzer`, and `noise-scale` before `carry` with `--slow-noise`) can be
+  run one at a time. `--binary` sorts an existing preprocessed binary
   instead of writing one in step 2.
 - End to end on TTM-003-48H: about 19 to 20 h (estimated from the
   steps' measured times): the offset fit 13 min, the binary 40 min, the
@@ -554,7 +555,8 @@ separately, with the bank as it stands (window 0 uses the seed bank):
    window whose index is a multiple of 6, where every unit is matched
    (decided 2026-12-03; `--no-retire` matches every unit, as runs made
    before then did). `bankin_wNN.npz` marks the units matched in
-   `matched`.
+   `matched`. With `--slow-noise` (off by default) the noise is then
+   multiplied by a factor per window and tetrode, described below.
 2. Matching: circus-omp (SpikeInterface 0.105.4; since 2026-11-08 with
    the fork's fix pinned in `docs/SETUP.md`, in which each selection
    re-fits the nearby selected templates and no template is selected
@@ -622,6 +624,41 @@ Windows do not overlap, and matching does not read across a window's
 edges. Fits in the first 30 or the last 60 samples of a window have no
 complete snippet and are never accepted, so about 3 ms around each window
 boundary is lost. Cost: 8.4 to 9.8 min per window (16 jobs), about 15 h for 48 h.
+
+`--slow-noise` holds the snr floor at a noise level that changes over
+hours. The noise of 5.1 follows the states its blocks fall in, and with
+it the floor: on TT4 to TT12 of TTM-003-48H the median unit's noise is
+1.25 times its NREM level in REM and 1.42 times in the sleep
+deprivation. Whether to adopt the slow floor is open
+(`investigations/slow-noise-bar/README.md`). The `noise-scale` stage makes
+the factors before the carry, from the starting bank's whitened templates
+and without a hypnogram (`ttm.slow_noise`):
+
+- It measures each template's noise as in 5.1 on 2 s every 10 s of the
+  whole recording, and on the carry's own blocks in each window.
+- Per tetrode, pieces that touch a bad period are left out, and the log
+  noise is split into a constant per unit and a course the units share
+  (median polish).
+- The slow level at a window is the 10th percentile of that course within
+  6 h of the window's centre, plus one constant per tetrode that puts it
+  at the typical noise: the median over the recording of the course minus
+  the percentile.
+- The factor is the median over the tetrode's units of their noise at the
+  slow level over their noise in the window. A tetrode with no unit in the
+  bank, or bad throughout the 12 h, takes the median factor of the others.
+
+It writes `noise_scale.csv` (the factors, with the slow level and the
+constant), `noise_scale_trace.npz` and `noise_scale_params.json` to the
+run directory. `--noise-scale` reads the factors from another CSV instead.
+The 10th percentile stands for the noise of quiet sleep, so the 12 h have
+to hold enough of it; at the recording's ends they are cut to about 6 h.
+The stage warns in three cases: a recording shorter than 12 h, tetrodes
+with the others' factor, and a slow level that moves on all tetrodes
+together by more than 0.12 (natural log) over the recording. That range is
+0.08 on TTM-003-48H and TTM-003-48H-2, 0.16 to 0.18 with the sleep of 10
+or 12 h in the middle left out of the measurement, and 0.09 to 0.11 with
+that of the first 12 h left out. So a sleepless stretch at an end can pass
+without a warning, and so can a recording without sleep.
 
 <details>
 <summary>Why</summary>
