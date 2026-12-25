@@ -655,10 +655,11 @@ to hold enough of it; at the recording's ends they are cut to about 6 h.
 The stage warns in three cases: a recording shorter than 12 h, tetrodes
 with the others' factor, and a slow level that moves on all tetrodes
 together by more than 0.12 (natural log) over the recording. That range is
-0.08 on TTM-003-48H and TTM-003-48H-2, 0.16 to 0.18 with the sleep of 10
-or 12 h in the middle left out of the measurement, and 0.09 to 0.11 with
-that of the first 12 h left out. So a sleepless stretch at an end can pass
-without a warning, and so can a recording without sleep.
+0.08 on TTM-003-48H and TTM-003-48H-2, 0.16 to 0.19 with the sleep of 6 h
+or more in the middle or of the last 12 h left out of the measurement, and
+0.09 to 0.11 with that of the first 12 h or of the whole recording left
+out. So a recording that starts with a long sleepless stretch, or has no
+sleep, can pass without a warning.
 
 <details>
 <summary>Why</summary>

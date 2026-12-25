@@ -62,3 +62,12 @@ FOREIGN=/tmp/claude-295375638/s/662177834774/scratchpad/foreign_48h
 $PY foreign_fits.py $S/main $SCALE results/state_pieces_48h.csv $FOREIGN
 cp ${FOREIGN}.csv ${FOREIGN}_donors.csv results/
 $PY foreign_summary.py results/state_pieces_48h.csv $FOREIGN results/foreign_48h $SCALE
+
+# The slow level with the sleep of part of the recording left out (2026-12-25), on the noise traces of the
+# seed templates that rand-rem-ws 0b0477a saved.
+SEED=/Users/gfindlay@ad.wisc.edu/projects/rand-rem-ws/investigations/ttm-noise-timescales/results/noise_seed
+T=/nvme/neuropixels/tetrode_data
+$PY sleepless_span.py $SEED TTM-003-48H $T/2026-10-20_09-02-12/bad_periods/bad_periods.csv \
+    /Volumes/tetrode/TTM3/2026-10-20_09-02-12/48H-Hypnogram-YawenYang.csv results/sleepless_span_48h.csv
+$PY sleepless_span.py $SEED TTM-003-48H-2 $T/2026-11-03_09-01-38/bad_periods/bad_periods.csv \
+    /Volumes/tetrode/TTM3/2026-11-03_09-01-38/48H-2-Hypnogram-YawenYang.csv results/sleepless_span_48h2.csv

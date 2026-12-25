@@ -1,6 +1,6 @@
 ---
 title: A slow noise level for the carry's snr floor
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 # A slow noise level for the carry's snr floor
@@ -496,6 +496,47 @@ within 1.27 times of each other in the four kinds at the slow floor, and at 4.0 
 the share is 3.0 to 5.1 %. Outside NREM, the kinds' rates lie near one curve of the
 floor in each piece's own noise at each floor.
 
+## The factors from one sort
+
+The factor table above takes its templates from `main`'s finished carry, each
+window's from the bank carried into it, so a new recording would have to be carried
+twice. rand-rem-ws 0b0477a made the table again from the seed bank's templates alone
+(`investigations/ttm-noise-timescales/README.md` there, "The table without a first
+carry run"). On TT4 to TT12 of TTM-003-48H and TTM-003-48H-2, 864 tetrode-windows
+each, the two tables differ by 0.8 % at the median and 3.2 % at the 95th percentile,
+and by 5.5 and 7.0 % at most. With each table in turn, that study replayed admission
+on `main`'s saved fits: 1.3 to 2.3 % of the kept spikes, by state, are admitted under
+only one of the two on TTM-003-48H, and 2.2 to 3.6 % on TTM-003-48H-2.
+
+`ttm-sort --slow-noise` (e339c08) makes the table from the seed bank before the carry
+(`docs/sorting_pipeline.md`, step 5). From that study's saved noise traces its code
+gives that study's tables back on both recordings, with a largest relative difference
+of 7e-6, the size of the rounding of the saved factors.
+
+The rule takes the 10th percentile of a tetrode's course over 12 h for the noise of
+quiet sleep, and has no hypnogram to check that against. Where the 12 h hold too
+little sleep, the level rises on all tetrodes together. `sleepless_span.py` measures
+that on the same traces by leaving out every piece not scored as wake in part of the
+recording. The range below is that of the slow level the tetrodes share, over the
+windows: the median over the 16 tetrodes of each one's log level minus its median
+over windows. The rise is the largest one of a window's level, the median over
+tetrodes, against the recording as scored (both in natural log,
+`results/sleepless_span_*.csv`).
+
+| sleep left out | range, 48H | range, 48H-2 | rise, 48H | rise, 48H-2 |
+| --- | --- | --- | --- | --- |
+| none | 0.080 | 0.078 | | |
+| hours 18 to 24 | 0.157 | 0.159 | 0.081 | 0.086 |
+| hours 12 to 24 | 0.175 | 0.179 | 0.119 | 0.110 |
+| hours 36 to 48 | 0.190 | 0.168 | 0.116 | 0.083 |
+| hours 0 to 12 | 0.086 | 0.105 | 0.105 | 0.098 |
+| the whole recording | 0.092 | 0.102 | 0.118 | 0.163 |
+
+The stage warns where the range is over 0.12. That catches sleep missing from the
+middle or the end of these two recordings, and misses it in the first 12 h or
+throughout, where the level rises as far. The bound was set on these two recordings
+of one mouse.
+
 ## Files
 
 - `run.sh`: the commands as run.
@@ -513,6 +554,7 @@ floor in each piece's own noise at each floor.
 - `foreign_summary.py`: their rates by piece and kind, the snr of the donors' new
   fits and of the units' and the donors' added fits, and the donors' new fits by
   cosine.
+- `sleepless_span.py`: the slow level with the sleep of part of a recording left out.
 - `results/`: the outputs of these scripts and of `../periodic-signals`'s
   `compare_cleaned.py` and `replicate_summary.py`. The frames of the wake pieces'
   fits (162 MB) and of the fits with templates from other tetrodes (558 MB) are not

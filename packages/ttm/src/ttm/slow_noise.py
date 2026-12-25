@@ -40,7 +40,8 @@ TRACE_FILENAME = "noise_scale_trace.npz"
 class SlowNoiseParams:
     """``shared_range_warn`` is the range over the windows, in natural log, of the slow level the
     tetrodes share above which ``table_warnings`` warns. It is 0.08 on TTM-003-48H and TTM-003-48H-2,
-    and 0.16 to 0.18 on them with the sleep of 10 or 12 h in the recording's middle left out."""
+    and 0.16 to 0.19 on them with the sleep of 6 h or more in the middle or of the last 12 h left out
+    (``investigations/slow-noise-bar/sleepless_span.py``)."""
 
     piece_s: float = 2.0
     step_s: float = 10.0
