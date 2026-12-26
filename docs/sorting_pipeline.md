@@ -149,7 +149,7 @@ ttm-sort all --subject TTM-003 --experiment TTM-003-48H \
   `analyzer` stage reuses what it finds), and run `analyzer`.
 - `ttm-sort` writes to `<session>/sortings_carry/<run>/` (`--run`,
   default `main`). Its stages (`binary`, `seed`, `carry`, `export`,
-  `analyzer`, and `noise-scale` before `carry` with `--slow-noise`) can be
+  `analyzer`; with `--slow-noise` also `noise-scale`, before `carry`) can be
   run one at a time. `--binary` sorts an existing preprocessed binary
   instead of writing one in step 2.
 - End to end on TTM-003-48H: about 19 to 20 h (estimated from the
@@ -626,13 +626,14 @@ complete snippet and are never accepted, so about 3 ms around each window
 boundary is lost. Cost: 8.4 to 9.8 min per window (16 jobs), about 15 h for 48 h.
 
 `--slow-noise` holds the snr floor at a noise level that changes over
-hours. The noise of 5.1 follows the states its blocks fall in, and with
-it the floor: on TT4 to TT12 of TTM-003-48H the median unit's noise is
-1.25 times its NREM level in REM and 1.42 times in the sleep
-deprivation. Whether to adopt the slow floor is open
+hours. It scales the noise itself, so the matching's lower amplitude bound
+(5.2) moves with the floor. The noise of 5.1 follows the states its blocks
+fall in, and with it the floor: on TT4 to TT12 of TTM-003-48H the median
+unit's noise is 1.25 times its NREM level in REM and 1.42 times in the
+sleep deprivation. Whether to adopt the slow floor is open
 (`investigations/slow-noise-bar/README.md`). The `noise-scale` stage makes
-the factors before the carry, from the starting bank's whitened templates
-and without a hypnogram (`ttm.slow_noise`):
+the factors before the carry, from the seed bank's whitened templates and
+without a hypnogram (`ttm.slow_noise`):
 
 - It measures each template's noise as in 5.1 on 2 s every 10 s of the
   whole recording, and on the carry's own blocks in each window.
@@ -649,17 +650,21 @@ and without a hypnogram (`ttm.slow_noise`):
 
 It writes `noise_scale.csv` (the factors, with the slow level and the
 constant), `noise_scale_trace.npz` and `noise_scale_params.json` to the
-run directory. `--noise-scale` reads the factors from another CSV instead.
+run directory. The option `--noise-scale CSV` skips the stage of that name
+and reads the factors from another table.
 The 10th percentile stands for the noise of quiet sleep, so the 12 h have
 to hold enough of it; at the recording's ends they are cut to about 6 h.
 The stage warns in three cases: a recording shorter than 12 h, tetrodes
 with the others' factor, and a slow level that moves on all tetrodes
 together by more than 0.12 (natural log) over the recording. That range is
-0.08 on TTM-003-48H and TTM-003-48H-2, 0.16 to 0.19 with the sleep of 6 h
-or more in the middle or of the last 12 h left out of the measurement, and
-0.09 to 0.11 with that of the first 12 h or of the whole recording left
-out. So a recording that starts with a long sleepless stretch, or has no
-sleep, can pass without a warning.
+0.08 on TTM-003-48H and TTM-003-48H-2. With the sleep of part of either
+recording left out of the measurement, it is 0.13 to 0.19 for gaps of about
+11 h or more that start 6 h or later, 0.07 to 0.10 for gaps of 6 to 10 h
+(but 0.13 for one just after TTM-003-48H's deprivation), and 0.09 to 0.11
+for the first 12 h or the whole recording. So 12 h without sleep at the
+start, or a recording without sleep, can pass without a warning, with
+factors up to 17 % higher in some windows. Gaps of 6 to 10 h that pass
+raise them by up to 7 %.
 
 <details>
 <summary>Why</summary>

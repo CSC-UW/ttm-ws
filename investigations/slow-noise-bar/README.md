@@ -500,13 +500,15 @@ floor in each piece's own noise at each floor.
 
 The factor table above takes its templates from `main`'s finished carry, each
 window's from the bank carried into it, so a new recording would have to be carried
-twice. rand-rem-ws 0b0477a made the table again from the seed bank's templates alone
+twice. rand-rem-ws 0b0477a made the table again from one sort, that is from the
+templates of the seed bank (step 4), which exist before any carry
 (`investigations/ttm-noise-timescales/README.md` there, "The table without a first
 carry run"). On TT4 to TT12 of TTM-003-48H and TTM-003-48H-2, 864 tetrode-windows
 each, the two tables differ by 0.8 % at the median and 3.2 % at the 95th percentile,
 and by 5.5 and 7.0 % at most. With each table in turn, that study replayed admission
-on `main`'s saved fits: 1.3 to 2.3 % of the kept spikes, by state, are admitted under
-only one of the two on TTM-003-48H, and 2.2 to 3.6 % on TTM-003-48H-2.
+on the saved fits of each recording's production sort: 1.3 to 2.3 % of the spikes
+admitted under one table, by state, are not admitted under the other on TTM-003-48H,
+and 2.2 to 3.6 % on TTM-003-48H-2.
 
 `ttm-sort --slow-noise` (e339c08) makes the table from the seed bank before the carry
 (`docs/sorting_pipeline.md`, step 5). From that study's saved noise traces its code
@@ -516,26 +518,40 @@ of 7e-6, the size of the rounding of the saved factors.
 The rule takes the 10th percentile of a tetrode's course over 12 h for the noise of
 quiet sleep, and has no hypnogram to check that against. Where the 12 h hold too
 little sleep, the level rises on all tetrodes together. `sleepless_span.py` measures
-that on the same traces by leaving out every piece not scored as wake in part of the
-recording. The range below is that of the slow level the tetrodes share, over the
-windows: the median over the 16 tetrodes of each one's log level minus its median
-over windows. The rise is the largest one of a window's level, the median over
-tetrodes, against the recording as scored (both in natural log,
-`results/sleepless_span_*.csv`).
+that on the same traces, by leaving out every piece not scored as wake in part of the
+recording and making the table again (`results/sleepless_span_*.csv`). The range below
+is how far the slow level moves on all tetrodes together: each tetrode's log level
+minus its median over the windows, the median of these over the 16 tetrodes, and the
+largest of that over the windows minus the smallest. The rise is the largest rise of
+a window's factor over the factor from the whole recording, the median over the
+tetrodes. Both are in natural log. The deprivation (hours 24 to 29) holds 0.03 h of
+sleep on TTM-003-48H and 0.01 h on TTM-003-48H-2, so with hours 18 to 24 left out
+there are about 11 h with almost none.
 
 | sleep left out | range, 48H | range, 48H-2 | rise, 48H | rise, 48H-2 |
 | --- | --- | --- | --- | --- |
 | none | 0.080 | 0.078 | | |
-| hours 18 to 24 | 0.157 | 0.159 | 0.081 | 0.086 |
-| hours 12 to 24 | 0.175 | 0.179 | 0.119 | 0.110 |
-| hours 36 to 48 | 0.190 | 0.168 | 0.116 | 0.083 |
-| hours 0 to 12 | 0.086 | 0.105 | 0.105 | 0.098 |
-| the whole recording | 0.092 | 0.102 | 0.118 | 0.163 |
+| hours 6 to 12 | 0.072 | 0.078 | 0.039 | 0.041 |
+| hours 10 to 16 | 0.081 | 0.077 | 0.022 | 0.020 |
+| hours 32 to 38 | 0.077 | 0.082 | 0.033 | 0.036 |
+| hours 34 to 40 | 0.083 | 0.082 | 0.026 | 0.015 |
+| hours 30 to 36 | 0.133 | 0.094 | 0.084 | 0.068 |
+| hours 6 to 16 | 0.087 | 0.098 | 0.068 | 0.063 |
+| hours 6 to 18 | 0.130 | 0.129 | 0.115 | 0.098 |
+| hours 32 to 44 | 0.160 | 0.153 | 0.118 | 0.092 |
+| hours 18 to 24 | 0.157 | 0.159 | 0.087 | 0.087 |
+| hours 12 to 24 | 0.175 | 0.179 | 0.126 | 0.113 |
+| hours 36 to 48 | 0.190 | 0.168 | 0.124 | 0.090 |
+| hours 0 to 12 | 0.086 | 0.105 | 0.117 | 0.101 |
+| the whole recording | 0.092 | 0.102 | 0.129 | 0.158 |
 
-The stage warns where the range is over 0.12. That catches sleep missing from the
-middle or the end of these two recordings, and misses it in the first 12 h or
-throughout, where the level rises as far. The bound was set on these two recordings
-of one mouse.
+The stage warns where the range is over 0.12. On these two recordings that catches
+about 11 h or more without sleep, except in the first 12 h or throughout, where the
+factor rises as far without a warning. It misses 10 h without sleep, which raise the
+factor by up to 7 %, and 6 h away from the deprivation, which raise it by up to 4 %.
+The 6 h that follow the deprivation by an hour (30 to 36) raise it by 7 to 9 % and
+are caught on one recording of the two. The bound was set on these two recordings of
+one mouse.
 
 ## Files
 
