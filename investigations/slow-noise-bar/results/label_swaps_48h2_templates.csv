@@ -1,0 +1,782 @@
+tetrode,window,unit,other,cosine
+TT5,0,main 16,run 16,1.0
+TT5,1,main 16,"main 16, window before",0.9986
+TT5,1,run 16,"run 16, window before",0.9987
+TT5,1,main 16,run 16,0.9998
+TT5,2,main 16,"main 16, window before",0.999
+TT5,2,run 16,"run 16, window before",0.9989
+TT5,2,main 16,run 16,0.9996
+TT5,3,main 16,"main 16, window before",0.999
+TT5,3,run 16,"run 16, window before",0.999
+TT5,3,main 16,run 16,0.9994
+TT5,4,main 16,"main 16, window before",0.9992
+TT5,4,run 16,"run 16, window before",0.9994
+TT5,4,main 16,run 16,0.9993
+TT5,5,main 16,"main 16, window before",0.9992
+TT5,5,run 16,"run 16, window before",0.9992
+TT5,5,main 16,run 16,0.9992
+TT5,6,main 16,"main 16, window before",0.9994
+TT5,6,run 16,"run 16, window before",0.9991
+TT5,6,main 16,run 16,0.9993
+TT5,7,main 16,"main 16, window before",0.9995
+TT5,7,run 16,"run 16, window before",0.9989
+TT5,7,main 16,run 16,0.9992
+TT5,8,main 16,"main 16, window before",0.9992
+TT5,8,run 16,"run 16, window before",0.9994
+TT5,8,main 16,run 16,0.9994
+TT5,9,main 16,"main 16, window before",0.9988
+TT5,9,run 16,"run 16, window before",0.9995
+TT5,9,main 16,run 16,0.9994
+TT5,10,main 16,"main 16, window before",0.9993
+TT5,10,run 16,"run 16, window before",0.9994
+TT5,10,main 16,run 16,0.9993
+TT5,11,main 16,"main 16, window before",0.9997
+TT5,11,run 16,"run 16, window before",0.9996
+TT5,11,main 16,run 16,0.9993
+TT5,12,main 16,"main 16, window before",0.9998
+TT5,12,run 16,"run 16, window before",0.9996
+TT5,12,main 16,run 16,0.9993
+TT5,13,main 16,"main 16, window before",0.9997
+TT5,13,run 16,"run 16, window before",0.9996
+TT5,13,main 16,run 16,0.9993
+TT5,14,main 16,"main 16, window before",0.9996
+TT5,14,run 16,"run 16, window before",0.9997
+TT5,14,main 16,run 16,0.9994
+TT5,15,main 16,"main 16, window before",0.9997
+TT5,15,run 16,"run 16, window before",0.9997
+TT5,15,main 16,run 16,0.9993
+TT5,16,main 16,"main 16, window before",0.9997
+TT5,16,run 16,"run 16, window before",0.9997
+TT5,16,main 16,run 16,0.9992
+TT5,17,main 16,"main 16, window before",0.9998
+TT5,17,run 16,"run 16, window before",0.9998
+TT5,17,main 16,run 16,0.9992
+TT5,18,main 16,"main 16, window before",0.9997
+TT5,18,run 16,"run 16, window before",0.9997
+TT5,18,main 16,run 16,0.9989
+TT5,19,main 16,"main 16, window before",0.9998
+TT5,19,run 16,"run 16, window before",0.9998
+TT5,19,main 16,run 16,0.999
+TT5,20,main 16,"main 16, window before",0.9998
+TT5,20,run 16,"run 16, window before",0.9998
+TT5,20,main 16,run 16,0.9987
+TT5,21,main 16,"main 16, window before",0.9997
+TT5,21,run 16,"run 16, window before",0.9999
+TT5,21,main 16,run 16,0.9988
+TT5,22,main 16,"main 16, window before",0.9999
+TT5,22,run 16,"run 16, window before",0.9999
+TT5,22,main 16,run 16,0.9988
+TT5,23,main 16,"main 16, window before",0.9999
+TT5,23,run 16,"run 16, window before",0.9998
+TT5,23,main 16,run 16,0.9988
+TT5,24,main 16,"main 16, window before",0.9998
+TT5,24,run 16,"run 16, window before",0.9999
+TT5,24,main 16,run 16,0.9985
+TT5,25,main 16,"main 16, window before",0.9998
+TT5,25,run 16,"run 16, window before",0.9999
+TT5,25,main 16,main 2014,0.7817
+TT5,25,main 16,run 16,0.9984
+TT5,25,main 16,run 2013,0.7817
+TT5,25,main 2014,run 16,0.7767
+TT5,25,main 2014,run 2013,1.0
+TT5,25,run 16,run 2013,0.7767
+TT5,26,main 16,"main 16, window before",0.9999
+TT5,26,main 2014,"main 2014, window before",0.9984
+TT5,26,run 16,"run 16, window before",0.9999
+TT5,26,run 2013,"run 2013, window before",0.9988
+TT5,26,main 16,main 2014,0.8078
+TT5,26,main 16,run 16,0.9984
+TT5,26,main 16,run 2013,0.8043
+TT5,26,main 2014,run 16,0.8031
+TT5,26,main 2014,run 2013,0.9997
+TT5,26,run 16,run 2013,0.7996
+TT5,27,main 16,"main 16, window before",0.9999
+TT5,27,main 2014,"main 2014, window before",0.9992
+TT5,27,run 16,"run 16, window before",0.9999
+TT5,27,run 2013,"run 2013, window before",0.9991
+TT5,27,main 16,main 2014,0.8258
+TT5,27,main 16,run 16,0.9986
+TT5,27,main 16,run 2013,0.8234
+TT5,27,main 2014,run 16,0.82
+TT5,27,main 2014,run 2013,0.9996
+TT5,27,run 16,run 2013,0.8174
+TT5,28,main 16,"main 16, window before",0.9999
+TT5,28,main 2014,"main 2014, window before",0.9995
+TT5,28,run 16,"run 16, window before",0.9999
+TT5,28,run 2013,"run 2013, window before",0.9994
+TT5,28,main 16,main 2014,0.8373
+TT5,28,main 16,run 16,0.9985
+TT5,28,main 16,run 2013,0.8366
+TT5,28,main 2014,run 16,0.8311
+TT5,28,main 2014,run 2013,0.9996
+TT5,28,run 16,run 2013,0.8302
+TT5,29,main 16,"main 16, window before",0.9999
+TT5,29,main 2014,"main 2014, window before",0.9995
+TT5,29,run 16,"run 16, window before",0.9999
+TT5,29,run 2013,"run 2013, window before",0.9993
+TT5,29,main 16,main 2014,0.8472
+TT5,29,main 16,run 16,0.9985
+TT5,29,main 16,run 2013,0.8467
+TT5,29,main 2014,run 16,0.8437
+TT5,29,main 2014,run 2013,0.9993
+TT5,29,run 16,run 2013,0.8424
+TT5,30,main 16,"main 16, window before",0.9999
+TT5,30,main 2014,"main 2014, window before",0.9994
+TT5,30,run 16,"run 16, window before",0.9999
+TT5,30,run 2013,"run 2013, window before",0.9995
+TT5,30,main 16,main 2014,0.8575
+TT5,30,main 16,run 16,0.9986
+TT5,30,main 16,run 2013,0.8561
+TT5,30,main 2014,run 16,0.8544
+TT5,30,main 2014,run 2013,0.9989
+TT5,30,run 16,run 2013,0.852
+TT5,31,main 16,"main 16, window before",0.9999
+TT5,31,main 2014,"main 2014, window before",0.9995
+TT5,31,run 16,"run 16, window before",0.9999
+TT5,31,run 2013,"run 2013, window before",0.9995
+TT5,31,main 16,main 2014,0.8669
+TT5,31,main 16,run 16,0.9985
+TT5,31,main 16,run 2013,0.8652
+TT5,31,main 2014,run 16,0.8644
+TT5,31,main 2014,run 2013,0.9987
+TT5,31,run 16,run 2013,0.8612
+TT5,32,main 16,"main 16, window before",0.9999
+TT5,32,main 2014,"main 2014, window before",0.9994
+TT5,32,run 16,"run 16, window before",0.9999
+TT5,32,run 2013,"run 2013, window before",0.9996
+TT5,32,main 16,main 2014,0.8761
+TT5,32,main 16,run 16,0.9983
+TT5,32,main 16,run 2013,0.8732
+TT5,32,main 2014,run 16,0.8736
+TT5,32,main 2014,run 2013,0.9978
+TT5,32,run 16,run 2013,0.8684
+TT5,33,main 16,"main 16, window before",0.9999
+TT5,33,main 2014,"main 2014, window before",0.9998
+TT5,33,run 16,"run 16, window before",0.9999
+TT5,33,run 2013,"run 2013, window before",0.9997
+TT5,33,main 16,main 2014,0.8774
+TT5,33,main 16,run 16,0.9983
+TT5,33,main 16,run 2013,0.8762
+TT5,33,main 2014,run 16,0.8744
+TT5,33,main 2014,run 2013,0.9968
+TT5,33,run 16,run 2013,0.87
+TT5,34,main 16,"main 16, window before",0.9999
+TT5,34,main 2014,"main 2014, window before",0.9998
+TT5,34,run 16,"run 16, window before",0.9999
+TT5,34,run 2013,"run 2013, window before",0.9998
+TT5,34,main 16,main 2014,0.8791
+TT5,34,main 16,run 16,0.9982
+TT5,34,main 16,run 2013,0.8784
+TT5,34,main 2014,run 16,0.8778
+TT5,34,main 2014,run 2013,0.9959
+TT5,34,run 16,run 2013,0.8734
+TT5,35,main 16,"main 16, window before",0.9999
+TT5,35,main 2014,"main 2014, window before",0.9999
+TT5,35,run 16,"run 16, window before",0.9999
+TT5,35,run 2013,"run 2013, window before",0.9998
+TT5,35,main 16,main 2014,0.8772
+TT5,35,main 16,run 16,0.998
+TT5,35,main 16,run 2013,0.8795
+TT5,35,main 2014,run 16,0.8785
+TT5,35,main 2014,run 2013,0.9954
+TT5,35,run 16,run 2013,0.8765
+TT5,36,main 16,"main 16, window before",0.9999
+TT5,36,main 2014,"main 2014, window before",0.9998
+TT5,36,run 16,"run 16, window before",0.9999
+TT5,36,run 2013,"run 2013, window before",0.9998
+TT5,36,main 16,main 2014,0.8784
+TT5,36,main 16,run 16,0.9982
+TT5,36,main 16,run 2013,0.8817
+TT5,36,main 2014,run 16,0.8809
+TT5,36,main 2014,run 2013,0.9946
+TT5,36,run 16,run 2013,0.8796
+TT5,37,main 16,"main 16, window before",0.9999
+TT5,37,main 2014,"main 2014, window before",0.9999
+TT5,37,run 16,"run 16, window before",0.9999
+TT5,37,run 2013,"run 2013, window before",0.9998
+TT5,37,main 16,main 2014,0.8758
+TT5,37,main 16,run 16,0.9981
+TT5,37,main 16,run 2013,0.8797
+TT5,37,main 2014,run 16,0.88
+TT5,37,main 2014,run 2013,0.9934
+TT5,37,run 16,run 2013,0.8784
+TT5,38,main 16,"main 16, window before",0.9998
+TT5,38,main 2014,"main 2014, window before",0.9998
+TT5,38,run 16,"run 16, window before",0.9999
+TT5,38,run 2013,"run 2013, window before",0.9999
+TT5,38,main 16,main 2014,0.8787
+TT5,38,main 16,run 16,0.9974
+TT5,38,main 16,run 2013,0.8834
+TT5,38,main 2014,run 16,0.8803
+TT5,38,main 2014,run 2013,0.992
+TT5,38,run 16,run 2013,0.8774
+TT5,39,main 16,"main 16, window before",0.9998
+TT5,39,main 2014,"main 2014, window before",0.9998
+TT5,39,run 16,"run 16, window before",0.9999
+TT5,39,run 2013,"run 2013, window before",0.9998
+TT5,39,main 16,main 2014,0.8788
+TT5,39,main 16,run 16,0.9965
+TT5,39,main 16,run 2013,0.8872
+TT5,39,main 2014,run 16,0.879
+TT5,39,main 2014,run 2013,0.9907
+TT5,39,run 16,run 2013,0.8778
+TT5,40,main 16,"main 16, window before",0.9998
+TT5,40,main 2014,"main 2014, window before",0.9999
+TT5,40,run 16,"run 16, window before",0.9999
+TT5,40,run 2013,"run 2013, window before",0.9999
+TT5,40,main 16,main 2014,0.88
+TT5,40,main 16,run 16,0.9954
+TT5,40,main 16,run 2013,0.8912
+TT5,40,main 2014,run 16,0.8805
+TT5,40,main 2014,run 2013,0.9892
+TT5,40,run 16,run 2013,0.8796
+TT5,41,main 16,"main 16, window before",0.9998
+TT5,41,main 2014,"main 2014, window before",0.9998
+TT5,41,run 16,"run 16, window before",0.9999
+TT5,41,run 2013,"run 2013, window before",0.9998
+TT5,41,main 16,main 2014,0.8806
+TT5,41,main 16,run 16,0.9936
+TT5,41,main 16,run 2013,0.8947
+TT5,41,main 2014,run 16,0.8787
+TT5,41,main 2014,run 2013,0.9877
+TT5,41,run 16,run 2013,0.8774
+TT5,42,main 16,"main 16, window before",0.9998
+TT5,42,main 2014,"main 2014, window before",0.9998
+TT5,42,run 16,"run 16, window before",0.9999
+TT5,42,run 2013,"run 2013, window before",0.9998
+TT5,42,main 16,main 2014,0.8765
+TT5,42,main 16,run 16,0.9919
+TT5,42,main 16,run 2013,0.8963
+TT5,42,main 2014,run 16,0.877
+TT5,42,main 2014,run 2013,0.985
+TT5,42,run 16,run 2013,0.8774
+TT5,43,main 16,"main 16, window before",0.9998
+TT5,43,main 2014,"main 2014, window before",0.9997
+TT5,43,run 16,"run 16, window before",0.9998
+TT5,43,run 2013,"run 2013, window before",0.9998
+TT5,43,main 16,main 2014,0.8776
+TT5,43,main 16,run 16,0.9886
+TT5,43,main 16,run 2013,0.8991
+TT5,43,main 2014,run 16,0.8761
+TT5,43,main 2014,run 2013,0.9825
+TT5,43,run 16,run 2013,0.8736
+TT5,44,main 16,"main 16, window before",0.9998
+TT5,44,main 2014,"main 2014, window before",0.9997
+TT5,44,run 16,"run 16, window before",0.9999
+TT5,44,run 2013,"run 2013, window before",0.9999
+TT5,44,main 16,main 2014,0.8774
+TT5,44,main 16,run 16,0.9867
+TT5,44,main 16,run 2013,0.9023
+TT5,44,main 2014,run 16,0.8776
+TT5,44,main 2014,run 2013,0.9801
+TT5,44,run 16,run 2013,0.8746
+TT5,45,main 16,"main 16, window before",0.9998
+TT5,45,main 2014,"main 2014, window before",0.9999
+TT5,45,run 16,"run 16, window before",0.9999
+TT5,45,run 2013,"run 2013, window before",0.9999
+TT5,45,main 16,main 2014,0.8714
+TT5,45,main 16,run 16,0.9842
+TT5,45,main 16,run 2013,0.9008
+TT5,45,main 2014,run 16,0.8738
+TT5,45,main 2014,run 2013,0.9783
+TT5,45,run 16,run 2013,0.8706
+TT5,46,main 16,"main 16, window before",0.9998
+TT5,46,main 2014,"main 2014, window before",0.9998
+TT5,46,run 16,"run 16, window before",0.9999
+TT5,46,run 2013,"run 2013, window before",0.9999
+TT5,46,main 16,main 2014,0.869
+TT5,46,main 16,run 16,0.9812
+TT5,46,main 16,run 2013,0.9011
+TT5,46,main 2014,run 16,0.8744
+TT5,46,main 2014,run 2013,0.975
+TT5,46,run 16,run 2013,0.8674
+TT5,47,main 16,"main 16, window before",0.9998
+TT5,47,main 2014,"main 2014, window before",0.9997
+TT5,47,run 16,"run 16, window before",0.9999
+TT5,47,run 2013,"run 2013, window before",0.9998
+TT5,47,main 16,main 2014,0.8681
+TT5,47,main 16,run 16,0.9784
+TT5,47,main 16,run 2013,0.906
+TT5,47,main 2014,run 16,0.8727
+TT5,47,main 2014,run 2013,0.9707
+TT5,47,run 16,run 2013,0.8667
+TT5,48,main 16,"main 16, window before",0.9999
+TT5,48,main 2014,"main 2014, window before",0.9999
+TT5,48,run 16,"run 16, window before",0.9999
+TT5,48,run 2013,"run 2013, window before",0.9999
+TT5,48,main 16,main 2014,0.8644
+TT5,48,main 16,run 16,0.974
+TT5,48,main 16,run 2013,0.9086
+TT5,48,main 2014,run 16,0.8723
+TT5,48,main 2014,run 2013,0.9678
+TT5,48,run 16,run 2013,0.8654
+TT5,49,main 16,"main 16, window before",0.9998
+TT5,49,main 2014,"main 2014, window before",0.9996
+TT5,49,run 16,"run 16, window before",0.9999
+TT5,49,run 2013,"run 2013, window before",0.9998
+TT5,49,main 16,main 2014,0.8613
+TT5,49,main 16,run 16,0.9707
+TT5,49,main 16,run 2013,0.913
+TT5,49,main 2014,run 16,0.8716
+TT5,49,main 2014,run 2013,0.9623
+TT5,49,run 16,run 2013,0.8652
+TT5,50,main 16,"main 16, window before",0.9999
+TT5,50,main 2014,"main 2014, window before",0.9997
+TT5,50,run 16,"run 16, window before",0.9998
+TT5,50,run 2013,"run 2013, window before",0.9999
+TT5,50,main 16,main 2014,0.8589
+TT5,50,main 16,run 16,0.9692
+TT5,50,main 16,run 2013,0.9172
+TT5,50,main 2014,run 16,0.8753
+TT5,50,main 2014,run 2013,0.9552
+TT5,50,run 16,run 2013,0.8674
+TT5,51,main 16,"main 16, window before",0.9998
+TT5,51,main 2014,"main 2014, window before",0.9998
+TT5,51,run 16,"run 16, window before",0.9999
+TT5,51,run 2013,"run 2013, window before",0.9999
+TT5,51,main 16,main 2014,0.8528
+TT5,51,main 16,run 16,0.9669
+TT5,51,main 16,run 2013,0.9181
+TT5,51,main 2014,run 16,0.874
+TT5,51,main 2014,run 2013,0.9507
+TT5,51,run 16,run 2013,0.8671
+TT5,52,main 16,"main 16, window before",0.9999
+TT5,52,main 2014,"main 2014, window before",0.9999
+TT5,52,run 16,"run 16, window before",0.9999
+TT5,52,run 2013,"run 2013, window before",0.9999
+TT5,52,main 16,main 2014,0.8491
+TT5,52,main 16,run 16,0.9657
+TT5,52,main 16,run 2013,0.9176
+TT5,52,main 2014,run 16,0.8731
+TT5,52,main 2014,run 2013,0.9475
+TT5,52,run 16,run 2013,0.8652
+TT5,53,main 16,"main 16, window before",0.9999
+TT5,53,main 2014,"main 2014, window before",0.9998
+TT5,53,run 16,"run 16, window before",0.9998
+TT5,53,run 2013,"run 2013, window before",0.9999
+TT5,53,main 16,main 2014,0.8466
+TT5,53,main 16,run 16,0.9625
+TT5,53,main 16,run 2013,0.9183
+TT5,53,main 2014,run 16,0.8728
+TT5,53,main 2014,run 2013,0.9442
+TT5,53,run 16,run 2013,0.862
+TT5,54,main 16,"main 16, window before",0.9999
+TT5,54,main 2014,"main 2014, window before",0.9999
+TT5,54,run 16,"run 16, window before",0.9999
+TT5,54,run 2013,"run 2013, window before",0.9999
+TT5,54,main 16,main 2014,0.8431
+TT5,54,main 16,run 16,0.9591
+TT5,54,main 16,run 2013,0.9168
+TT5,54,main 2014,run 16,0.8747
+TT5,54,main 2014,run 2013,0.9424
+TT5,54,run 16,run 2013,0.8594
+TT5,55,main 16,"main 16, window before",0.9999
+TT5,55,main 2014,"main 2014, window before",0.9999
+TT5,55,run 16,"run 16, window before",0.9999
+TT5,55,run 2013,"run 2013, window before",0.9999
+TT5,55,main 16,main 2014,0.8384
+TT5,55,main 16,run 16,0.9557
+TT5,55,main 16,run 2013,0.9177
+TT5,55,main 2014,run 16,0.8749
+TT5,55,main 2014,run 2013,0.9395
+TT5,55,run 16,run 2013,0.8591
+TT5,56,main 16,"main 16, window before",0.9999
+TT5,56,main 2014,"main 2014, window before",0.9998
+TT5,56,run 16,"run 16, window before",0.9999
+TT5,56,run 2013,"run 2013, window before",0.9999
+TT5,56,main 16,main 2014,0.8344
+TT5,56,main 16,run 16,0.9528
+TT5,56,main 16,run 2013,0.918
+TT5,56,main 2014,run 16,0.8772
+TT5,56,main 2014,run 2013,0.9358
+TT5,56,run 16,run 2013,0.8583
+TT5,57,main 16,"main 16, window before",0.9999
+TT5,57,main 2014,"main 2014, window before",0.9999
+TT5,57,run 16,"run 16, window before",0.9999
+TT5,57,run 2013,"run 2013, window before",0.9998
+TT5,57,main 16,main 2014,0.8324
+TT5,57,main 16,run 16,0.9512
+TT5,57,main 16,run 2013,0.9186
+TT5,57,main 2014,run 16,0.8797
+TT5,57,main 2014,run 2013,0.9293
+TT5,57,run 16,run 2013,0.8551
+TT5,58,main 16,"main 16, window before",0.9999
+TT5,58,main 2014,"main 2014, window before",0.9999
+TT5,58,run 16,"run 16, window before",0.9998
+TT5,58,run 2013,"run 2013, window before",0.9999
+TT5,58,main 16,main 2014,0.8302
+TT5,58,main 16,run 16,0.9488
+TT5,58,main 16,run 2013,0.92
+TT5,58,main 2014,run 16,0.8789
+TT5,58,main 2014,run 2013,0.925
+TT5,58,run 16,run 2013,0.8514
+TT5,59,main 16,"main 16, window before",0.9999
+TT5,59,main 2014,"main 2014, window before",0.9999
+TT5,59,run 16,"run 16, window before",0.9999
+TT5,59,run 2013,"run 2013, window before",0.9998
+TT5,59,main 16,main 2014,0.8244
+TT5,59,main 16,run 16,0.9451
+TT5,59,main 16,run 2013,0.9227
+TT5,59,main 2014,run 16,0.8784
+TT5,59,main 2014,run 2013,0.9172
+TT5,59,run 16,run 2013,0.8479
+TT5,60,main 16,"main 16, window before",0.9999
+TT5,60,main 2014,"main 2014, window before",0.9999
+TT5,60,run 16,"run 16, window before",0.9999
+TT5,60,run 2013,"run 2013, window before",0.9999
+TT5,60,main 16,main 2014,0.8201
+TT5,60,main 16,run 16,0.9404
+TT5,60,main 16,run 2013,0.9239
+TT5,60,main 2014,run 16,0.8804
+TT5,60,main 2014,run 2013,0.913
+TT5,60,run 16,run 2013,0.8457
+TT5,61,main 16,"main 16, window before",0.9999
+TT5,61,main 2014,"main 2014, window before",0.9999
+TT5,61,run 16,"run 16, window before",0.9999
+TT5,61,run 2013,"run 2013, window before",0.9998
+TT5,61,main 16,main 2014,0.8169
+TT5,61,main 16,run 16,0.9349
+TT5,61,main 16,run 2013,0.9268
+TT5,61,main 2014,run 16,0.8825
+TT5,61,main 2014,run 2013,0.9068
+TT5,61,run 16,run 2013,0.8417
+TT5,62,main 16,"main 16, window before",0.9999
+TT5,62,main 2014,"main 2014, window before",0.9998
+TT5,62,run 16,"run 16, window before",0.9999
+TT5,62,run 2013,"run 2013, window before",0.9998
+TT5,62,main 16,main 2014,0.8107
+TT5,62,main 16,run 16,0.9294
+TT5,62,main 16,run 2013,0.9287
+TT5,62,main 2014,run 16,0.8859
+TT5,62,main 2014,run 2013,0.9001
+TT5,62,run 16,run 2013,0.8401
+TT5,63,main 16,"main 16, window before",0.9999
+TT5,63,main 2014,"main 2014, window before",0.9999
+TT5,63,run 16,"run 16, window before",0.9999
+TT5,63,run 2013,"run 2013, window before",0.9998
+TT5,63,main 16,main 2014,0.8048
+TT5,63,main 16,run 16,0.9253
+TT5,63,main 16,run 2013,0.9305
+TT5,63,main 2014,run 16,0.8855
+TT5,63,main 2014,run 2013,0.8928
+TT5,63,run 16,run 2013,0.8362
+TT5,64,main 16,"main 16, window before",0.9999
+TT5,64,main 2014,"main 2014, window before",0.9999
+TT5,64,run 16,"run 16, window before",0.9999
+TT5,64,run 2013,"run 2013, window before",0.9998
+TT5,64,main 16,main 2014,0.8008
+TT5,64,main 16,run 16,0.9198
+TT5,64,main 16,run 2013,0.9316
+TT5,64,main 2014,run 16,0.8868
+TT5,64,main 2014,run 2013,0.8875
+TT5,64,run 16,run 2013,0.8307
+TT5,65,main 16,"main 16, window before",0.9998
+TT5,65,main 2014,"main 2014, window before",0.9999
+TT5,65,run 16,"run 16, window before",0.9999
+TT5,65,run 2013,"run 2013, window before",0.9999
+TT5,65,main 16,main 2014,0.8019
+TT5,65,main 16,run 16,0.9169
+TT5,65,main 16,run 2013,0.9339
+TT5,65,main 2014,run 16,0.89
+TT5,65,main 2014,run 2013,0.8834
+TT5,65,run 16,run 2013,0.8284
+TT5,66,main 16,"main 16, window before",0.9999
+TT5,66,main 2014,"main 2014, window before",0.9999
+TT5,66,run 16,"run 16, window before",0.9999
+TT5,66,run 2013,"run 2013, window before",0.9998
+TT5,66,main 16,main 2014,0.7992
+TT5,66,main 16,run 16,0.9134
+TT5,66,main 16,run 2013,0.9359
+TT5,66,main 2014,run 16,0.8927
+TT5,66,main 2014,run 2013,0.8777
+TT5,66,run 16,run 2013,0.8264
+TT5,67,main 16,"main 16, window before",0.9999
+TT5,67,main 2014,"main 2014, window before",0.9999
+TT5,67,run 16,"run 16, window before",0.9999
+TT5,67,run 2013,"run 2013, window before",0.9998
+TT5,67,main 16,main 2014,0.7982
+TT5,67,main 16,run 16,0.9093
+TT5,67,main 16,run 2013,0.9408
+TT5,67,main 2014,run 16,0.8955
+TT5,67,main 2014,run 2013,0.8732
+TT5,67,run 16,run 2013,0.8261
+TT5,68,main 16,"main 16, window before",0.9999
+TT5,68,main 2014,"main 2014, window before",0.9999
+TT5,68,run 16,"run 16, window before",0.9998
+TT5,68,run 2013,"run 2013, window before",0.9999
+TT5,68,main 16,main 2014,0.7959
+TT5,68,main 16,run 16,0.9032
+TT5,68,main 16,run 2013,0.9431
+TT5,68,main 2014,run 16,0.9009
+TT5,68,main 2014,run 2013,0.8693
+TT5,68,run 16,run 2013,0.8248
+TT5,69,main 16,"main 16, window before",0.9999
+TT5,69,main 2014,"main 2014, window before",0.9999
+TT5,69,run 16,"run 16, window before",0.9999
+TT5,69,run 2013,"run 2013, window before",0.9999
+TT5,69,main 16,main 2014,0.7916
+TT5,69,main 16,run 16,0.9003
+TT5,69,main 16,run 2013,0.9436
+TT5,69,main 2014,run 16,0.901
+TT5,69,main 2014,run 2013,0.8646
+TT5,69,run 16,run 2013,0.8223
+TT5,70,main 16,"main 16, window before",0.9999
+TT5,70,main 2014,"main 2014, window before",0.9999
+TT5,70,run 16,"run 16, window before",0.9999
+TT5,70,run 2013,"run 2013, window before",0.9999
+TT5,70,main 16,main 2014,0.7841
+TT5,70,main 16,run 16,0.8946
+TT5,70,main 16,run 2013,0.9443
+TT5,70,main 2014,run 16,0.9035
+TT5,70,main 2014,run 2013,0.8557
+TT5,70,run 16,run 2013,0.8178
+TT5,71,main 16,"main 16, window before",0.9999
+TT5,71,main 2014,"main 2014, window before",0.9999
+TT5,71,run 16,"run 16, window before",0.9999
+TT5,71,run 2013,"run 2013, window before",0.9999
+TT5,71,main 16,main 2014,0.7828
+TT5,71,main 16,run 16,0.8912
+TT5,71,main 16,run 2013,0.9452
+TT5,71,main 2014,run 16,0.9078
+TT5,71,main 2014,run 2013,0.8514
+TT5,71,run 16,run 2013,0.8159
+TT5,72,main 16,"main 16, window before",0.9999
+TT5,72,main 2014,"main 2014, window before",0.9999
+TT5,72,run 16,"run 16, window before",0.9999
+TT5,72,run 2013,"run 2013, window before",0.9999
+TT5,72,main 16,main 2014,0.7807
+TT5,72,main 16,run 16,0.8842
+TT5,72,main 16,run 2013,0.9472
+TT5,72,main 2014,run 16,0.9118
+TT5,72,main 2014,run 2013,0.8469
+TT5,72,run 16,run 2013,0.8115
+TT5,73,main 16,"main 16, window before",0.9999
+TT5,73,main 2014,"main 2014, window before",0.9998
+TT5,73,run 16,"run 16, window before",0.9999
+TT5,73,run 2013,"run 2013, window before",0.9998
+TT5,73,main 16,main 2014,0.7825
+TT5,73,main 16,run 16,0.8826
+TT5,73,main 16,run 2013,0.9497
+TT5,73,main 2014,run 16,0.9162
+TT5,73,main 2014,run 2013,0.8402
+TT5,73,run 16,run 2013,0.8085
+TT5,74,main 16,"main 16, window before",0.9999
+TT5,74,main 2014,"main 2014, window before",0.9999
+TT5,74,run 16,"run 16, window before",0.9999
+TT5,74,run 2013,"run 2013, window before",0.9999
+TT5,74,main 16,main 2014,0.7835
+TT5,74,main 16,run 16,0.8802
+TT5,74,main 16,run 2013,0.951
+TT5,74,main 2014,run 16,0.9187
+TT5,74,main 2014,run 2013,0.8331
+TT5,74,run 16,run 2013,0.8026
+TT5,75,main 16,"main 16, window before",0.9999
+TT5,75,main 2014,"main 2014, window before",0.9999
+TT5,75,run 16,"run 16, window before",0.9999
+TT5,75,run 2013,"run 2013, window before",0.9999
+TT5,75,main 16,main 2014,0.7816
+TT5,75,main 16,run 16,0.8763
+TT5,75,main 16,run 2013,0.9519
+TT5,75,main 2014,run 16,0.9217
+TT5,75,main 2014,run 2013,0.8292
+TT5,75,run 16,run 2013,0.8006
+TT5,76,main 16,"main 16, window before",0.9999
+TT5,76,main 2014,"main 2014, window before",0.9999
+TT5,76,run 16,"run 16, window before",0.9999
+TT5,76,run 2013,"run 2013, window before",0.9999
+TT5,76,main 16,main 2014,0.7809
+TT5,76,main 16,run 16,0.8754
+TT5,76,main 16,run 2013,0.953
+TT5,76,main 2014,run 16,0.9248
+TT5,76,main 2014,run 2013,0.8241
+TT5,76,run 16,run 2013,0.7989
+TT5,77,main 16,"main 16, window before",0.9999
+TT5,77,main 2014,"main 2014, window before",0.9999
+TT5,77,run 16,"run 16, window before",0.9999
+TT5,77,run 2013,"run 2013, window before",0.9998
+TT5,77,main 16,main 2014,0.7744
+TT5,77,main 16,run 16,0.8717
+TT5,77,main 16,run 2013,0.9547
+TT5,77,main 2014,run 16,0.9259
+TT5,77,main 2014,run 2013,0.8136
+TT5,77,run 16,run 2013,0.7946
+TT5,78,main 16,"main 16, window before",0.9999
+TT5,78,main 2014,"main 2014, window before",0.9999
+TT5,78,run 16,"run 16, window before",0.9999
+TT5,78,run 2013,"run 2013, window before",0.9999
+TT5,78,main 16,main 2014,0.7724
+TT5,78,main 16,run 16,0.869
+TT5,78,main 16,run 2013,0.9573
+TT5,78,main 2014,run 16,0.929
+TT5,78,main 2014,run 2013,0.8087
+TT5,78,run 16,run 2013,0.7947
+TT5,79,main 16,"main 16, window before",0.9999
+TT5,79,main 2014,"main 2014, window before",0.9999
+TT5,79,run 16,"run 16, window before",0.9999
+TT5,79,run 2013,"run 2013, window before",0.9999
+TT5,79,main 16,main 2014,0.7742
+TT5,79,main 16,run 16,0.8683
+TT5,79,main 16,run 2013,0.959
+TT5,79,main 2014,run 16,0.9324
+TT5,79,main 2014,run 2013,0.8042
+TT5,79,run 16,run 2013,0.7928
+TT5,80,main 16,"main 16, window before",0.9999
+TT5,80,main 2014,"main 2014, window before",0.9999
+TT5,80,run 16,"run 16, window before",0.9999
+TT5,80,run 2013,"run 2013, window before",0.9999
+TT5,80,main 16,main 2014,0.7754
+TT5,80,main 16,run 16,0.869
+TT5,80,main 16,run 2013,0.9601
+TT5,80,main 2014,run 16,0.9357
+TT5,80,main 2014,run 2013,0.8014
+TT5,80,run 16,run 2013,0.7941
+TT5,81,main 16,"main 16, window before",0.9999
+TT5,81,main 2014,"main 2014, window before",0.9999
+TT5,81,run 16,"run 16, window before",0.9999
+TT5,81,run 2013,"run 2013, window before",0.9998
+TT5,81,main 16,main 2014,0.7714
+TT5,81,main 16,run 16,0.8636
+TT5,81,main 16,run 2013,0.9641
+TT5,81,main 2014,run 16,0.9371
+TT5,81,main 2014,run 2013,0.7953
+TT5,81,run 16,run 2013,0.7925
+TT5,82,main 16,"main 16, window before",0.9999
+TT5,82,main 2014,"main 2014, window before",0.9999
+TT5,82,run 16,"run 16, window before",0.9999
+TT5,82,run 2013,"run 2013, window before",0.9999
+TT5,82,main 16,main 2014,0.769
+TT5,82,main 16,run 16,0.8605
+TT5,82,main 16,run 2013,0.967
+TT5,82,main 2014,run 16,0.9393
+TT5,82,main 2014,run 2013,0.7907
+TT5,82,run 16,run 2013,0.7925
+TT5,83,main 16,"main 16, window before",0.9999
+TT5,83,main 2014,"main 2014, window before",0.9999
+TT5,83,run 16,"run 16, window before",0.9999
+TT5,83,run 2013,"run 2013, window before",0.9999
+TT5,83,main 16,main 2014,0.7698
+TT5,83,main 16,run 16,0.8588
+TT5,83,main 16,run 2013,0.9699
+TT5,83,main 2014,run 16,0.9431
+TT5,83,main 2014,run 2013,0.7858
+TT5,83,run 16,run 2013,0.792
+TT5,84,main 16,"main 16, window before",0.9999
+TT5,84,main 2014,"main 2014, window before",0.9999
+TT5,84,run 16,"run 16, window before",0.9999
+TT5,84,run 2013,"run 2013, window before",0.9999
+TT5,84,main 16,main 2014,0.7707
+TT5,84,main 16,run 16,0.8581
+TT5,84,main 16,run 2013,0.9713
+TT5,84,main 2014,run 16,0.9454
+TT5,84,main 2014,run 2013,0.7804
+TT5,84,run 16,run 2013,0.7896
+TT5,85,main 16,"main 16, window before",0.9999
+TT5,85,main 2014,"main 2014, window before",0.9999
+TT5,85,run 16,"run 16, window before",0.9999
+TT5,85,run 2013,"run 2013, window before",0.9999
+TT5,85,main 16,main 2014,0.7755
+TT5,85,main 16,run 16,0.8614
+TT5,85,main 16,run 2013,0.9703
+TT5,85,main 2014,run 16,0.9475
+TT5,85,main 2014,run 2013,0.7767
+TT5,85,run 16,run 2013,0.7879
+TT5,86,main 16,"main 16, window before",0.9999
+TT5,86,main 2014,"main 2014, window before",0.9999
+TT5,86,run 16,"run 16, window before",0.9999
+TT5,86,run 2013,"run 2013, window before",0.9999
+TT5,86,main 16,main 2014,0.778
+TT5,86,main 16,run 16,0.8619
+TT5,86,main 16,run 2013,0.9727
+TT5,86,main 2014,run 16,0.9495
+TT5,86,main 2014,run 2013,0.7748
+TT5,86,run 16,run 2013,0.7898
+TT5,87,main 16,"main 16, window before",0.9999
+TT5,87,main 2014,"main 2014, window before",0.9999
+TT5,87,run 16,"run 16, window before",0.9999
+TT5,87,run 2013,"run 2013, window before",0.9999
+TT5,87,main 16,main 2014,0.7745
+TT5,87,main 16,run 16,0.8578
+TT5,87,main 16,run 2013,0.9751
+TT5,87,main 2014,run 16,0.9524
+TT5,87,main 2014,run 2013,0.7676
+TT5,87,run 16,run 2013,0.7886
+TT5,88,main 16,"main 16, window before",0.9999
+TT5,88,main 2014,"main 2014, window before",0.9999
+TT5,88,run 16,"run 16, window before",0.9999
+TT5,88,run 2013,"run 2013, window before",0.9999
+TT5,88,main 16,main 2014,0.7746
+TT5,88,main 16,run 16,0.8591
+TT5,88,main 16,run 2013,0.9762
+TT5,88,main 2014,run 16,0.9553
+TT5,88,main 2014,run 2013,0.7619
+TT5,88,run 16,run 2013,0.7904
+TT5,89,main 16,"main 16, window before",0.9999
+TT5,89,main 2014,"main 2014, window before",0.9999
+TT5,89,run 16,"run 16, window before",0.9999
+TT5,89,run 2013,"run 2013, window before",0.9999
+TT5,89,main 16,main 2014,0.7734
+TT5,89,main 16,run 16,0.8559
+TT5,89,main 16,run 2013,0.9775
+TT5,89,main 2014,run 16,0.9574
+TT5,89,main 2014,run 2013,0.7617
+TT5,89,run 16,run 2013,0.7916
+TT5,90,main 16,"main 16, window before",0.9999
+TT5,90,main 2014,"main 2014, window before",0.9999
+TT5,90,run 16,"run 16, window before",0.9999
+TT5,90,run 2013,"run 2013, window before",0.9999
+TT5,90,main 16,main 2014,0.7721
+TT5,90,main 16,run 16,0.8522
+TT5,90,main 16,run 2013,0.9784
+TT5,90,main 2014,run 16,0.9589
+TT5,90,main 2014,run 2013,0.7597
+TT5,90,run 16,run 2013,0.7888
+TT5,91,main 16,"main 16, window before",0.9999
+TT5,91,main 2014,"main 2014, window before",0.9999
+TT5,91,run 16,"run 16, window before",0.9999
+TT5,91,run 2013,"run 2013, window before",0.9999
+TT5,91,main 16,main 2014,0.7692
+TT5,91,main 16,run 16,0.8487
+TT5,91,main 16,run 2013,0.9795
+TT5,91,main 2014,run 16,0.9601
+TT5,91,main 2014,run 2013,0.7541
+TT5,91,run 16,run 2013,0.7856
+TT5,92,main 16,"main 16, window before",0.9999
+TT5,92,main 2014,"main 2014, window before",0.9999
+TT5,92,run 16,"run 16, window before",0.9999
+TT5,92,run 2013,"run 2013, window before",0.9999
+TT5,92,main 16,main 2014,0.7699
+TT5,92,main 16,run 16,0.8451
+TT5,92,main 16,run 2013,0.9818
+TT5,92,main 2014,run 16,0.9629
+TT5,92,main 2014,run 2013,0.7548
+TT5,92,run 16,run 2013,0.7864
+TT5,93,main 16,"main 16, window before",0.9999
+TT5,93,main 2014,"main 2014, window before",0.9999
+TT5,93,run 16,"run 16, window before",0.9999
+TT5,93,run 2013,"run 2013, window before",0.9999
+TT5,93,main 16,main 2014,0.7705
+TT5,93,main 16,run 16,0.8463
+TT5,93,main 16,run 2013,0.9827
+TT5,93,main 2014,run 16,0.9649
+TT5,93,main 2014,run 2013,0.7492
+TT5,93,run 16,run 2013,0.7857
+TT5,94,main 16,"main 16, window before",0.9999
+TT5,94,main 2014,"main 2014, window before",0.9999
+TT5,94,run 16,"run 16, window before",0.9999
+TT5,94,run 2013,"run 2013, window before",0.9999
+TT5,94,main 16,main 2014,0.7703
+TT5,94,main 16,run 16,0.8471
+TT5,94,main 16,run 2013,0.9838
+TT5,94,main 2014,run 16,0.9664
+TT5,94,main 2014,run 2013,0.7448
+TT5,94,run 16,run 2013,0.787
+TT5,95,main 16,"main 16, window before",0.9999
+TT5,95,main 2014,"main 2014, window before",0.9999
+TT5,95,run 16,"run 16, window before",0.9999
+TT5,95,run 2013,"run 2013, window before",0.9999
+TT5,95,main 16,main 2014,0.7681
+TT5,95,main 16,run 16,0.8447
+TT5,95,main 16,run 2013,0.9844
+TT5,95,main 2014,run 16,0.9668
+TT5,95,main 2014,run 2013,0.7412
+TT5,95,run 16,run 2013,0.7848

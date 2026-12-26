@@ -553,6 +553,121 @@ The 6 h that follow the deprivation by an hour (30 to 36) raise it by 7 to 9 % a
 are caught on one recording of the two. The bound was set on these two recordings of
 one mouse.
 
+## A carry on the factors from one sort
+
+`<session>/sortings_carry/noisescale_seed12h` is a carry of TTM-003-48H-2 with
+`--slow-noise` (e339c08), run on 2026-12-25. In this section "the run" is that carry
+and `main` is TTM-003-48H-2's production sort (promoted on 2026-12-18). The run
+takes `main`'s binary, whitening, seed bank and the MountainSort5 sorts of its
+re-seeds, and its pulse table, bad periods and other parameters. Its factors equal
+those of rand-rem-ws's `seed_table_TTM-003-48H-2.csv` in all 1,536 rows at the five
+decimals saved, and the stage gave no warning. On TT4 to TT12 the factor's median is
+1.02 and its range 0.71 to 1.30, and in the windows of the deprivation (48 to 57, as
+on TTM-003-48H) its median is 0.83. The run holds 119.05 M spikes and `main`
+117.56 M, each of 99 units.
+
+rand-rem-ws 1a3ea9e compares the run with `main` and with the replay of admission on
+`main`'s saved fits at the same floor, over the 38 units that study keeps. In log2,
+the kept units' summed rate over that in spontaneous wake:
+
+| state | `main` | replay | run | crossings at 5 times |
+| --- | --- | --- | --- | --- |
+| REM | +0.41 | +0.09 | +0.05 | −0.15 |
+| deprivation | −0.39 | +0.14 | +0.22 | +0.22 |
+
+The share of the crossings at 5 to 5.5 times the fixed level with a sorted spike
+within 0.5 ms:
+
+| state | `main` | replay | run |
+| --- | --- | --- | --- |
+| NREM | 0.75 | 0.70 | 0.69 |
+| REM | 0.83 | 0.76 | 0.75 |
+| spontaneous wake | 0.58 | 0.65 | 0.64 |
+| deprivation | 0.31 | 0.62 | 0.65 |
+
+Before the run that study had set how far it could be from the replay and still
+count as behaving like it: 0.15 in each log2 ratio and 0.05 in each share (0dda446).
+The largest differences are 0.08 and 0.03, so by those limits it behaves like the
+replay. That does not say whether the factors from one sort do what those from a
+finished carry do: TTM-003-48H has been carried only with the second and
+TTM-003-48H-2 only with the first.
+
+`cross_tetrode.py` counts the unit spikes of TT4 to TT12 by scored state, and those
+with no spike of the other run's units on the same tetrode within 5 samples
+(`results/cross_tetrode_48h2_r.csv`):
+
+| state | `main`, M | run, M | change | share of `main`'s not in the run | share of the run's not in `main` |
+| --- | --- | --- | --- | --- | --- |
+| NREM | 42.32 | 36.77 | −13.1 % | 15.9 % | 3.6 % |
+| REM | 3.91 | 3.25 | −17.1 % | 18.4 % | 2.1 % |
+| spontaneous wake | 38.73 | 41.26 | +6.5 % | 8.4 % | 13.9 % |
+| deprivation | 7.78 | 12.82 | +64.8 % | 1.3 % | 39.2 % |
+
+On TTM-003-48H the changes from its `main` to `noisescale_slow12h` go the same way
+and are smaller: −7.4 % in NREM, −9.3 % in REM, +5.0 % in spontaneous wake and
++44.3 % in the deprivation.
+
+rand-rem-ws 04b22b3 (`investigations/ttm-noise-timescales/sleep_loss.py`) finds two
+causes, about equal, for the larger losses in sleep. It takes each `main`'s accepted
+spikes on TT4 to TT12 and counts those that the raised floor alone removes, without
+those a factor below 1 adds. TTM-003-48H-2's factors are higher in sleep (a mean
+over `main`'s spikes of 1.077 in NREM and 1.098 in REM, against 1.059 and 1.068),
+and more of its `main`'s spikes lie just above `main`'s floor (18.6 and 18.1 % have
+an snr under 5, against 14.2 and 14.2 %). TTM-003-48H-2 loses 13.7 % in NREM and
+16.6 % in REM under its own factors and 10.2 and 11.2 % under TTM-003-48H's.
+TTM-003-48H loses 7.2 and 8.3 % under its own and 9.6 and 12.1 % under
+TTM-003-48H-2's. Making the factors from one sort is not a cause, since those from
+the finished carry are higher in sleep on TTM-003-48H-2 (1.083 and 1.105). Why it
+has more spikes near the floor is not known.
+
+Over the whole recording the changes by state nearly cancel: by
+`compare_cleaned.py`, the run has 1.4 % more unit spikes on TT4 to TT12 than `main`.
+11.6 % of `main`'s are in none of the run's units and 12.7 % of the run's in none of
+`main`'s (`results/carry_48h2_summary.csv`), against 8.1 and 10.4 % on TTM-003-48H.
+Eight units of each keep under 0.8 of their spikes in the other's units, against
+three and five there. No binary of TTM-003-48H-2 has been sorted twice over the
+whole session, so how much of this two sorts of one binary would show is not known.
+Over the first 6 h, four sorts of an earlier `main`'s binary, each seeded from a
+copy with its own 1 count of dither, left 4.5 to 7.0 % of that `main`'s unit spikes
+in none of their units (`../periodic-signals/README.md`).
+
+In the deprivation the spikes only the run has correlate across tetrodes much as on
+TTM-003-48H: the mean r of 20 ms counts over the 36 pairs of TT4 to TT12 is 0.058,
+against 0.065 there, and 0.092 for the spikes both runs have. As "The real carry"
+says, that is no evidence for or against their being the units' spikes.
+
+TT6 shows both ways the run adds spikes. In the deprivation rand-rem-ws counts 75,
+98 and 74 thousand spikes in the run's units 21, 22 and 23, against 28, 37 and 31 in
+`main`. The run also has a unit there that `main` lacks, 2026, added at the re-seed
+after window 48. Its template then had a cosine of 0.79 to the nearest template of
+TT6 (the run's `ttm-sort.log`), just under the 0.8 from which a re-seed leaves a
+cluster out (step 6). It has 329,072 spikes, 39 % of them in `main`'s unit 23 and
+48 % in none of `main`'s units.
+
+On TT5 two units change places between the runs. `label_swaps.py` finds each unit's
+best match in the other run in each 6 h of the recording, for units with 1,000
+spikes or more there (`results/label_swaps_48h2.csv`). Agreement is the share of the
+two units' spikes, taken together, that have a spike of the other within 5 samples.
+`main`'s units 16 and 2014 match the run's 16 and 2013 up to hour 24, with
+agreements of 0.58 to 0.82, and the run's 2013 and 16 from hour 36, with 0.42 to
+0.62. From hour 24 to 36 no match of the four is over 0.43. By the last window the
+templates have changed places too (`results/label_swaps_48h2_templates.csv`):
+`main`'s 16 has a cosine of 0.98 to the run's 2013 and 0.84 to its 16. In each run
+the two units' templates come to a cosine of 0.88 of each other between windows 36
+and 41 and move apart after it, and each moves by small steps, with a cosine of
+0.998 or more from window to window, so the templates do not say in which run a unit
+left its cell. Conjecture: the two units are two cells, and at least one of the runs
+hands them over to each other. The low agreement from hour 24 on would also fit two
+units that each hold spikes of both. No other unit of TT4 to TT12 changes its match,
+counting matches with an agreement of 0.3 or more, on TTM-003-48H-2, nor does any
+between `main` and `noisescale_slow12h` on TTM-003-48H.
+
+With the slow floor made from one sort, then, a real carry of TTM-003-48H-2 stays
+within the limits set for its replay, and its counts change in the same direction in
+each state as on TTM-003-48H: fewer in NREM and REM, more in spontaneous wake and in
+the deprivation. None of these comparisons says how many of the added spikes are the
+units', or how many of those it leaves out were. The defaults are unchanged.
+
 ## Files
 
 - `run.sh`: the commands as run.
@@ -571,6 +686,7 @@ one mouse.
   fits and of the units' and the donors' added fits, and the donors' new fits by
   cosine.
 - `sleepless_span.py`: the slow level with the sleep of part of a recording left out.
+- `label_swaps.py`: units of two runs whose best match changes along the recording.
 - `results/`: the outputs of these scripts and of `../periodic-signals`'s
   `compare_cleaned.py` and `replicate_summary.py`. The frames of the wake pieces'
   fits (162 MB) and of the fits with templates from other tetrodes (558 MB) are not

@@ -71,3 +71,13 @@ $PY sleepless_span.py $SEED TTM-003-48H $T/2026-10-20_09-02-12/bad_periods/bad_p
     /Volumes/tetrode/TTM3/2026-10-20_09-02-12/48H-Hypnogram-YawenYang.csv results/sleepless_span_48h.csv
 $PY sleepless_span.py $SEED TTM-003-48H-2 $T/2026-11-03_09-01-38/bad_periods/bad_periods.csv \
     /Volumes/tetrode/TTM3/2026-11-03_09-01-38/48H-2-Hypnogram-YawenYang.csv results/sleepless_span_48h2.csv
+
+# The carry on the factors from one sort (2026-12-25): noisescale_seed12h is `ttm-sort noise-scale`, `carry
+# --slow-noise`, `export` and `analyzer` on TTM-003-48H-2 (its ttm-sort.log).
+S2=$T/2026-11-03_09-01-38/sortings_carry
+$PY ../periodic-signals/compare_cleaned.py $S2/main $S2/noisescale_seed12h results/carry_vs_main_48h2
+$PY ../periodic-signals/replicate_summary.py results/carry_48h2_summary.csv seed12h=results/carry_vs_main_48h2
+$PY cross_tetrode.py $S2/noisescale_seed12h $S2/main \
+    /Volumes/tetrode/TTM3/2026-11-03_09-01-38/48H-2-Hypnogram-YawenYang.csv results/cross_tetrode_48h2
+$PY label_swaps.py $S2/main $S2/noisescale_seed12h results/label_swaps_48h2.csv
+$PY label_swaps.py $S/main $R results/label_swaps_48h.csv

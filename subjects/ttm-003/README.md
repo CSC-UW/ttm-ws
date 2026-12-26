@@ -1,6 +1,6 @@
 ---
 title: Subject TTM-003
-updated: 2026-12-21
+updated: 2026-12-25
 ---
 
 # TTM-003
@@ -383,6 +383,15 @@ both runs were rewritten to their new names. The same day
 `main/sorting` that `ttm-sort periodic` flags (it flags 21; the other is
 TT15's multi-unit unit, which `spikes.parquet` does not hold): 94.56 M
 spikes of 79 units.
+
+`sortings_carry/noisescale_seed12h` (2026-12-25) is a second carry of
+the same binary, seed bank and re-seed sorts, with the snr floor held at
+a slow noise level (`ttm-sort --slow-noise`): 119.05 M spikes in 99
+units. It is compared with `main` in
+`investigations/slow-noise-bar/README.md` and replaces nothing.
+On TT5 two similar units, `main`'s 16 and 2014, change places between
+the two sorts between hours 24 and 36, and which sort follows the cells
+through is not known.
 
 ## The sleep deprivation recording
 
